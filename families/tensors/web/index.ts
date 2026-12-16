@@ -7,6 +7,7 @@ import {
   contract,
   drills,
   keys,
+  operations,
   pick,
   problem,
   type State,
@@ -27,7 +28,7 @@ function indexed(p: ReturnType<typeof problem>) {
 type Context = CreateContext<ModelOf<typeof contract>, State>;
 
 export function create(context: Context): Experiment<State> {
-  const { model, set, refresh, focusPlot } = context;
+  const { model, set, refresh, focusPlot, showSettings } = context;
   // Family assets are only requested on a tensor route. Removing the
   // activity on disposal releases the stylesheet and its scoped rules.
   const style = document.createElement('link');
@@ -40,6 +41,7 @@ export function create(context: Context): Experiment<State> {
   const paint = grids();
   let target: ((point: Pointer) => Target | undefined) | undefined;
   let c: Calculation;
+  let editing = false;
   let previous: Readonly<State> | undefined,
     signature = '';
   const next = () => {
@@ -47,10 +49,27 @@ export function create(context: Context): Experiment<State> {
     set('seed', seed === previous?.seed ? (seed + 1) >>> 0 : seed);
   };
   const choose = (cell: number) => set('cell', cell);
-  const info = inspector(context.readout, choose, (spec) => {
-    set('custom', spec);
-    set('operation', 'custom');
-  });
+  const side = document.createElement('div');
+  side.className = 'tensor-options';
+  function panel(open: boolean) {
+    showSettings(open);
+    if (!open) {
+      window.scrollTo(0, 0);
+      focusPlot();
+    }
+  }
+  const info = inspector(
+    context.readout,
+    side,
+    choose,
+    (spec) => {
+      set('custom', spec);
+      set('operation', 'custom');
+      panel(false);
+      quiz.focus();
+    },
+    panel,
+  );
   const cycle = (k: number, n: number) => ((k % n) + n) % n;
   const shift = (delta: number) => {
     if (quiz.inspecting()) choose(cycle(c.cell + delta, c.count));
@@ -66,8 +85,10 @@ export function create(context: Context): Experiment<State> {
     term: moveTerm,
     record: info.record,
   });
+  context.activity.append(side);
   return {
     change(s, name) {
+      if (name === 'operation') editing = s.operation === 'custom';
       if (name === 'term' || name === 'shuffle') return;
       s.term = 0;
       if (name === 'cell') return;
@@ -85,11 +106,13 @@ export function create(context: Context): Experiment<State> {
       signature = key;
       const p = problem(s);
       c = compute(model, p, s);
-      quiz.update(c, drill, fresh, s.values === 'signed');
+      quiz.update(c, drill, fresh, s.values === 'signed', operations[s.operation][2]);
       const inspect = quiz.inspecting(),
         answers = quiz.answers();
       const writing = drill === 'notation' && !answers;
       info.update(s, c, inspect, answers, fresh, writing);
+      if (editing && !writing) info.edit();
+      editing = false;
       const caption = p.inputs.map((axes, i) => names[i] + ' ' + shapeText(p, axes)).join('  ·  ');
       const formula = writing ? (s.operation === 'custom' ? indexed(p) : caption) : p.code;
       // The accessible alternative exposes the input entries in row-major
@@ -115,7 +138,9 @@ export function create(context: Context): Experiment<State> {
         // rule until grading, then show the specific sum.
         mathSelection: drill === 'axes' && !answers ? { operation: 'custom' } : undefined,
         summary: inputs + '. Output labels ' + (p.output || 'none') + cell,
-        hint: inspect ? 'Pick a cell or step through terms' : 'Press i to answer',
+        hint: inspect
+          ? 'Select an output · [ ] change cell · , . step through terms'
+          : 'Press i to answer',
       };
     },
     hit(at) {

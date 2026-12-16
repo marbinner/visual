@@ -7,6 +7,11 @@ export function fill(input: HTMLInputElement) {
   input.style.setProperty('--fill', 100 * fraction + '%');
 }
 
+export function showSettings(open: boolean) {
+  $('settings').hidden = !open;
+  $('panel').setAttribute('aria-expanded', String(open));
+}
+
 export function rename(name: string, label: string, symbol: string) {
   const input = $(name);
   const wrap = required(input.closest('label'), 'Missing label for ' + name);

@@ -29,7 +29,7 @@ export type Stored = { value: string; accept: (value: string) => boolean; option
 export type Toggle = { value: boolean; options?: never };
 export type Field = (Range | Choice | Toggle) & { label: string; symbol?: string };
 export interface Config {
-  layout?: 'single' | 'split';
+  layout?: 'single' | 'split' | 'practice';
   views: Partial<Record<View, string>>;
   parameters?: Record<string, Field>;
   display?: Record<string, Field>;
@@ -136,6 +136,7 @@ export type CreateContext<M, S = State> = {
   /** Repaint after a local change that doesn't belong in a shared URL. */
   refresh(): void;
   focusPlot(): void;
+  showSettings(open: boolean): void;
   legend: HTMLElement;
   signal: AbortSignal;
   rename: (name: string, label: string, symbol: string) => void;

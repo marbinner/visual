@@ -1,5 +1,6 @@
 import type { Config, Hit, Pointer, Shortcut } from './api.ts';
 import { clamp } from './camera.ts';
+import { showSettings } from './controls.ts';
 import { $ } from './dom.ts';
 type Run = () => void;
 interface Actions {
@@ -118,9 +119,10 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
   click('reset', reset);
   click('renderer', meter);
   click('panel', () => {
-    const settings = $('settings');
-    settings.hidden = !settings.hidden;
-    $('panel').setAttribute('aria-expanded', String(!settings.hidden));
+    const panel = $('settings');
+    showSettings(panel.hidden);
+    if (!panel.hidden && panel.getBoundingClientRect().top > innerHeight - 80)
+      panel.scrollIntoView({ block: 'start' });
   });
   click('help', () => {
     pause();

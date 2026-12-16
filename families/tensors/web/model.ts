@@ -102,6 +102,7 @@ export const keys = Object.keys(operations) as Operation[];
 export const drills = ['entry', 'shape', 'axes', 'terms', 'notation'] as const;
 export type Drill = (typeof drills)[number];
 export const config = {
+  layout: 'practice',
   views: { '2d': 'Tensor slices' },
   seeded: true,
   parameters: {

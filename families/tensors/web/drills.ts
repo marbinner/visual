@@ -17,6 +17,39 @@ export function question(d: Drill, c: Calculation) {
   }
 }
 
+/** Give a way into each question without revealing the answer. */
+export function direction(d: Drill, { p, terms }: Calculation) {
+  switch (d) {
+    case 'entry': {
+      const single = p.inputs.length === 1;
+      if (terms === 1)
+        return single
+          ? 'Match the labels of the gold cell to the highlighted entry in A. Indices start at 0.'
+          : 'Multiply the solid input cells to get the gold cell. There is just one term.';
+      const axis = [...p.reduced].join(', ');
+      return single
+        ? 'Use ‹ › to step through ' +
+            axis +
+            '. Add the ' +
+            terms +
+            ' highlighted entries to get the gold cell.'
+        : 'Multiply the solid input cells. Step through ' +
+            axis +
+            ' with ‹ › and add all ' +
+            terms +
+            ' products.';
+    }
+    case 'shape':
+      return 'Match each label after the arrow to its size above the input grids. Keep the output order.';
+    case 'axes':
+      return 'Read the expression above the grids. Which input letters disappear after the arrow?';
+    case 'terms':
+      return 'Fix one output cell. Count the possible combinations of the indices that vary in the sum.';
+    case 'notation':
+      return 'Read the input subscripts from the formula. Separate inputs with commas and place the output after ->.';
+  }
+}
+
 export function hint(d: Drill, c: Calculation) {
   const { p, cell, terms, factors } = c;
   switch (d) {
@@ -157,8 +190,5 @@ export function grade(d: Drill, c: Calculation, raw: string): Verdict {
 export function expansion(c: Calculation) {
   const parts: string[] = [];
   for (let i = 0; i < c.terms && i < 16; i++) parts.push(productText(c.factors(i)));
-  let sum = parts.join(' + ').replaceAll(' + -', ' − ');
-  if (c.terms > 16 || sum.length > 200)
-    sum = productText(c.factors(c.term)) + '  (term ' + (c.term + 1) + ' of ' + c.terms + ')';
-  return sum;
+  return c.terms > 16 || parts.join(' + ').length > 200 ? undefined : parts;
 }

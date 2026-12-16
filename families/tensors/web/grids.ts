@@ -43,8 +43,8 @@ export function grids() {
     const cols = n > 2 && w < n * 164 ? 2 : n;
     const rows = Math.ceil(n / cols);
     const small = w / cols < 200 || h / rows < 230;
-    const outer = small ? 5 : 16;
-    const wide = (w - 2 * outer) / cols,
+    const outer = small ? 5 : 8;
+    const wide = (Math.min(w, cols * 340, cols * Math.max(245, h * 1.09)) - 2 * outer) / cols,
       high = (h - 2 * outer) / rows;
     const axes = [...p.inputs, p.output];
     const views = axes.map((s) => slice(s, p.reduced));
@@ -60,7 +60,7 @@ export function grids() {
       Math.floor(
         Math.min(
           (wide - (small ? 43 : 76)) / colCount,
-          (high - (small ? 70 : 127)) / rowCount,
+          (high - (small ? 70 : 94)) / rowCount,
           small ? 44 : 80,
         ),
       ),
@@ -95,13 +95,13 @@ export function grids() {
       const cx = w / 2 + ((a % cols) + 0.5 - across / 2) * wide;
       const cy = outer + high * (line + 0.5);
       const gridX = cx - (width * step) / 2 + (row < 0 ? 0 : small ? 9 : 15);
-      const gridY = cy - (height * step) / 2 + (small ? 19 : 33);
-      const header = cy - (rowCount * step) / 2 - (small ? 24 : 45);
+      const gridY = cy - (height * step) / 2 + (small ? 19 : 30);
+      const header = cy - (rowCount * step) / 2 - (small ? 24 : 34);
       if (a % cols > 0)
         text(
           output ? '→' : '×',
           cx - wide / 2,
-          cy + (small ? 19 : 33),
+          cy + (small ? 19 : 30),
           (small ? 15 : 24) + 'px' + sans,
           dim,
           small ? 14 : 28,
@@ -120,7 +120,7 @@ export function grids() {
         text(
           name + '[' + sliceLabel + ']',
           cx,
-          header + (small ? 16 : 25),
+          header + (small ? 16 : 21),
           (small ? 10 : 13) + 'px' + mono,
           white,
           wide - 14,

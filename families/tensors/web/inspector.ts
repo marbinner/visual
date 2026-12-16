@@ -1,7 +1,7 @@
 import { button, field, node } from './elements.ts';
 import { names } from './grids.ts';
 import { operations, type Calculation, type State } from './model.ts';
-import { bindings, indices, location, offset, parse, shape, shapeText, type Plan } from './pattern.ts';
+import { bindings, indices, location, offset, parse, shapeText, type Plan } from './pattern.ts';
 
 function editor(apply: (spec: string) => void) {
   const form = node('form', 'tensor-edit');
@@ -51,14 +51,18 @@ function editor(apply: (spec: string) => void) {
       dims.clear();
       for (const k of p.labels) dims.set(k, p.dimensions[k]);
       update();
+      input.focus();
+      input.select();
     },
   };
 }
 
 export function inspector(
   host: HTMLElement,
+  side: HTMLElement,
   choose: (value: number) => void,
   customize: (code: string) => void,
+  panel: (open: boolean) => void,
 ) {
   const box = node('div', 'tensor-inspector');
   const slots = node('div', 'tensor-coordinates');
@@ -69,9 +73,12 @@ export function inspector(
   const facts = node('div', 'tensor-facts');
   const note = node('p', 'tensor-note');
   const edit = editor(customize);
-  const copy = button('Customize expression', () =>
-    customize(active.p.code + ':' + shape(active.p, active.p.labels).join('')),
-  );
+  function startEdit() {
+    panel(true);
+    edit.form.hidden = false;
+    edit.open(active.p);
+  }
+  const copy = button('Customize expression', startEdit);
   const help = node('details');
   const body = node('p');
   help.append(node('summary', '', 'How to read the grids'), body);
@@ -96,7 +103,12 @@ export function inspector(
   };
   const score = node('div', 'tensor-score');
   score.append(stats, reset);
-  box.append(edit.form, slots, facts, note, help, copy, score);
+  const close = button('Back to practice', () => {
+    edit.form.hidden = true;
+    panel(false);
+  });
+  box.append(edit.form, facts, note, help, close);
+  side.append(copy, slots, score);
   host.append(box);
   const key = 'visual.tensors.v1';
   let progress = { first: 0, total: 0, streak: 0 };
@@ -128,8 +140,8 @@ export function inspector(
   show();
   let active: Calculation,
     fields: HTMLSelectElement[] = [];
-  let previous = '';
   return {
+    edit: startEdit,
     record(first: boolean) {
       progress.total++;
       if (first) {
@@ -149,11 +161,9 @@ export function inspector(
       active = c;
       const { p, cell } = c;
       const customized = s.operation === 'custom';
-      const changed = previous !== s.operation + s.custom;
-      previous = s.operation + s.custom;
-      edit.form.hidden = !customized || writing;
-      copy.hidden = customized || writing;
-      if (customized && changed) edit.open(p);
+      if (fresh || writing) edit.form.hidden = true;
+      copy.hidden = writing;
+      copy.textContent = customized ? 'Edit expression' : 'Customize expression';
       if (fresh) {
         fields = [];
         coords.replaceChildren();

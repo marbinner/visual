@@ -1,7 +1,8 @@
-import { expansion, grade, hint, question, solution } from './drills.ts';
+import { direction, expansion, grade, hint, question, solution } from './drills.ts';
 import { button, field, node } from './elements.ts';
 import { summands } from './inspector.ts';
 import type { Calculation, Drill } from './model.ts';
+import { productText } from './pattern.ts';
 
 interface Actions {
   refresh: () => void;
@@ -45,6 +46,7 @@ export function activity(host: HTMLElement, actions: Actions) {
   const form = node('form', 'tensor-form');
   const answer = field('Your answer');
   answer.id = 'tensor-answer';
+  answer.enterKeyHint = 'done';
   const prompt = node('label');
   prompt.htmlFor = answer.id;
   const controls = node('div', 'tensor-attempt');
@@ -79,12 +81,17 @@ export function activity(host: HTMLElement, actions: Actions) {
   controls.append(negative, answer, check);
   tools.append(help, reveal, advance);
   const meter = node('span', 'tensor-complete');
-  form.append(prompt, meter, controls, tools);
+  const header = node('div', 'tensor-question');
+  header.append(prompt, meter);
   const result = node('p', 'tensor-feedback');
   result.setAttribute('role', 'status');
   result.id = 'tensor-feedback';
   answer.setAttribute('aria-describedby', result.id + ' summary');
-  box.append(row, form, result);
+  const response = node('div', 'tensor-response');
+  const method = node('p', 'tensor-method');
+  response.append(result, method);
+  form.append(header, controls, tools, response);
+  box.append(form, row);
   host.append(box);
   function message(s: string, kind = '') {
     if (result.textContent !== s) result.textContent = s;
@@ -131,7 +138,13 @@ export function activity(host: HTMLElement, actions: Actions) {
       if (task === 'explore' || mode !== 'ask') advance.focus();
       else answer.focus();
     },
-    update(data: Calculation, current: Drill | 'explore' | 'fill', fresh: boolean, signed: boolean) {
+    update(
+      data: Calculation,
+      current: Drill | 'explore' | 'fill',
+      fresh: boolean,
+      signed: boolean,
+      explanation: string,
+    ) {
       const newTarget = !fresh && c && c.cell !== data.cell;
       c = data;
       filling = current === 'fill';
@@ -146,7 +159,7 @@ export function activity(host: HTMLElement, actions: Actions) {
         mode = filled.get(c.cell) ?? 'ask';
         status = mode === 'solved' ? 'Solved' : mode === 'shown' ? 'Solution' : '';
         answer.value = '';
-        message('');
+        if (task !== 'explore') message(direction(task, c), 'direction');
       } else if (newTarget && task === 'entry') status = 'Inspecting';
       meter.hidden = !filling;
       if (filling) {
@@ -160,12 +173,15 @@ export function activity(host: HTMLElement, actions: Actions) {
       }
       const open = task === 'explore' || mode !== 'ask';
       const arithmetic = inspecting();
+      box.dataset.state = open ? 'worked' : 'practice';
       row.hidden = !arithmetic;
       if (arithmetic) {
         pos.textContent = 'Term ' + (c.term + 1) + ' / ' + c.terms;
         prev.disabled = next.disabled = c.terms === 1;
         expression.textContent = summands(c, open);
       }
+      method.hidden = !open;
+      if (open) method.textContent = explanation;
       controls.hidden = help.hidden = reveal.hidden = open;
       advance.textContent =
         nextEmpty() !== undefined
@@ -181,7 +197,9 @@ export function activity(host: HTMLElement, actions: Actions) {
       prompt.className = open ? 'tensor-solution' : '';
       if (task !== 'explore' && !open) {
         const [label, example] = question(task, c);
-        prompt.textContent = label;
+        if (task === 'entry') {
+          prompt.replaceChildren('Find ', node('strong', '', label.slice(5)));
+        } else prompt.textContent = label;
         answer.placeholder = example;
         answer.inputMode = task === 'entry' || task === 'terms' ? 'numeric' : 'text';
         negative.hidden = task !== 'entry' || !signed;
@@ -193,8 +211,19 @@ export function activity(host: HTMLElement, actions: Actions) {
         const d = task === 'explore' ? 'entry' : task;
         prompt.textContent = (status ? status + ' · ' : '') + solution(d, c);
         const entry = solution('entry', c);
-        const detail = expansion(c);
-        message((d === 'entry' ? '' : entry + '   ·   ') + detail, 'answer');
+        result.dataset.kind = 'answer';
+        result.replaceChildren(d === 'entry' ? '' : entry + '   ·   ');
+        const parts = expansion(c);
+        if (parts) {
+          parts.forEach((part, i) => {
+            const negative = i > 0 && part.startsWith('-');
+            if (i) result.append(negative ? ' − ' : ' + ');
+            result.append(node(i === c.term ? 'mark' : 'span', '', negative ? part.slice(1) : part));
+          });
+        } else
+          result.append(
+            productText(c.factors(c.term)) + '  (term ' + (c.term + 1) + ' of ' + c.terms + ')',
+          );
       }
     },
   };

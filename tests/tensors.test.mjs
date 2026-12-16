@@ -112,6 +112,7 @@ test('Firefox tensor practice supports keyboard traces, hints, retries, scoring 
   const terms = page.locator('.tensor-terms');
   assert.match(await page.locator('.tensor-form label').innerText(), /Find Y\[1, 0, 0\]/);
   assert.doesNotMatch(await page.locator('#summary').innerText(), /= 11/);
+  assert.match(await response.innerText(), /Step through k.*3 products/);
   const before = await canvasDigest(page);
   await plot.press('.');
   await nextFrame(page);
@@ -129,6 +130,7 @@ test('Firefox tensor practice supports keyboard traces, hints, retries, scoring 
   assert.match(await page.locator('.tensor-solution').innerText(), /Correct.*11/);
   assert.match(await response.innerText(), /2 × 3 \+ 1 × 1 \+ 2 × 2/);
   assert.match(await terms.innerText(), /Running sum 7/);
+  assert.equal(await response.locator('mark').innerText(), '1 × 1');
   assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 1 .*Streak 1/);
   await plot.press(']');
   await nextFrame(page);
@@ -146,6 +148,7 @@ test('Firefox tensor practice supports keyboard traces, hints, retries, scoring 
   assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 2 .*Streak 0/);
   await scene(page, url, 'normal', 'The bell curve');
   assert.equal(await page.locator('.activity').count(), 0);
+  assert.equal(await page.locator('#settings #parameters').isVisible(), true);
   await scene(page, url, 'tensors', 'Tensor practice');
   assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 2/);
 });
@@ -173,6 +176,7 @@ test('custom einsum, first-attempt practice and shared input state stay separate
   await page.locator('#task').selectOption('explore');
   await page.getByText('Customize expression').click();
   const expr = page.getByRole('textbox', { name: 'Einsum expression' });
+  assert.equal(await expr.evaluate((el) => el === document.activeElement), true);
   await expr.fill('ii->z');
   assert.match(await page.locator('.tensor-error').innerText(), /must occur/);
   assert.equal(await page.getByRole('button', { name: 'Apply' }).isDisabled(), true);
@@ -181,6 +185,8 @@ test('custom einsum, first-attempt practice and shared input state stay separate
   await page.getByRole('button', { name: 'Apply' }).click();
   await nextFrame(page);
   assert.match(await page.locator('.tensor-solution').innerText(), /Y = 7/);
+  assert.equal(await page.locator('#settings').isVisible(), false);
+  assert.equal(await page.getByText('Edit expression').isVisible(), true);
   await page.getByRole('button', { name: 'Next term' }).click();
   await nextFrame(page);
   assert.match(await page.locator('.tensor-terms').innerText(), /A\[1, 1\]/);
@@ -217,6 +223,9 @@ test('the practice panel, grids and controls do not cover each other at phone wi
   ]) {
     await page.setViewportSize({ width, height });
     for (const task of ['entry', 'shape', 'explore']) {
+      await page.locator('#panel').click();
+      assert.equal(await page.locator('#settings').isVisible(), true);
+      assert.ok((await page.locator('#settings').boundingBox()).y < height - 60);
       await page.locator('#task').selectOption(task);
       await nextFrame(page);
       const layout = await page.evaluate(() => {
@@ -232,6 +241,42 @@ test('the practice panel, grids and controls do not cover each other at phone wi
         layout[0] <= 0 && layout[1] >= 290 && layout[2] >= -1 && layout[3] >= -1,
         task + ' ' + width + ' ' + JSON.stringify(layout),
       );
+      await page.getByText('Back to practice').click();
+      assert.equal(await page.locator('#settings').isVisible(), false);
+      if (task !== 'explore') {
+        const box = await page.locator('#tensor-answer').boundingBox();
+        assert.ok(Math.abs(box.x + box.width / 2 - width / 2) < 2);
+      }
+    }
+  }
+});
+
+test('practice puts the question and answer on a stable centerline on laptops and desktops', async (t) => {
+  const { page } = await openSite(t, 'Canvas', firefox, {}, 'tensors');
+  const input = page.locator('#tensor-answer');
+  assert.equal(await page.locator('header #parameters').isVisible(), true);
+  assert.equal(await page.locator('#settings').isVisible(), false);
+  for (const [width, height] of [
+    [1120, 690],
+    [1280, 720],
+    [1366, 768],
+    [1440, 900],
+    [1920, 1080],
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (const task of ['entry', 'axes', 'notation', 'fill']) {
+      await page.locator('#task').selectOption(task);
+      await nextFrame(page);
+      const box = await input.boundingBox();
+      const middle = (box.y + box.height / 2) / height;
+      assert.ok(
+        Math.abs(box.x + box.width / 2 - width / 2) < 2 && middle > 0.42 && middle < 0.66,
+        task + ' ' + width + ' ' + JSON.stringify(box),
+      );
+      assert.equal(await page.locator('.tensor-feedback[data-kind=direction]').isVisible(), true);
+      await page.getByText('Hint', { exact: true }).click();
+      await nextFrame(page);
+      assert.deepEqual(await input.boundingBox(), box, 'hints keep the answer in place');
     }
   }
 });

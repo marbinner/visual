@@ -1,7 +1,7 @@
 import { bind } from './actions.ts';
 import type { Family, Manifest, Model, Renderer, State, Value } from './api.ts';
 import { clamp, cameras, move, fit, snapshot } from './camera.ts';
-import { controls, fill, rename } from './controls.ts';
+import { controls, fill, rename, showSettings } from './controls.ts';
 import { display } from './display.ts';
 import { $ } from './dom.ts';
 import { connect } from './graphics.ts';
@@ -25,6 +25,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     model,
     readout,
     activity,
+    showSettings,
     legend,
     signal,
     rename,
@@ -38,6 +39,23 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     },
   });
   if (activity.hasChildNodes()) $('viewport').after(activity);
+  // Practice keeps the two main choices in the header, leaving the full
+  // width available for the diagram and answer. Reuse the native controls.
+  if (config.layout === 'practice') {
+    const params = $('parameters'),
+      previous = params.parentElement!;
+    const open = !$('settings').hidden;
+    $('views').after(params);
+    showSettings(false);
+    signal.addEventListener(
+      'abort',
+      () => {
+        previous.append(params);
+        showSettings(open);
+      },
+      { once: true },
+    );
+  }
   const screen = display(experiment);
   const guide = study(signal, pause);
   $('explorer').dataset.layout = config.layout ?? 'single';

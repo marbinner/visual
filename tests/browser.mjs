@@ -61,7 +61,7 @@ export async function openSite(t, renderer = 'Canvas', engine = chromium, option
   assert.equal(response.status(), 200);
   assert.match((await model).headers()['content-type'], /^application\/wasm/);
   await page.locator('#loading').waitFor({ state: 'hidden' });
-  assert.match(await page.locator('#renderer').innerText(), new RegExp('^' + renderer));
+  assert.match((await page.locator('#renderer').innerText()).trim(), new RegExp('^' + renderer));
   return { page, url };
 }
 
