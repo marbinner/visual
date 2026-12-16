@@ -1,0 +1,19 @@
+{
+  "id": "concentration",
+  "version": 1,
+  "title": "Concentration around a median",
+  "order": 44,
+  "family": "dimensions",
+  "presentation": "concentration",
+  "description": "Compare Gaussian lengths, distances and individual coordinates with a dimension-free tail bound.",
+  "tags": [
+    "Gaussian",
+    "Lipschitz",
+    "isoperimetry",
+    "median",
+    "tails",
+    "concentration"
+  ],
+  "defaults": {},
+  "preview": "concentration"
+}

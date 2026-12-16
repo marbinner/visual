@@ -1,0 +1,30 @@
+[
+  [
+    "Median bound",
+    "P(|f-m|\\ge t)\\le2\\Phi(-t/L)"
+  ],
+  [
+    "Norm",
+    "f=\\lVert X\\rVert,\\quad L=1",
+    [
+      "quantity",
+      "radius"
+    ]
+  ],
+  [
+    "Distance",
+    "f=\\lVert X-Y\\rVert,\\quad L=\\sqrt 2",
+    [
+      "quantity",
+      "distance"
+    ]
+  ],
+  [
+    "Coordinate",
+    "f=X_1,\\quad L=1",
+    [
+      "quantity",
+      "coordinate"
+    ]
+  ]
+]

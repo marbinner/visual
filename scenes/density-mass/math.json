@@ -1,0 +1,14 @@
+[
+  [
+    "Point density",
+    "p(x)\\propto e^{-r^2/2}"
+  ],
+  [
+    "Radial density",
+    "f_R(r)\\propto r^{d-1}e^{-r^2/2}"
+  ],
+  [
+    "Radial mode",
+    "r_*=\\sqrt{d-1}"
+  ]
+]

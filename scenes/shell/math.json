@@ -1,0 +1,10 @@
+[
+  [
+    "Squared length",
+    "R^2=\\sum_{i=1}^d X_i^2\\sim\\chi_d^2"
+  ],
+  [
+    "Relative spread",
+    "\\operatorname{Var}(R^2/d)=2/d"
+  ]
+]

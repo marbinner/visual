@@ -19,6 +19,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "dimensions"
+version = "0.1.0"
+dependencies = [
+ "distributions",
+ "normal",
+ "sampling",
+]
+
+[[package]]
+name = "distributions"
+version = "0.1.0"
+dependencies = [
+ "sampling",
+]
+
+[[package]]
 name = "gaussian-process"
 version = "0.1.0"
 dependencies = [

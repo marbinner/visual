@@ -1,0 +1,11 @@
+# High-dimensional Gaussian geometry
+
+A Gaussian radius has a chi distribution. The [derivation via spherical shells](https://ctools.ece.utah.edu/Probability/ProbabilityDensityFuncs/ChiSquaredDist/ProbPdfXsqDerive.pdf#page=5) explains the surface-area factor. The ring view preserves length only, placing successive points at the golden angle for legibility. The histogram and the statistics include all draws. The ring shows up to 6,000 of them.
+
+Squared radii use [Marsaglia and Tsang's gamma sampler](https://doi.org/10.1145/358407.358414) with a direct normal square for one degree of freedom. This avoids generating d individual coordinates. The two tails are evaluated with the [lower series](https://dlmf.nist.gov/8.7) and the [upper continued fraction](https://dlmf.nist.gov/8.9). Direct upper tails keep small probabilities visible. The numerical tests cover both tails through d = 10,000.
+
+The angles scene rotates the first direction onto a coordinate axis. The second has one independent standard Gaussian coordinate and a perpendicular component of length χ with d−1 degrees of freedom. The displayed angle density includes the conversion from radians to degrees. The green sector sets the counting tolerance.
+
+For concentration, [Pollard's Gaussian isoperimetric inequality](https://www.stat.yale.edu/~pollard/Books/Pttm/MVN6feb24.pdf#page=16) gives the two-sided median bound. The pair distance is the norm of a difference of two independent vectors. Its law matches √2 times a Gaussian radius and its Lipschitz constant on the combined input is √2.
+
+The spectrum uses the β = 1 bidiagonal construction of [Dumitriu and Edelman](https://math.mit.edu/~edelman/publications/matrix_models.pdf). This samples the exact finite-dimensional eigenvalue distribution of XXᵀ/n, with independent standard normal entries in X. A shifted QL iteration diagonalizes the symmetric tridiagonal product. The rank deficit is recorded separately. The positive histogram integrates to min(d,n)/d. The overlay is the asymptotic [Marchenko–Pastur law](https://www.math.uci.edu/~rvershyn/papers/bvz-marchenko-pastur.pdf#page=1) at the current aspect ratio. Its edges are guides, so finite samples can lie outside them.

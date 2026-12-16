@@ -30,16 +30,23 @@ export function floats(model: Model, address: number, length: number): Float32Ar
   return new Float32Array(model.memory.buffer, address, length);
 }
 
-export function coordinateDraws(model: Model & { coordinates(seed: number, count: number): number }) {
-  let previous = '',
-    data: Float32Array;
-  return ({ seed, count }: { seed: number; count: number }) => {
-    const key = seed + '/' + count;
-    if (previous !== key) {
-      // Copy this small source once. A subsequent model call reuses Wasm output.
-      data = floats(model, model.coordinates(seed, count), count * 3).slice();
-      previous = key;
+/** One entry per mounted computation. Keep drag-only controls out of the
+ * arguments so they reuse the same draws and precomputed summaries. */
+export function memo<A extends (number | string | boolean)[], T>(compute: (...args: A) => T) {
+  let previous: A | undefined, result: T;
+  return (...args: A) => {
+    if (!previous || previous.length !== args.length || args.some((v, i) => v !== previous![i])) {
+      result = compute(...args);
+      previous = args;
     }
-    return data;
+    return result;
   };
+}
+
+export function coordinateDraws(model: Model & { coordinates(seed: number, count: number): number }) {
+  // Copy once. A subsequent model call reuses the Wasm output buffer.
+  const points = memo((seed: number, count: number) =>
+    floats(model, model.coordinates(seed, count), count * 3).slice(),
+  );
+  return ({ seed, count }: { seed: number; count: number }) => points(seed, count);
 }

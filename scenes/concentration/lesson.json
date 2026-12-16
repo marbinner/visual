@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 34,
+  "chapter": "High dimensions",
+  "formula": "P(|f−m| ≥ t) ≤ 2Φ(−t/L), t > 0",
+  "theory": "A function with Lipschitz constant L can change by at most L times the distance its input moves. Gaussian isoperimetry bounds deviations around its median m. Violet shows this bound, mint the exact tail and gold the simulation.",
+  "simulate": "Set t to 1. Switch among a coordinate, a length and the distance between two points. The coordinate reaches the bound. For distance, compare the wider tails with the larger Lipschitz constant.",
+  "steps": [
+    "The event f ≤ m contains at least half the Gaussian measure. Its r-neighborhood has probability at least Φ(r).",
+    "Set r = t/L. The Lipschitz property keeps f ≤ m + t on this enlarged set.",
+    "Apply the same argument to −f and add the two tails. For a pair distance use the combined input (X,Y), giving L = √2."
+  ],
+  "question": "Which example reaches the two-sided Gaussian bound for every positive t?",
+  "choices": [
+    "The first coordinate",
+    "The length in 100 dimensions",
+    "The distance between two vectors"
+  ],
+  "answer": 0,
+  "why": "A single coordinate is standard normal and has median zero. Its two tails sum to exactly 2Φ(−t)."
+}

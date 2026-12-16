@@ -1,0 +1,18 @@
+{
+  "id": "angles",
+  "version": 1,
+  "title": "Almost perpendicular",
+  "order": 43,
+  "family": "dimensions",
+  "presentation": "angles",
+  "description": "Play through independent vector pairs and watch their angle distribution tighten around 90°.",
+  "tags": [
+    "Gaussian",
+    "angles",
+    "orthogonality",
+    "cosine",
+    "sphere"
+  ],
+  "defaults": {},
+  "preview": "angles"
+}

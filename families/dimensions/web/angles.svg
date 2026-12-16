@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+<rect x="0" y="0" width="360" height="180" fill="#0d1a2f"/>
+<g opacity=".45" stroke="#28405d"><path d="M30 30H330M30 60H330M30 90H330M30 120H330M30 150H330M60 20V160M120 20V160M180 20V160M240 20V160M300 20V160"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M51 143L51 21" stroke="#69e0d1" stroke-width="1.8" fill="none" />
+<path d="M51 143L163 143" stroke="#b4a3ff" stroke-width="3" fill="none" />
+<circle cx="163" cy="143" r="4" fill="#b4a3ff"/>
+<path d="M51 143L21 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L27 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L33 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L39 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L45 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L51 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L57 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L63 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L69 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L75 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L81 33" stroke="#69e0d165" stroke-width="1" fill="none" />
+<path d="M51 143L64 33" stroke="#ffc477" stroke-width="2.7" fill="none" />
+<circle cx="64" cy="33" r="4" fill="#ffc477"/>
+<path d="M190 149.9L191.7 149.8L193.4 149.8L195 149.7L196.7 149.5L198.4 149.4L200.1 149.1L201.8 148.8L203.5 148.4L205.1 147.9L206.8 147.3L208.5 146.4L210.2 145.4L211.9 144.1L213.5 142.6L215.2 140.7L216.9 138.4L218.6 135.8L220.3 132.8L222 129.2L223.6 125.3L225.3 120.8L227 115.8L228.7 110.5L230.4 104.7L232 98.5L233.7 92.1L235.4 85.6L237.1 79L238.8 72.5L240.5 66.2L242.1 60.3L243.8 54.9L245.5 50.2L247.2 46.3L248.9 43.2L250.5 41.1L252.2 40.1L253.9 40.2L255.6 41.3L257.3 43.4L259 46.5L260.6 50.6L262.3 55.3L264 60.8L265.7 66.7L267.4 73L269 79.5L270.7 86.1L272.4 92.7L274.1 99L275.8 105.2L277.5 110.9L279.1 116.3L280.8 121.2L282.5 125.6L284.2 129.5L285.9 133L287.5 136L289.2 138.6L290.9 140.8L292.6 142.7L294.3 144.2L296 145.5L297.6 146.5L299.3 147.3L301 148L302.7 148.5L304.4 148.9L306 149.2L307.7 149.4L309.4 149.6L311.1 149.7L312.8 149.8L314.5 149.8L316.1 149.9L317.8 149.9L319.5 149.9L321.2 150L322.9 150L324.5 150L326.2 150L327.9 150L329.6 150L331.3 150L333 150L334.6 150L336.3 150L338 150" stroke="#69e0d1" stroke-width="2.5" fill="none" />
+</g>
+</svg>

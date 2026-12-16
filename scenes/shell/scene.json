@@ -1,0 +1,18 @@
+{
+  "id": "shell",
+  "version": 1,
+  "title": "The Gaussian shell",
+  "order": 41,
+  "family": "dimensions",
+  "description": "Increase the dimension to 10,000 and measure how many lengths fall inside a narrow band around √d.",
+  "tags": [
+    "Gaussian",
+    "norm",
+    "radius",
+    "chi",
+    "concentration",
+    "typical-set"
+  ],
+  "defaults": {},
+  "preview": "shell"
+}

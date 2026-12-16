@@ -1,0 +1,19 @@
+{
+  "id": "wishart",
+  "version": 1,
+  "title": "Sample covariance spectra",
+  "order": 45,
+  "family": "dimensions",
+  "presentation": "spectrum",
+  "description": "Draw the eigenvalues of a Gaussian sample covariance and compare them with the Marchenko–Pastur limit.",
+  "tags": [
+    "Gaussian",
+    "random-matrices",
+    "Wishart",
+    "eigenvalues",
+    "Marchenko-Pastur",
+    "rank"
+  ],
+  "defaults": {},
+  "preview": "wishart"
+}

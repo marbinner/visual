@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 35,
+  "chapter": "High dimensions",
+  "formula": "S = XXᵀ/n, γ = d/n, λ± = (1 ± √γ)²",
+  "theory": "The n columns of X are independent standard Gaussian vectors with known zero mean. The population covariance is identity. Its sample estimate has a spread of eigenvalues. Mint shows the limiting spectrum at the same aspect ratio. Individual draws can cross its edges.",
+  "simulate": "Fix the dimension at 128. Move the observation count from 32 through 128 to 1,024. Watch the exact zeros disappear, then see the positive eigenvalues concentrate near 1. Resample at each setting.",
+  "steps": [
+    "The trace of S is the sum of dn squared standard normals divided by n. Thus the mean eigenvalue has expectation 1.",
+    "The rank is min(d,n) almost surely. For d > n the missing rank gives a fraction 1−n/d of exact zeros.",
+    "As d and n grow with d/n approaching γ, the Marchenko–Pastur law places its continuous part between (1−√γ)² and (1+√γ)². This is a limit theorem."
+  ],
+  "question": "With d = 128 and n = 32, how many eigenvalues of XXᵀ/n are zero almost surely?",
+  "choices": [
+    "32",
+    "96",
+    "128"
+  ],
+  "answer": 1,
+  "why": "The 32 columns span 32 directions almost surely. The other 96 directions belong to the null space. We use the known zero mean, so no column is lost to mean estimation."
+}

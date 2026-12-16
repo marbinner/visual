@@ -1,0 +1,10 @@
+[
+  [
+    "Angle density",
+    "f_\\Theta(\\theta)\\propto\\sin^{d-2}\\theta"
+  ],
+  [
+    "Squared cosine",
+    "\\mathbb E[\\cos^2\\Theta]=\\frac1d"
+  ]
+]

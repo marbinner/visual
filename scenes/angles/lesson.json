@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 33,
+  "chapter": "High dimensions",
+  "formula": "E[cos² θ] = 1/d",
+  "theory": "A Gaussian direction is uniform on the sphere. The left view rotates each selected pair into its own plane and normalizes both vectors. The green wedge marks your tolerance. The histogram uses all pairs and its curve gives probability per degree.",
+  "simulate": "Press Play. Compare dimensions 2, 10 and 1,000 at a fixed ±5°. Check how the average squared cosine changes. Try shrinking the tolerance as d increases.",
+  "steps": [
+    "Rotate one vector to the first coordinate axis. The angle cosine is the first component of the other unit vector.",
+    "All d components have the same second moment by symmetry. The sum of their squares is 1.",
+    "Each second moment is 1/d. Large cosines become rare. Spherical coordinates give an angle density proportional to sin(θ) raised to d−2."
+  ],
+  "question": "If the dimension quadruples, what happens to the root mean square cosine?",
+  "choices": [
+    "It quadruples",
+    "It falls to one quarter",
+    "It halves"
+  ],
+  "answer": 2,
+  "why": "The root mean square cosine is 1/√d. This is a statement about random pairs. A whole collection can still include unusual angles."
+}

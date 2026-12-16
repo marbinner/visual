@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 32,
+  "chapter": "High dimensions",
+  "formula": "f_R(r) ∝ r^{d−1} exp(−r²/2), r ≥ 0",
+  "theory": "The density at a particular point peaks at the origin. The probability of a thin spherical layer also depends on its surface area. The gold area under the lower curve is the probability inside a ball.",
+  "simulate": "Increase d. Move the gold radius to √d using a ratio of 1. Read the log density ratio above. Compare the number of draws inside the ball with the fraction at the half-radius setting.",
+  "steps": [
+    "Every point at radius r has the same density proportional to exp(−r²/2).",
+    "Multiply by the surface area proportional to r raised to the power d−1 and a small thickness dr.",
+    "Differentiate the log radial density. Its derivative (d−1)/r − r vanishes at √(d−1)."
+  ],
+  "question": "In 101 dimensions, where does the density of the radius peak?",
+  "choices": [
+    "0",
+    "10",
+    "101"
+  ],
+  "answer": 1,
+  "why": "The radial mode is √(101−1) = 10. The ordinary density in 101 coordinates still peaks at zero."
+}

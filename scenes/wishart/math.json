@@ -1,0 +1,14 @@
+[
+  [
+    "Covariance and ratio",
+    "S=XX^\\top\\!/n,\\quad\\gamma=d/n"
+  ],
+  [
+    "Limiting edges",
+    "\\lambda_\\pm=(1\\pm\\sqrt\\gamma)^2"
+  ],
+  [
+    "Density between edges",
+    "f(x)=\\frac{\\sqrt{(\\lambda_+-x)(x-\\lambda_-)}}{2\\pi\\gamma x}"
+  ]
+]

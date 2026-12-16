@@ -1,0 +1,19 @@
+{
+  "id": "density-mass",
+  "version": 1,
+  "title": "Density versus probability mass",
+  "order": 42,
+  "family": "dimensions",
+  "presentation": "mass",
+  "description": "Compare the most likely point with the most populated radius of a standard Gaussian.",
+  "tags": [
+    "Gaussian",
+    "volume",
+    "typical-set",
+    "density",
+    "radius",
+    "chi"
+  ],
+  "defaults": {},
+  "preview": "density-mass"
+}
