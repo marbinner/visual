@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 44,
+  "chapter": "Walks and Gaussian processes",
+  "formula": "m* = K*X(KXX + σ²I)⁻¹y",
+  "theory": "Any finite set of function values has a joint Gaussian distribution. The kernel specifies its covariance. Gold observations condition the prior. The band describes the latent function at each input separately, while the covariance map shows how uncertainties move together.",
+  "simulate": "Drag one observation vertically. The mean shifts while the covariance map stays fixed. Drag it sideways next. Clear observations for the prior, or condition a noise-free Brownian kernel at time 1 to recover a bridge.",
+  "steps": [
+    "Assemble the joint covariance of training observations and latent test values. Add noise variance only to the observation diagonal.",
+    "Solve Aα = y with A = KXX + σ²I. Multiplying α by the cross covariance gives the posterior mean.",
+    "Subtract the covariance explained by training observations from the prior test covariance. This Schur complement controls the band and the residual draws."
+  ],
+  "question": "At fixed inputs, kernel and known noise, what does changing a target value affect?",
+  "choices": [
+    "Only the covariance",
+    "Only the posterior mean",
+    "Neither"
+  ],
+  "answer": 1,
+  "why": "The posterior covariance contains input locations and noise. The observed values enter the linear expression for the mean."
+}

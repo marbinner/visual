@@ -8,8 +8,8 @@
     ]
   ],
   [
-    "Variance",
-    "\\operatorname{Var}(X_t)=\\sigma^2 t(1-t)",
+    "Variance of Xₜ",
+    "V_t=\\sigma^2 t(1-t)",
     [
       "kind",
       "bridge"
@@ -25,8 +25,8 @@
     ]
   ],
   [
-    "Variance",
-    "\\operatorname{Var}(X_t)=\\sigma^2 t",
+    "Variance of Xₜ",
+    "V_t=\\sigma^2 t",
     [
       "kind",
       "gaussian",

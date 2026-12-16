@@ -1,0 +1,20 @@
+{
+  "id": "kernels",
+  "version": 1,
+  "title": "Kernel eigenfunctions",
+  "order": 55,
+  "family": "kernels",
+  "description": "Change the kernel and reconstruct a full process draw by adding one covariance eigenmode at a time.",
+  "tags": [
+    "Gaussian",
+    "Karhunen-Loève",
+    "covariance",
+    "kernels",
+    "eigenfunctions",
+    "Matérn",
+    "RBF",
+    "spectral"
+  ],
+  "defaults": {},
+  "preview": "kernels"
+}

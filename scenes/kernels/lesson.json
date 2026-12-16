@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 45,
+  "chapter": "Walks and Gaussian processes",
+  "formula": "fᵣ = Σⱼ≤ᵣ √λⱼ zⱼ qⱼ",
+  "theory": "The 49 grid values form a Gaussian vector. Each kernel gives a different covariance matrix. Its eigenvectors are discrete modes. Independent standard normal weights scaled by the square roots of their eigenvalues generate sample paths. The bars are individual variance shares and the curve is their running sum.",
+  "simulate": "Press Play to grow the gold approximation toward the dashed full draw. Compare a long RBF scale with an exponential kernel. In Scaled modes, gold shows the current component alongside the first five. Try the linear kernel at rank two.",
+  "steps": [
+    "Diagonalize the covariance as K = QΛQᵀ. Order the eigenvalues from largest to smallest. The sum is the total variance across the grid.",
+    "The product Q√Λz with a standard Gaussian vector z has covariance K. Keep the same coefficients when changing the number of retained modes.",
+    "Orthogonality makes the expected squared error the sum of all discarded eigenvalues. The first r modes minimize this error among r-dimensional linear subspaces."
+  ],
+  "question": "If the leading modes account for 95% of total variance, what remains in expected squared reconstruction error?",
+  "choices": [
+    "5% of total variance",
+    "25% of total variance",
+    "Exactly zero"
+  ],
+  "answer": 0,
+  "why": "The discarded modes contribute their eigenvalues in expectation. One realization can have a larger or smaller error."
+}

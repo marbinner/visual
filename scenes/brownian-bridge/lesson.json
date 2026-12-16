@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 43,
+  "chapter": "Walks and Gaussian processes",
+  "formula": "Bₜ = tx₁ + σ(Wₜ−tW₁)",
+  "theory": "A Brownian bridge is a Gaussian path conditioned to reach a given endpoint. The first coordinate ends at the target and the other coordinates end at zero. Conditioning contracts uncertainty toward both ends.",
+  "simulate": "Press Play, then move the target before the final step. Resample at the endpoint. Change the volatility while the time stays at 1. Every path still meets the same target.",
+  "steps": [
+    "Project Wₜ onto W₁. The coefficient is Cov(Wₜ,W₁)/Var(W₁) = t.",
+    "The Gaussian residual Wₜ−tW₁ is independent of W₁. Its variance is t−t².",
+    "Multiply the residual by σ and add the straight line tx₁. At 0 and 1 the random part vanishes."
+  ],
+  "question": "Where is the variance of one bridge coordinate largest?",
+  "choices": [
+    "At t = 0",
+    "At t = 1",
+    "At t = 0.5"
+  ],
+  "answer": 2,
+  "why": "The variance σ²t(1−t) is a concave quadratic with its maximum at the midpoint. A nonzero target changes the mean."
+}

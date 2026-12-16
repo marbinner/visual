@@ -1,0 +1,54 @@
+[
+  [
+    "Grid expansion",
+    "f_r=\\sum_{j=1}^{r} z_j\\sqrt{\\lambda_j}\\,q_j"
+  ],
+  [
+    "RBF · h = |s − t|",
+    "k(s,t)=e^{-h^2/(2\\ell^2)}",
+    [
+      "kernel",
+      "rbf"
+    ]
+  ],
+  [
+    "Exponential",
+    "k(s,t)=e^{-|s-t|/\\ell}",
+    [
+      "kernel",
+      "exponential"
+    ]
+  ],
+  [
+    "Matérn · u = √3 |s − t| / ℓ",
+    "k(s,t)=(1+u)e^{-u}",
+    [
+      "kernel",
+      "matern"
+    ]
+  ],
+  [
+    "Periodic · h = |s − t|",
+    "k=e^{-2\\sin^2(\\pi h/p)/\\ell^2}",
+    [
+      "kernel",
+      "periodic"
+    ]
+  ],
+  [
+    "Linear with intercept",
+    "k=1+(2s-1)(2t-1)",
+    [
+      "kernel",
+      "linear"
+    ]
+  ],
+  [
+    "Brownian motion",
+    "k(s,t)=\\min(s,t)",
+    [
+      "kernel",
+      "brownian"
+    ]
+  ]
+]

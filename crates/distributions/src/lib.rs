@@ -1,5 +1,6 @@
 //! Radius and variance sampling for Gaussian experiments. Inputs are
 //! positive degrees of freedom, from 1 through 10000.
+pub mod basis;
 pub mod wishart;
 use sampling::SplitMix64;
 use std::f64::consts::{LN_2, PI};

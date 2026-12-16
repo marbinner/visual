@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 41,
+  "chapter": "Walks and Gaussian processes",
+  "formula": "Xₜ = μt + σWₜ, Var(Xₜ) = σ²t",
+  "theory": "This walk has 256 independent Gaussian increments per coordinate over one unit of time. Its values match Brownian motion at those grid points. Drift acts on the first coordinate. The RMS radius includes every displayed dimension.",
+  "simulate": "Set drift to zero. Compare the radius at a quarter of the run with the radius at the end. Press v to add a third coordinate. Try the symmetric walk, whose increments share the variance but take only two values.",
+  "steps": [
+    "For a time step Δt, take a centered Gaussian increment with variance Δt. Add drift μΔt and scale the random part by σ.",
+    "Over t/Δt independent steps the means and variances add. This gives mean μt and variance σ²t along the first coordinate.",
+    "Sum expected squared coordinates. The expected squared distance is dσ²t + μ²t² for d spatial dimensions."
+  ],
+  "question": "With zero drift, how does RMS displacement change when elapsed time quadruples?",
+  "choices": [
+    "It quadruples",
+    "It doubles",
+    "It stays fixed"
+  ],
+  "answer": 1,
+  "why": "Variance grows linearly in elapsed time. Taking the square root makes RMS displacement proportional to √t."
+}

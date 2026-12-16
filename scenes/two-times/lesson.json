@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 42,
+  "chapter": "Walks and Gaussian processes",
+  "formula": "Cov(Wₛ,Wₜ) = min(s,t)",
+  "theory": "A point in the second panel pairs one path’s first coordinate at two times. Shared increments create covariance. For a standard Brownian path, moving the times closer increases the correlation until the points lie on the diagonal.",
+  "simulate": "Choose Gaussian increments and set s = 0.25 and t = 1. Look for correlation 0.5. Move s toward t, then set s to zero. Select a dot to find its path.",
+  "steps": [
+    "For s ≤ t split Wₜ into Wₛ plus the increment from s to t.",
+    "The later increment is independent of Wₛ and centered. Only Var(Wₛ) = s contributes to covariance.",
+    "Exchange the times to obtain min(s,t). Divide by √(st) for positive times. If either variance vanishes, the correlation is undefined."
+  ],
+  "question": "For standard Brownian motion at s = 0.25 and t = 1, which is the covariance?",
+  "choices": [
+    "0.25",
+    "0.5",
+    "1"
+  ],
+  "answer": 0,
+  "why": "The covariance is the duration shared by the two sums of increments. The correlation rescales that covariance and equals 0.5."
+}
