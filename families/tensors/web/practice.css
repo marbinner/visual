@@ -85,3 +85,5 @@ main:has(.tensor-activity) .calculation { font-size: 14px }
 @media (min-width:601px) and (orientation:landscape) and (max-height:610px) {
   main:has(.tensor-activity) { min-height: 580px }
 }
+
+.tensor-complete { color: var(--low); font: 12px var(--mono) }

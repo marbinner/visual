@@ -111,12 +111,13 @@ export const config = {
       'contract',
       keys.map((k) => operations[k][0]),
     ),
-    task: choice('Exercise', [...drills, 'mixed', 'explore'], 'entry', [
+    task: choice('Exercise', [...drills, 'fill', 'mixed', 'explore'], 'entry', [
       'Find an entry',
       'Output shape',
       'Summed indices',
       'Count terms',
       'Write einsum',
+      'Fill the output',
       'Mixed practice',
       'Explore',
     ]),
@@ -166,7 +167,7 @@ export function problem(s: Readonly<State>) {
 export function compute(model: ModelOf<typeof contract>, p: Plan, s: Readonly<State>) {
   const count = size(p, p.output),
     terms = size(p, p.reduced);
-  const cell = s.cell < 0 ? pick(s.seed, 41, count) : s.cell % count;
+  const cell = s.cell < 0 ? (s.task === 'fill' ? 0 : pick(s.seed, 41, count)) : s.cell % count;
   const term = s.term % terms;
   const pack = (xs: number[]) => xs.reduceRight((acc, v) => acc * 16 + v, 0);
   const codes = p.inputs.map((axes) => pack(Array.from(axes, (k) => p.labels.indexOf(k) + 1)));

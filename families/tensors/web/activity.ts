@@ -8,6 +8,7 @@ interface Actions {
   focusPlot: () => void;
   term: (delta: number) => void;
   next: () => void;
+  choose: (cell: number) => void;
   record: (first: boolean) => void;
 }
 
@@ -15,8 +16,22 @@ export function activity(host: HTMLElement, actions: Actions) {
   let c: Calculation,
     task: Drill | 'explore',
     mode: 'ask' | 'solved' | 'shown' = 'ask';
-  let guided = false,
-    graded = false;
+  // Local only. Switching coordinates must not clear hints, count a retry
+  // twice or put any answers into a shared link.
+  const guided = new Set<number>(),
+    graded = new Set<number>();
+  const filled = new Map<number, 'solved' | 'shown'>();
+  let filling = false,
+    focusNext = false;
+  const key = () => (task === 'entry' ? c.cell : 0);
+  const nextEmpty = () => {
+    if (filling)
+      for (let i = 1; i < c.count; i++) {
+        const candidate = (c.cell + i) % c.count;
+        if (!filled.has(candidate)) return candidate;
+      }
+    return undefined;
+  };
   let status = '';
   const box = node('div', 'tensor-activity');
   const row = node('div', 'tensor-terms');
@@ -45,19 +60,26 @@ export function activity(host: HTMLElement, actions: Actions) {
   );
   const tools = node('div', 'tensor-help');
   const help = button('Hint', () => {
-    guided = true;
+    guided.add(key());
     if (task !== 'explore') message(hint(task, c), 'hint');
     answer.focus();
   });
   const reveal = button('Show solution', () => finish(false));
   const advance = button('Skip', () => {
+    const empty = nextEmpty();
+    if (empty !== undefined) {
+      focusNext = true;
+      actions.choose(empty);
+      return;
+    }
     const again = task !== 'explore';
     actions.next();
     if (again) answer.focus();
   });
   controls.append(negative, answer, check);
   tools.append(help, reveal, advance);
-  form.append(prompt, controls, tools);
+  const meter = node('span', 'tensor-complete');
+  form.append(prompt, meter, controls, tools);
   const result = node('p', 'tensor-feedback');
   result.setAttribute('role', 'status');
   result.id = 'tensor-feedback';
@@ -70,12 +92,13 @@ export function activity(host: HTMLElement, actions: Actions) {
     result.dataset.kind = kind;
   }
   function record(first: boolean) {
-    if (!graded) actions.record(first);
-    graded = true;
+    if (!graded.has(key())) actions.record(first);
+    graded.add(key());
   }
   function finish(ok: boolean) {
-    record(ok && !guided);
+    record(ok && !guided.has(key()));
     mode = ok ? 'solved' : 'shown';
+    if (filling) filled.set(c.cell, mode);
     status = ok ? 'Correct' : 'Solution';
     actions.refresh();
     advance.focus({ preventScroll: true });
@@ -103,23 +126,38 @@ export function activity(host: HTMLElement, actions: Actions) {
   return {
     inspecting,
     answers: () => task === 'explore' || mode !== 'ask',
+    visible: (index: number) => (filling ? filled.has(index) : task === 'explore' || mode !== 'ask'),
     focus() {
       if (task === 'explore' || mode !== 'ask') advance.focus();
       else answer.focus();
     },
-    update(data: Calculation, current: Drill | 'explore', fresh: boolean, signed: boolean) {
+    update(data: Calculation, current: Drill | 'explore' | 'fill', fresh: boolean, signed: boolean) {
       const newTarget = !fresh && c && c.cell !== data.cell;
       c = data;
-      task = current;
-      if (fresh || (newTarget && task === 'entry' && mode === 'ask')) {
-        mode = 'ask';
-        guided = false;
-        graded = false;
-        status = '';
+      filling = current === 'fill';
+      task = current === 'fill' ? 'entry' : current;
+      if (fresh) {
+        graded.clear();
+        guided.clear();
+        filled.clear();
+        focusNext = false;
+      }
+      if (fresh || (newTarget && task === 'entry' && (filling || mode === 'ask'))) {
+        mode = filled.get(c.cell) ?? 'ask';
+        status = mode === 'solved' ? 'Solved' : mode === 'shown' ? 'Solution' : '';
         answer.value = '';
         message('');
+      } else if (newTarget && task === 'entry') status = 'Inspecting';
+      meter.hidden = !filling;
+      if (filling) {
+        const solved = [...filled.values()].filter((v) => v === 'solved').length;
+        meter.textContent =
+          filled.size +
+          ' / ' +
+          c.count +
+          ' filled' +
+          (filled.size > solved ? ' · ' + solved + ' solved' : '');
       }
-      if (newTarget && task === 'entry' && mode !== 'ask') status = 'Inspecting';
       const open = task === 'explore' || mode !== 'ask';
       const arithmetic = inspecting();
       row.hidden = !arithmetic;
@@ -129,7 +167,16 @@ export function activity(host: HTMLElement, actions: Actions) {
         expression.textContent = summands(c, open);
       }
       controls.hidden = help.hidden = reveal.hidden = open;
-      advance.textContent = open ? (task === 'explore' ? 'New values' : 'Next exercise →') : 'Skip';
+      advance.textContent =
+        nextEmpty() !== undefined
+          ? open
+            ? 'Next cell →'
+            : 'Skip cell'
+          : open
+            ? task === 'explore'
+              ? 'New values'
+              : 'Next exercise →'
+            : 'Skip';
       advance.className = open ? 'tensor-primary' : '';
       prompt.className = open ? 'tensor-solution' : '';
       if (task !== 'explore' && !open) {
@@ -138,6 +185,10 @@ export function activity(host: HTMLElement, actions: Actions) {
         answer.placeholder = example;
         answer.inputMode = task === 'entry' || task === 'terms' ? 'numeric' : 'text';
         negative.hidden = task !== 'entry' || !signed;
+        if (focusNext) {
+          focusNext = false;
+          answer.focus();
+        }
       } else {
         const d = task === 'explore' ? 'entry' : task;
         prompt.textContent = (status ? status + ' · ' : '') + solution(d, c);

@@ -34,7 +34,7 @@ const sans = ' system-ui, sans-serif';
 
 export function grids() {
   let targets: GridHit[] = [];
-  function draw(frame: Surface, c: Calculation, inspect: boolean, answers: boolean) {
+  function draw(frame: Surface, c: Calculation, inspect: boolean, visible: (cell: number) => boolean) {
     const { ctx, w, h, camera } = frame;
     const { p, inputs, result, cell, term, terms, at } = c;
     background(frame);
@@ -167,15 +167,15 @@ export function grids() {
           ctx.strokeStyle = active ? color : used ? color + 'bc' : '#2a3c57';
           ctx.lineWidth = used || active ? 1.4 : 1;
           ctx.stroke();
-          const value =
-            output && !answers ? (active ? '?' : '·') : String(data[index]).replace('-', '−');
+          const hidden = output && !visible(index);
+          const value = hidden ? (active ? '?' : '·') : String(data[index]).replace('-', '−');
           const fs = Math.min(small ? 18 : 26, step * 0.52);
           text(
             value,
             x + step / 2,
             y + step / 2,
             (active ? '700 ' : '500 ') + fs + 'px' + mono,
-            active ? night : used ? color : output && !answers ? dim : white,
+            active ? night : used ? color : hidden ? dim : white,
             step - gap - 3,
           );
           if (output || used)

@@ -235,3 +235,46 @@ test('the practice panel, grids and controls do not cover each other at phone wi
     }
   }
 });
+
+test('fill the output traverses slices, keeps other answers hidden and remembers graded cells', async (t) => {
+  const { page } = await openSite(t, 'Canvas', undefined, {}, 'tensors?task=fill');
+  const plot = page.locator('#viewport'),
+    input = page.locator('#tensor-answer');
+  const counter = page.locator('.tensor-complete'),
+    stats = page.locator('.tensor-stats');
+  const check = async (value) => {
+    await input.fill(String(value));
+    await input.press('Enter');
+    await nextFrame(page);
+  };
+  const advance = async () => {
+    await page.getByText('Next cell →').click();
+    await nextFrame(page);
+    assert.equal(await input.evaluate((el) => el === document.activeElement), true);
+  };
+  assert.equal(await counter.innerText(), '0 / 8 filled');
+  await check(16);
+  assert.equal(await counter.innerText(), '1 / 8 filled');
+  await advance();
+  assert.match(await page.locator('.tensor-form label').innerText(), /Y\[0, 0, 1\]/);
+  assert.doesNotMatch(await page.locator('#summary').textContent(), /= 26/);
+  await check(123);
+  await plot.press('[');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Solved.*16/);
+  await advance();
+  await check(26);
+  assert.match(await stats.innerText(), /1 \/ 2/);
+  await advance();
+  await page.getByText('Show solution').click();
+  await nextFrame(page);
+  assert.match(await counter.innerText(), /3 \/ 8 filled .*2 solved/);
+  for (const value of [19, 11, 15, 19, 30]) {
+    await advance();
+    await check(value);
+  }
+  assert.match(await counter.innerText(), /8 \/ 8 filled .*7 solved/);
+  assert.match(await stats.innerText(), /6 \/ 8/);
+  await page.getByText('Next exercise →').click();
+  assert.match(await counter.innerText(), /^0 \//);
+});

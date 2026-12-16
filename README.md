@@ -4,7 +4,7 @@
 
 ## [Tensor practice](https://marbinner.github.io/visual/#/tensors)
 
-Solve a contraction one entry at a time. Step through its terms with `,` and `.`, try the next output with `]`, or press `i` to type an answer. Choose from 19 operations, including double contractions, attention scores and batched products. Practice output shapes, summed indices, term counts and explicit einsum notation. [Explore a double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) or [start mixed practice](https://marbinner.github.io/visual/#/tensors?task=mixed&shuffle=true). The [trainer guide](families/tensors/README.md) covers custom expressions and scoring.
+Solve a contraction one entry at a time or [fill a whole output](https://marbinner.github.io/visual/#/tensors?task=fill). Step through its terms with `,` and `.`, try the next output with `]`, or press `i` to type an answer. Choose from 19 operations, including double contractions, attention scores and batched products. Practice output shapes, summed indices, term counts and explicit einsum notation. [Explore a double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) or [start mixed practice](https://marbinner.github.io/visual/#/tensors?task=mixed&shuffle=true). The [trainer guide](families/tensors/README.md) covers custom expressions and scoring.
 
 ## [Gaussian course](https://marbinner.github.io/visual/#/catalog?course=gaussian)
 

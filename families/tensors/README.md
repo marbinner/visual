@@ -6,6 +6,7 @@
 
 In `ijk,kl->ijl`, choose one output entry, for example Y[1, 0, 0]. The indices i, j and l are now fixed. For each possible k take A[1, 0, k] times B[k, 0], then sum the products. If k has length three, the result contains three terms. Increasing the length of i increases the number of outputs while preserving the number of terms per output.
 
+- [Fill the output](https://marbinner.github.io/visual/#/tensors?task=fill) keeps other entries hidden while you complete a whole tensor. Press Enter after a correct answer to advance to the next empty cell. Revealed cells count as filled and are tracked separately from the cells you solved.
 - [Double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) sums over two labels. Step through the terms to see the last summed index move fastest.
 - [Batched multiplication](https://marbinner.github.io/visual/#/tensors?operation=batch&task=axes) keeps the shared batch label. Use the output to decide what to sum.
 - [Trace](https://marbinner.github.io/visual/#/tensors?operation=trace) and [diagonal](https://marbinner.github.io/visual/#/tensors?operation=diagonal) have identical input labels. The output decides whether the diagonal is added up.

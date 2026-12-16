@@ -60,6 +60,7 @@ export function create(context: Context): Experiment<State> {
   };
   const quiz = activity(context.activity, {
     next,
+    choose,
     focusPlot,
     refresh,
     term: moveTerm,
@@ -111,7 +112,7 @@ export function create(context: Context): Experiment<State> {
       return {
         formula,
         // Naming the missing labels is the exercise. Show the general
-        // rule until grading rather than spelling them out on the sum.
+        // rule until grading, then show the specific sum.
         mathSelection: drill === 'axes' && !answers ? { operation: 'custom' } : undefined,
         summary: inputs + '. Output labels ' + (p.output || 'none') + cell,
         hint: inspect ? 'Pick a cell or step through terms' : 'Press i to answer',
@@ -139,7 +140,7 @@ export function create(context: Context): Experiment<State> {
       { label: 'n', description: 'New exercise or values', bindings: { n: next } },
     ],
     draw(frame) {
-      target = paint(frame, c, quiz.inspecting(), quiz.answers());
+      target = paint(frame, c, quiz.inspecting(), quiz.visible);
     },
   };
 }
