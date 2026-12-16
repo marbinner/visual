@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 44,
   "chapter": "Walks and Gaussian processes",
+  "review": ["conditioning", "two-times"],
   "explore": {
     "goal": "Where is a Gaussian process most certain?",
     "action": "Drag a gold point up, then sideways. Watch the mean and the band width. Click the plot to add a point.",
@@ -11,10 +12,10 @@
       "band": true,
       "view": "2d"
     },
-    "notice": "A noise-free observation pins the function at its input. The band closes there and can open again between observations."
+    "notice": "With no noise, every curve passes through the gold points and the band closes there. Click the plot to add another point."
   },
   "formula": "m* = K*X(KXX + σ²I)⁻¹y",
-  "theory": "Any finite set of function values has a joint Gaussian distribution. The kernel specifies its covariance. Gold observations condition the prior. The band describes the latent function at each input separately, while the covariance map shows how uncertainties move together.",
+  "theory": "A Gaussian process models a whole function. Pick any finite set of inputs and the values have a joint Gaussian distribution. The kernel describes how they vary together. The gold observations update the mean and the uncertainty band. The map shows the remaining covariance between pairs of inputs.",
   "simulate": "Drag one observation vertically. The mean shifts while the covariance map stays fixed. Drag it sideways next. Clear observations for the prior, or condition a noise-free Brownian kernel at time 1 to recover a bridge.",
   "steps": [
     "Assemble the joint covariance of training observations and latent test values. Add noise variance only to the observation diagonal.",

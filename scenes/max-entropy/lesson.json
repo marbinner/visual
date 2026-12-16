@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 10,
   "chapter": "Where Gaussians come from",
+  "review": ["normal", "interval"],
   "explore": {
     "goal": "Which shape has the most uncertainty?",
     "action": "Move Alternative weight toward zero. Compare the two entropies and the area in the lower plot.",
@@ -12,7 +13,7 @@
     "notice": "At zero weight the two densities are identical. The entropy gap vanishes and the lower curve lies flat."
   },
   "formula": "h(q) ≤ ½ ln(2πeσ²)   ·   Gap = Dₖₗ(q ‖ p)",
-  "theory": "Among continuous densities with a fixed mean and variance, the Gaussian p has the greatest differential entropy. Every mixture q on this screen has the same mean and variance as p. The lower curve shows q ln(q/p) − q + p. Its nonnegative area equals the gap.",
+  "theory": "Entropy measures average surprise under a density. Keep the mean and variance fixed and the Gaussian p gives the largest possible differential entropy. Each alternative q here has those same two moments. The area under the lower curve gives the entropy gap.",
   "simulate": "Turn the alternative weight down to zero and watch the gap vanish. Change σ. The entropies shift together. Compare the numerical integral with the sample average of surprise, −ln q(X).",
   "steps": [
     "Write −ln p(x) = ln(σ√(2π)) + (x−μ)²/(2σ²). Its expectation under q depends only on the matched mean and variance.",

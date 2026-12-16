@@ -2,7 +2,7 @@ import { outline, indexURL } from './course.ts';
 import { $ } from './dom.ts';
 import { pageSize as limit } from './schema.ts';
 type Entry = { id: string; title: string; tags: string[]; description?: string; preview?: string };
-type Row = [string, string, string[]];
+type Row = [string, string, string[], string?];
 type Page = {
   courses?: { id: string; title: string; size: number }[];
   total: number;
@@ -18,6 +18,18 @@ const path = (page: number, q: string) => {
   return '#/catalog' + (params.size ? '?' + params : '');
 };
 
+// Ignore punctuation in both the query and the entry. Pasting a question
+// or typing "Students t" and "Matern" should find the same lessons.
+function searchable(value: string) {
+  return value
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/\p{M}/gu, '')
+    .replace(/['’]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
 function link(entry: Entry, compact: boolean) {
   const a = document.createElement('a');
   a.href = '#/' + entry.id;
@@ -31,7 +43,7 @@ function link(entry: Entry, compact: boolean) {
   const h = document.createElement('h3');
   h.textContent = entry.title;
   const p = document.createElement('p');
-  p.textContent = compact ? entry.tags.join(' · ') : (entry.description ?? '');
+  p.textContent = entry.description ?? entry.tags.join(' · ');
   a.append(h, p);
   return a;
 }
@@ -73,15 +85,16 @@ export async function browse(params: URLSearchParams, signal: AbortSignal, sessi
         index ??=
           session.index ??
           load<Row[]>('search').then((rows) => {
-            session.index = rows.map(([id, title, tags]) => ({
+            session.index = rows.map(([id, title, tags, goal]) => ({
               id,
               title,
               tags,
-              text: [id, title, ...tags].join(' ').toLowerCase(),
+              description: goal,
+              text: searchable([id, title, ...tags, goal].join(' ')),
             }));
             return session.index;
           });
-        const terms = q.toLowerCase().split(/\s+/);
+        const terms = (searchable(q) || q).split(/\s+/);
         const matches = (await index).filter((entry) =>
           terms.every((term) => entry.text.includes(term)),
         );
@@ -107,7 +120,7 @@ export async function browse(params: URLSearchParams, signal: AbortSignal, sessi
       if (page > Math.max(1, pages)) throw new Error('Page unavailable');
       $('result-count').textContent = total
         ? total.toLocaleString('en-US') + (total === 1 ? ' experiment' : ' experiments')
-        : 'No experiments found. Try another name or topic.';
+        : 'No experiments found. Try a topic or a few words from the question.';
       results.classList.toggle('compact', !!q);
       results.replaceChildren(...entries.map((entry) => link(entry, !!q)));
       $('pages').hidden = pages <= 1;

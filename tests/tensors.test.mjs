@@ -343,12 +343,22 @@ test('a slow practice stylesheet holds back the first frame and leaves no rules 
     await route.continue();
   });
   const requested = page.waitForRequest('**/families/tensors/web/style.css*');
-  await page.goto(url + '#/tensors');
-  await requested;
-  await nextFrame(page);
-  assert.equal(await page.locator('#explorer').evaluate((el) => el.inert), true);
-  assert.equal(await page.locator('#tensor-answer').count(), 0);
-  release();
+  try {
+    await page.goto(url + '#/tensors');
+    await requested;
+    // Font readiness can depend on the stylesheet being held by this test.
+    // Wait for a paint opportunity independently of document.fonts.ready.
+    await page.waitForFunction(
+      () => !!document.querySelector('link[href*="/families/tensors/web/style.css"]'),
+    );
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+    assert.equal(await page.locator('#explorer').evaluate((el) => el.inert), true);
+    assert.equal(await page.locator('#tensor-answer').count(), 0);
+  } finally {
+    release();
+  }
   await page.locator('#tensor-answer').waitFor();
   assert.equal(await page.locator(css).count(), 1);
   assert.equal(await page.locator('.tensor-form label').innerText(), 'Find Y[1, 0, 0]');

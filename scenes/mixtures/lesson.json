@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 15,
   "chapter": "Gaussian algebra",
+  "review": ["interval"],
   "explore": {
     "goal": "Which population produced a data point?",
     "action": "Drag the observation across the two peaks. Watch how the probability of coming from X changes below.",

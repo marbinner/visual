@@ -9,6 +9,7 @@ export type Lesson = {
   number: number;
   previous?: string;
   next?: string;
+  review?: { id: string; title: string }[];
   explore: {
     goal: string;
     action: string;

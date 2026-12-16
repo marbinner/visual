@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 16,
   "chapter": "Several dimensions",
+  "review": ["normal", "z-score"],
   "explore": {
     "goal": "How does correlation tilt the cloud?",
     "action": "Move Correlation through zero. Follow the tilt of the ellipses and the two off-diagonal numbers in the matrix.",
@@ -13,7 +14,7 @@
     "notice": "Both off-diagonal numbers are negative. A larger x tends to come with a smaller y, so the ellipses slope down."
   },
   "formula": "X ∼ N(0, Σ)   ·   det Σ = σₓ²σᵧ²(1 − ρ²)",
-  "theory": "For a centered bivariate Gaussian, spread along each coordinate and correlation determine the entire distribution. The nested curves enclose 50%, 90% and 99% of the probability. In 3D the vertical coordinate shows density relative to the peak.",
+  "theory": "Each dot is one pair (x, y). The two spreads set the widths along the axes, and correlation tells you how the coordinates vary together. The nested curves enclose 50%, 90% and 99% of the probability. In 3D, height shows density relative to the peak.",
   "simulate": "Move ρ through zero. Resample at 1,000 and 100,000 points. Check the fraction within the 90% contour while changing both spreads. Press v to compare the contours with the density surface.",
   "steps": [
     "Start with two independent standard normals U and V. Set X = σₓU and Y = σᵧ(ρU + √(1−ρ²)V).",

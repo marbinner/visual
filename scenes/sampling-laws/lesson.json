@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 37,
   "chapter": "Learning from data",
+  "review": ["sums", "independence"],
   "explore": {
     "goal": "Why use Student’s t for a small sample?",
     "action": "Choose Student’s t. Compare its tails with the dashed normal curve, then increase Sample size.",
@@ -13,7 +14,7 @@
     "notice": "Three observations give a noisy estimate of the spread. Dividing by a small estimate can push the t statistic far into the tails."
   },
   "formula": "X̄ ∼ N(0,1/n), (n−1)S² ∼ χ²_{n−1}",
-  "theory": "Every point summarizes a sample of n independent standard normals. Its horizontal position is the mean. Its height is the sample variance with denominator n−1. These statistics are independent in the Gaussian model.",
+  "theory": "Every dot summarizes n independent standard normal draws. The horizontal position is the mean. The height is the sample variance, using n − 1 in the denominator. These two numbers are independent in the Gaussian model. Step through samples to locate each statistic on the histogram.",
   "simulate": "Play through the samples and switch statistics. In the t view the violet dashed curve is standard normal. Start at n = 3 and increase n. Watch the extra tail weight disappear as the variance estimate stabilizes.",
   "steps": [
     "Project the n observations onto the unit vector with all entries 1/√n. The coordinate is √n times the sample mean.",

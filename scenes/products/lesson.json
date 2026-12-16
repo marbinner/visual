@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 14,
   "chapter": "Gaussian algebra",
+  "review": ["normal", "normalization"],
   "explore": {
     "goal": "Do two kinds of Gaussian product agree?",
     "action": "Narrow Spread X and move Mean X. Compare the gold product of densities with the histogram of products XY.",

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 59,
   "chapter": "Gaussians in deep learning",
+  "review": ["regression", "mle"],
   "explore": {
     "goal": "When does adding noise improve prediction?",
     "action": "Move Input noise and compare the rise in squared bias with the drop in variance. Look for the minimum of the total.",
@@ -14,7 +15,7 @@
     "notice": "At τ = 0.5 the total error is smallest. The squared bias of 0.04 and variance of 0.16 add up to 0.20."
   },
   "formula": "Lτ(w) = L₀(w) + τ²w²,   ŵ = ȳ/(1+τ²)",
-  "theory": "Each input is 1, each label is 1 + σε, with independent standard normal errors. Fit a scalar weight without an intercept. Averaging squared loss over fresh input noise τZ adds an exact ridge penalty. Excess risk here measures error in predicting the clean signal 1.",
+  "theory": "Each training input is 1. Its label is 1 plus independent Gaussian noise of spread σ. We fit a single weight with no intercept. Averaging over fresh input noise adds a penalty on the squared weight, called ridge regularization. Excess risk measures the error in predicting the clean value 1.",
   "simulate": "On the left compare clean loss (mint) with noise-averaged loss (gold). On the right drag τ. Watch squared bias in purple rise as variance in blue falls. The mint total has a purple minimum. Gold estimates it over repeated training sets.",
   "steps": [
     "Expand (y − w(1+τZ))². The cross term vanishes on averaging over Z, and E[Z²] = 1 gives the penalty τ²w².",

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 47,
   "chapter": "Identities and information",
+  "review": ["normal", "interval"],
   "explore": {
     "goal": "Why do two different curves have equal integrals?",
     "action": "Move the gold cutoff. Watch the gap between the accumulated areas as you pass a zero of the test function.",
@@ -13,7 +14,7 @@
     "notice": "Sine is zero at the cutoff, so the boundary term vanishes. The two areas agree even though the curves have different shapes."
   },
   "formula": "E[Zf(Z)] = E[f′(Z)]",
-  "theory": "For standard normal Z the density satisfies φ′(z) = −zφ(z). Mint represents zf(z)φ(z) and violet represents f′(z)φ(z). Their integrals up to a differ by exactly the boundary term. The displayed test functions all make that term vanish in the tails.",
+  "theory": "For a standard normal density, φ′(z) = −zφ(z). Multiply φ by the test function f and differentiate. The product rule gives the violet curve minus the mint curve. The gap between their accumulated areas is the product f(a)φ(a) at the gold marker.",
   "simulate": "Switch to the sine function and increase β. Drag the gold cutoff across the oscillations. At a zero of f the cumulative curves meet. Move into the right tail and compare the two sample estimates over the whole line.",
   "steps": [
     "Differentiate the product f(z)φ(z). The result is f′(z)φ(z) − zf(z)φ(z).",

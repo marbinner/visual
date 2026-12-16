@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 26,
   "chapter": "Dependence and conditioning",
+  "review": ["projection", "gaussian"],
   "explore": {
     "goal": "Does tilting a cloud change the distribution of X?",
     "action": "Keep X and move Correlation from positive to negative. Watch the histogram while the cloud turns.",
@@ -13,7 +14,7 @@
     "notice": "The histogram counts each X regardless of Y. With the same random draws, every X stays in the same bin."
   },
   "formula": "f_X(x) = ∫ f(x,y) dy",
-  "theory": "Keeping X means summing over every possible Y. Each vertical strip contributes a bar to the histogram. The covariance controls the tilt of the joint cloud, while the spread of X alone determines the marginal curve.",
+  "theory": "The coordinate you keep runs along the horizontal axis. Each vertical strip counts all values of the other coordinate. Those counts give a histogram with the same underlying bell for every correlation, even as the cloud tilts.",
   "simulate": "Keep X and move ρ from −0.9 to 0.9. The same X values remain in their bins. Switch to Y and compare the empirical bars with the fixed theoretical curve.",
   "steps": [
     "Write Y as ρσᵧX/σₓ plus independent Gaussian noise.",

@@ -12,7 +12,7 @@ Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag t
 
 Key equations stay above the plot. Click one or press `f` with the plot focused. Each explanation connects the symbols to an observation or calculation you can try. The dialog pauses playback, shows the current values and lets you copy the TeX. Press Escape to return. The build pre-renders the math with KaTeX and serves its fonts locally.
 
-**Explore** opens with a question and a suggested change. Predict what will happen, use the example button or press `e`, then compare the graph with the explanation. Choose **Restore** to return to your previous values. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. Select **Hint** for a way into the problem. A correct answer unlocks a direct link to the next lesson. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
+**Explore** opens with a question and a suggested change. Predict what will happen, use the example button or press `e`, then compare the graph with the explanation. Choose **Restore** to return to your previous values. **Theory** explains the main idea and links to earlier concepts. Use Back after a review to restore the original experiment. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. Select **Hint** for a way into the problem. A correct answer unlocks a direct link to the next lesson. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
 
 Browse by **Topics** or **Questions** in the course index. Use **Jump to chapter** to go straight to a group of lessons. The 60 lessons are grouped into 11 chapters. Each link opens an experiment with a particular question to investigate.
 
@@ -73,7 +73,7 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 
 Type a count before a motion. For example, `10l` moves ten increments to the right, `5.` advances five steps and `3]` skips ahead three paths. Escape or leaving the plot cancels a pending count.
 
-In the catalog, type to search by name, ID or tag. Enter opens the first match. Use ↓ to focus the results, `j` and `k` to move through them, and Escape to clear the search or return to the plot.
+In the catalog, search by name, ID, tag or a few words from the opening question, such as [wider bell](https://marbinner.github.io/visual/#/catalog?q=wider+bell). Enter opens the first match. Use ↓ to focus the results, `j` and `k` to move through them, and Escape to clear the search or return to the plot.
 
 ## Adding experiments
 

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 53,
   "chapter": "Gaussians in deep learning",
+  "review": ["gaussian-process", "preactivations"],
   "explore": {
     "goal": "How does a wider network approach a Gaussian process?",
     "action": "Drag the reference angle and compare the gold covariance curve with the mint limit. Increase Hidden units.",
@@ -13,7 +14,7 @@
     "notice": "More hidden features average out fluctuations in the gold curve. The covariance can agree even when individual functions look different."
   },
   "formula": "K(θ) = [sin θ + (π−θ) cos θ]/π",
-  "theory": "Each input lies on the unit semicircle. The hidden weights and readout coefficients are independent standard Gaussians. Given the hidden features, the readout is Gaussian with a random covariance. Gold below shows one row of that covariance. Mint is the infinite-width kernel.",
+  "theory": "Every point on the semicircle is an input. A hidden unit responds to several inputs, so their outputs vary together. Fix the hidden units and random Gaussian readout weights give a Gaussian function. Gold shows one row of its covariance. Mint shows the infinite-width prediction.",
   "simulate": "Keep the seed and grow the hidden layer. Drag the reference to compare kernel rows. Switch between finite readouts and independent GP draws. Compare distributions and covariances rather than expecting individual paths to coincide.",
   "steps": [
     "Condition on m hidden weights. Since the readout coefficients are Gaussian, the covariance is the average product of the scaled ReLU features.",

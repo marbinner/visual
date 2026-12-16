@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 6,
   "chapter": "Where Gaussians come from",
+  "review": ["interval"],
   "explore": {
     "goal": "How much volume is under the bell?",
     "action": "Grow the disk radius R. Follow the volume as you add wider rings with smaller heights.",
@@ -12,7 +13,7 @@
     "notice": "The volume is already close to 2π. The one-dimensional area is its square root, √(2π)."
   },
   "formula": "I = ∫ exp(−x²/2) dx over ℝ   ·   I² = 2π",
-  "theory": "Squaring the one-dimensional integral produces a volume over the plane. In polar coordinates the height depends only on radius. The circumference of a ring supplies the missing factor of r. The surface height is scaled for display.",
+  "theory": "Multiply two copies of the bell, one along x and one along y. The volume under this surface is the square of the area under one bell. Each ring has a constant height, so you can find its contribution using its circumference and thickness. The plot rescales height for display.",
   "simulate": "Change R from 1 to 4. The gold marker gives the exact volume inside the disk. The violet marker uses the disk area times the average height at random points sampled uniformly by area. Increase the trial count and repeat.",
   "steps": [
     "Write I² as a double integral of exp(−(x²+y²)/2). The nonnegative integrand permits either order of integration.",

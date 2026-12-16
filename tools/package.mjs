@@ -167,10 +167,13 @@ export function writeScenes(out, scenes, families, home) {
       entries: entries.slice(i, i + pageSize),
     });
   }
-  // This compact index is only requested on the first search.
+  // Search by an opening question without adding the course to the shell.
+  const goals = new Map(outlines.flatMap((course) => course.rows.map((row) => [row.id, row.goal])));
   json(
     join(out, 'catalog', 'search.json'),
-    entries.map(({ id, title, tags }) => [id, title, tags]),
+    entries.map(({ id, title, tags }) =>
+      goals.has(id) ? [id, title, tags, goals.get(id)] : [id, title, tags],
+    ),
   );
   return total;
 }

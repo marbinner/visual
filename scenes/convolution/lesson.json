@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 13,
   "chapter": "Gaussian algebra",
+  "review": ["sums", "interval"],
   "explore": {
     "goal": "How does overlap become a density?",
     "action": "Drag the violet peak across the mint peak. Match the gold area above to the marked height below.",

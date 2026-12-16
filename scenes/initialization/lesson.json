@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 51,
   "chapter": "Gaussians in deep learning",
+  "review": ["sums", "affine"],
   "explore": {
     "goal": "Why does the signal fade in some networks?",
     "action": "Choose ReLU and zero bias. Compare weight scales 1 and 2, then watch the mint second moment across layers.",
@@ -15,7 +16,7 @@
     "notice": "ReLU removes the negative half of a symmetric input. At g² = 1 the predicted second moment halves at each layer."
   },
   "formula": "qₗ₊₁ = g² E[φ(√qₗ Z)²] + σᵦ²",
-  "theory": "Each layer has n units and independent Gaussian weights of variance g²/n. Mint shows the wide-network second moment and gold one finite realization. The lower histogram uses units of the predicted standard deviation. Its dashed curve uses the conditional variance in the simulation.",
+  "theory": "The second moment is the average squared signal entering a unit. Mint predicts how it changes with depth in a very wide network. Gold follows one finite network. The lower plot measures values in units of the predicted standard deviation. The dashed bell uses the variance predicted from the preceding layer.",
   "simulate": "Use zero bias. Set g² to 1 for Xavier scaling at equal widths. Try linear and ReLU activations. Set g² to 2 for He scaling with ReLU. Increase width and resample to compare fluctuations around the prediction.",
   "steps": [
     "Condition on the incoming activations. Each outgoing preactivation is Gaussian with variance g² times the average squared activation plus the bias variance.",

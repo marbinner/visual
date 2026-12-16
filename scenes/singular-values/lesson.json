@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 58,
   "chapter": "Gaussians in deep learning",
+  "review": ["wishart", "linear-map"],
   "explore": {
     "goal": "Can a layer preserve average size yet lose a direction?",
     "action": "Set Extra inputs to zero. Compare the weakest and strongest gains, then widen the input and watch the gap.",
@@ -13,7 +14,7 @@
     "notice": "A square Gaussian matrix can nearly erase its weakest direction. The average squared gain near 1 hides that imbalance."
   },
   "formula": "W = X/√n,  s± = 1 ± √(d/n)",
-  "theory": "Let W map n inputs to d outputs, with n ≥ d and independent Gaussian entries of variance 1/n. Its d positive singular values measure stretching on the row space. The remaining n−d directions are killed. In large matrices at fixed aspect ratio, the extreme gains approach the edges of the limiting spectrum.",
+  "theory": "The matrix W maps n inputs to d outputs, with n ≥ d. Its d positive singular values measure how much it stretches different directions in the row space. The other n − d directions map to zero. For large matrices at a fixed ratio d/n, the smallest and largest positive stretches approach the predicted edges.",
   "simulate": "Set extra inputs to zero and inspect the weakest direction. Then widen the input. Gold shows one draw and mint the limiting prediction. The squared gains average near one in both cases. A finite draw can cross an edge.",
   "steps": [
     "Diagonalize WWᵀ. Its eigenvalues are the squared singular values, including the square of the operator norm.",

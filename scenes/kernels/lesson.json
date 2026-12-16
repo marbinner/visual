@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 45,
   "chapter": "Walks and Gaussian processes",
+  "review": ["gaussian-process", "eigenvectors"],
   "explore": {
     "goal": "How many modes describe a random curve?",
     "action": "Press Play to add one mode at a time. Watch the gold approximation approach the dashed full draw.",
@@ -14,7 +15,7 @@
     "notice": "A random intercept and slope need only two modes. At rank two the linear kernel’s full draw and approximation coincide."
   },
   "formula": "fᵣ = Σⱼ≤ᵣ √λⱼ zⱼ qⱼ",
-  "theory": "The 49 grid values form a Gaussian vector. Each kernel gives a different covariance matrix. Its eigenvectors are discrete modes. Independent standard normal weights scaled by the square roots of their eigenvalues generate sample paths. The bars are individual variance shares and the curve is their running sum.",
+  "theory": "A kernel gives the covariance between every pair of points on the 49-point grid. Its eigenvectors are patterns called modes. A random draw adds them with independent normal weights whose variances are the eigenvalues. Each bar shows one mode’s variance share and the curve shows the running total.",
   "simulate": "Press Play to grow the gold approximation toward the dashed full draw. Compare a long RBF scale with an exponential kernel. In Scaled modes, gold shows the current component alongside the first five. Try the linear kernel at rank two.",
   "steps": [
     "Diagonalize the covariance as K = QΛQᵀ. Order the eigenvalues from largest to smallest. The sum is the total variance across the grid.",

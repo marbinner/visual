@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 25,
   "chapter": "Geometry and transformations",
+  "review": ["eigenvectors", "sums"],
   "explore": {
     "goal": "What does a cloud look like from one direction?",
     "action": "Rotate Direction and watch the projected histogram. At 0° you see X alone. What happens at 90°?",
@@ -12,7 +13,7 @@
     "notice": "The horizontal component drops out. The projected histogram now shows Y alone, with its own mean and standard deviation."
   },
   "formula": "T = uᵀX ∼ N(uᵀμ, uᵀΣu)",
-  "theory": "Each perpendicular shadow on the line represents one scalar measurement. The gold handle sets its direction. Every linear projection of a Gaussian is normal. Conversely, normality of all linear combinations characterizes a Gaussian vector.",
+  "theory": "Each point casts a perpendicular shadow on the line. The signed positions form one set of measurements. Every linear projection of a Gaussian vector is normal. The converse also holds if you check every direction, allowing a constant projection as a zero-variance normal.",
   "simulate": "Turn the axis to 0° and 90° to recover the marginal spreads. Find a direction with even greater variance. The violet point in the histogram tracks the highlighted projection.",
   "steps": [
     "Write X = μ + AZ with AAᵀ = Σ. Then T = uᵀμ + (Aᵀu)ᵀZ.",

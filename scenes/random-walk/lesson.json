@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 41,
   "chapter": "Walks and Gaussian processes",
+  "review": ["sums", "central-limit"],
   "explore": {
     "goal": "How far do random steps carry you?",
     "action": "Watch the RMS radius as you scrub from one quarter of the run to the end. Predict how much the radius grows.",
@@ -15,7 +16,7 @@
     "notice": "With zero drift, quadrupling time doubles the typical distance. Scrub from step 64 to 256 to check the radius."
   },
   "formula": "Xₜ = μt + σWₜ, Var(Xₜ) = σ²t",
-  "theory": "This walk has 256 independent Gaussian increments per coordinate over one unit of time. Its values match Brownian motion at those grid points. Drift acts on the first coordinate. The RMS radius includes every displayed dimension.",
+  "theory": "With Gaussian steps, each coordinate follows Brownian motion on a grid of 256 steps over one time unit, with drift along x. Symmetric steps keep the same variance with just two possible increments. The root mean square (RMS) radius combines all displayed coordinates.",
   "simulate": "Set drift to zero. Compare the radius at a quarter of the run with the radius at the end. Press v to add a third coordinate. Try the symmetric walk, whose increments share the variance but take only two values.",
   "steps": [
     "For a time step Δt, take a centered Gaussian increment with variance Δt. Add drift μΔt and scale the random part by σ.",

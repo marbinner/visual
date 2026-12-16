@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 7,
   "chapter": "Where Gaussians come from",
+  "review": ["normal"],
   "explore": {
     "goal": "Why do balls pile up near the middle?",
     "action": "Press Play to follow a ball. Lower the chance of turning right and compare the landing bins with the mint dots.",

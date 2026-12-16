@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 11,
   "chapter": "Gaussian algebra",
+  "review": ["z-score"],
   "explore": {
     "goal": "What does a negative multiplier do?",
     "action": "Slide Multiplier across zero. Track the gold draw relative to each mean and watch the spread of the output.",

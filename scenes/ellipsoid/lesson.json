@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 19,
   "chapter": "Several dimensions",
+  "review": ["gaussian", "eigenvectors"],
   "explore": {
     "goal": "What can a flat projection hide?",
     "action": "Rotate the cloud and move Slice height. Switch to 2D and compare the selected points with the whole cloud.",
@@ -17,7 +18,7 @@
     "notice": "X and Z tend to rise together. The high slice sits toward positive X. Lower the plane past zero to see the shift reverse."
   },
   "formula": "D² = XᵀΣ⁻¹X ∼ χ²₃   ·   Σ = AAᵀ",
-  "theory": "All three coordinates are random. The ellipsoid encloses points whose standardized radius is at most R. Gold samples lie in a thin slab of half-width 0.14σz. The gold ring is the boundary at its center plane. The ring disappears when the plane misses the ellipsoid.",
+  "theory": "Each point has three random coordinates. The ellipsoid encloses points within standardized radius R. Gold points lie within 0.14 vertical standard deviations of the slice. The gold ring shows the cut through the ellipsoid, which disappears if the plane misses it.",
   "simulate": "Rotate the cloud. Increase XZ correlation and move the gold plane. Press v for the XY projection and compare the selected points. Change R and check observed mass against the chi-square prediction.",
   "steps": [
     "Let U, V and W be independent standard normals. Set X = σₓ(√(1−ρ²)U + ρW), Y = σᵧV and Z = σzW. This is an invertible map A.",

@@ -329,6 +329,11 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .lesson-body .lesson-hint { color: var(--accent); background: transparent }
 .lesson-body a { display: inline-block; margin-top: 7px; font-weight: 550; color: var(--accent) }
 .lesson-body a:hover { text-decoration: underline }
+.lesson-resources, .lesson-resources div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 14px }
+.lesson-resources { margin-top: 7px; color: var(--low); font-size: 12px }
+.lesson-resources button, .lesson-resources a { margin: 0 }
+.lesson-resources div { gap: 4px 12px }
+.lesson-resources a { min-height: 24px; padding-block: 3px; text-wrap: balance }
 .lesson-body [data-result=no] { color: #ffc293; background: #483136 }
 .lesson-body [data-result=yes] { color: var(--accent); background: #1c4349 }
 #course-links { display: flex; flex-wrap: wrap; margin: 14px 0; gap: 8px }

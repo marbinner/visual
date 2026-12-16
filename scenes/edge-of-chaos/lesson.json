@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 55,
   "chapter": "Gaussians in deep learning",
+  "review": ["correlation-flow"],
   "explore": {
     "goal": "Do nearby inputs grow apart or become more alike?",
     "action": "Move Bias variance share across the critical line. Compare the gain χ with 1 and watch the gap across layers.",
@@ -16,7 +17,7 @@
     "notice": "The local gain χ is about 0.45. Each layer shrinks the gap between nearly identical inputs by more than half."
   },
   "formula": "χ = (1−b) E[φ′(Z)²]/E[φ(Z)²]",
-  "theory": "The gain χ is the derivative of the correlation map at identical inputs. With unit preactivation variance, small gaps contract for χ below 1 and grow for χ above 1. This local stability criterion describes the specified random network at initialization.",
+  "theory": "The gain χ is the slope of the correlation map at identical inputs. If χ is below 1, small differences shrink from layer to layer. Above 1 they grow at first. This prediction describes the network at initialization, with each unit’s input variance fixed at 1.",
   "simulate": "Drag the bias share past the critical line. Play through depth and compare the mint recursion with its dashed linear approximation. Increase the initial gap and see when the two diverge. The graph floors gaps at 10⁻¹⁴.",
   "steps": [
     "For a Gaussian pair with correlation c, differentiating the expected activation product with respect to c gives the expected product of derivatives.",

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 39,
   "chapter": "Learning from data",
+  "review": ["products"],
   "explore": {
     "goal": "How quickly can data outweigh a prior belief?",
     "action": "Rewind to zero observations and press Play. Compare the gold estimate with the violet prior as data arrive.",
@@ -12,7 +13,7 @@
     "notice": "Each draw adds information about the mean. Its uncertainty shrinks, while a new measurement still includes observation noise."
   },
   "formula": "vₙ⁻¹ = τ₀⁻² + nσ⁻², mₙ = vₙ(m₀/τ₀² + Σyᵢ/σ²)",
-  "theory": "Violet is your prior on the unknown mean. Mint is the likelihood normalized as a curve over the mean. Gold is the posterior. The history traces its mean and central 95% credible interval. The dashed line is the true data-generating mean.",
+  "theory": "Violet shows what you believe about the mean before seeing data. Mint shows how well each possible mean fits the observations so far. Combining these gives the gold posterior. The history tracks its center and the interval containing the middle 95% of its probability.",
   "simulate": "Scrub to zero observations. Drag the prior and press Play. Compare a concentrated prior with a broad one using the same data. Watch the uncertainty about the next measurement settle near the observation noise.",
   "steps": [
     "Multiply the prior density by the likelihood of n independent observations with known variance σ².",

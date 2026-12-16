@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 38,
   "chapter": "Learning from data",
+  "review": ["sampling-laws", "quantile"],
   "explore": {
     "goal": "How often does a 95% interval miss?",
     "action": "Count the rose intervals. Compare the mint coverage with the dashed target when you change the interval method.",
@@ -14,7 +15,7 @@
     "notice": "At n = 5 this z interval covers the mean about 88% of the time. Try Student’s t to account for estimating the noise."
   },
   "formula": "CI = X̄ ± t_{n−1,1−α/2} S/√n",
-  "theory": "Each interval uses a new sample from N(0,1). Gold marks the true mean, and rose intervals miss it. Running coverage uses a logarithmic sample-count axis. Mint is exact coverage and the violet dash is the nominal level.",
+  "theory": "A 95% procedure should capture the fixed true mean in about 95 out of 100 fresh samples. Gold marks that mean and rose intervals miss it. The running fraction estimates coverage. Compare its exact value in mint with the target shown by the dashed violet line.",
   "simulate": "Use n = 5 and 95% confidence. Switch from known σ to a z cutoff with estimated σ. Then use Student’s t. Compare widths and misses across different seeds.",
   "steps": [
     "With known σ, the standardized sample mean is standard normal. The two-sided normal cutoff gives the requested coverage.",

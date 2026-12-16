@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 5,
   "chapter": "The bell curve",
+  "review": ["quantile"],
   "explore": {
     "goal": "How rare is a five-sigma event?",
     "action": "Raise Threshold. Compare the expected number of hits with the observed fraction, then resample.",
@@ -12,7 +13,7 @@
     "notice": "Only about 1 in 3.5 million draws exceeds 5σ. An empty tail in a sample can still have positive probability."
   },
   "formula": "P(Z ≥ z) = Φ(−z)   ·   P(|Z| ≥ z) = 2Φ(−z)   for z ≥ 0",
-  "theory": "The lower axis counts powers of ten. The horizontal dashed line marks one expected exceedance. A sample with zero hits can still come from a distribution with positive tail probability. The calculation evaluates the small tail directly.",
+  "theory": "A drop of one unit on the lower plot means the tail is ten times less likely. With the histogram on, the blue dashed line marks one expected draw beyond the cutoff. A sample can easily miss a rare event even when its probability is positive.",
   "simulate": "At 65,536 draws, move from z = 3 to z = 5 and resample. Compare the expected and actual counts. At z = 9, read the probability from the lower curve.",
   "steps": [
     "Symmetry sends the right tail at z to the left tail at −z. For z > 0, bound φ(t) above by (t/z)φ(t) when t ≥ z.",

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 46,
   "chapter": "Identities and information",
+  "review": ["sums", "covariance"],
   "explore": {
     "goal": "How do pairs determine a fourth moment?",
     "action": "Click the ring to cycle through pairings of X²Y². Count the gold pairs linking an X to a Y.",

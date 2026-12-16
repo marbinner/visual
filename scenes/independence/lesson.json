@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 29,
   "chapter": "Dependence and conditioning",
+  "review": ["gaussian", "marginals"],
   "explore": {
     "goal": "Can zero correlation hide a pattern?",
     "action": "Look for crossing lines in the raw pairs and a diagonal after squaring. Lower Shared magnitude and compare both plots.",

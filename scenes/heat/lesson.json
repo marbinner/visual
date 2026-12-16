@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 48,
   "chapter": "Identities and information",
+  "review": ["convolution", "mixtures"],
   "explore": {
     "goal": "How does smoothing affect fine detail?",
     "action": "Press Play and compare low and high frequencies. Watch the mint peaks merge as the high frequencies fade.",
@@ -13,7 +14,7 @@
     "notice": "At zero frequency the coefficient measures total probability. It stays at 1 as heat spreads that probability over a wider region."
   },
   "formula": "φₜ(ω) = cos(aω) exp[−(σ²+2Dt)ω²/2]",
-  "theory": "The initial density mixes equal Gaussians centered at ±a. Heat flow adds independent Gaussian noise of variance 2Dt. Violet shows the initial curves and mint their current values. Symmetry keeps the imaginary part of the characteristic function zero.",
+  "theory": "Start with two equally weighted bells at ±a. Diffusion adds independent Gaussian noise with variance 2Dt. Violet shows the starting curves and mint the current ones. The frequency plot records the average of cos(ωX). Symmetry makes the matching sine average zero.",
   "simulate": "Drag the frequency and play the timeline. Try ω = 0 and then a high frequency. The zero-frequency coefficient stays one because total mass is conserved. Set a to zero for a single Gaussian.",
   "steps": [
     "The characteristic function of one centered Gaussian is exp(−σ²ω²/2). Averaging translations by ±a multiplies it by cos(aω).",

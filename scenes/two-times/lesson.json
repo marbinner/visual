@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 42,
   "chapter": "Walks and Gaussian processes",
+  "review": ["random-walk", "gaussian"],
   "explore": {
     "goal": "How well does an earlier step predict a later one?",
     "action": "Drag the earlier time toward the later one. Watch the pairs of values gather around the diagonal.",
@@ -14,7 +15,7 @@
     "notice": "At equal positive times each path supplies the same value twice. Every point lies on the diagonal, giving correlation 1."
   },
   "formula": "Cov(Wₛ,Wₜ) = min(s,t)",
-  "theory": "A point in the second panel pairs one path’s first coordinate at two times. Shared increments create covariance. For a standard Brownian path, moving the times closer increases the correlation until the points lie on the diagonal.",
+  "theory": "Each dot pairs two readings of the first coordinate of a single path. A walk shares its early steps across both readings. Hold the later time fixed and move the earlier one toward it. At equal times the readings match exactly.",
   "simulate": "Choose Gaussian increments and set s = 0.25 and t = 1. Look for correlation 0.5. Move s toward t, then set s to zero. Select a dot to find its path.",
   "steps": [
     "For s ≤ t split Wₜ into Wₛ plus the increment from s to t.",

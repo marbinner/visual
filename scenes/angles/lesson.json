@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 33,
   "chapter": "High dimensions",
+  "review": ["projection", "shell"],
   "explore": {
     "goal": "How often are two random vectors nearly perpendicular?",
     "action": "Press Play to see different pairs. Increase Dimensions and watch the histogram around the 90° mark.",
@@ -13,7 +14,7 @@
     "notice": "Most angles lie between 85° and 95°. For independent directions the expected squared cosine is only 1/1,000."
   },
   "formula": "E[cos² θ] = 1/d",
-  "theory": "A Gaussian direction is uniform on the sphere. The left view rotates each selected pair into its own plane and normalizes both vectors. The green wedge marks your tolerance. The histogram uses all pairs and its curve gives probability per degree.",
+  "theory": "Independent standard normal coordinates give a direction uniform on the sphere. The diagram puts each pair in its own plane and scales both vectors to length 1. The wedge marks your tolerance around a right angle. The histogram uses all pairs and its curve gives probability per degree.",
   "simulate": "Press Play. Compare dimensions 2, 10 and 1,000 at a fixed ±5°. Check how the average squared cosine changes. Try shrinking the tolerance as d increases.",
   "steps": [
     "Rotate one vector to the first coordinate axis. The angle cosine is the first component of the other unit vector.",

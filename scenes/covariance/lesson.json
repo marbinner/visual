@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 17,
   "chapter": "Several dimensions",
+  "review": ["gaussian", "sums"],
   "explore": {
     "goal": "Can any three numbers describe a covariance matrix?",
     "action": "Set both variances to 1. Raise Covariance past 1 and look for a direction with negative variance.",
@@ -14,7 +15,7 @@
     "notice": "This would give X − Y a variance of −1. No real data can do that, so there is no cloud to sample."
   },
   "formula": "Σ = [[a, c], [c, b]]   ·   a, b ≥ 0 and c² ≤ ab",
-  "theory": "A covariance matrix must give nonnegative variance in every direction. For fixed covariance c, the mint region contains the feasible pairs of variances. A dashed red line identifies a direction with negative implied variance when the proposed matrix is invalid.",
+  "theory": "Projecting the cloud onto any line must give a variance of zero or more. For a fixed covariance c, the mint region shows every pair of variances that meets this condition. Outside it the dashed red line marks a direction where the proposed variance would be negative.",
   "simulate": "Set both variances to 1. Raise c to 1 and past it. Move the variance pair back into the mint region. For each valid setting compare the sample covariance with c.",
   "steps": [
     "For a vector u, Var(uᵀX) = uᵀΣu must be nonnegative. Taking coordinate vectors gives a ≥ 0 and b ≥ 0.",

@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 43,
   "chapter": "Walks and Gaussian processes",
+  "review": ["conditioning", "two-times"],
   "explore": {
     "goal": "Where do all the paths have to meet?",
     "action": "Drag the time slider to the end. Resample there, then rewind to see where the paths can spread out.",

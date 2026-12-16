@@ -107,6 +107,8 @@ test('adding a preset requires just one scene file and leaves the shell and fami
   assert.equal(file.revision, first.families.get('walks').rev);
   const write = (scene) => writeScenes(out, [{ id, scene }], families, id);
   const lesson = read(new URL('../scenes/random-walk/lesson.json', import.meta.url));
+  // This isolated course only contains the preset whose controls we test.
+  delete lesson.review;
   const exercise = (set) =>
     writeScenes(
       out,

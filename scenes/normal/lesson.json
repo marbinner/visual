@@ -9,10 +9,10 @@
     "set": {
       "sigma": 2
     },
-    "notice": "At σ = 2 the peak falls to about 0.20. Doubling the width halves the height, keeping the total area at 1."
+    "notice": "At σ = 2 the peak is about 0.20, half its height at σ = 1. The bell is twice as wide, keeping the area at 1."
   },
   "formula": "f(x) = exp(−(x − μ)² / (2σ²)) / (σ√(2π))",
-  "theory": "The center μ is the mean, median and mode. The standard deviation σ is the distance from the peak to either inflection point. The shaded band holds about 68.27% of the mass for every σ > 0.",
+  "theory": "The peak, the average and the halfway point all sit at μ. One standard deviation σ to either side, the curve changes how it bends. These inflection points enclose the shaded band, which holds about 68.27% of the probability for any σ > 0.",
   "simulate": "Start with 128 draws. Change σ from 1 to 2, then increase the draw count. Compare the blue histogram to the density and check which fraction stays the same.",
   "steps": [
     "Write X = μ + σZ with Z standard normal. A small interval of width dx maps to dz = dx/σ.",

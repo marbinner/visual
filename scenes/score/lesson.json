@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 50,
   "chapter": "Identities and information",
+  "review": ["mixtures", "conditioning"],
   "explore": {
     "goal": "Can a good estimate lie between two likely answers?",
     "action": "Drag the noisy value into the gap between peaks. Compare the violet estimate with the denoised posterior.",
@@ -16,7 +17,7 @@
     "notice": "Both peaks are equally plausible at a noisy value of zero. Their average sits in the gap, far from either peak."
   },
   "formula": "E[X|Y=y] = y + τ² ∂ᵧ log pY(y)",
-  "theory": "A clean observation comes from two equally weighted Gaussians with centers ±a and spread σ. Add independent noise of spread τ. The score points uphill in log density. Gold locates the noisy value and violet its posterior mean. Play runs the unadjusted Langevin sampler, whose finite step introduces bias.",
+  "theory": "Start with a draw from one of two equally likely bells. Adding noise with standard deviation τ gives the gold observation. Violet marks the average clean value given that observation. Play moves particles using the score and fresh noise. A large step can distort their distribution.",
   "simulate": "Push the noisy point toward the gap between peaks and inspect the denoised posterior. The mean can sit between modes. Set separation to zero and run particles at different relative steps. Watch how a large step inflates their variance.",
   "steps": [
     "With v = σ² + τ², the score of the noisy mixture is [a tanh(ay/v) − y]/v.",

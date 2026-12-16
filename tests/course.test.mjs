@@ -12,7 +12,7 @@ const bell = read('scenes/normal/lesson.json');
 
 test('lesson content and links are validated at build time', () => {
   const entry = { id: 'a', scene: { title: 'First' }, lesson: bell };
-  const next = { id: 'b', scene: { title: 'Second' }, lesson: { ...bell, number: 2 } };
+  const next = { id: 'b', scene: { title: 'Second' }, lesson: { ...bell, number: 2, review: ['a'] } };
   const { outlines, links } = courses([next, entry]);
   assert.deepEqual(
     outlines[0].rows.map((r) => r.id),
@@ -20,6 +20,13 @@ test('lesson content and links are validated at build time', () => {
   );
   assert.equal(links.get('a').next, 'b');
   assert.equal(links.get('b').previous, 'a');
+  assert.deepEqual(links.get('b').review, [{ id: 'a', title: 'First' }]);
+  for (const review of [['missing'], ['b'], ['a', 'a'], 'a']) {
+    assert.throws(
+      () => courses([entry, { ...next, lesson: { ...next.lesson, review } }]),
+      /invalid review link/,
+    );
+  }
   assert.throws(() => courses([entry, { ...next, lesson: bell }]), /Duplicate lesson/);
   for (const bad of [
     { answer: -1 },
@@ -330,4 +337,51 @@ test('the course can be browsed by question and chapter with an unobstructed fir
   await guide.getByText('Next lesson →').click();
   await page.locator('#varx').waitFor();
   assert.equal(await page.locator('.lesson-example').isVisible(), true);
+});
+
+test('review links restore the current experiment and search accepts a question or topic', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 375, height: 812 } },
+    'gaussian-process?mode=theory&seed=87',
+  );
+  await page.locator('#noise').fill('0.35');
+  await nextFrame(page);
+  const links = page.locator('.lesson-resources');
+  await links.getByRole('link', { name: 'Conditioning on a coordinate' }).click();
+  await page.locator('#given').waitFor();
+  assert.equal(await page.locator('.lesson-example').isVisible(), true);
+  await page.goBack();
+  await links.waitFor();
+  await nextFrame(page);
+  assert.equal(await page.locator('#noise').inputValue(), '0.35');
+  assert.equal(await page.locator('#seed').innerText(), 'Seed 87');
+  assert.equal(await page.getByLabel('Lesson mode').inputValue(), '1');
+  await page.locator('#browse').click();
+  await page.locator('#course-links a').first().waitFor();
+  const search = page.locator('#search');
+  const gap = await page.evaluate(
+    () =>
+      document.querySelector('#course-links').getBoundingClientRect().top -
+      document.querySelector('.search').getBoundingClientRect().bottom,
+  );
+  assert.ok(gap > 0);
+  for (const [query, id] of [
+    ['Matern', 'kernels'],
+    ["Why use Student's t?", 'sampling-laws'],
+    ['wider bell', 'normal'],
+  ]) {
+    await search.fill(query);
+    const match = page.locator('#entries.compact a[href="#/' + id + '"]');
+    await match.waitFor();
+    assert.equal(
+      await match.locator('p').innerText(),
+      read('scenes/' + id + '/lesson.json').explore.goal,
+    );
+  }
+  await search.press('Enter');
+  await page.locator('#mu').waitFor();
+  assert.equal(await page.locator('.lesson-example h2').innerText(), bell.explore.goal);
 });

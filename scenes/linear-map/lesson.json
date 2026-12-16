@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 21,
   "chapter": "Geometry and transformations",
+  "review": ["affine", "eigenvectors"],
   "explore": {
     "goal": "How can a matrix flatten a circle?",
     "action": "Press Play to follow the two grid directions. Make the matrix columns parallel and watch the shape at the end.",
@@ -16,7 +17,7 @@
     "notice": "Both columns point in the same direction. Every input moves onto one line, and shifting the result only moves that line."
   },
   "formula": "Z ∼ N(0,I)   ⇒   X = μ + AZ ∼ N(μ,AAᵀ)",
-  "theory": "The mint and violet arrows show where the two unit basis vectors go. Every point is transformed by the same matrix. The gold point away from the origin tracks one draw. The square root of the covariance determinant gives the area scaling from standard coordinates.",
+  "theory": "The mint and violet arrows show what happens to a unit step in each input direction. The matrix acts on every point the same way. Follow one gold draw through the moving grid. From standard inputs, areas scale by the square root of the output covariance determinant.",
   "simulate": "Replay the transformation. Adjust the two columns until they become parallel. Try changing the shift while keeping the matrix fixed and compare the observed covariance. At time t the matrix is (1−t)I + tA and the shift is tμ.",
   "steps": [
     "By linearity of expectation, E[μ + AZ] = μ + A E[Z] = μ.",

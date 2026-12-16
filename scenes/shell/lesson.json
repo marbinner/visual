@@ -2,6 +2,7 @@
   "course": "gaussian",
   "number": 31,
   "chapter": "High dimensions",
+  "review": ["sums", "normalization"],
   "explore": {
     "goal": "How thin is a typical Gaussian shell?",
     "action": "Keep Half-width at 1 and raise Dimensions. Compare the band width with the typical radius and the fraction inside.",
@@ -13,7 +14,7 @@
     "notice": "The typical radius is about 100. A band from 99 to 101 holds about 84% of draws, even with a relative half-width of just 1%."
   },
   "formula": "R² = ‖X‖² ∼ χ²_d",
-  "theory": "For d independent standard normals the squared length has mean d and variance 2d. Its relative fluctuations shrink. The ring encodes length only. The angles simply spread dots around the center so you can see the shell.",
+  "theory": "For d independent standard normals, the squared distance from the origin has mean d and variance 2d. Typical distances therefore get closer to √d in relative terms. Each point in the ring shows one distance. The drawing spreads points around the circle for visibility.",
   "simulate": "Leave the half-width at 1 and compare d = 2, 100 and 10,000. The absolute width is the same each time. Compare its fraction of the radius with the probability in the band.",
   "steps": [
     "Each squared standard normal has mean 1 and variance 2. Add d independent copies.",
