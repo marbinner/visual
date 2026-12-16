@@ -14,6 +14,12 @@ const GAUSSIAN: u32 = 0;
 const SYMMETRIC: u32 = 1;
 const BRIDGE: u32 = 2;
 
+/// Increment on an incompatible change to the browser interface.
+#[unsafe(no_mangle)]
+pub extern "C" fn abi_version() -> u32 {
+    1
+}
+
 thread_local! {
     static PATHS: RefCell<Vec<Point>> = const { RefCell::new(Vec::new()) };
 }

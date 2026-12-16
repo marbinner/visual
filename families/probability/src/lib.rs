@@ -7,6 +7,12 @@ use std::cell::RefCell;
 
 const MAX_SAMPLES: usize = 1_000_000;
 
+/// Increment on an incompatible change to the browser interface.
+#[unsafe(no_mangle)]
+pub extern "C" fn abi_version() -> u32 {
+    1
+}
+
 thread_local! {
     static BASE: RefCell<Vec<[f32; 3]>> = const { RefCell::new(Vec::new()) };
 }

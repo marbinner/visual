@@ -70,7 +70,7 @@ Keep four things separate. A **scene** is a shareable experiment. A **family** p
 
 The first two paths should cover many experiments. Reserve a separate build for code with genuinely different dependencies. A new scene should never require editing an application-wide list of imports, switch statement or keymap.
 
-1. **Resolve by ID.** A direct link to `#/gaussian` requests `scenes/gaussian/scene.json` under the site base. The manifest names a family. Load its module and Wasm only when needed. Keep public IDs stable across renames, version parameter schemas and retain migrations for shared links.
+1. **Resolve by ID.** A direct link to `#/gaussian` requests `scenes/gaussian/scene.json` under the site base. The manifest names a family and optionally a presentation. Load the selected view and that family’s Wasm only when needed. Keep public IDs stable across renames, version parameter schemas and retain migrations for shared links.
 2. **Browse in bounded pages.** Generate static pages of 24 metadata records at build time. Load thumbnails near the viewport and download a search index only when searching. Shard large indexes by topic or prefix. A direct scene link skips gallery and search data altogether.
 3. **Keep one active family.** Reuse its device and pipelines across related scenes. On exit cancel pending work, remove input handlers, stop callbacks, release GPU resources and discard large arrays. Give separate families independent Wasm builds. Track duplicated runtime bytes and test reclamation when switching families.
 4. **Make extension routine.** Provide a scene template, schema validation and generated catalog. Validate IDs, data bounds, links, supported views, control conflicts and bundle sizes in CI. Test changed families on pull requests, rebuild dependents of shared code, and validate the full catalog before publishing.
@@ -82,7 +82,7 @@ Use a Cargo workspace with shared Rust libraries and family entry points. Keep s
 
 | Layer | Owns | Update rule |
 | --- | --- | --- |
-| HTML, CSS and JavaScript modules | Gallery, controls, camera, keyboard and pointer input, URL, accessibility and clock | Load only the active family. Coalesce input and update text when values change. |
+| HTML, CSS and strict TypeScript bundled to JavaScript | Gallery, controls, camera, keyboard and pointer input, URL, accessibility and clock | Load only the active family. Coalesce input and update text when values change. |
 | Rust compiled to Wasm | Seeded generators, reference math, simulation data and the Gaussian software renderer | Read bulk arrays through typed views. Keep the math testable outside the browser. |
 | [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) and WebGL2 | Device, canvas, buffers, textures and pipelines | Reuse allocations, cache pipelines and upload samples only when they change. |
 | WGSL and GLSL shaders | Transform instances, evaluate densities, draw surfaces and paths | Keep large state on the GPU. Add compute passes where the measured benefit justifies them. |
@@ -126,7 +126,7 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | 4. Gaussian processes | Kernel explorer, observations, conditional samples and numerical diagnostics | Conditioning agrees with the bridge. Moving the camera does zero solver work. |
 | 5. More experiments | Spatial walks, Gaussian fields, kernel eigenfunctions and random-walk convergence | New experiments reuse the camera, controls and measurements. Independent families stay out of the initial download. |
 
-Use `web/` for the shell, `runtime/` for shared browser behavior, `scenes/<id>/` for manifests, `families/<name>/` for models and views, `crates/` for reusable Rust libraries and `tests/` for browser scenarios. The release build compiles the workspace for `wasm32-unknown-unknown` and bundles the browser code into a disposable `dist/`. The [scale test](tests/catalog.test.mjs) exercises the production packager and router with up to 10,000 synthetic scenes.
+Use `web/` for the shell, `runtime/` for shared browser behavior, `rendering/` for reusable plotting code, `scenes/<id>/` for manifests, `families/<name>/` for models and views, `crates/` for reusable Rust libraries and `tests/` for browser scenarios. The release build compiles the workspace for `wasm32-unknown-unknown` and bundles the browser code into a disposable `dist/`. The [scale test](tests/catalog.test.mjs) exercises the production packager and router with up to 10,000 synthetic scenes.
 
 Use relative asset URLs and hash routes for the [Pages project path](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). CI should run formatting, Clippy, native tests, Wasm compilation and browser tests against the built artifact. Check refresh on a shared link, keyboard focus, the [Wasm MIME type](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) and both missing-adapter and software-GPU behavior. Reserve speed comparisons for real hardware.
 

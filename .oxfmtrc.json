@@ -1,0 +1,7 @@
+{
+ "singleQuote":true,
+ "printWidth":105,
+ "trailingComma":"all",
+ "tabWidth":2,
+ "sortImports": true
+}

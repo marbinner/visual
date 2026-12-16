@@ -26,6 +26,7 @@ jobs:
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace
           npm ci --ignore-scripts
+          npm run check
           ./tools/build.sh
       - name: Test the packaged site and catalog in Chromium and Firefox
         run: |

@@ -1,0 +1,124 @@
+// Type-only API shared by the browser, the packager and family entry points.
+import type { Camera, View } from '../rendering/projection.ts';
+export type { Camera, View };
+
+export type Value = string | number | boolean;
+export type Range = {
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  format?: (value: number) => string;
+  options?: never;
+};
+export type Choice = {
+  value: string | number;
+  options: readonly (string | number)[];
+  labels?: readonly string[];
+};
+export type Toggle = { value: boolean; options?: never };
+export type Field = (Range | Choice | Toggle) & { label: string; symbol?: string };
+export interface Config {
+  views: Partial<Record<View, string>>;
+  parameters?: Record<string, Field>;
+  display?: Record<string, Field>;
+  seeded?: boolean;
+  timeline?: { last: number; rate: number; start: number };
+}
+export interface Scene {
+  id: string;
+  version: 1;
+  title: string;
+  description: string;
+  tags: string[];
+  defaults: Record<string, Value>;
+  family: string;
+  presentation?: string;
+  preview?: string;
+  order?: number;
+}
+export interface Manifest extends Scene {
+  revision: string;
+}
+export type State = Record<string, Value> & { view: View };
+type Fields<T> = {
+  -readonly [K in keyof T]: T[K] extends Choice
+    ? T[K]['options'][number]
+    : T[K] extends Toggle
+      ? boolean
+      : number;
+};
+export type StateOf<C extends Config> = Fields<C['parameters']> &
+  Fields<C['display']> & { view: keyof C['views'] & View } & (C extends { seeded: true }
+    ? { seed: number }
+    : unknown) &
+  (C extends { timeline: object } ? { step: number } : unknown);
+
+type NumericField<S> = { [K in keyof S]: S[K] extends number ? K : never }[keyof S];
+export type Benchmark<S> = {
+  workload?: { [K in keyof S]: { field: K; values: readonly S[K][] } }[keyof S];
+  sliders?: readonly { field: NumericField<S>; min: number; max: number }[];
+};
+
+// Argument names double as documentation and determine the callable signatures.
+export interface Contract {
+  version: number;
+  functions: Record<string, readonly string[]>;
+}
+export interface Model {
+  memory: WebAssembly.Memory;
+  abi_version(): number;
+}
+type Arguments<T extends readonly string[]> = { [K in keyof T]: number };
+export type ModelOf<C extends Contract> = Model & {
+  [K in keyof C['functions']]: (...args: Arguments<C['functions'][K]>) => number;
+};
+import type { Canvas, GL, GPU, Context2D } from '../rendering/types.ts';
+export type { Canvas, GL, GPU, Context2D } from '../rendering/types.ts';
+
+type Factory<T, D> = (options: T) => D | Promise<D>;
+export interface Renderers<M, D> {
+  canvas: Factory<Canvas<M>, D>;
+  webgl2?: Factory<GL<M>, D>;
+  webgpu?: Factory<GPU<M>, D>;
+}
+export interface Renderer<D = object> {
+  driver: D;
+  canvas: HTMLCanvasElement;
+  ctx: Context2D;
+  gpu: boolean;
+  name: 'Canvas' | 'WebGL2' | 'WebGPU';
+}
+
+export type CreateContext<M> = {
+  model: M;
+  readout: HTMLElement;
+  legend: HTMLElement;
+  signal: AbortSignal;
+  rename: (name: string, label: string, symbol: string) => void;
+};
+export type Frame<S, D> = {
+  renderer: Renderer<D>;
+  ctx: Context2D;
+  state: Readonly<S>;
+  camera: Readonly<Camera>;
+  w: number;
+  h: number;
+  dpr: number;
+  motion: boolean;
+  time: number;
+};
+export interface Experiment<S = State, D = object> {
+  change?(state: S, name: keyof S): void;
+  describe?(state: Readonly<S>): { summary?: string; note?: string };
+  fit?(state: Readonly<S>): number;
+  motionLimit?(state: Readonly<S>, width: number): number;
+  draw(frame: Frame<S, D>): void;
+  dispose?(): void;
+}
+export interface Family<S = State, M = Model, D = object> {
+  config: Config;
+  contract: Contract;
+  renderers?: Renderers<M, D>;
+  create(context: CreateContext<M>): Experiment<S, D>;
+}

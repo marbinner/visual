@@ -5,12 +5,26 @@
   "scripts": {
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "new-scene": "node tools/new-scene.mjs",
+    "new-view": "node tools/scaffold.mjs view",
+    "new-family": "node tools/scaffold.mjs family",
     "benchmark": "node tools/benchmark.mjs",
     "build": "bash tools/build.sh",
-    "preview": "node tools/serve.mjs"
+    "preview": "node tools/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings runtime rendering families tools tests",
+    "format": "oxfmt --write \"runtime/**/*.ts\" \"rendering/**/*.ts\" \"families/*/web/**/*.ts\" \"tools/**/*.ts\" \"tools/*.mjs\" \"tests/*.mjs\"",
+    "format:check": "oxfmt --check \"runtime/**/*.ts\" \"rendering/**/*.ts\" \"families/*/web/**/*.ts\" \"tools/**/*.ts\" \"tools/*.mjs\" \"tests/*.mjs\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
   },
   "devDependencies": {
+    "@webgpu/types": "0.1.74",
     "esbuild": "0.28.2",
-    "playwright": "1.60.0"
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "playwright": "1.60.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

@@ -28,17 +28,19 @@ In the catalog, type to search by name, ID or tag. Enter opens the first match. 
 
 ## Adding experiments
 
-A **scene** is a shareable preset in `scenes/<id>/scene.json`. A **family** owns the Rust model and its visualization code. The Brownian bridge is a single JSON file that uses the walks family. To start a new preset locally, run
+Choose the smallest change that fits the question. A **scene** is a JSON preset, a **view** draws a model, and a **family** provides a Rust model with one or more views. The Brownian bridge uses the same code as Random walks.
 
-```sh
-npm run new-scene -- gaussian independent "Independent Gaussians"
-```
+| Goal | Command |
+| --- | --- |
+| Try different defaults | `npm run new-scene -- gaussian independent "Independent Gaussians"` |
+| Plot an existing model in a new way | `npm run new-view -- endpoints "Walk endpoints" --from random-walk` |
+| Implement a simulation | `npm run new-family -- oscillator "Oscillator"` |
 
-Edit the description, tags and defaults in the new file. The build discovers it automatically. See the [authoring guide](CONTRIBUTING.md) for a complete example and the interface for new simulation families.
+Every command creates a scene in `scenes/<id>/scene.json`. Edit its description, tags and defaults. The build discovers new views, Rust packages and presets automatically. See the [authoring guide](CONTRIBUTING.md) for examples and the [typed browser API](runtime/api.ts) for the interfaces.
 
 - A direct link fetches one manifest and only the selected family. The catalog loads static pages of 24 entries, with a compact search index fetched on demand.
 - The [scale test](tests/catalog.test.mjs) uses the production packager, actual Rust/Wasm models and Chromium. It checks identical direct-link requests and bytes with 1, 1,000 and 10,000 scenes.
-- The [shared runtime](runtime/) owns browser navigation, controls, input, timing, graphics selection and cleanup. Scene changes within a family can reuse its device, pipelines and Wasm instance.
+- The [shared runtime](runtime/) owns browser navigation, controls, input, timing, graphics selection and cleanup. Presets of one view can reuse its graphics resources. Switching views directly within a family keeps its Wasm instance.
 
 The [project plan](PLAN.md) describes future work on linked plots, two-time distributions and Gaussian processes.
 
@@ -54,7 +56,7 @@ For comparison, request [Canvas](https://marbinner.github.io/visual/?renderer=ca
 
 ## Local preview
 
-Use rustup and Node.js 22. The Rust toolchain, Wasm target, build tools and browser test dependencies are pinned.
+Use rustup and Node.js 22.18 or newer with native TypeScript stripping. The Rust toolchain, Wasm target, build tools and browser test dependencies are pinned.
 
 ```sh
 npm ci --ignore-scripts
@@ -68,19 +70,20 @@ Open [the local project path](http://127.0.0.1:8080/visual/). Rebuild after chan
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
+npm run check
 npx playwright install --only-shell chromium firefox
 npm test
 ```
 
 ### Measure interaction speed
 
-Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, motion bitmap dimensions, updates per second and 95th-percentile frame intervals and callback times. GPU submission is asynchronous. These timings exclude final display scanout.
+Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, motion bitmap dimensions, updates per second and 95th-percentile times for frame intervals, callbacks and input to submission. GPU submission is asynchronous. These timings exclude final display scanout.
 
-Use a visible window on your laptop to exercise the available driver. Keep the window in the foreground during the run.
+Each view supplies a separate `benchmark.ts`. Use `--scene <id>` to replay it with a preset. `--full` locks the drawing scale at the resting resolution. Without that flag the site adapts to slow frames. Use `--renderer canvas`, `--renderer webgl2` or `--renderer webgpu` to request a backend and check which one the report used. For laptop measurements keep the browser window visible and in the foreground.
 
 ```sh
 npm run benchmark -- --headed
-npm run benchmark -- --scene random-walk --headed
+npm run benchmark -- --scene random-walk --headed --full --warmup 60
 npm run benchmark -- --scene brownian-bridge --browser chromium --dpr 2
 VISUAL_URL=https://marbinner.github.io/visual/ node tools/benchmark.mjs --frames 300 --json > /tmp/visual-frames.json
 ```

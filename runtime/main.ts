@@ -1,0 +1,130 @@
+import type { Family, Manifest } from './api.ts';
+import type { Session } from './catalog.ts';
+import { $, required } from './dom.ts';
+import type { createHost } from './host.ts';
+import { bindModel } from './model.ts';
+import { slug, checkScene } from './schema.ts';
+
+const home = required(document.body.dataset.defaultScene, 'Missing home scene');
+let active: ReturnType<typeof createHost> | null,
+  navigation: AbortController | undefined,
+  catalog: Session | null;
+let model: WebAssembly.Exports | undefined;
+let returnTo = '#/' + home;
+
+function route(hash: string) {
+  if (!hash) return { id: home, params: new URLSearchParams() };
+  const [path, query = ''] = hash.split('?');
+  const id = path.slice(2);
+  if (!path.startsWith('#/') || !slug(id)) throw new Error('This link has an invalid experiment ID.');
+  return { id, params: new URLSearchParams(query) };
+}
+
+function closeScene() {
+  active?.dispose();
+  active = null;
+  model = undefined;
+}
+
+function show(page: 'scene' | 'catalog' | 'error') {
+  $('explorer').hidden = page !== 'scene';
+  $('catalog').hidden = page !== 'catalog';
+  $('problem').hidden = page !== 'error';
+  $('return').hidden = page === 'scene';
+  $('tools').hidden = true;
+  $('views').hidden = true;
+  $('return').href = returnTo;
+  $('browse').href = page === 'catalog' ? returnTo : '#/catalog';
+  $('browse').title = page === 'catalog' ? 'Back to plot' : 'Browse experiments (/)';
+  if (page !== 'catalog') catalog = null;
+  if (page !== 'scene') {
+    closeScene();
+    $('scene-title').textContent = 'Library';
+    document.title = 'Experiments · Visual';
+  }
+  $('shortcuts').close();
+  $('notice').hidden = true;
+}
+
+function fail(error: unknown) {
+  show('error');
+  $('reason').textContent =
+    error instanceof Error ? error.message : 'Unexpected error loading experiment';
+}
+
+async function open() {
+  navigation?.abort();
+  navigation = new AbortController();
+  const { signal } = navigation;
+  try {
+    const { id, params } = route(location.hash);
+    if (id === 'catalog') {
+      if (active?.scene) returnTo = active.snapshot();
+      show('catalog');
+      const { browse } = await import('./catalog.ts');
+      if (!signal.aborted) await browse(params, signal, (catalog ??= {}));
+      return;
+    }
+
+    const fromCatalog = !!catalog;
+    active?.suspend();
+    show('scene');
+    $('explorer').inert = true;
+    $('loading').hidden = false;
+    let scene: Manifest | undefined = active?.scene;
+    if (scene?.id !== id) {
+      const response = await fetch('./scenes/' + id + '/scene.json', { signal, cache: 'no-cache' });
+      if (!response.ok)
+        throw new Error('This experiment is unavailable. Check the link or choose another.');
+      scene = (await response.json()) as Manifest;
+      if (
+        scene.id !== id ||
+        !slug(scene.family) ||
+        (scene.presentation !== undefined && !slug(scene.presentation)) ||
+        !/^[a-f0-9]{12}$/.test(scene.revision)
+      ) {
+        throw new Error('Invalid experiment description.');
+      }
+    }
+    if (signal.aborted) return;
+    const key = scene.family + '@' + scene.revision;
+    if (active?.key !== key || scene.presentation !== active.scene.presentation) {
+      const cached = active?.key === key ? model : undefined;
+      closeScene();
+      const base = new URL('../families/' + scene.family + '/', import.meta.url);
+      const entry = scene.presentation
+        ? 'web/views/' + scene.presentation + '/index.js'
+        : 'web/index.js';
+      const file = (path: string) => new URL(path + '?v=' + scene.revision, base);
+      const [family, wasm, host] = await Promise.all([
+        import(file(entry).href) as Promise<Family>,
+        cached ??
+          WebAssembly.instantiateStreaming(fetch(file('model.wasm'), { signal })).then(
+            (result) => result.instance.exports,
+          ),
+        import('./host.ts'),
+      ]);
+      if (signal.aborted) return;
+      checkScene(scene, id, family.config);
+      model = wasm;
+      active = host.createHost(key, family, bindModel(family.contract, wasm), fail);
+    }
+    $('tools').hidden = false;
+    active.restore(scene, params, fromCatalog);
+    $('scene-title').textContent = scene.title;
+    document.title = scene.title + ' · Visual';
+  } catch (error) {
+    if (!signal.aborted) fail(error);
+  }
+}
+
+// Preserve the exact experiment when returning via browser history.
+$('browse').addEventListener('click', (event) => {
+  if (active?.scene && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    returnTo = active.snapshot();
+    history.replaceState(null, '', returnTo);
+  }
+});
+window.addEventListener('hashchange', open);
+window.addEventListener('pagehide', () => active?.pause());
+open();

@@ -1,6 +1,6 @@
 # Adding an experiment
 
-Choose a scene when you can express the experiment with existing controls. Add a family when you need a different model or a genuinely different view.
+Start with the [local setup](README.md#local-preview). Each experiment has a permanent scene ID. Use a preset for different parameters, a view for a different plot of an existing model, or a family for a new model. All three commands protect existing directories.
 
 ## A new preset in one file
 
@@ -27,14 +27,30 @@ This copies the source manifest to `scenes/independent/scene.json`. It refuses t
 Run `npm run build` and `npm run preview`. Open [the new preset](http://127.0.0.1:8080/visual/#/independent), change a parameter, then try Share and Reset. The new card also appears in [the catalog](http://127.0.0.1:8080/visual/#/catalog). Commit the scene file.
 
 - Keep the folder name and ID identical. Use up to 64 lowercase letters, numbers or hyphens, starting with a letter. The ID `catalog` belongs to the browser. Public IDs should stay stable when titles change.
-- Copy the family’s parameter names and types from its `web/config.js`. Omitted values use the family defaults. `view` accepts a supported view, `seed` is an unsigned 32-bit integer and `step` is an integer on the timeline. Only seeded families and timelines expose those last two fields.
+- Copy the field names and types from the selected view’s `config.ts`. Omitted values use the view defaults. `view` accepts a supported view, `seed` is an unsigned 32-bit integer and `step` is an integer on the timeline. Only seeded families and timelines expose those last two fields.
 - Use `version: 1` for the current URL format. Valid link parameters override preset defaults. Unknown fields, invalid values and unsupported link versions fall back to the preset. Reset restores the preset.
 - The default illustration is `families/<family>/web/preview.svg`. Set `"preview": "bridge"` to reuse a family’s `bridge.svg`. Use a 2:1 aspect ratio and share small assets between related scenes.
 - The home scene comes first. Optional integer `order` sorts featured scenes before the alphabetical list. The search index uses names, IDs and tags.
 
 [Brownian bridge](scenes/brownian-bridge/scene.json) is a working example of a preset with its own preview, process, target and starting step.
 
+## A new view of an existing model
+
+```sh
+npm run new-view -- endpoints "Walk endpoints" --from random-walk
+```
+
+The source is a scene ID. Omitting `--from` uses the home scene. The command writes a scene with `"presentation": "endpoints"` and creates `families/walks/web/views/endpoints/`. Its `index.ts` initially delegates to the original view and leaves room for an overlay. You can also replace the drawing code and import only the model and the controls you need. Update the new `benchmark.ts` if the inputs change.
+
+A presentation has its own entry point. Within it, `view` in the shared URL selects the 2D or 3D camera. A direct link loads the selected entry point and its dependencies. Switching between presentations of the same family revision keeps the Wasm instance and releases the previous graphics context and controls.
+
 ## A new simulation family
+
+```sh
+npm run new-family -- example "Example"
+```
+
+The [starter](tools/family-template/) draws a helix with a slider, playback and three renderers. The command creates the package and its first scene and runs `cargo check --offline` to update `Cargo.lock`. Commit the lockfile along with the new directories. Replace the sample curve, its numerical test and preview with your own model.
 
 Use [walks](families/walks/) for a time-dependent model and [probability](families/probability/) for a static one. The workspace discovers `families/*` and `crates/*` automatically. A family named `example` needs these files.
 
@@ -42,18 +58,26 @@ Use [walks](families/walks/) for a time-dependent model and [probability](famili
 | --- | --- |
 | `families/example/Cargo.toml` | Rust package named `example` with `[lib]` and `crate-type = ["cdylib", "rlib"]` |
 | `families/example/src/lib.rs` | Model, exported Wasm functions and numerical tests |
-| `families/example/web/config.js` | Export a plain `config` object that can be imported in Node and the browser |
-| `families/example/web/index.js` | Re-export `config`, export `create` and optionally `renderers` |
+| `families/example/web/config.ts` | Export a plain `config` object that can be imported in Node and the browser |
+| `families/example/web/model.ts` | Describe the model interface and read typed Wasm arrays |
+| `families/example/web/index.ts` | Export `config`, `contract`, `create` and optionally `renderers` |
+| `families/example/web/benchmark.ts` | Declare representative workloads and controls to replay |
 | `families/example/web/preview.svg` | Shared thumbnail |
 | `scenes/example/scene.json` | First preset with `"family": "example"` |
 
-Run `cargo check --workspace` to update the lockfile for a new Rust package. Keep `Cargo.lock` in the commit. Each family builds independently to `model.wasm`. The loader uses WebAssembly exports directly with no host import object. Return bulk data as offsets into exported memory. Recreate typed views after any call that can grow memory or move an allocation.
+### Rust and WebAssembly
+
+Each family builds to its own `model.wasm`. The [typed contract](runtime/api.ts) lists the version and numeric arguments of each export. `ModelOf<typeof contract>` gives the view a typed model. The [binding code](runtime/model.ts) checks the exported memory, `abi_version()`, names and argument counts both during packaging and in the browser. Bump the version on incompatible ABI changes. Use stable identifiers when translating a menu to a Rust enum. Reordering options must preserve their meanings.
+
+Return bulk data as offsets into exported memory. Use `floats(model, address, length)` for a bounds-checked view. Reacquire typed arrays after any call that can grow memory or move an allocation. Keep hot loops in Rust or shaders. Cache data by the actual simulation inputs and treat a fresh array as the signal to upload again.
 
 ### Configuration
 
 The first key in `views` is the initial camera. A field with `options` becomes a select, a Boolean becomes a switch, and a numeric range becomes a slider. The runtime derives link parsing, reset values and UI labels from this object. Omit `timeline` for static plots.
 
-```js
+```ts
+import type { Config, StateOf } from '../../../runtime/api.ts';
+
 export const config = {
   views: {'2d':'Planar paths', '3d':'Spatial paths'},
   parameters: {
@@ -65,12 +89,13 @@ export const config = {
   },
   seeded: true,
   timeline: {last:256, rate:32, start:0},
-};
+} as const satisfies Config;
+export type State = StateOf<typeof config>;
 ```
 
 ### Lifecycle
 
-The runtime calls `create({model, readout, legend, signal, drawGrid, rename})` once when opening the family. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
+The runtime calls `create({model, readout, legend, signal, rename})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
 
 | Method | Use |
 | --- | --- |
@@ -81,17 +106,34 @@ The runtime calls `create({model, readout, legend, signal, drawGrid, rename})` o
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
 
-The runtime owns the frame loop, controls, camera, resizing and disposal. It reuses the instance across direct preset changes within the same family revision. Cache samples by their actual inputs. Moving the camera should never resample. For a timeline, draw the requested `state.step` even when the user jumps backward or skips steps.
+The runtime owns the frame loop, controls, camera, resizing and disposal. It reuses the instance across direct preset changes of the same presentation and family revision. Cache samples by their actual inputs. Moving the camera should never resample. For a timeline, draw the requested `state.step` even when the user jumps backward or skips steps.
 
 ### Rendering
 
-Canvas works by default. Paint an opaque background and the plot with `ctx`. For acceleration, export a `renderers` object with optional factories named `webgpu`, `webgl2` and `canvas`. Import optional drivers lazily as in [the Gaussian entry point](families/probability/web/index.js).
+Canvas works by default. Paint an opaque background and the plot with `ctx`. For acceleration, export a `renderers` object with optional factories named `webgpu`, `webgl2` and `canvas`. Import optional drivers lazily as in [the Gaussian entry point](families/probability/web/index.ts).
 
 - Each factory receives `canvas`, `ctx` and `model`. WebGPU receives `device`, `context` and `format`. WebGL2 receives `gl` and a shader-linking helper `program(vertex, fragment)`.
-- Return the drawing methods your family needs. The runtime exposes them on `renderer` alongside `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas, it is the plot itself.
+- Return the drawing methods your family needs. The runtime exposes them on `renderer.driver`. The `renderer` also carries `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas, it is the plot itself.
 - Keep GPU buffers across frames and replace them only when data changes. A device loss can change the renderer without replacing the experiment. Upload to the new driver before using it.
 - The build bundles each family separately. Keep shared math under `crates/`, common browser behavior in `runtime/` and scene-specific imports inside the family. New presets require no edits to the router or global import list.
 
+The [shared rendering modules](rendering/) provide orthographic projection, a grid and accelerated paths. A path has a fixed stride of `steps + 1` vertices. Pack each as `[x, y, z, time]` with time running from 0 to 1. Create `drawTrails()` once, pass the same array until the data change, and supply `clip` in CSS pixels for a subregion. The renderer tracks uploads separately for each driver.
+
+Browser imports are checked during bundling. A family can import its own modules, the shared rendering library, `runtime/api.ts` and `runtime/model.ts`. The runtime can import rendering code. Rendering modules depend only on each other. Extract reusable Rust code into `crates/`. Keep module initialization safe to run in Node, since the build loads each entry point before publishing.
+
+## Benchmarks
+
+Each presentation exports a `benchmark` satisfying `Benchmark<State>`. Choose small and large workloads and list the sliders people will actually drag. The packager validates these fields and values against the controls. The runner adds pan, orbit and scrub cases where applicable. The benchmark is excluded from the site.
+
+```ts
+export const benchmark = {
+  workload: { field: 'count', values: [8, 64] },
+  sliders: [{ field: 'sigma', min: 0.2, max: 2 }],
+} satisfies Benchmark<State>;
+```
+
+Run `npm run benchmark -- --scene example --headed --full` after rebuilding. Compare the same browser, device, seed and workload. The [benchmark options](README.md#measure-interaction-speed) include a JSON export for raw frame intervals. Keep timing thresholds out of shared CI runners.
+
 ## Checks before publishing
 
-Follow the [local build and test commands](README.md#local-preview). Include an analytic or deterministic model test and exercise the actual scene through the packaged website. Check 2D and 3D behavior where supported, touch and keyboard controls, share, reset and renderer fallback. The [browser helpers](tests/browser.mjs) and [walk tests](tests/walks.test.mjs) show how to do that. For performance-sensitive changes, compare identical replays using the same device and browser.
+Use `npm run format` to format browser code, tools and tests. `npm run check` runs strict TypeScript, lint and format checks. Follow the [local build and test commands](README.md#local-preview). Include an analytic or deterministic model test and exercise the actual scene through the packaged website. Check 2D and 3D behavior where supported, touch and keyboard controls, share, reset and renderer fallback. The [browser helpers](tests/browser.mjs) and [walk tests](tests/walks.test.mjs) show how to do that. For performance-sensitive changes, compare identical replays using the same device and browser.
