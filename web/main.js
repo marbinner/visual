@@ -1,20 +1,25 @@
 import {frame, drawGrid, drawInk, contours} from './plot.js';
-import {gpuPoints, cpuPoints} from './points.js';
+import {software} from './software.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const defaults = {view: '2d', points: true, contours: true};
 const view = $('viewport');
-const grid = $('grid').getContext('2d');
-const ink = $('ink').getContext('2d');
+let plot = $('plot');
+const ink = $('ink');
+let width = 0, height = 0;
+let moving = false, settle, statsDirty = false, meter;
 const initialCameras = () => ({
   '2d': {angle: 0, tilt: 0, dx: 0, dy: 0, zoom: 1},
   '3d': {angle: -0.48, tilt: 0.47, dx: 0, dy: 0, zoom: 1},
 });
 let cameras = initialCameras();
-let model, state, pending, sampleKey, points;
+let model, state, pending, sampleKey, renderer;
 const camera = () => cameras[state.view];
 const sliders = ['rho','sx','sy'];
+const cells = document.querySelectorAll('.matrix span');
+const viewButtons = document.querySelectorAll('[data-view]');
+const coarsePointer = matchMedia('(pointer: coarse)');
 
 function fromLink() {
   const params = new URLSearchParams(location.hash.split('?')[1]);
@@ -52,6 +57,7 @@ function fromLink() {
 
 function shareLink() {
   const link = new URL(location.href);
+  link.searchParams.delete('renderer');
   const params = new URLSearchParams({v: 1, ...state});
   const cam = camera();
   const initial = initialCameras()[state.view];
@@ -68,91 +74,142 @@ function restore() {
   refresh();
 }
 
+function showSlider(id) {
+  const input = $(id);
+  $('out-'+id).value = state[id].toFixed(2);
+  input.style.setProperty('--fill', (state[id] - input.min) / (input.max - input.min) * 100 + '%');
+}
+
+function showStats() {
+  const {sx, sy, rho, count, view} = state;
+  const cov = sx * sy * rho;
+  const values = [sx*sx, cov, cov, sy*sy];
+  cells.forEach((el,i) => {
+    const text = values[i].toFixed(2);
+    if (el.textContent !== text) el.textContent = text;
+  });
+  $('summary').textContent = `Centered bivariate Gaussian with correlation ${rho} and standard deviations ${sx} and ${sy}. ${state.points ? count : 0} samples shown.`;
+  if (view === '3d') {
+    const peak = 1 / (2 * Math.PI * sx * sy * Math.sqrt(1-rho*rho));
+    $('height-note').textContent = `Height relative to peak density (${peak.toFixed(3)})`;
+  }
+  statsDirty = false;
+}
+
 function refresh() {
   for (const id of sliders) {
-    const input = $(id);
-    input.value = state[id];
-    $('out-'+id).value = state[id].toFixed(2);
-    input.style.setProperty('--fill', (state[id] - input.min) / (input.max - input.min) * 100 + '%');
+    $(id).value = state[id];
+    showSlider(id);
   }
-  const {sx, sy, rho, seed, count, view} = state;
-  const cov = sx * sy * rho;
-  const cells = [sx*sx, cov, cov, sy*sy];
-  document.querySelectorAll('.matrix span').forEach((el,i) => el.textContent = cells[i].toFixed(2));
+  const {seed, count, view} = state;
   for (const id of ['points','contours']) $(id).checked = state[id];
   $('legend').hidden = !state.contours;
   $('count').value = count;
   $('seed').textContent = 'Seed ' + seed;
-  $('summary').textContent = `Centered bivariate Gaussian with correlation ${rho} and standard deviations ${sx} and ${sy}. ${state.points ? count : 0} samples shown.`;
   $('height-note').hidden = view !== '3d';
-  const peak = 1 / (2 * Math.PI * sx * sy * Math.sqrt(1-rho*rho));
-  $('height-note').textContent = `Height relative to peak density (${peak.toFixed(3)})`;
-  for (const el of document.querySelectorAll('[data-view]')) {
+  for (const el of viewButtons) {
     el.setAttribute('aria-pressed', el.dataset.view === view);
   }
-  const touch = matchMedia('(pointer: coarse)').matches;
-  $('hint').textContent = 'Drag to ' + (view === '3d' ? 'orbit' : 'pan') + (touch ? ' · Pinch to zoom' : ' · Scroll to zoom');
+  $('hint').textContent = 'Drag to ' + (view === '3d' ? 'orbit' : 'pan') + (coarsePointer.matches ? ' · Pinch to zoom' : ' · Scroll to zoom');
+  showStats();
+  requestDraw();
+}
+
+function requestMotion() {
+  moving = true;
   requestDraw();
 }
 
 function requestDraw() {
-  if (!pending && points) pending = requestAnimationFrame(draw);
+  if (!pending && renderer) pending = requestAnimationFrame(draw);
 }
 
-function draw() {
+// Measure only actual updates. Enabling this indicator never starts a render loop.
+function measureRate(time) {
+  if (!meter.last || time-meter.last > 150) {
+    meter.start = time;
+    meter.frames = 0;
+  } else {
+    meter.frames++;
+    const elapsed = time-meter.start;
+    if (elapsed >= 300) {
+      const rate = Math.round(meter.frames*1000/elapsed);
+      $('backend').textContent = renderer.name + ' · ' + rate + ' fps';
+      meter.frames = 0;
+      meter.start = time;
+    }
+  }
+  meter.last = time;
+}
+
+function draw(time) {
   pending = null;
-  const {width: w, height: h} = view.getBoundingClientRect();
+  const w=width, h=height;
   if (!w || !h) return;
-  const dpr = Math.min(devicePixelRatio, 2, 4096/w, 4096/h);
-  for (const canvas of view.querySelectorAll('canvas')) {
-    if (canvas.width !== Math.round(w*dpr)) canvas.width = Math.round(w*dpr);
-    if (canvas.height !== Math.round(h*dpr)) canvas.height = Math.round(h*dpr);
+  if (meter && moving) measureRate(time);
+  if (statsDirty) showStats();
+  // Bound pixel work during motion on large/high-DPI displays. Keep every
+  // sample and render one sharp frame after the last input, then go idle.
+  const full = Math.min(devicePixelRatio, 2, 4096/w, 4096/h);
+  const pixels = renderer.gpu ? 2_000_000 : 1_000_000;
+  const dpr = moving ? Math.min(full, Math.sqrt(pixels/(w*h))) : full;
+  moving = false;
+  clearTimeout(settle);
+  if (dpr < full) settle = setTimeout(requestDraw, 135);
+  const bw = Math.max(1,Math.round(w*dpr)), bh = Math.max(1,Math.round(h*dpr));
+  if (plot.width !== bw) plot.width = bw;
+  if (plot.height !== bh) plot.height = bh;
+  if (!ink.hidden) {
+    if (ink.width !== bw) ink.width = bw;
+    if (ink.height !== bh) ink.height = bh;
   }
   const f = frame(w,h,dpr,state,camera());
-  grid.setTransform(dpr,0,0,dpr,0,0);
-  ink.setTransform(dpr,0,0,dpr,0,0);
-  drawGrid(grid,f,state);
-  $('plot').hidden = !state.points;
-  if (state.points) {
-    const key = state.seed + '-' + state.count;
-    if (key !== sampleKey) {
-      const at = model.sample(state.count, state.seed);
-      if (!at) throw new Error('Sample size exceeds the model limit');
-      points.upload(new Float32Array(model.memory.buffer, at, state.count*2));
-      sampleKey = key;
-    }
-    const density = Math.sqrt(10000/state.count);
-    const radius = clamp((w < 550 ? 1.3 : 1.8)*Math.sqrt(density), 0.85, 2.7);
-    points.draw(f, state, radius, (f.surface ? 0.23 : 0.67) * Math.min(1, density));
+  const percent = Math.round(camera().zoom*100) + '%';
+  if ($('zoom').textContent !== percent) $('zoom').textContent = percent;
+  const key = state.seed + '-' + state.count;
+  if (state.points && key !== sampleKey) {
+    const at = model.sample(state.count, state.seed);
+    if (!at) throw new Error('Sample size exceeds the model limit');
+    renderer.upload?.(new Float32Array(model.memory.buffer, at, state.count*3));
+    sampleKey = key;
   }
-  drawInk(ink,f,state,model);
-  $('loading').hidden = true;
+  const density = Math.sqrt(10000/state.count);
+  const radius = clamp((w < 550 ? 1.3 : 1.8)*Math.sqrt(density), 0.85, 2.7);
+  const alpha = state.points ? (f.surface ? 0.23 : 0.67) * Math.min(1, density) : 0;
+  renderer.draw(f,radius,alpha);
+  const ctx = renderer.overlay;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if (!ink.hidden) ctx.clearRect(0,0,w,h);
+  drawGrid(ctx,f);
+  drawInk(ctx,f,state,model);
+  if (!$('loading').hidden) $('loading').hidden = true;
 }
 
-function fallback() {
-  const canvas = $('plot').cloneNode();
-  $('plot').replaceWith(canvas);
-  points = cpuPoints(canvas,model);
+function activate(next) {
+  renderer = next;
+  ink.hidden = !next.gpu;
   sampleKey = null;
-  $('renderer').textContent = 'Canvas · Rust/Wasm';
+  $('renderer').disabled = false;
+  $('backend').textContent = next.name + (meter ? ' · Drag for fps' : ' · Rust/Wasm');
   requestDraw();
 }
 
 function move(dx,dy) {
+  if (!width || !height) return;
   const cam = camera();
   if (state.view === '3d') {
     cam.angle = (cam.angle + dx*0.008) % (Math.PI*2);
     cam.tilt = clamp(cam.tilt + dy*0.007, 0.12, 1.45);
   } else {
-    cam.dx = clamp(cam.dx + dx/view.clientWidth,-1,1);
-    cam.dy = clamp(cam.dy + dy/view.clientHeight,-1,1);
+    cam.dx = clamp(cam.dx + dx/width,-1,1);
+    cam.dy = clamp(cam.dy + dy/height,-1,1);
   }
-  requestDraw();
+  requestMotion();
 }
 function zoom(factor) {
   const cam = camera();
   cam.zoom = clamp(cam.zoom * factor,0.25,7);
-  requestDraw();
+  requestMotion();
 }
 function fit() {
   const cam = initialCameras()[state.view];
@@ -170,7 +227,9 @@ function resample() {
 function wireInputs() {
   for (const id of sliders) $(id).oninput = () => {
     state[id] = $(id).valueAsNumber;
-    refresh();
+    showSlider(id);
+    statsDirty = true;
+    requestMotion();
   };
   for (const id of ['points','contours']) $(id).onchange = () => {
     state[id] = $(id).checked;
@@ -183,6 +242,17 @@ function wireInputs() {
   };
   $('reset').onclick = () => { cameras = initialCameras(); state = {...defaults}; refresh(); };
   $('sample').onclick = resample;
+  $('renderer').onclick = () => {
+    meter = meter ? null : {};
+    $('renderer').setAttribute('aria-pressed',!!meter);
+    $('renderer').title = meter ? 'Recent plot updates per second while dragging. Click to hide.' : 'Show the frame rate while dragging';
+    $('backend').textContent = renderer.name + (meter ? ' · Drag for fps' : ' · Rust/Wasm');
+  };
+  $('panel').onclick = () => {
+    const settings = $('settings');
+    settings.hidden = !settings.hidden;
+    $('panel').setAttribute('aria-expanded', !settings.hidden);
+  };
   $('help').onclick = () => $('shortcuts').showModal();
   let timer;
   $('share').onclick = async () => {
@@ -200,17 +270,17 @@ function wireInputs() {
   $('plus').onclick = () => zoom(1.2);
   $('minus').onclick = () => zoom(1/1.2);
   $('fit').onclick = fit;
-  document.querySelectorAll('[data-view]').forEach(el => {
+  viewButtons.forEach(el => {
     el.onclick = () => { state.view = el.dataset.view; refresh(); };
   });
+  const actions = {
+    h: () => move(24,0), j: () => move(0,-24), k: () => move(0,24), l: () => move(-24,0),
+    '+': $('plus').onclick, '=': $('plus').onclick, '-': $('minus').onclick,
+    '0': fit, p: $('panel').onclick, '?': $('help').onclick, R: resample,
+    v: () => { state.view = state.view === '2d' ? '3d' : '2d'; refresh(); },
+  };
   view.onkeydown = event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const actions = {
-      h: () => move(24,0), j: () => move(0,-24), k: () => move(0,24), l: () => move(-24,0),
-      '+': $('plus').onclick, '=': $('plus').onclick, '-': $('minus').onclick,
-      '0': fit, '?': $('help').onclick, R: resample,
-      v: () => { state.view = state.view === '2d' ? '3d' : '2d'; refresh(); },
-    };
     if (!Object.hasOwn(actions, event.key)) return;
     event.preventDefault();
     if (!event.repeat || 'hjkl+=-'.includes(event.key)) actions[event.key]();
@@ -240,27 +310,62 @@ function wireInputs() {
   };
   view.onlostpointercapture = e => pointers.delete(e.pointerId);
   window.onhashchange = restore;
-  new ResizeObserver(requestDraw).observe(view);
+  new ResizeObserver(([entry]) => {
+    width = entry.contentRect.width;
+    height = entry.contentRect.height;
+    requestDraw();
+  }).observe(view);
+}
+
+async function selectRenderer() {
+  // Try the native browser GPU API first. A missing adapter, failed shader,
+  // software-only GL implementation or lost device must leave a usable plot.
+  const preference = new URLSearchParams(location.search).get('renderer');
+  const choices = ['webgpu','webgl2','canvas'];
+  const first = Math.max(0, choices.indexOf(preference));
+  async function attempt(index) {
+    const name = choices[index];
+    const canvas = plot.cloneNode();
+    let next, failed = false;
+    function lost() {
+      if (failed) return;
+      failed = true;
+      if (plot === canvas) attempt(index + 1);
+    }
+    try {
+      if (name === 'webgpu' && navigator.gpu) {
+        const {webgpu} = await import('./webgpu.js');
+        next = await webgpu(canvas, lost, preference === name);
+      } else if (name === 'webgl2') {
+        const {webgl} = await import('./webgl.js');
+        next = webgl(canvas, lost, preference === name);
+      } else if (name === 'canvas') {
+        next = software(canvas,model);
+      }
+    } catch (err) {
+      if (name === 'canvas') throw err;
+      console.warn(name + ' initialization failed',err);
+    }
+    if (!next || failed) return attempt(index+1);
+    if (next.gpu) next.overlay = ink.getContext('2d');
+    plot.replaceWith(canvas);
+    plot = canvas;
+    activate(next);
+  }
+  await attempt(first);
 }
 
 async function start() {
-  const manifest = await fetch('./scenes/gaussian/scene.json').then(r => r.json());
+  const [manifest,{instance}] = await Promise.all([
+    fetch('./scenes/gaussian/scene.json').then(r => r.json()),
+    WebAssembly.instantiateStreaming(fetch('./families/probability/model.wasm')),
+  ]);
   Object.assign(defaults,manifest.defaults);
-  const {instance} = await WebAssembly.instantiateStreaming(fetch('./families/probability/model.wasm'));
   model = instance.exports;
   document.querySelectorAll('#legend i').forEach((el,i) => el.style.setProperty('--color',contours[i].color));
   restore();
   wireInputs();
-  try {
-    points = await gpuPoints($('plot'),fallback);
-  } catch (error) {
-    console.warn('WebGPU initialization failed', error);
-  }
-  if (!points) fallback();
-  else {
-    $('renderer').textContent = 'WebGPU · Rust/Wasm';
-    requestDraw();
-  }
+  await selectRenderer();
 }
 
 start().catch(error => {

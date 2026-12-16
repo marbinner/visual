@@ -26,10 +26,10 @@ jobs:
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace
           ./tools/build.sh
-      - name: Test the packaged site and catalog in Chromium
+      - name: Test the packaged site and catalog in Chromium and Firefox
         run: |
           npm ci --ignore-scripts
-          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps --only-shell chromium firefox
           npm test
       - name: Package only the static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -62,7 +62,7 @@ jobs:
           base="${SITE_URL%/}"
           curl --fail --silent --show-error --location --retry 5 \
             --max-time 15 "$base/" -o index.html
-          grep -Fq 'src="./main.js"' index.html
+          grep -Fq 'src="./main.js?v=' index.html
           mime=$(curl --fail --silent --show-error --location --retry 5 \
             --max-time 15 "$base/families/probability/model.wasm" -o model.wasm -w '%{content_type}')
           echo "Wasm content type: $mime"

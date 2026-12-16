@@ -8,8 +8,8 @@ export function frame(w,h,dpr,state,cam) {
   const {rho,sx,sy,view} = state;
   const surface = view === '3d';
   const cx = w * (0.5 + cam.dx);
-  const cy = h * ((surface ? 0.635 : 0.515) + cam.dy);
-  const fit = Math.min((w-48)/8.7, (h-136)/6.55);
+  const cy = h * ((surface ? 0.63 : 0.5) + cam.dy);
+  const fit = Math.max(1,Math.min((w-30)/9.4, (h-30)/7.1));
   const scale = fit * cam.zoom * (surface ? 0.88 : 1);
   const c = Math.cos(cam.angle), s = Math.sin(cam.angle);
   const tilt = surface ? Math.sin(cam.tilt) : 1;
@@ -23,58 +23,63 @@ export function frame(w,h,dpr,state,cam) {
     peak: surface ? Math.min(h * 0.46, w * 0.38) * Math.cos(cam.tilt) * cam.zoom : 0};
 }
 
-export function drawGrid(ctx, f, state) {
-  const {w,h,cx,cy,xx,xy,yx,yy,x,y,scale,surface} = f;
-  ctx.clearRect(0,0,w,h);
+export function drawGrid(ctx, f) {
+  const {w,h,cx,cy,xx,xy,yx,yy,scale,surface} = f;
   ctx.save();
   ctx.translate(cx,cy);
   const draw = (x1,y1,x2,y2) => {
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
   };
-  const step = scale < 16 ? 5 : scale < 36 ? 2 : scale > 155 ? 0.5 : 1;
-  const span = surface ? 4.5 : (w+h+Math.abs(cx)+Math.abs(cy))/scale;
+  const step = scale < 7 ? Math.ceil(36/scale) : scale < 16 ? 5 : scale < 36 ? 2 : scale > 155 ? 0.5 : 1;
+  const span = surface ? 4.5 : Math.max(cx,w-cx,cy,h-cy)/scale;
   const limit = Math.floor(span / step);
+  ctx.beginPath();
+  ctx.strokeStyle = '#7396bd27';
   ctx.lineWidth = 1;
-  ctx.font = '11px ui-monospace, monospace';
   for (let n=-limit; n<=limit; n++) {
     const k = n * step;
-    ctx.strokeStyle = k === 0 ? '#617a98a6' : '#7396bd27';
+    if (!n) continue;
     draw(xx*k-yx*span,xy*k-yy*span,xx*k+yx*span,xy*k+yy*span);
     draw(yx*k-xx*span,yy*k-xy*span,yx*k+xx*span,yy*k+xy*span);
-    if (!surface && n !== 0) {
-      ctx.fillStyle = '#829ab5';
-      if (cy > 84 && cy < h-85 && cx+xx*k > 14 && cx+xx*k < w-14) {
-        ctx.textAlign = 'center'; ctx.fillText(k,xx*k,18);
-      }
-      if (cy+yy*k > 78 && cy+yy*k < h-62) {
-        ctx.textAlign = 'right'; ctx.fillText(k,-10,yy*k+4);
-      }
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.strokeStyle = surface ? '#7396bd55' : '#809cba79';
+  draw(-xx*span,-xy*span,xx*span,xy*span);
+  draw(-yx*span,-yy*span,yx*span,yy*span);
+  ctx.stroke();
+  // Keep the tick labels out of the dense center of the sample cloud.
+  ctx.textAlign = 'center';
+  if (!surface) {
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = '#97acc6';
+    ctx.strokeStyle = '#0d1a2f';
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    const tick = (k,x,y) => {
+      ctx.strokeText(k,x,y);
+      ctx.fillText(k,x,y);
+    };
+    for (let n=-limit; n<=limit; n++) {
+      const k = n*step;
+      if (cx+xx*k > 39 && cx+xx*k < w-18) tick(k,xx*k,h-cy-11);
+      if (cy+yy*k > 16 && cy+yy*k < h-29) tick(k,19-cx,yy*k+4);
     }
   }
   ctx.fillStyle = '#c1d4eb';
-  ctx.textAlign = 'center';
   ctx.font = 'italic 17px Georgia, serif';
   if (surface) {
     ctx.fillText('x',xx*4.8,xy*4.8);
     ctx.fillText('y',yx*4.8,yy*4.8);
   } else {
-    if (cy > 84 && cy < h-65) ctx.fillText('x', w-cx-18, -10);
-    ctx.fillText('y', 13, (cx < 340 ? 81 : 28)-cy);
+    if (cy > 20 && cy < h-20) ctx.fillText('x', w-cx-18, -10);
+    if (cx > 24 && cx < w-26) ctx.fillText('y', 13, 25-cy);
   }
-  ctx.transform(x[0],x[1],y[0],y[1],0,0);
-  const fog = ctx.createRadialGradient(0,0,0,0,0,3.8);
-  fog.addColorStop(0, state.points ? '#0cacc977' : '#0cacc9cc');
-  fog.addColorStop(0.55, '#1c6bd044');
-  fog.addColorStop(1, '#1c6bd000');
-  ctx.fillStyle = fog;
-  ctx.fillRect(-4,-4,8,8);
   ctx.restore();
-  if (surface) drawSurface(ctx, f);
 }
 
 export function drawInk(ctx, f, state, model) {
-  const {w,h,cx,cy,x,y,peak,surface} = f;
-  ctx.clearRect(0,0,w,h);
+  const {cx,cy,x,y,peak,surface} = f;
   if (state.contours) {
     for (const {mass,color} of contours) {
       const r = model.radius(mass);
@@ -85,43 +90,10 @@ export function drawInk(ctx, f, state, model) {
       const start = surface ? Math.atan2(-x[1],y[1]) : 0;
       ctx.arc(0,0,r,start,start+(surface ? Math.PI : 2*Math.PI));
       ctx.restore();
+      ctx.strokeStyle = '#08162a70'; ctx.lineWidth = surface ? 4 : 3;
+      ctx.stroke();
       ctx.strokeStyle = color; ctx.lineWidth = surface ? 2.4 : 1.65;
-      ctx.shadowColor = '#08162a'; ctx.shadowBlur = 4;
-      ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.stroke();
     }
   }
-}
-
-// Back-to-front slices at constant camera depth. Factor the projected
-// covariance in screen coordinates so each slice follows the same samples.
-function drawSurface(ctx, {cx,cy,x,y,peak}) {
-  const depth = Math.hypot(x[1],y[1]);
-  const skew = -(x[0]*x[1] + y[0]*y[1]) / depth;
-  const width = Math.abs(x[0]*y[1] - x[1]*y[0]) / depth;
-  const gradient = ctx.createLinearGradient(0,cy-peak,0,cy+depth*2);
-  gradient.addColorStop(0, '#ffdc80');
-  gradient.addColorStop(0.28, '#63e0cd');
-  gradient.addColorStop(0.6, '#3a9ee7');
-  gradient.addColorStop(1, '#556de9');
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = 1.25;
-  ctx.strokeStyle = gradient;
-  ctx.fillStyle = '#0f213bec';
-  const rows = Math.max(18, Math.min(40, Math.round(depth * 1.3)));
-  for (let i=rows; i>=-rows; --i) {
-    const v = i*3.2/rows;
-    const bound = Math.sqrt(3.25**2-v*v);
-    const base = cy - depth*v;
-    const center = cx + skew*v;
-    ctx.beginPath();
-    for (let j=-80; j<=80; j++) {
-      const u = bound*j/80;
-      const z = Math.exp(-0.5*(u*u + v*v));
-      ctx.lineTo(center + width*u, base - peak*z);
-    }
-    ctx.fill();
-    ctx.stroke();
-  }
-  ctx.restore();
 }

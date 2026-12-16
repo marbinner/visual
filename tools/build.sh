@@ -7,3 +7,4 @@ mkdir -p dist/families/probability
 cp -R web/. dist/
 cp -R scenes dist/
 cp target/wasm32-unknown-unknown/release/probability.wasm dist/families/probability/model.wasm
+node tools/version.mjs

@@ -1,6 +1,6 @@
-//! Seeded, independent normals and a Cholesky transform for the Gaussian views.
-//! The browser owns one Wasm instance for the active family. It reads each
-//! output buffer before the next call that might reallocate it.
+//! Seeded Gaussian samples for both the hardware and software renderers.
+//! Browser views into linear memory must be refreshed if Wasm memory grows.
+mod raster;
 
 use std::cell::RefCell;
 use std::f64::consts::TAU;
@@ -19,47 +19,30 @@ impl SplitMix64 {
         ((z >> 12) as f64 + 0.5) * (1.0 / (1_u64 << 52) as f64)
     }
 
-    fn normal_pair(&mut self) -> [f32; 2] {
-        let r = (-2.0 * self.open_unit().ln()).sqrt();
+    fn next_point(&mut self) -> [f32; 3] {
+        // Box–Muller gives us relative density exp(-r²/2) for free.
+        let height = self.open_unit();
+        let r = (-2.0 * height.ln()).sqrt();
         let (sin, cos) = (TAU * self.open_unit()).sin_cos();
-        [(r * cos) as f32, (r * sin) as f32]
+        [(r * cos) as f32, (r * sin) as f32, height as f32]
     }
 }
 
-type Points = Vec<[f32; 2]>;
-
 thread_local! {
-    static BASE: RefCell<Points> = const { RefCell::new(Vec::new()) };
-    static PROJECTED: RefCell<Points> = const { RefCell::new(Vec::new()) };
+    static BASE: RefCell<Vec<[f32; 3]>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Return the address of interleaved x,y samples in Wasm linear memory.
+/// Standard-normal x, y and relative height, interleaved for the vertex buffer.
 #[unsafe(no_mangle)]
-pub extern "C" fn sample(count: usize, seed: u32) -> *const [f32; 2] {
+pub extern "C" fn sample(count: usize, seed: u32) -> *const [f32; 3] {
     if count == 0 || count > MAX_SAMPLES {
         return std::ptr::null();
     }
     let mut rng = SplitMix64(u64::from(seed));
     BASE.with_borrow_mut(|points| {
         points.clear();
-        points.resize_with(count, || rng.normal_pair());
+        points.resize_with(count, || rng.next_point());
         points.as_ptr()
-    })
-}
-
-/// CPU path for browsers without a GPU adapter. Keep samples fixed across edits.
-#[unsafe(no_mangle)]
-pub extern "C" fn project(sx: f32, sy: f32, rho: f32) -> *const [f32; 2] {
-    let residual = (1.0 - rho * rho).max(0.0).sqrt();
-    BASE.with_borrow(|base| {
-        PROJECTED.with_borrow_mut(|out| {
-            out.clear();
-            out.extend(
-                base.iter()
-                    .map(|&[x, y]| [sx * x, sy * (rho * x + residual * y)]),
-            );
-            out.as_ptr()
-        })
     })
 }
 
@@ -85,24 +68,21 @@ mod tests {
     }
 
     #[test]
-    fn empirical_covariance_matches_both_signs() {
-        let n = 100_000;
-        sample(n, 0);
-        for rho in [-0.7, 0.0, 0.7] {
-            project(2.0, 0.5, rho);
-            PROJECTED.with_borrow(|points| {
-                let mut moments = [0.0; 5];
-                for &[x, y] in points {
-                    let (x, y) = (f64::from(x), f64::from(y));
-                    for (sum, term) in moments.iter_mut().zip([x, y, x * x, y * y, x * y]) {
-                        *sum += term / n as f64;
-                    }
+    fn coordinates_and_relative_density() {
+        sample(100_000, 0);
+        BASE.with_borrow(|points| {
+            let mut moments = [0.0; 5];
+            for &[x, y, z] in points {
+                let (x, y) = (f64::from(x), f64::from(y));
+                assert!(((-0.5 * (x * x + y * y)).exp() - f64::from(z)).abs() < 1e-7);
+                for (sum, term) in moments.iter_mut().zip([x, y, x * x, y * y, x * y]) {
+                    *sum += term / points.len() as f64;
                 }
-                for (m, expected) in moments.into_iter().zip([0.0, 0.0, 4.0, 0.25, rho as f64]) {
-                    assert!((m - expected).abs() < 0.025, "{m} vs {expected}");
-                }
-            });
-        }
+            }
+            for (m, expected) in moments.into_iter().zip([0., 0., 1., 1., 0.]) {
+                assert!((m - expected).abs() < 0.015, "{m} vs {expected}");
+            }
+        });
     }
 
     #[test]

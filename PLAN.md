@@ -96,7 +96,7 @@ Use a Cargo workspace with shared Rust libraries and family entry points. Keep s
 
 1. **Full.** Request a WebGPU [adapter](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and device. Check limits, shader compilation and successful drawing. On [device loss](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost), recreate resources from the saved setup and report any restart.
 2. **Light.** Keep WebGPU where available. Reduce pixel density, surface tessellation and the number of visible trails first. Label any change to ensemble size, discretization or approximation. Never silently alter the underlying model.
-3. **Basic.** Where WebGPU initialization fails, use a smaller Rust CPU model and Canvas 2D for interactive plots. Offer stills and explanations for unsupported views. Consider WebGL2 for broader 3D coverage after testing demand. [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
+3. **Compatibility.** The Gaussian explorer uses WebGL2 for accelerated plotting when WebGPU is unavailable. It keeps the same seeded model and switches to a Rust software renderer with Canvas 2D if both GPU paths fail. Both views work on every path. Future scenes that require GPU compute need explicit alternatives because [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
 
 ## Performance and correctness
 

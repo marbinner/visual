@@ -2,7 +2,17 @@
 
 [Open Visual](https://marbinner.github.io/visual/) to experiment with a bivariate Gaussian. Change the correlation and spread, compare probability contours, and press `v` with the plot focused to switch between 2D and 3D. Share a link to reproduce the same samples, parameters and camera view.
 
-Rust compiles to a small WebAssembly module that generates the samples. A WebGPU vertex shader transforms the point cloud, with Rust and Canvas 2D as a fallback. Canvas layers draw the axes, probability contours and density surface.
+Press `p` with the plot focused to hide the controls and use the whole window. Drag to pan in 2D or orbit in 3D. Use `h j k l` for the same motions, `+` and `-` to zoom, `0` to fit, `Shift + r` to resample and `?` for shortcuts.
+
+## Rendering
+
+The status button below the controls shows the active renderer. Click it, then drag continuously to see the recent plot update rate. The reading depends on pointer input and browser frame scheduling. The explorer stops drawing when idle.
+
+- **WebGPU and WebGL2** keep the samples and density mesh on the GPU. Changing the covariance or camera updates a 64-byte block of parameters. The renderer tries WebGPU first, then WebGL2. It skips known software drivers when the browser identifies them.
+- **Canvas** uses a Rust/WebAssembly renderer. Rust draws the density, surface and samples into a reusable bitmap. Canvas receives the bitmap once per frame and adds the grid, labels and contours.
+- **High-density displays** use a smaller backing bitmap during motion when needed. The plot keeps every sample and sharpens after input stops. Changing views or moving the camera never changes the seed.
+
+To compare paths on the same device, open [Canvas](https://marbinner.github.io/visual/?renderer=canvas), [WebGL2](https://marbinner.github.io/visual/?renderer=webgl2) or [WebGPU](https://marbinner.github.io/visual/?renderer=webgpu). These links allow software GPU implementations for testing and fall back when unavailable. Check the status button to see which path actually ran. Shared experiments leave renderer selection up to the recipient's device.
 
 ## One path, two times
 
@@ -42,7 +52,7 @@ Open [the local project path](http://127.0.0.1:8080/visual/). Run the checks in 
 
 ```sh
 cargo test --locked --workspace
-npx playwright install --only-shell chromium
+npx playwright install --only-shell chromium firefox
 npm test
 ```
 
