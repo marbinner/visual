@@ -99,7 +99,7 @@ Use `storage` for additional model state that belongs in reset and share links a
 
 ### Lifecycle
 
-The runtime calls `create({model, readout, legend, signal, rename, set})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
+The runtime calls `create({model, readout, legend, activity, signal, rename, set, refresh, focusPlot})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
 
 | Method | Use |
 | --- | --- |
@@ -114,6 +114,8 @@ The runtime calls `create({model, readout, legend, signal, rename, set})` once w
 | `refine(state)` | Return true to request a final detailed frame when motion stops, even if the pixel ratio stayed constant. Use this for a coarser mesh while dragging. |
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
+
+For a native form below the visualization, populate `activity` in `create`. The runtime mounts it only if populated and removes it on disposal. `refresh()` schedules the next description and frame for local changes like feedback. Keep typed answers out of shareable state and use `focusPlot()` when leaving a form by keyboard. A view can return `mathSelection` from `describe` to select a more general equation during a question. The [tensor trainer](families/tensors/web/index.ts) illustrates this pattern.
 
 The runtime owns the frame loop, controls, camera, resizing and disposal. It reuses the instance across direct preset changes of the same presentation and family revision. Cache samples by their actual inputs. Moving the camera should never resample. For a timeline, draw the requested `state.step` even when the user jumps backward or skips steps.
 

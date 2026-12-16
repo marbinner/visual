@@ -131,6 +131,11 @@ export interface Shortcut {
 export type CreateContext<M, S = State> = {
   model: M;
   readout: HTMLElement;
+  /** Optional interactive content below the plot. Attach children during create. */
+  activity: HTMLElement;
+  /** Repaint after a local change that doesn't belong in a shared URL. */
+  refresh(): void;
+  focusPlot(): void;
   legend: HTMLElement;
   signal: AbortSignal;
   rename: (name: string, label: string, symbol: string) => void;
@@ -152,6 +157,8 @@ export interface Experiment<S = State, D = object> {
   describe?(state: Readonly<S>): {
     summary?: string;
     formula?: Formula;
+    /** Substitute selector values when a practice question would reveal its answer. */
+    mathSelection?: Partial<S>;
     evidence?: string;
     note?: string;
     hint?: string;

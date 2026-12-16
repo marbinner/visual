@@ -19,7 +19,25 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     readout = $('readout');
   const specs = fields(config);
   const inputs = controls(config, change, signal);
-  const experiment = family.create({ model, readout, legend, signal, rename, set });
+  const activity = document.createElement('div');
+  activity.className = 'activity';
+  const experiment = family.create({
+    model,
+    readout,
+    activity,
+    legend,
+    signal,
+    rename,
+    set,
+    refresh() {
+      dirty = true;
+      request();
+    },
+    focusPlot() {
+      $('viewport').focus({ preventScroll: true });
+    },
+  });
+  if (activity.hasChildNodes()) $('viewport').after(activity);
   const screen = display(experiment);
   const guide = study(signal, pause);
   $('explorer').dataset.layout = config.layout ?? 'single';
@@ -58,9 +76,10 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       hint,
       disabled,
       formula,
+      mathSelection,
       evidence,
     } = experiment.describe?.(state) ?? {};
-    guide.update(state, formula, evidence);
+    guide.update(mathSelection ? Object.assign({}, state, mathSelection) : state, formula, evidence);
     inputs.disable(disabled);
     if (hint && $('hint').textContent !== hint) $('hint').textContent = hint;
     $('summary').textContent = summary;
@@ -253,6 +272,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     lifetime.abort();
     resize.disconnect();
     experiment.dispose?.();
+    activity.remove();
     for (const id of ['parameters', 'display-controls', 'readout', 'legend']) $(id).replaceChildren();
     legend.hidden = true;
     legend.removeAttribute('aria-label');

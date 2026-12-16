@@ -2,6 +2,10 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Tensor practice](https://marbinner.github.io/visual/#/tensors)
+
+Solve a contraction one entry at a time. Step through its terms with `,` and `.`, try the next output with `]`, or press `i` to type an answer. Choose from 19 operations, including double contractions, attention scores and batched products. Practice output shapes, summed indices, term counts and explicit einsum notation. [Explore a double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) or [start mixed practice](https://marbinner.github.io/visual/#/tensors?task=mixed&shuffle=true). The [trainer guide](families/tensors/README.md) covers custom expressions and scoring.
+
 ## [Gaussian course](https://marbinner.github.io/visual/#/catalog?course=gaussian)
 
 Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag the gold peak or the violet shoulder. See how the same operation changes the histogram and the quadratic log density. Try [a one-in-a-billion tail](https://marbinner.github.io/visual/#/tails?cutoff=6&mode=simulate) or [find the boundary of a central 95% interval](https://marbinner.github.io/visual/#/quantile?prob=97.5&mode=derive).

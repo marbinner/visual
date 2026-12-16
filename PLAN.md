@@ -122,6 +122,7 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | Area | Available now | Next measurement or extension |
 | --- | --- | --- |
 | Browser foundation | On-demand views, typed Wasm bindings, input, GPU fallback, CI, Pages and authoring commands | Track transferred bytes and memory while switching between larger families. |
+| Tensor practice | Interactive contractions, trace, axis order, einsum editing, generated questions, local scores and worked arithmetic | Check practice with larger collections of exercises. |
 | Gaussian course | 60 linked lessons in 11 chapters, key equations, live calculations, derivations, simulations and locally scored predictions | Verify course navigation and rendering as new subjects are added. |
 | Gaussian explorer | Linked 2D and 3D views, share links and frame meter | Profile a physical integrated-GPU laptop. Add direct manipulation of the covariance ellipse. |
 | Random walks | Time scrubber, spatial paths, linked marker and path selection, endpoint conditioning | Benchmark larger ensembles. Compare GPU compute with the current seeded Wasm model before adding complexity. |

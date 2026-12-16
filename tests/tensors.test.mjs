@@ -1,0 +1,237 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { firefox } from 'playwright';
+
+import { grade } from '../families/tensors/web/drills.ts';
+import { compute, config, contract, keys, problem } from '../families/tensors/web/model.ts';
+import { parse, validCustom } from '../families/tensors/web/pattern.ts';
+import { bindModel } from '../runtime/model.ts';
+import { stateFrom } from '../runtime/schema.ts';
+import { canvasDigest, nextFrame, openSite, scene } from './browser.mjs';
+
+async function model() {
+  const { instance } = await WebAssembly.instantiate(
+    readFileSync(new URL('../dist/families/tensors/model.wasm', import.meta.url)),
+  );
+  const wasm = bindModel(contract, instance.exports);
+  return (params) => {
+    const s = stateFrom(config, { defaults: {} }, new URLSearchParams(params));
+    return compute(wasm, problem(s), s);
+  };
+}
+
+test('all tensor presets match an independent recursive evaluation, including each highlighted factor', async () => {
+  const draw = await model();
+  // Bind free indices first in output order, then bind summation indices.
+  // Rust instead walks every assignment in input order using tensor strides.
+  function check(c) {
+    const { p, inputs, result, at, cell } = c;
+    const coords = {};
+    let selected = 0,
+      flat = 0;
+    function each(labels, visit) {
+      if (!labels) return visit();
+      const k = labels[0];
+      for (let i = 0; i < p.dimensions[k]; i++) {
+        coords[k] = i;
+        each(labels.slice(1), visit);
+      }
+    }
+    each(p.output, () => {
+      let total = 0;
+      each(p.reduced, () => {
+        let product = 1;
+        p.inputs.forEach((axes, i) => {
+          let pos = 0;
+          for (const k of axes) pos = pos * p.dimensions[k] + coords[k];
+          if (flat === cell) assert.equal(at(selected, i), pos, p.code);
+          product *= inputs[i][pos];
+        });
+        if (flat === cell) selected++;
+        total += product;
+      });
+      assert.equal(result[flat++], total, p.code);
+    });
+    assert.equal(selected, c.terms);
+    assert.equal(flat, result.length);
+  }
+  for (const operation of keys) {
+    for (const seed of [0, 1, 42, 0xffffffff]) {
+      for (const values of ['positive', 'signed', 'binary']) check(draw({ operation, values, seed }));
+    }
+  }
+  for (const custom of [
+    'iij,jk->ki:324',
+    'abc,abc->:234',
+    'bijk,bkl->blij:23242',
+    'abcd,cdef,efab->:444444',
+    'ij,ij->ji:13',
+    'ij->i:21',
+    'ijkl->:1234',
+  ]) {
+    assert.ok(validCustom(custom), custom);
+    check(draw({ operation: 'custom', custom, cell: 255, term: 4095 }));
+  }
+});
+
+test('drills distinguish scalars from one-element vectors, shared labels and alpha renaming', async () => {
+  const draw = await model();
+  for (const bad of ['ij->ii', 'ab->c', 'abc,d,e,f->', '...i->i', 'abc,def,g->', 'a2,a2->a']) {
+    assert.throws(() => parse(bad), bad);
+  }
+  for (const bad of ['i->i:0', 'i,j->ij:222', 'ii->:5', 'ij->:', '<i>->i:2', 'i->i:2:'])
+    assert.ok(!validCustom(bad));
+  const mat = draw({ operation: 'matmul' });
+  for (const good of ['ik,kj->ij', 'ab, bc → ac', 'xy,yz->xz'])
+    assert.equal(grade('notation', mat, good).kind, 'correct');
+  for (const bad of ['ab,bc->ca', 'ab,cb->ac', 'ab,ab->ab', 'ab,b->a'])
+    assert.equal(grade('notation', mat, bad).kind, 'retry');
+  const batch = draw({ operation: 'batch' });
+  assert.equal(grade('axes', batch, 'k').kind, 'correct');
+  assert.match(grade('axes', batch, 'bk').text, /kept/);
+  const dot = draw({ operation: 'dot' });
+  for (const good of ['scalar', '()', '[]']) assert.equal(grade('shape', dot, good).kind, 'correct');
+  assert.equal(grade('shape', dot, '1').kind, 'retry');
+  const outer = draw({ operation: 'custom', custom: 'i,j->ji:13' });
+  for (const good of ['3x1', '(3, 1)', '[3 1]', '3 × 1'])
+    assert.equal(grade('shape', outer, good).kind, 'correct', good);
+  assert.equal(grade('terms', outer, '1').kind, 'correct');
+  assert.equal(grade('axes', outer, 'none').kind, 'correct');
+  assert.equal(grade('axes', outer, ',').kind, 'invalid');
+  const double = draw({ operation: 'double' });
+  assert.equal(grade('axes', double, '{k, j}').kind, 'correct');
+});
+
+test('Firefox tensor practice supports keyboard traces, hints, retries, scoring and fresh exercises', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'tensors');
+  const plot = page.locator('#viewport'),
+    ans = page.locator('#tensor-answer'),
+    response = page.locator('.tensor-feedback');
+  const terms = page.locator('.tensor-terms');
+  assert.match(await page.locator('.tensor-form label').innerText(), /Find Y\[1, 0, 0\]/);
+  assert.doesNotMatch(await page.locator('#summary').innerText(), /= 11/);
+  const before = await canvasDigest(page);
+  await plot.press('.');
+  await nextFrame(page);
+  assert.match(await terms.innerText(), /Term 2 \/ 3/);
+  assert.notEqual(await canvasDigest(page), before);
+  await plot.press('i');
+  assert.equal(await ans.evaluate((el) => el === document.activeElement), true);
+  await ans.fill('abc');
+  await ans.press('Enter');
+  assert.match(await response.innerText(), /integer/);
+  assert.match(await page.locator('.tensor-stats').innerText(), /0 \/ 0/);
+  await ans.fill('11');
+  await ans.press('Enter');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Correct.*11/);
+  assert.match(await response.innerText(), /2 × 3 \+ 1 × 1 \+ 2 × 2/);
+  assert.match(await terms.innerText(), /Running sum 7/);
+  assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 1 .*Streak 1/);
+  await plot.press(']');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Inspecting.*15/);
+  await page.getByText('Next exercise →').click();
+  assert.notEqual(await page.locator('#seed').innerText(), 'Seed 42');
+  assert.equal(await ans.inputValue(), '');
+  await page.getByText('Hint', { exact: true }).click();
+  assert.match(await response.innerText(), /start at zero/);
+  await ans.fill('9999');
+  await ans.press('Enter');
+  assert.match(await response.innerText(), /Try again/);
+  await page.getByText('Show solution').click();
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 2 .*Streak 0/);
+  await scene(page, url, 'normal', 'The bell curve');
+  assert.equal(await page.locator('.activity').count(), 0);
+  await scene(page, url, 'tensors', 'Tensor practice');
+  assert.match(await page.locator('.tensor-stats').innerText(), /1 \/ 2/);
+});
+
+test('custom einsum, first-attempt practice and shared input state stay separate', async (t) => {
+  const { page, url } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    {},
+    'tensors?operation=matmul&task=notation',
+  );
+  const answer = page.getByRole('textbox', { name: 'Your answer' });
+  assert.doesNotMatch(await page.locator('.calculation').innerText(), /->/);
+  await answer.fill('ab,bc->ac');
+  await answer.press('Enter');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Correct.*ik,kj->ij/);
+  await page.locator('#task').selectOption('axes');
+  assert.doesNotMatch(await page.locator('.identities').innerText(), /ik|kj/);
+  await answer.fill('k');
+  await answer.press('Enter');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Sum over k/);
+  await page.locator('#task').selectOption('explore');
+  await page.getByText('Customize expression').click();
+  const expr = page.getByRole('textbox', { name: 'Einsum expression' });
+  await expr.fill('ii->z');
+  assert.match(await page.locator('.tensor-error').innerText(), /must occur/);
+  assert.equal(await page.getByRole('button', { name: 'Apply' }).isDisabled(), true);
+  await expr.fill('ii->');
+  await page.getByLabel('Length of i').selectOption('3');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-solution').innerText(), /Y = 7/);
+  await page.getByRole('button', { name: 'Next term' }).click();
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-terms').innerText(), /A\[1, 1\]/);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('#share').click();
+  await page.locator('#notice').waitFor();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(link.startsWith(url + '#/tensors?'));
+  const params = new URLSearchParams(link.split('?')[1]);
+  assert.equal(params.get('custom'), 'ii->:3');
+  assert.equal(params.get('term'), '1');
+  assert.equal(params.get('task'), 'explore');
+  assert.ok(!params.has('answer') && !params.has('stats'));
+  const before = await canvasDigest(page);
+  await page.goto(link);
+  await page.reload();
+  await page.locator('#loading').waitFor({ state: 'hidden' });
+  assert.equal(await canvasDigest(page), before);
+});
+
+test('the practice panel, grids and controls do not cover each other at phone widths', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 375, height: 812 } },
+    'tensors?operation=rankfour',
+  );
+  for (const [width, height] of [
+    [375, 812],
+    [320, 660],
+    [540, 730],
+    [800, 1024],
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (const task of ['entry', 'shape', 'explore']) {
+      await page.locator('#task').selectOption(task);
+      await nextFrame(page);
+      const layout = await page.evaluate(() => {
+        const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
+        return [
+          document.documentElement.scrollWidth - innerWidth,
+          rect('#viewport').height,
+          rect('aside').top - rect('.plot-bar').bottom,
+          rect('.activity').top - rect('#viewport').bottom,
+        ];
+      });
+      assert.ok(
+        layout[0] <= 0 && layout[1] >= 290 && layout[2] >= -1 && layout[3] >= -1,
+        task + ' ' + width + ' ' + JSON.stringify(layout),
+      );
+    }
+  }
+});

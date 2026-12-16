@@ -298,6 +298,8 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 /* Course navigation occupies one row in the plot, including in focus mode. */
 #stage { grid-template-columns: minmax(0,1fr); container: stage / inline-size }
 #stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto }
+#stage:has(> .activity) { grid-template-rows: minmax(0,1fr) auto auto }
+#stage:has(> .activity):has(#study:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto auto }
 #study { background: var(--chrome); border-bottom: 1px solid var(--edge); min-width: 0 }
 .lesson-bar, .lesson-tabs, .lesson-bar a, .course-intro { display: flex; align-items: center }
 .lesson-bar { min-height: 40px; padding: 4px clamp(7px,1vw,18px); gap: 3px; font-size: 12px }
@@ -365,7 +367,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   main:has(.metrics) .metrics { grid-template-columns: minmax(0,1fr) auto; overflow-wrap: anywhere }
   main:has(.metrics) .metrics dd { max-width: 11ch }
 }
-#explorer:has(#study[hidden]) ~ #shortcuts .study-key { display: none }
+#explorer:has(.lesson-bar[hidden]) ~ #shortcuts .study-key, #explorer:has(#study[hidden]) ~ #shortcuts .study-key { display: none }
 
 /* Keep six-parameter lessons within reach on a compact laptop. */
 @media (min-width: 1025px) and (max-height:850px), (min-width:601px) and (orientation:landscape) and (max-height:780px) {

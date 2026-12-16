@@ -125,6 +125,13 @@ name = "sampling"
 version = "0.1.0"
 
 [[package]]
+name = "tensors"
+version = "0.1.0"
+dependencies = [
+ "sampling",
+]
+
+[[package]]
 name = "walks"
 version = "0.1.0"
 dependencies = [

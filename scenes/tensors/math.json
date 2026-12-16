@@ -1,0 +1,166 @@
+[
+  [
+    "Tensor × matrix",
+    "Y_{ij\\ell }=\\sum_{k}A_{ijk}\\,B_{k\\ell }",
+    [
+      "operation",
+      "contract"
+    ]
+  ],
+  [
+    "Matrix product",
+    "Y_{ij}=\\sum_{k}A_{ik}\\,B_{kj}",
+    [
+      "operation",
+      "matmul"
+    ]
+  ],
+  [
+    "Dot product",
+    "Y=\\sum_{i}A_{i}\\,B_{i}",
+    [
+      "operation",
+      "dot"
+    ]
+  ],
+  [
+    "Outer product",
+    "Y_{ij}=A_{i}\\,B_{j}",
+    [
+      "operation",
+      "outer"
+    ]
+  ],
+  [
+    "Matrix × vector",
+    "Y_{i}=\\sum_{j}A_{ij}\\,B_{j}",
+    [
+      "operation",
+      "matvec"
+    ]
+  ],
+  [
+    "Trace",
+    "Y=\\sum_{i}A_{ii}",
+    [
+      "operation",
+      "trace"
+    ]
+  ],
+  [
+    "Diagonal",
+    "Y_{i}=A_{ii}",
+    [
+      "operation",
+      "diagonal"
+    ]
+  ],
+  [
+    "Transpose",
+    "Y_{ji}=A_{ij}",
+    [
+      "operation",
+      "transpose"
+    ]
+  ],
+  [
+    "Permute axes",
+    "Y_{kij}=A_{ijk}",
+    [
+      "operation",
+      "permute"
+    ]
+  ],
+  [
+    "Sum an axis",
+    "Y_{ik}=\\sum_{j}A_{ijk}",
+    [
+      "operation",
+      "reduce"
+    ]
+  ],
+  [
+    "Elementwise",
+    "Y_{ij}=A_{ij}\\,B_{ij}",
+    [
+      "operation",
+      "hadamard"
+    ]
+  ],
+  [
+    "Scale columns",
+    "Y_{ij}=A_{ij}\\,B_{j}",
+    [
+      "operation",
+      "scale"
+    ]
+  ],
+  [
+    "Double contraction",
+    "Y_{i\\ell }=\\sum_{j,k}A_{ijk}\\,B_{jk\\ell }",
+    [
+      "operation",
+      "double"
+    ]
+  ],
+  [
+    "Frobenius product",
+    "Y=\\sum_{i,j}A_{ij}\\,B_{ij}",
+    [
+      "operation",
+      "frobenius"
+    ]
+  ],
+  [
+    "Batched product",
+    "Y_{bij}=\\sum_{k}A_{bik}\\,B_{bkj}",
+    [
+      "operation",
+      "batch"
+    ]
+  ],
+  [
+    "Attention scores",
+    "Y_{bqk}=\\sum_{d}A_{bqd}\\,B_{bkd}",
+    [
+      "operation",
+      "scores"
+    ]
+  ],
+  [
+    "Rank-four output",
+    "Y_{ij\\ell m}=\\sum_{k}A_{ijk}\\,B_{k\\ell m}",
+    [
+      "operation",
+      "rankfour"
+    ]
+  ],
+  [
+    "Bilinear form",
+    "Y=\\sum_{i,j}A_{i}\\,B_{ij}\\,C_{j}",
+    [
+      "operation",
+      "bilinear"
+    ]
+  ],
+  [
+    "Three matrices",
+    "Y_{i\\ell }=\\sum_{j,k}A_{ij}\\,B_{jk}\\,C_{k\\ell }",
+    [
+      "operation",
+      "chain"
+    ]
+  ],
+  [
+    "Contraction",
+    "Y_{\\mathbf o}=\\sum_{\\mathbf s}\\prod_r X^{(r)}_{\\mathbf a_r}",
+    [
+      "operation",
+      "custom"
+    ]
+  ],
+  [
+    "Terms per cell · S summed",
+    "N=\\prod_{s\\in S}d_s"
+  ]
+]

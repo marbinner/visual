@@ -1,0 +1,24 @@
+{
+  "id": "tensors",
+  "version": 1,
+  "title": "Tensor practice",
+  "order": 5,
+  "family": "tensors",
+  "description": "Practice contractions, shapes and einsum. Trace any output cell back to its factors or build your own operation.",
+  "tags": [
+    "tensor",
+    "contraction",
+    "einsum",
+    "Einstein notation",
+    "linear algebra",
+    "matrices",
+    "trace",
+    "product",
+    "transpose",
+    "index",
+    "batch",
+    "attention",
+    "practice"
+  ],
+  "defaults": {}
+}
