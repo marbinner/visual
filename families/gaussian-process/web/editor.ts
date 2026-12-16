@@ -1,6 +1,6 @@
 import { contains, nearest } from '../../../rendering/panels.ts';
 import type { Point } from '../../../rendering/projection.ts';
-import { markerHit, markers, type PathFrame } from '../../../rendering/series.ts';
+import { markerHit, markers, tickSpacing, type PathFrame } from '../../../rendering/series.ts';
 import type { CreateContext, Hit, Pointer, Shortcut } from '../../../runtime/api.ts';
 import type { GPState } from './config.ts';
 import type { Prediction, ProcessModel } from './model.ts';
@@ -15,6 +15,16 @@ import {
   target,
   type Observation,
 } from './observations.ts';
+
+// Browser input may be quantized to whole CSS pixels even when the
+// viewport starts at a fractional offset. Land on the drawn grid line
+// within one pixel. Retain hundredth-unit precision everywhere else.
+export function ordinate(f: PathFrame, y: number) {
+  const value = (f.cy - y) / f.scale;
+  const spacing = tickSpacing(f);
+  const nearest = spacing * Math.round(value / spacing);
+  return Math.abs(value - nearest) * f.scale <= 1 ? nearest : value;
+}
 
 export const pixels = (points: readonly Observation[], f: PathFrame): Point[] =>
   points.map((p) => [f.cx + (f.clip.w * p.i) / steps, f.cy - p.y * f.scale]);
@@ -153,7 +163,7 @@ export function editor({ readout, set, signal }: CreateContext<ProcessModel, GPS
             commit(
               moved(points, index, {
                 i: ((x - offsetX - f.cx) * steps) / f.clip.w,
-                y: (f.cy + offsetY - y) / f.scale,
+                y: ordinate(f, y - offsetY),
               }),
               index,
             ),
@@ -168,10 +178,7 @@ export function editor({ readout, set, signal }: CreateContext<ProcessModel, GPS
       return {
         cursor: 'crosshair',
         tap: () =>
-          insert(
-            clamp(Math.round(((at.x - f.cx) * steps) / f.clip.w), 1, steps),
-            (f.cy - at.y) / f.scale,
-          ),
+          insert(clamp(Math.round(((at.x - f.cx) * steps) / f.clip.w), 1, steps), ordinate(f, at.y)),
       };
     },
   };

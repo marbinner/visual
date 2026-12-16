@@ -3,10 +3,21 @@ import test from 'node:test';
 
 import { chromium, firefox } from 'playwright';
 
+import { ordinate } from '../families/gaussian-process/web/editor.ts';
 import { fieldBox } from '../families/gaussian-process/web/plot.ts';
 import { split } from '../rendering/panels.ts';
 import { pathFrame } from '../rendering/series.ts';
 import { canvasDigest, openSite, nextFrame, scene } from './browser.mjs';
+
+test('fractional viewport offsets keep observations on the displayed grid', () => {
+  const f = pathFrame(1320, 684.7, 1, { x: 0, y: 0, w: 540, h: 684.7 }, 2.75);
+  for (const tick of [-1, 0, 1]) {
+    for (const error of [-0.95, -0.51, 0, 0.72, 0.99]) {
+      assert.equal(ordinate(f, f.cy - f.scale * tick + error) || 0, tick);
+    }
+  }
+  assert.ok(Math.abs(ordinate(f, f.cy + 2.5) + 2.5 / f.scale) < 1e-10);
+});
 
 async function layout(page) {
   const box = await page.locator('#viewport').boundingBox();

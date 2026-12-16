@@ -93,6 +93,20 @@ export function markers(f: PathFrame, stride: number, { s, step }: { s: number; 
   return result;
 }
 
+export function tickSpacing(f: PathFrame) {
+  // Round large ticks to a multiple of 1, 2 or 5 instead of the nearest pixel.
+  const target = 32 / f.scale;
+  const power = 10 ** Math.floor(Math.log10(target));
+  const factor = target / power;
+  return f.scale < 12
+    ? power * (factor <= 1 ? 1 : factor <= 2 ? 2 : factor <= 5 ? 5 : 10)
+    : f.scale < 25
+      ? 2
+      : f.scale > 115
+        ? 0.5
+        : 1;
+}
+
 export function drawTimeAxes(
   ctx: Context2D,
   f: PathFrame,
@@ -104,18 +118,7 @@ export function drawTimeAxes(
   ctx.font = mono;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'right';
-  // Round large ticks to a multiple of 1, 2 or 5 instead of the nearest pixel.
-  const target = 32 / f.scale;
-  const power = 10 ** Math.floor(Math.log10(target));
-  const factor = target / power;
-  const spacing =
-    f.scale < 12
-      ? power * (factor <= 1 ? 1 : factor <= 2 ? 2 : factor <= 5 ? 5 : 10)
-      : f.scale < 25
-        ? 2
-        : f.scale > 115
-          ? 0.5
-          : 1;
+  const spacing = tickSpacing(f);
   const max = Math.floor(f.limit / spacing);
   for (let n = -max; n <= max; n++) {
     const value = n * spacing;
