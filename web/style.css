@@ -60,6 +60,7 @@ main { height: calc(100dvh - var(--bar)); display: flex }
 #viewport { position: relative; touch-action: none; cursor: grab }
 #viewport:focus-visible { outline: 2px solid #69e0d1a8; outline-offset: -2px }
 #viewport:active { cursor: grabbing }
+#key-count { position: absolute; bottom: 10px; left: 12px; color: var(--accent); pointer-events: none }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 #height-note { position: absolute; left: var(--pad); top: 16px; color: #b5c6da; font-size: 12px; pointer-events: none }
 .plot-bar {
@@ -115,6 +116,8 @@ input[type=range]:hover::-moz-range-thumb { box-shadow: 0 0 0 5px #69e0d126 }
 .matrix div::after { inset: 0 0 0 auto; transform: rotate(180deg) }
 .layers { display: grid; gap: 14px; border: 0; padding-bottom: 16px }
 .layers label { min-height: 22px }
+.layers label:has(:disabled) { opacity: .56 }
+.layers :disabled { cursor: default }
 input[role=switch] { appearance: none; margin: 0; width: 32px; padding: 3px; border-radius: 20px; background: #44556b }
 input[role=switch]::before { content: ""; display: block; background: #e4edf9; width: 12px; height: 12px; border-radius: 50% }
 input[role=switch]:checked { background: var(--accent) }
@@ -256,6 +259,16 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   #seed { position: static; font-size: 11px }
   #sample { min-width: 0 }
   #sample svg { display: none }
+}
+/* Leave room for a stacked pair of plots on narrow screens. */
+@media (max-width:679px) and (orientation:portrait), (max-width:600px) {
+  main[data-layout=split]:has(aside:not([hidden])) { grid-template-rows: minmax(428px,1fr) auto }
+  main[data-layout=split] aside section { padding-block: 10px }
+  main[data-layout=split] .sliders { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 20px }
+  main[data-layout=split] .select-row { grid-column: 1 / -1 }
+  main[data-layout=split] .sliders label { font-size: 12px }
+  main[data-layout=split] .metrics { gap: 7px 4px; font-size: 12px }
+  main[data-layout=split] .metrics dd { font-size: 12px }
 }
 @media (max-width:430px) {
   header { gap: 7px; padding-inline: 11px }

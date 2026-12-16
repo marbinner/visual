@@ -6,9 +6,14 @@
 | --- | --- |
 | [Bivariate Gaussian](https://marbinner.github.io/visual/#/gaussian) | Move the correlation through zero. Switch to 3D to see how the probability contours sit on the density surface. |
 | [Random walks](https://marbinner.github.io/visual/#/random-walk) | Press Play and follow the gold path. Compare Gaussian increments with equal-probability positive and negative increments. |
+| [Two-time walks](https://marbinner.github.io/visual/#/two-times) | Drag the two markers together. Pick a dot to find its walk, or click a walk to find its dot. |
 | [Brownian bridge](https://marbinner.github.io/visual/#/brownian-bridge) | Change the target and advance to the final step. Every path meets the target, even after resampling. |
 
 The walks use 256 time intervals on [0, 1]. The 2D view shows the first two coordinates of each path. The 3D view adds the third. The dashed circle shows the theoretical root mean square distance from the origin in the selected dimension. The readout compares it with the observed value across the paths.
+
+In [Two-time walks](https://marbinner.github.io/visual/#/two-times?v=1&s=64&step=256), each path contributes its first coordinate at two times. The theoretical covariance is `min(s,t)` for a walk and `min(s,t) − st` for a bridge pinned at zero. The sample correlation fluctuates around the theoretical value. Set `s = ¼` and `t = 1` for a Gaussian walk with correlation ½.
+
+The contours enclose 50% and 90% probability for nonsingular Gaussian pairs. 3D height shows density relative to its peak. Coincident times give a line, and a fixed coordinate makes correlation undefined (—). For symmetric walks, height shows the observed frequency of each pair relative to the most common pair.
 
 ## Controls
 
@@ -22,7 +27,10 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 | `Shift + r` | Resample with a new seed |
 | `Space` `,` `.` | Play or pause, step back, step forward |
 | `g` `G` `r` | First step, final step, replay the same sample |
+| `[` `]` | Select the previous or next path in Two-time walks |
 | `/` | Open the catalog. The experiment title does this too. |
+
+Type a count before a motion. For example, `10l` moves ten increments to the right, `5.` advances five steps and `3]` skips ahead three paths. Escape or leaving the plot cancels a pending count.
 
 In the catalog, type to search by name, ID or tag. Enter opens the first match. Use ↓ to focus the results, `j` and `k` to move through them, and Escape to clear the search or return to the plot.
 
@@ -42,7 +50,7 @@ Every command creates a scene in `scenes/<id>/scene.json`. Edit its description,
 - The [scale test](tests/catalog.test.mjs) uses the production packager, actual Rust/Wasm models and Chromium. It checks identical direct-link requests and bytes with 1, 1,000 and 10,000 scenes.
 - The [shared runtime](runtime/) owns browser navigation, controls, input, timing, graphics selection and cleanup. Presets of one view can reuse its graphics resources. Switching views directly within a family keeps its Wasm instance.
 
-The [project plan](PLAN.md) describes future work on linked plots, two-time distributions and Gaussian processes.
+The [project plan](PLAN.md) describes how these experiments lead into Gaussian processes.
 
 ## Rendering
 
@@ -77,7 +85,7 @@ npm test
 
 ### Measure interaction speed
 
-Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, motion bitmap dimensions, updates per second and 95th-percentile times for frame intervals, callbacks and input to submission. GPU submission is asynchronous. These timings exclude final display scanout.
+Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, plot and overlay dimensions, first input to submission, updates per second and 95th-percentile times for frame intervals, callbacks and input to submission. GPU submission is asynchronous. These timings exclude final display scanout.
 
 Each view supplies a separate `benchmark.ts`. Use `--scene <id>` to replay it with a preset. `--full` locks the drawing scale at the resting resolution. Without that flag the site adapts to slow frames. Use `--renderer canvas`, `--renderer webgl2` or `--renderer webgpu` to request a backend and check which one the report used. For laptop measurements keep the browser window visible and in the foreground.
 
@@ -85,6 +93,7 @@ Each view supplies a separate `benchmark.ts`. Use `--scene <id>` to replay it wi
 npm run benchmark -- --headed
 npm run benchmark -- --scene random-walk --headed --full --warmup 60
 npm run benchmark -- --scene brownian-bridge --browser chromium --dpr 2
+npm run benchmark -- --scene two-times --renderer canvas --dpr 2
 VISUAL_URL=https://marbinner.github.io/visual/ node tools/benchmark.mjs --frames 300 --json > /tmp/visual-frames.json
 ```
 

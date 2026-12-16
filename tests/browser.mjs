@@ -70,9 +70,9 @@ export const nextFrame = (page) =>
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
   );
 
-export async function canvasDigest(page) {
+export async function canvasDigest(page, selector = '#plot') {
   await nextFrame(page);
-  return page.locator('#plot').evaluate(async (canvas) => {
+  return page.locator(selector).evaluate(async (canvas) => {
     const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
     return [...new Uint8Array(await crypto.subtle.digest('SHA-256', pixels))].join(',');
   });

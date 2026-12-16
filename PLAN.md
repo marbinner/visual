@@ -1,12 +1,12 @@
 # Visual · a browser lab for probability
 
-[The live catalog](https://marbinner.github.io/visual/#/catalog) has a bivariate Gaussian, random walks and a Brownian bridge. Two Rust/Wasm families share the controls, cameras, deterministic sampling, graphics selection and lifecycle. See the [authoring guide](CONTRIBUTING.md) to extend them. The remaining sections describe the direction for future experiments, including linked selections and Gaussian processes.
+[The live catalog](https://marbinner.github.io/visual/#/catalog) has a bivariate Gaussian, random walks, a Brownian bridge and a linked two-time distribution. Two Rust/Wasm families share the controls, cameras, deterministic sampling, graphics selection and lifecycle. See the [authoring guide](CONTRIBUTING.md) to extend them. The remaining sections describe the direction for future experiments, including Gaussian processes.
 
 **Start with a question.** If you see a random path a quarter of the way through, how much do you know about where it ends?
 
-Show a family of paths with two draggable time markers. Every path contributes one point to a neighboring scatterplot. Select a point and its path lights up in both views. Slide the markers together and the cloud narrows toward a line. Press `v` to lift the density contours into a 3D surface. Pin an endpoint to see how an observation changes the whole family of paths.
+Open [Two-time walks](https://marbinner.github.io/visual/#/two-times?v=1&s=64&step=256). Each path contributes one point to the neighboring scatterplot. Select a point and its path lights up in both views. Slide the markers together and the cloud narrows toward a line. Press `v` to lift the density contours into 3D. Choose Brownian bridge to see how a fixed endpoint changes the whole family of paths.
 
-This is the first collection. Build it in stages, starting with the Gaussian view. It gives us a reason to develop linked plots, 3D navigation, GPU computation and reproducible sampling together. Target modern laptops and desktops, with lighter modes for phones and older devices.
+The first collection brings together linked plots, 3D navigation, GPU rendering and reproducible sampling. Target modern laptops and desktops, with lighter modes for phones and older devices.
 
 ## Three experiments that share a model
 
@@ -22,7 +22,7 @@ Drag the mean, rotate the principal axes and resize them to change the spread. S
 
 Generate paths on a fixed grid over [0, 1]. Offer independent Gaussian increments with variance Δt and a separate symmetric walk with steps ±√Δt. The Gaussian walk matches standard Brownian motion at grid points. The symmetric walk has discrete values at finite resolution. Show the difference in their histograms.
 
-- For Gaussian paths place markers at `0 < s < t ≤ 1`. Plot `(B(s), B(t))` and reuse the Gaussian view with covariance `[[s, s], [s, t]]`. At `s = ¼` and `t = 1` the correlation is ½. Show measured and theoretical values side by side.
+- For Gaussian paths with `0 < s < t ≤ 1`, the time order fixes the covariance. Plot `(B(s), B(t))` and reuse the Gaussian view with covariance `[[s, s], [s, t]]`. At `s = ¼` and `t = 1` the correlation is ½. Show measured and theoretical values side by side.
 - Snap markers to grid points. When markers coincide, draw the diagonal line and explain the singular distribution. Handle time zero similarly. Never draw an ordinary 2D density for a singular covariance.
 - Pin `B(1) = b` in Gaussian mode. Display the [Brownian bridge](https://homepage.divms.uiowa.edu/~nshyamal/public/ActComputing21/BM-BB.html) using `B(u) + u(b − B(1))`. Compare its mean `ub` and variance `u(1 − u)` with the ensemble. The endpoint now has zero variance.
 - Extend the same walk controls to independent spatial coordinates for real 2D and 3D trajectories with a time scrubber. Keep spatial dimension separate from the camera view.
@@ -39,7 +39,7 @@ Start with the [Brownian covariance](https://www.biostat.umn.edu/~baolin/teachin
 
 The canvas gets most of the screen. Keep a compact parameter panel beside it, a status line with the focused view, mode, seed and playback time, and a short explanation of the mathematics. On phones, use a collapsible panel and a switcher for linked plots. Show performance statistics on demand.
 
-Use [Vim's directional motions and counts](https://vimhelp.org/motion.txt.html) as the starting point. The following table includes proposed commands for linked plots. See the [current shortcuts](README.md#controls) for the supported subset.
+Use [Vim's directional motions and counts](https://vimhelp.org/motion.txt.html) as the starting point. Motions support counts and the linked view adds `[` and `]` to select a path. The following table includes proposed commands for future work. See the [current shortcuts](README.md#controls) for the supported subset.
 
 | Keys | Normal mode | Pointer or touch equivalent |
 | --- | --- | --- |

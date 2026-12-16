@@ -68,6 +68,7 @@
       <div id="viewport" tabindex="0" role="group" aria-label="Plot" aria-describedby="hint height-note summary">
         <canvas id="plot"></canvas>
         <canvas id="ink"></canvas>
+        <kbd id="key-count" hidden></kbd>
       </div>
       <p id="height-note" hidden></p>
       <div class="plot-bar">
@@ -126,7 +127,7 @@
   <dialog id="shortcuts" aria-labelledby="shortcut-heading">
     <form method="dialog">
       <div class="panel-title"><h2 id="shortcut-heading">Keyboard shortcuts</h2><button aria-label="Close shortcuts">×</button></div>
-      <p>Click the plot or focus it with Tab to use shortcuts.</p>
+      <p>Focus the plot to use shortcuts. Type a count before a motion, such as 5l. Escape clears the count.</p>
       <dl id="bindings"></dl>
     </form>
   </dialog>

@@ -167,4 +167,20 @@ for (const gpu of ['WebGL2', 'WebGPU'])
     await nextFrame(page);
     assert.ok((await pixels()) > 2000);
     assert.match(await page.locator('#renderer').innerText(), new RegExp('^' + gpu));
+
+    await scene(page, url, 'two-times', 'Two-time walks');
+    const count = await page.evaluate(() => window.uploads);
+    const staticPaths = await pixels();
+    assert.ok(staticPaths > 2000);
+    const previous = await canvasDigest(page, '#ink');
+    await view.press('v');
+    await view.press(']');
+    await view.press('l');
+    await page.locator('#s').press('End');
+    await view.press('g');
+    await nextFrame(page);
+    assert.equal(await page.evaluate(() => window.uploads), count);
+    assert.equal(await pixels(), staticPaths, 'marker changes leave the base layer intact');
+    assert.notEqual(await canvasDigest(page, '#ink'), previous);
+    assert.match(await page.locator('#renderer').innerText(), new RegExp('^' + gpu));
   });

@@ -113,13 +113,26 @@ export async function replay({ scenario, frames, warmup }) {
     count: size,
     renderer: el('renderer').textContent.trim(),
     bitmap: [canvas.width, canvas.height],
+    overlay: el('ink').hidden ? undefined : [el('ink').width, el('ink').height],
+    firstCallbackMs: draws[0],
+    firstInputToSubmitMs: latencies[0],
     intervals: times.slice(warmup).map((t, i) => t - times[warmup + i - 1]),
     draws: draws.slice(warmup),
     latencies: latencies.slice(warmup),
   };
 }
 
-export function summarize({ motion, count, renderer, bitmap, intervals, draws, latencies }) {
+export function summarize({
+  motion,
+  count,
+  renderer,
+  bitmap,
+  overlay,
+  firstInputToSubmitMs,
+  intervals,
+  draws,
+  latencies,
+}) {
   const p95 = (times) =>
     Number([...times].sort((a, b) => a - b)[Math.ceil(times.length * 0.95) - 1].toFixed(2));
   return {
@@ -127,6 +140,8 @@ export function summarize({ motion, count, renderer, bitmap, intervals, draws, l
     count,
     renderer,
     bitmap: bitmap.join('×'),
+    overlay: overlay?.join('×'),
+    firstInputMs: Number(firstInputToSubmitMs.toFixed(2)),
     updatesPerSec: Number(((intervals.length * 1000) / intervals.reduce((a, b) => a + b)).toFixed(1)),
     p95IntervalMs: p95(intervals),
     p95CallbackMs: p95(draws),

@@ -73,15 +73,19 @@ export function display(experiment: Experiment) {
       }
       const bw = Math.max(1, Math.round(w * dpr)),
         bh = Math.max(1, Math.round(h * dpr));
-      const { ctx, canvas, gpu } = renderer;
-      resize(canvas, bw, bh);
-      if (gpu) resize(ctx.canvas, bw, bh);
+      const { ctx, canvas, gpu, background, layered } = renderer;
+      // Resizing clears a canvas. Preserve a retained plot even when the
+      // dynamic overlay switches resolution at the start or end of a drag.
+      const plotRatio = layered ? full : dpr;
+      resize(canvas, Math.max(1, Math.round(w * plotRatio)), Math.max(1, Math.round(h * plotRatio)));
+      if (ctx.canvas !== canvas) resize(ctx.canvas, bw, bh);
       // Cover the full backing store even at fractional CSS widths.
       ctx.setTransform(bw / w, 0, 0, bh / h, 0, 0);
-      if (gpu) ctx.clearRect(0, 0, w, h);
+      background?.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+      if (ctx.canvas !== canvas) ctx.clearRect(0, 0, w, h);
 
       const start = gpu ? 0 : performance.now();
-      experiment.draw({ renderer, ctx, state, camera, w, h, dpr, motion, time });
+      experiment.draw({ renderer, ctx, state, camera, w, h, dpr: plotRatio, motion, time });
       if (!gpu) {
         const duration = performance.now() - start;
         if (motion && !reduced)

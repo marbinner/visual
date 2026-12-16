@@ -19,6 +19,8 @@ export function rename(name: string, label: string, symbol: string) {
 // Build controls once per view. Only the changed slider and its readout
 // need touching during a drag.
 export function controls(config: Config, change: Change, signal: AbortSignal) {
+  const limits = new Map<HTMLInputElement, string>();
+  let inactive: readonly string[] = [];
   const update = new Map<string, (value: Value) => void>();
   for (const [group, defs] of [
     ['parameters', config.parameters],
@@ -59,6 +61,7 @@ export function controls(config: Config, change: Change, signal: AbortSignal) {
           input.type = 'range';
           input.min = String(field.min);
           input.max = String(field.max);
+          if (field.limitBy) limits.set(input, field.limitBy);
           input.step = String(field.step);
           const digits = String(field.step).split('.')[1]?.length ?? 0;
           const show = () => {
@@ -100,10 +103,16 @@ export function controls(config: Config, change: Change, signal: AbortSignal) {
     }
   }
   return {
+    disable(names: readonly string[] = []) {
+      for (const id of inactive) if (!names.includes(id)) $(id).removeAttribute('disabled');
+      for (const id of names) if (!inactive.includes(id)) $(id).setAttribute('disabled', '');
+      inactive = names;
+    },
     field(name: string, value: Value) {
       update.get(name)?.(value);
     },
     show(state: State) {
+      for (const [el, name] of limits) el.max = String(state[name]);
       for (const [name, show] of update) show(state[name]);
       for (const el of views) el.setAttribute('aria-pressed', String(el.dataset.view === state.view));
       $('views').hidden = Object.keys(config.views).length < 2;

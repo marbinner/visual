@@ -42,6 +42,8 @@ npm run new-view -- endpoints "Walk endpoints" --from random-walk
 
 The source is a scene ID. Omitting `--from` uses the home scene. The command writes a scene with `"presentation": "endpoints"` and creates `families/walks/web/views/endpoints/`. Its `index.ts` initially delegates to the original view and leaves room for an overlay. You can also replace the drawing code and import only the model and the controls you need. Update the new `benchmark.ts` if the inputs change.
 
+See [Two-time walks](families/walks/web/views/two-times/) for an independent presentation that reads the same Rust trajectories as [Random walks](families/walks/web/index.ts).
+
 A presentation has its own entry point. Within it, `view` in the shared URL selects the 2D or 3D camera. A direct link loads the selected entry point and its dependencies. Switching between presentations of the same family revision keeps the Wasm instance and releases the previous graphics context and controls.
 
 ## A new simulation family
@@ -95,25 +97,34 @@ export type State = StateOf<typeof config>;
 
 ### Lifecycle
 
-The runtime calls `create({model, readout, legend, signal, rename})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
+The runtime calls `create({model, readout, legend, signal, rename, set})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
 
 | Method | Use |
 | --- | --- |
 | `draw({state, camera, renderer, ctx, w, h, dpr, motion, time})` | Required. Paint one frame. Dimensions use CSS pixels, `dpr` is the current drawing scale and `time` is an animation timestamp in milliseconds. |
-| `describe(state)` | Refresh statistics or cached samples when settings change. Optionally return `{summary, note}` for assistive technology and the plot caption. |
+| `describe(state)` | Refresh statistics or cached samples when settings change. Optionally return `summary` for assistive technology, `note` for a caption, `hint` for the toolbar and `disabled` for controls that currently have no effect. |
 | `change(state, name)` | Apply a dependent setting before the UI refreshes. For example, choosing a new count can enable sample points. |
+| `hit({x,y,type})` | Inspect a pointer in CSS pixels. Return `{cursor, tap, drag}` to select an item or capture its drag. Unhandled gestures pan or orbit. |
+| `cameraSize()` | Give the camera the dimensions of a subregion so that drags track the pointer. |
+| `shortcuts` | Add entries with a label, description, key bindings and an optional repeat flag. Repeatable actions receive the numeric prefix. |
 | `fit(state)` | Return the zoom factor for the fit action. |
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
 
 The runtime owns the frame loop, controls, camera, resizing and disposal. It reuses the instance across direct preset changes of the same presentation and family revision. Cache samples by their actual inputs. Moving the camera should never resample. For a timeline, draw the requested `state.step` even when the user jumps backward or skips steps.
 
+### Linked plots
+
+Use one experiment, the shared clock and a single state snapshot for all plots. `layout: 'split'` reserves room on phones. Use the [panel helpers](rendering/panels.ts) for layout, clipping and point selection. Reuse each point’s projected position when hit testing. Call `set(name, value)` from drags and shortcuts to update native controls, shared links and rendering in sync. Setting `step` pauses playback. A range can use `limitBy: 'count'` to clamp the selected path to a numeric dropdown.
+
+For a stationary path ensemble, set `layered: true` on the renderers. The driver draws the full-resolution background, and `draw` receives a separate `ctx` for a transparent overlay. During motion only the overlay changes resolution. Redraw the background when the driver, data, size or pixel ratio changes. The [high-DPI test](tests/two-times.test.mjs) checks that starting and ending a drag draw zero new background paths.
+
 ### Rendering
 
 Canvas works by default. Paint an opaque background and the plot with `ctx`. For acceleration, export a `renderers` object with optional factories named `webgpu`, `webgl2` and `canvas`. Import optional drivers lazily as in [the Gaussian entry point](families/probability/web/index.ts).
 
 - Each factory receives `canvas`, `ctx` and `model`. WebGPU receives `device`, `context` and `format`. WebGL2 receives `gl` and a shader-linking helper `program(vertex, fragment)`.
-- Return the drawing methods your family needs. The runtime exposes them on `renderer.driver`. The `renderer` also carries `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas, it is the plot itself.
+- Return the drawing methods your family needs. The runtime exposes them on `renderer.driver`. The `renderer` also carries `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas, it is the plot itself unless layered drawing is enabled.
 - Keep GPU buffers across frames and replace them only when data changes. A device loss can change the renderer without replacing the experiment. Upload to the new driver before using it.
 - The build bundles each family separately. Keep shared math under `crates/`, common browser behavior in `runtime/` and scene-specific imports inside the family. New presets require no edits to the router or global import list.
 

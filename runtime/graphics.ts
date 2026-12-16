@@ -144,10 +144,13 @@ export function connect({
           continue;
         }
         resources.driver = driver;
-        ink.hidden = !gpu;
+        const layered = !!renderers?.layered;
+        ink.hidden = !(gpu || layered);
+        const background = !ink.hidden && !gpu ? ctx : undefined;
+        const overlay = ink.hidden ? ctx : required(ink.getContext('2d'), 'Overlay unavailable');
         $('plot').replaceWith(canvas);
         ready = true;
-        activate({ driver, canvas, ctx, gpu, name: names[kind] });
+        activate({ driver, canvas, ctx: overlay, background, layered, gpu, name: names[kind] });
         return;
       } catch (error) {
         if (signal.aborted) return;

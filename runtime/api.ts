@@ -9,6 +9,7 @@ export type Range = {
   max: number;
   step: number;
   format?: (value: number) => string;
+  limitBy?: string;
   options?: never;
 };
 export type Choice = {
@@ -19,11 +20,18 @@ export type Choice = {
 export type Toggle = { value: boolean; options?: never };
 export type Field = (Range | Choice | Toggle) & { label: string; symbol?: string };
 export interface Config {
+  layout?: 'single' | 'split';
   views: Partial<Record<View, string>>;
   parameters?: Record<string, Field>;
   display?: Record<string, Field>;
   seeded?: boolean;
-  timeline?: { last: number; rate: number; start: number };
+  timeline?: {
+    last: number;
+    rate: number;
+    start: number;
+    label?: string;
+    format?: (step: number) => string;
+  };
 }
 export interface Scene {
   id: string;
@@ -78,24 +86,42 @@ export type { Canvas, GL, GPU, Context2D } from '../rendering/types.ts';
 
 type Factory<T, D> = (options: T) => D | Promise<D>;
 export interface Renderers<M, D> {
+  /** Keep a full-resolution background and adapt only the overlay during motion. */
+  layered?: boolean;
   canvas: Factory<Canvas<M>, D>;
   webgl2?: Factory<GL<M>, D>;
   webgpu?: Factory<GPU<M>, D>;
 }
 export interface Renderer<D = object> {
   driver: D;
+  background?: Context2D;
+  layered: boolean;
   canvas: HTMLCanvasElement;
   ctx: Context2D;
   gpu: boolean;
   name: 'Canvas' | 'WebGL2' | 'WebGPU';
 }
 
-export type CreateContext<M> = {
+export type Pointer = { x: number; y: number; type: string };
+export interface Hit {
+  cursor?: string;
+  tap?(): void;
+  drag?(at: Pointer): void;
+}
+export interface Shortcut {
+  label: string;
+  description: string;
+  bindings: Record<string, (count: number) => void>;
+  repeat?: boolean;
+}
+
+export type CreateContext<M, S = State> = {
   model: M;
   readout: HTMLElement;
   legend: HTMLElement;
   signal: AbortSignal;
   rename: (name: string, label: string, symbol: string) => void;
+  set<K extends keyof S & string>(name: K, value: S[K]): void;
 };
 export type Frame<S, D> = {
   renderer: Renderer<D>;
@@ -110,7 +136,15 @@ export type Frame<S, D> = {
 };
 export interface Experiment<S = State, D = object> {
   change?(state: S, name: keyof S): void;
-  describe?(state: Readonly<S>): { summary?: string; note?: string };
+  describe?(state: Readonly<S>): {
+    summary?: string;
+    note?: string;
+    hint?: string;
+    disabled?: readonly (keyof S & string)[];
+  };
+  hit?(at: Pointer): Hit | undefined;
+  cameraSize?(): { w: number; h: number } | undefined;
+  shortcuts?: Shortcut[];
   fit?(state: Readonly<S>): number;
   motionLimit?(state: Readonly<S>, width: number): number;
   draw(frame: Frame<S, D>): void;
@@ -120,5 +154,5 @@ export interface Family<S = State, M = Model, D = object> {
   config: Config;
   contract: Contract;
   renderers?: Renderers<M, D>;
-  create(context: CreateContext<M>): Experiment<S, D>;
+  create(context: CreateContext<M, S>): Experiment<S, D>;
 }

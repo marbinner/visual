@@ -73,6 +73,17 @@ export function checkConfig(config: Config, domIds: string[] = []) {
       if (!valid(field, field.value)) throw new Error('Invalid default for ' + id);
     }
   }
+  const specs = fields(config);
+  for (const [id, spec] of Object.entries(specs)) {
+    if (!('limitBy' in spec)) continue;
+    const limit = spec.limitBy ? specs[spec.limitBy] : undefined;
+    if (
+      !limit?.options ||
+      !limit.options.every((v) => typeof v === 'number' && v > spec.min && valid(spec, v)) ||
+      Number(limit.value) < spec.value
+    )
+      throw new Error('Invalid upper bound for ' + id);
+  }
   const t = config.timeline;
   if (
     t &&
@@ -84,6 +95,13 @@ export function checkConfig(config: Config, domIds: string[] = []) {
       !inRange(t.start, 0, t.last))
   ) {
     throw new Error('Invalid timeline');
+  }
+}
+
+export function boundFields(specs: Record<string, Spec>, state: Record<string, Value>) {
+  for (const [name, spec] of Object.entries(specs)) {
+    if ('limitBy' in spec && spec.limitBy)
+      state[name] = Math.min(Number(state[name]), Number(state[spec.limitBy]));
   }
 }
 
@@ -108,14 +126,23 @@ export function checkScene(scene: Scene, id: string, config: Config) {
   }
   const specs = fields(config);
   for (const [name, value] of Object.entries(scene.defaults)) {
-    if (!Object.hasOwn(specs, name) || !valid(specs[name], value))
+    const field = specs[name];
+    if (
+      !Object.hasOwn(specs, name) ||
+      !valid(field, value) ||
+      ('limitBy' in field &&
+        field.limitBy &&
+        Number(value) > Number(scene.defaults[field.limitBy] ?? specs[field.limitBy].value))
+    ) {
       throw new Error(id + ': invalid default for ' + name);
+    }
   }
 }
 
 export function stateFrom(config: Config, scene: Scene, params = new URLSearchParams()): State {
   const result: Record<string, Value> = {};
-  for (const [name, field] of Object.entries(fields(config))) {
+  const specs = fields(config);
+  for (const [name, field] of Object.entries(specs)) {
     result[name] = scene.defaults[name] ?? field.value;
     const raw = params.get(name);
     if (raw === null || raw === '' || (params.has('v') && params.get('v') !== String(scene.version)))
@@ -131,5 +158,6 @@ export function stateFrom(config: Config, scene: Scene, params = new URLSearchPa
         : Number(raw);
     if (valid(field, value)) result[name] = value;
   }
+  boundFields(specs, result);
   return result as State;
 }

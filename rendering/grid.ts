@@ -1,5 +1,8 @@
 import type { Projection } from './projection.ts';
-export function drawGrid(ctx: CanvasRenderingContext2D, f: Projection & { extent?: number }) {
+export function drawGrid(
+  ctx: CanvasRenderingContext2D,
+  f: Projection & { extent?: number; axes?: [string, string] },
+) {
   const { w, h, cx, cy, xx, xy, yx, yy, scale, surface } = f;
   ctx.save();
   ctx.translate(cx, cy);
@@ -45,13 +48,14 @@ export function drawGrid(ctx: CanvasRenderingContext2D, f: Projection & { extent
     }
   }
   ctx.fillStyle = '#c1d4eb';
-  ctx.font = 'italic 17px Georgia, serif';
+  ctx.font = f.axes ? 'italic 15px Georgia, serif' : 'italic 17px Georgia, serif';
+  const [xLabel, yLabel] = f.axes ?? ['x', 'y'];
   if (surface) {
-    ctx.fillText('x', xx * (span + 0.3), xy * (span + 0.3));
-    ctx.fillText('y', yx * (span + 0.3), yy * (span + 0.3));
+    ctx.fillText(xLabel, xx * (span + 0.3), xy * (span + 0.3));
+    ctx.fillText(yLabel, yx * (span + 0.3), yy * (span + 0.3));
   } else {
-    if (cy > 20 && cy < h - 20) ctx.fillText('x', w - cx - 18, -10);
-    if (cx > 24 && cx < w - 26) ctx.fillText('y', 13, 25 - cy);
+    if (cy > 20 && cy < h - 20) ctx.fillText(xLabel, w - cx - (f.axes ? 24 : 18), -10);
+    if (cx > 24 && cx < w - 26) ctx.fillText(yLabel, f.axes ? 20 : 13, 25 - cy);
   }
   ctx.restore();
 }

@@ -5,10 +5,10 @@ import { controls, fill, rename } from './controls.ts';
 import { display } from './display.ts';
 import { $ } from './dom.ts';
 import { connect } from './graphics.ts';
-import { stateFrom, checkScene } from './schema.ts';
+import { stateFrom, checkScene, fields, valid, boundFields } from './schema.ts';
 
-// A host belongs to one family. Presets can reuse its controls, graphics
-// and Wasm instance. Leaving the family releases everything it owns.
+// A host owns the controls, graphics and input for one presentation.
+// Direct preset changes reuse it without replacing its graphics device.
 export function createHost(key: string, family: Family, model: Model, fail: (error: unknown) => void) {
   const { config, renderers } = family;
   const { timeline } = config;
@@ -16,13 +16,19 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   const { signal } = lifetime;
   const legend = $('legend'),
     readout = $('readout');
-  const experiment = family.create({ model, readout, legend, signal, rename });
-  const screen = display(experiment);
+  const specs = fields(config);
   const inputs = controls(config, change, signal);
+  const experiment = family.create({ model, readout, legend, signal, rename, set });
+  const screen = display(experiment);
+  $('explorer').dataset.layout = config.layout ?? 'single';
   const view = $('viewport');
   const scrub = $('scrub');
   $('transport').hidden = !timeline;
-  if (timeline) scrub.max = String(timeline.last);
+  if (timeline) {
+    scrub.max = String(timeline.last);
+    scrub.setAttribute('aria-label', timeline.label ?? 'Simulation step');
+    scrub.removeAttribute('aria-valuetext');
+  }
   readout.hidden = !readout.hasChildNodes();
   let renderer: Renderer | null = null;
   let scene: Manifest, state: State, views: ReturnType<typeof cameras>;
@@ -44,20 +50,40 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       pending = requestAnimationFrame(draw);
   }
   function describe() {
-    const { summary = '', note = '' } = experiment.describe?.(state) ?? {};
+    const { summary = '', note = '', hint, disabled } = experiment.describe?.(state) ?? {};
+    inputs.disable(disabled);
+    if (hint && $('hint').textContent !== hint) $('hint').textContent = hint;
     $('summary').textContent = summary;
     $('height-note').hidden = !note;
     $('height-note').textContent = note;
     if (timeline) {
       scrub.value = String(state.step);
       fill(scrub);
-      $('step-out').textContent = state.step + ' / ' + timeline.last;
+      const text = timeline.format?.(Number(state.step)) ?? state.step + ' / ' + timeline.last;
+      $('step-out').textContent = text;
+      if (timeline.format) scrub.setAttribute('aria-valuetext', text);
     }
     dirty = false;
+  }
+  // Let custom interactions update the same state as the native controls.
+  function set(name: string, value: Value) {
+    const spec = specs[name];
+    if (
+      !spec ||
+      !valid(spec, value) ||
+      ('limitBy' in spec && spec.limitBy && Number(value) > Number(state[spec.limitBy]))
+    )
+      throw new RangeError('Invalid value for ' + name);
+    if (name === 'step') return seek(Number(value));
+    if (state[name] === value) return;
+    const motion = 'min' in spec && name !== 'seed';
+    if (motion) inputs.field(name, value);
+    change(name, value, motion);
   }
   function change(name: string, value: Value, motion = false) {
     state[name] = value;
     experiment.change?.(state, name);
+    if (!motion) boundFields(specs, state);
     if (motion) dirty = true;
     else {
       inputs.show(state);
@@ -150,8 +176,11 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   bind(
     config,
     {
+      hit: experiment.hit,
+      shortcuts: experiment.shortcuts,
       move(dx, dy) {
-        move(state.view, camera(), w, h, dx, dy);
+        const size = experiment.cameraSize?.();
+        move(state.view, camera(), size?.w ?? w, size?.h ?? h, dx, dy);
         request(true);
       },
       zoom(factor) {

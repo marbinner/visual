@@ -1,0 +1,12 @@
+{
+  "id": "two-times",
+  "version": 1,
+  "title": "Two-time walks",
+  "order": 2,
+  "family": "walks",
+  "presentation": "two-times",
+  "description": "Drag two times across a walk. Each path becomes one point. How well does the first value predict the second?",
+  "tags": ["Brownian motion", "random walk", "Gaussian", "correlation", "covariance", "linked plots"],
+  "preview": "two-times",
+  "defaults": { "kind": "gaussian", "s": 64, "step": 208, "seed": 42, "count": 64, "path": 1 }
+}

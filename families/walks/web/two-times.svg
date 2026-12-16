@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse" x="19" y="28">
+      <path d="M0 36V0H36" stroke="#738cb9" stroke-opacity=".19" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="200" fill="#0d1a2f"/>
+  <rect width="400" height="200" fill="url(#grid)"/>
+  <path d="M201 0V200M20 100H380M307 18V182" stroke="#49658a" stroke-opacity=".65"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M15 100l10 7 7-19 8 4 5-16 9 4 4-9 9 4 6-15 10-5 10 8 6-23 8 6 7-8 10 18 5-7 8 9 7-21 6 8 12-18 8 7 12-4M15 100l15 7 11 13 6-9 7 11 11 4 7-10 12 7 9 17 8-8 6 6 10-6 12 14 8-19 7 12 12-6 10 14 9-2 8 10M15 100l9 3 6-7 9 4 15 22 10-6 8 5 8-18 9 2 8-10 9 7 10-4 7-15 9 6 7-13 11-1 8 7 8-20 13 8 11-20" stroke="#69b6ee" stroke-width="1.8" opacity=".72"/>
+    <path d="M62 18V181M152 18V181" stroke="#91eadf" stroke-width="1.5"/>
+    <path d="M15 100l10-4 8-13 6 9 9-7 6-9 8 4 11 7 5-12 10 4 7 17 9-6 7 19 8-4 10 7 9-3 7 15 7-4 10-16 6 4 6-5 9 15" stroke="#ffc66f" stroke-width="2.4"/>
+    <g transform="rotate(31 307 100)" stroke-width="1.6">
+      <ellipse cx="307" cy="100" rx="40" ry="79" stroke="#aea5ff"/>
+      <ellipse cx="307" cy="100" rx="22" ry="43" stroke="#6ce7d4"/>
+    </g>
+  </g>
+  <path stroke="#99cfff" stroke-linecap="round" stroke-width="5" d="M285 147h0M313 99h0M322 49h0M265 125h0M308 63h0M303 94h0M344 82h0M334 74h0M278 111h0M303 123h0M330 29h0M288 98h0M267 141h0M276 155h0M289 164h0M341 62h0M364 57h0M305 82h0M315 72h0M317 93h0M316 126h0M280 68h0M267 94h0"/>
+  <g fill="#ffc66f" stroke="#15263d" stroke-width="1.5"><circle cx="62" cy="80" r="5"/><circle cx="152" cy="120" r="5"/><circle cx="327" cy="120" r="6"/></g>
+</svg>

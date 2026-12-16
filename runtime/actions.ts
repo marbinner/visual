@@ -1,8 +1,10 @@
-import type { Config } from './api.ts';
+import type { Config, Hit, Pointer, Shortcut } from './api.ts';
 import { clamp } from './camera.ts';
 import { $ } from './dom.ts';
 type Run = () => void;
 interface Actions {
+  hit?(at: Pointer): Hit | undefined;
+  shortcuts?: Shortcut[];
   move(dx: number, dy: number): void;
   zoom(factor: number): void;
   seek(value: number, relative?: boolean): void;
@@ -16,7 +18,20 @@ interface Actions {
   toggle: Run;
 }
 
-function gestures(view: HTMLElement, move: Actions['move'], zoom: Actions['zoom'], signal: AbortSignal) {
+function gestures(view: HTMLElement, { move, zoom, hit }: Actions, signal: AbortSignal) {
+  const point = (e: PointerEvent): Pointer => {
+    const rect = view.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top, type: e.pointerType };
+  };
+  let target: Hit | undefined;
+  let start: PointerEvent | undefined;
+  signal.addEventListener(
+    'abort',
+    () => {
+      view.style.cursor = '';
+    },
+    { once: true },
+  );
   view.addEventListener(
     'wheel',
     (e) => {
@@ -46,6 +61,9 @@ function gestures(view: HTMLElement, move: Actions['move'], zoom: Actions['zoom'
       view.focus({ preventScroll: true });
       view.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, e);
+      start = pointers.size === 1 ? e : undefined;
+      target = start && hit?.(point(start));
+      if (target?.cursor) view.style.cursor = target.cursor;
     },
     { signal },
   );
@@ -53,15 +71,37 @@ function gestures(view: HTMLElement, move: Actions['move'], zoom: Actions['zoom'
     'pointermove',
     (e) => {
       const last = pointers.get(e.pointerId);
-      if (!last) return;
+      if (!last) {
+        if (!pointers.size && hit && e.pointerType !== 'touch') {
+          const cursor = hit(point(e))?.cursor ?? '';
+          if (view.style.cursor !== cursor) view.style.cursor = cursor;
+        }
+        return;
+      }
+      if (target?.tap && start) {
+        if (Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 4) return;
+        start = undefined;
+      }
       const before = pointers.size === 2 ? distance() : 0;
       pointers.set(e.pointerId, e);
       if (before) zoom(distance() / before);
-      else if (pointers.size === 1) move(e.clientX - last.clientX, e.clientY - last.clientY);
+      else if (pointers.size === 1) {
+        if (target?.drag) target.drag(point(e));
+        else move(e.clientX - last.clientX, e.clientY - last.clientY);
+      }
     },
     { signal },
   );
-  view.addEventListener('lostpointercapture', (e) => pointers.delete(e.pointerId), { signal });
+  function end(e: PointerEvent) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (e.type === 'pointerup' && start?.pointerId === e.pointerId) target?.tap?.();
+    target = undefined;
+    start = undefined;
+    view.style.cursor = '';
+  }
+  view.addEventListener('pointerup', end, { signal });
+  view.addEventListener('pointercancel', end, { signal });
+  view.addEventListener('lostpointercapture', end, { signal });
 }
 
 // Derive the help dialog and the available shortcuts from the same actions.
@@ -69,7 +109,7 @@ function gestures(view: HTMLElement, move: Actions['move'], zoom: Actions['zoom'
 export function bind(config: Config, actions: Actions, signal: AbortSignal) {
   const view = $('viewport');
   const { move, zoom, fit, changeView, reset, resample, meter, snapshot, pause, toggle, seek } = actions;
-  gestures(view, move, zoom, signal);
+  gestures(view, actions, signal);
   const click = (id: string, run: Run) => $(id).addEventListener('click', run, { signal });
   click('plus', () => zoom(1.2));
   click('minus', () => zoom(1 / 1.2));
@@ -104,24 +144,38 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
     }
   });
 
-  const keys = new Map<string, Run>();
+  const keys = new Map<string, { run: (count: number) => void; repeat: boolean }>();
   const list = $('bindings');
   list.replaceChildren();
-  function row(label: string, description: string, bindings: Record<string, Run>) {
+  function row(label: string, description: string, bindings: Shortcut['bindings'], repeat = false) {
     const term = document.createElement('dt');
     const value = document.createElement('dd');
     term.textContent = label;
     value.textContent = description;
     list.append(term, value);
-    for (const [key, run] of Object.entries(bindings)) keys.set(key, run);
+    for (const [key, run] of Object.entries(bindings)) {
+      if (keys.has(key) || /^[1-9]$/.test(key) || key === 'Escape')
+        throw new Error('Shortcut conflict ' + key);
+      keys.set(key, { run, repeat });
+    }
   }
-  row('h j k l', 'Pan or orbit', {
-    h: () => move(24, 0),
-    j: () => move(0, -24),
-    k: () => move(0, 24),
-    l: () => move(-24, 0),
-  });
-  row('+ −', 'Zoom in or out', { '+': () => zoom(1.2), '=': () => zoom(1.2), '-': () => zoom(1 / 1.2) });
+  row(
+    'h j k l',
+    'Pan or orbit',
+    {
+      h: (n) => move(24 * n, 0),
+      j: (n) => move(0, -24 * n),
+      k: (n) => move(0, 24 * n),
+      l: (n) => move(-24 * n, 0),
+    },
+    true,
+  );
+  row(
+    '+ −',
+    'Zoom in or out',
+    { '+': (n) => zoom(1.2 ** n), '=': (n) => zoom(1.2 ** n), '-': (n) => zoom(1 / 1.2 ** n) },
+    true,
+  );
   row('0', 'Fit view', { '0': fit });
   if (Object.keys(config.views).length > 1) row('v', 'Switch 2D / 3D', { v: changeView });
   const timeline = config.timeline;
@@ -129,7 +183,7 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
     click('play', toggle);
     $('scrub').addEventListener('input', () => seek($('scrub').valueAsNumber), { signal });
     row('Space', 'Play or pause', { ' ': toggle });
-    row(', .', 'Step back or forward', { ',': () => seek(-1, true), '.': () => seek(1, true) });
+    row(', .', 'Step back or forward', { ',': (n) => seek(-n, true), '.': (n) => seek(n, true) }, true);
     row('g G', 'First or last step', { g: () => seek(0), G: () => seek(timeline.last) });
     row('r', 'Replay the same sample', {
       r: () => {
@@ -146,12 +200,34 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
   row('/', 'Browse experiments', { '/': () => $('browse').click() });
   row('?', 'Keyboard shortcuts', { '?': () => $('help').click() });
 
+  for (const { label, description, bindings, repeat } of actions.shortcuts ?? [])
+    row(label, description, bindings, repeat);
+  let prefix = '';
+  function count(value = '') {
+    if (prefix === value) return;
+    prefix = value;
+    $('key-count').textContent = prefix;
+    $('key-count').hidden = !prefix;
+  }
+  view.addEventListener('blur', () => count(), { signal });
+  signal.addEventListener('abort', () => count(), { once: true });
   view.addEventListener(
     'keydown',
     (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || !keys.has(event.key)) return;
+      const { key } = event;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+      if (/^[1-9]$/.test(key) || (key === '0' && prefix)) {
+        event.preventDefault();
+        if (!event.repeat && prefix.length < 3) count(prefix + key);
+        return;
+      }
+      if (key === 'Shift') return;
+      const n = Number(prefix) || 1;
+      const action = keys.get(key);
+      count();
+      if (!action) return;
       event.preventDefault();
-      if (!event.repeat || 'hjkl+=-,.'.includes(event.key)) keys.get(event.key)?.();
+      if (!event.repeat || action.repeat) action.run(action.repeat ? n : 1);
     },
     { signal },
   );
