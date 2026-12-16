@@ -9,11 +9,10 @@ The test compiles a tiny [Rust model](model.rs) to WebAssembly. It builds synthe
 Use Node.js 22, npm and a Rust toolchain with the 2024 edition. From the repository root run
 
 ```sh
-cd prototypes/catalog
 rustup target add wasm32-unknown-unknown
 npm ci
 npx playwright install chromium
-npm test
+node --test prototypes/catalog/catalog.test.mjs
 ```
 
 ## What a pass means

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="Explore a bivariate Gaussian in 2D and 3D. Change correlation and spread, compare contours, and share a reproducible sample.">
+  <title>Bivariate Gaussian · Visual</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./mark.svg" width="35" height="35" alt="">Visual</a>
+    <span class="category">Probability lab</span>
+    <nav aria-label="Experiment tools">
+      <button id="help" aria-label="Keyboard shortcuts" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M9 15h6"/></svg>
+        <span>Shortcuts</span>
+      </button>
+      <button id="share" class="primary">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span>Share</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section id="stage" aria-label="Interactive probability plot">
+      <div id="viewport" tabindex="0" role="group" aria-label="Gaussian plot" aria-describedby="hint summary">
+        <canvas id="grid"></canvas>
+        <canvas id="plot"></canvas>
+        <canvas id="ink"></canvas>
+      </div>
+      <div class="heading">
+        <h1>Bivariate Gaussian</h1>
+        <p id="hint">Drag to pan · Scroll to zoom</p>
+      </div>
+      <div id="views" role="group" aria-label="View">
+        <button data-view="2d" aria-pressed="true">2D</button>
+        <button data-view="3d" aria-pressed="false">3D</button>
+      </div>
+      <div id="legend" aria-label="Enclosed probability">
+        <span>Probability</span>
+        <span><i></i>50%</span><span><i></i>90%</span><span><i></i>99%</span>
+      </div>
+      <div id="camera" role="group" aria-label="Camera">
+        <button id="fit" title="Fit view (0)" aria-label="Fit view">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+        </button>
+        <button id="minus" title="Zoom out (-)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <p id="loading" role="status">Loading the model…</p>
+      <noscript>Enable JavaScript to explore this distribution.</noscript>
+    </section>
+    <aside>
+      <div class="panel-title">
+        <h2>Parameters</h2>
+        <button id="reset" title="Reset all parameters">
+          <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.3 7"/></svg>Reset
+        </button>
+      </div>
+      <div class="sliders">
+        <label>Correlation <em>ρ</em><output for="rho" id="out-rho">0.65</output>
+          <input type="range" id="rho" min="-0.98" max="0.98" step="0.01" value="0.65">
+        </label>
+        <label>Horizontal spread <em>σₓ</em><output for="sx" id="out-sx">1.35</output>
+          <input type="range" id="sx" min="0.25" max="2.5" step="0.01" value="1.35">
+        </label>
+        <label>Vertical spread <em>σᵧ</em><output for="sy" id="out-sy">0.95</output>
+          <input type="range" id="sy" min="0.25" max="2.5" step="0.01" value="0.95">
+        </label>
+      </div>
+      <div id="matrix-box">
+        <h3>Covariance matrix</h3>
+        <div class="matrix" aria-live="off">
+          <em>Σ =</em>
+          <div><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="layers">
+        <h2>Display</h2>
+        <label>Contours<input id="contours" type="checkbox" role="switch" checked></label>
+        <label>Sample points<input id="points" type="checkbox" role="switch" checked></label>
+        <label>Sample size
+          <select id="count">
+            <option value="1000">1,000</option>
+            <option value="10000" selected>10,000</option>
+            <option value="50000">50,000</option>
+            <option value="100000">100,000</option>
+          </select>
+        </label>
+        <button class="resample" id="sample">
+          <svg viewBox="0 0 24 24"><path d="m17 3 4 4-4 4M3 7h2c6 0 7 10 13 10h3M17 13l4 4-4 4M3 17h2c2 0 3-.7 4-2m5-6c1-1.2 2-2 4-2h3"/></svg>New sample
+        </button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <span id="renderer">Rust / Wasm</span><span id="seed"></span>
+    <a href="https://github.com/marbinner/visual">View source ↗</a>
+  </footer>
+  <dialog id="shortcuts" aria-labelledby="shortcut-heading">
+    <form method="dialog">
+      <div class="panel-title"><h2 id="shortcut-heading">Keyboard shortcuts</h2><button aria-label="Close shortcuts">×</button></div>
+      <p>Focus the plot by clicking it or pressing Tab.</p>
+      <dl>
+        <dt>Pan in 2D or orbit in 3D</dt><dd><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></dd>
+        <dt>Zoom in or out</dt><dd><kbd>+</kbd><kbd>−</kbd></dd>
+        <dt>Fit the view</dt><dd><kbd>0</kbd></dd>
+        <dt>Switch 2D and 3D</dt><dd><kbd>v</kbd></dd>
+        <dt>New sample</dt><dd><kbd>Shift</kbd> <kbd>r</kbd></dd>
+        <dt>Shortcuts</dt><dd><kbd>?</kbd></dd>
+      </dl>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <p class="sr" id="summary"></p>
+</body>
+</html>

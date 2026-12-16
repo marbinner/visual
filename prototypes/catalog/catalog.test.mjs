@@ -77,7 +77,7 @@ async function visit(browser, files, hash) {
 
 test("direct links and the gallery have bounded downloads", async t => {
   const model = buildModel();
-  const browser = await chromium.launch({ chromiumSandbox: true });
+  const browser = await chromium.launch({ chromiumSandbox: !process.env.GITHUB_ACTIONS });
   t.after(() => browser.close());
 
   let baseline;

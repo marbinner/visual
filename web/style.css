@@ -1,0 +1,156 @@
+:root {
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #18223a;
+  background: #f2f5f9;
+  --blue: #3054e8;
+  --line: #e2e7ef;
+  --gray: #58667f;
+  --gutter: clamp(16px, 2.6vw, 52px);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dd { margin: 0 }
+body { min-height: 100dvh; display: flex; flex-direction: column }
+header, nav, .brand, footer, button, label, .matrix, .panel-title, #views, #legend, #legend span, #camera {
+  display: flex; align-items: center
+}
+header {
+  padding: 0 var(--gutter); height: 74px; background: white; border-bottom: 1px solid var(--line);
+}
+a { color: inherit; text-decoration: none }
+.brand { gap: 10px; font-weight: 700; font-size: 23px; letter-spacing: -.9px }
+.category { border-left: 1px solid #d6dce7; padding-left: 20px; margin-left: 20px; font-size: 14px; color: var(--gray) }
+nav { gap: 12px; margin-left: auto }
+button, input, select { cursor: pointer; font: inherit; color: inherit }
+button, select { border: none; background: transparent; border-radius: 9px; font-size: 14px; font-weight: 500 }
+button { gap: 8px; justify-content: center; padding: 0 14px; height: 39px }
+button:hover { background: #eef1f8 }
+button:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid #679afe; outline-offset: 2px }
+button svg { height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round }
+.primary { background: var(--blue); color: white; padding-inline: 17px; font-weight: 600 }
+.primary:hover { background: #1a40c9 }
+#help { color: #495571 }
+#help svg { width: 21px; height: 21px }
+main {
+  width: 100%; flex: 1; display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 355px);
+  padding: clamp(16px, 2vw, 36px) var(--gutter) 0; gap: clamp(16px, 1.6vw, 28px);
+}
+#stage, aside { border-radius: 18px; box-shadow: 0 2px 5px #20376106 }
+#stage {
+  --pad: clamp(17px, 2.1vw, 36px);
+  position: relative; overflow: hidden; isolation: isolate; color: white;
+  background: radial-gradient(ellipse at 50% 50%, #142b47, #0b162a 85%);
+  min-height: 530px;
+}
+#viewport, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+#viewport { touch-action: none; cursor: grab }
+#viewport:focus-visible { outline: 3px solid #8fb2ff; outline-offset: -4px; border-radius: inherit }
+#viewport:active { cursor: grabbing }
+canvas { pointer-events: none }
+.heading { position: absolute; top: var(--pad); left: var(--pad); pointer-events: none; text-shadow: 0 1px 8px #0a1325 }
+h1 { font-size: clamp(22px, 2vw, 32px); letter-spacing: -.8px; font-weight: 600 }
+#hint { margin-top: 7px; color: #afc0d6; font-size: 13px }
+#views, #camera {
+  position: absolute; background: #1c2a41ec; border: 1px solid #ffffff24; border-radius: 11px;
+  right: var(--pad); gap: 3px; padding: 4px;
+}
+#views { top: var(--pad) }
+#camera { bottom: var(--pad) }
+#views button, #camera button { color: #c4d2e9; height: 33px; border-radius: 7px; font-weight: 600; font-size: 13px }
+#camera button { padding: 0; width: 35px }
+#views button:hover, #camera button:hover { background: #33425b }
+#views button[aria-pressed=true] { color: #14213b; background: white }
+#legend { position: absolute; bottom: var(--pad); left: var(--pad); height: 43px; gap: 16px; font-size: 12px; font-weight: 500; color: #dae4f4; pointer-events: none }
+#legend span:first-child { color: #acbdd6 }
+#legend span { gap: 7px }
+i { width: 17px; height: 2px; border-radius: 4px; background: var(--color) }
+#loading, noscript { position: absolute; inset: 43% 12% auto; text-align: center; font-size: 15px; line-height: 1.6 }
+aside {
+  padding: clamp(20px, 1.8vw, 30px); background: white; border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 22px;
+}
+.panel-title { justify-content: space-between }
+h2 { font-size: 17px; font-weight: 620; letter-spacing: -.4px }
+#reset { color: var(--blue); font-size: 13px; margin-right: -7px; padding: 0 7px; height: 29px; gap: 5px }
+#reset svg { width: 16px }
+.sliders { display: grid; gap: 18px }
+label { flex-wrap: wrap; font-size: 14px; font-weight: 500; color: #35425a; gap: 7px }
+em { color: var(--gray); font: italic 18px Georgia, serif }
+output { margin-left: auto; color: #2647c8; font-size: 13px; font-weight: 600; padding: 5px 8px; min-width: 56px; background: #eef2ff; border-radius: 6px; text-align: center }
+input[type=range] {
+  --fill: 50%; width: 100%; appearance: none; margin: 0; height: 18px;
+  background: linear-gradient(to right, var(--blue) var(--fill), #e3e8f2 var(--fill)) center/100% 4px no-repeat;
+}
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border: 2px solid white; background: var(--blue); border-radius: 50%; box-shadow: 0 1px 4px #22377655 }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid white; background: var(--blue); border-radius: 50%; box-shadow: 0 1px 4px #22377655 }
+#matrix-box { background: #f5f7fb; padding: 16px; border-radius: 11px }
+h3 { font-size: 13px; color: var(--gray); font-weight: 500 }
+.matrix { justify-content: center; margin: 13px auto 1px; gap: 14px }
+.matrix em { font-size: 20px; color: #324365 }
+.matrix div {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; width: 148px; text-align: center;
+  font: 14px/1.25 ui-monospace, "DejaVu Sans Mono", monospace; padding: 5px 10px; position: relative;
+}
+.matrix div::before, .matrix div::after {
+  position: absolute; content: ""; inset: 0 auto 0 0; width: 6px;
+  border: 1.5px solid #8492a9; border-right: 0;
+}
+.matrix div::after { inset: 0 0 0 auto; transform: rotate(180deg) }
+.layers { display: grid; gap: 14px; padding-top: 19px; border-top: 1px solid var(--line) }
+.layers label { justify-content: space-between }
+select, .resample { background: white; font-size: 13px; border: 1px solid #d9dfeb; border-radius: 8px; padding: 7px 10px; color: #23324f }
+.resample { font-size: 14px; margin-top: 2px }
+select { min-width: 100px }
+input[role=switch] { appearance: none; margin: 0; width: 36px; padding: 3px; border-radius: 20px; background: #a2afc3 }
+input[role=switch]::before { content: ""; display: block; background: white; width: 15px; height: 15px; border-radius: 50% }
+input[role=switch]:checked { background: var(--blue) }
+input[role=switch]:checked::before { transform: translateX(15px) }
+footer { padding: 15px var(--gutter) 18px; color: var(--gray); gap: 16px; font-size: 12px }
+footer span + span { padding-left: 16px; border-left: 1px solid #cfd6e2 }
+footer a { margin-left: auto }
+footer a:hover { text-decoration: underline }
+dialog { border: 0; padding: 25px; border-radius: 16px; width: min(420px, 92vw); color: inherit }
+dialog::backdrop { background: #0a163550 }
+dialog p { font-size: 14px; color: var(--gray); margin-block: 12px 25px }
+dialog button { font-size: 22px }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 16px 6px; font-size: 14px; align-items: center }
+dd { text-align: right }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; margin-left: 3px; background: #f5f7fb }
+#notice { position: fixed; inset: auto auto 30px 50%; transform: translateX(-50%); color: white; background: #13254b; padding: 12px 20px; border-radius: 10px; font-size: 14px; box-shadow: 0 5px 20px #10204720 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 980px) {
+  #legend span:first-child { display: none }
+  #legend { gap: 12px }
+  #views button { padding-inline: 10px }
+}
+@media (max-width: 780px) {
+  header { height: 62px }
+  .category, #help span { display: none }
+  nav { gap: 2px }
+  main { grid-template-columns: 1fr }
+  #stage { min-height: 380px; height: clamp(380px, 58dvh, 620px) }
+  aside { gap: 19px }
+  #legend { gap: 10px }
+  #legend span { gap: 4px }
+  i { width: 10px }
+  #camera button { width: 31px }
+  h1 { font-size: 20px }
+  #hint { font-size: 12px }
+  #views button { height: 29px }
+  #views { padding: 3px }
+  footer { gap: 9px; font-size: 11px }
+  footer span + span { padding-left: 9px }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 9px }
+  #stage { --pad: 12px }
+  #views button { padding-inline: 7px }
+  h1 { font-size: 18px }
+  #hint { font-size: 11px }
+  #legend { gap: 6px }
+  #camera { gap: 0 }
+}
