@@ -21,6 +21,7 @@ export type Lesson = {
   simulate: string;
   steps: string[];
   question: string;
+  hint: string;
   choices: string[];
   answer: number;
   why: string;
@@ -29,7 +30,7 @@ export type Lesson = {
 export type Outline = {
   id: string;
   title: string;
-  rows: { id: string; title: string; chapter: string; number: number }[];
+  rows: { id: string; title: string; goal: string; chapter: string; number: number }[];
 };
 export const indexURL = (id: string) => '#/catalog?course=' + id;
 export const numberLabel = (n: number) => String(n).padStart(2, '0');
@@ -74,20 +75,56 @@ export async function outline(course: string, signal: AbortSignal) {
   const resume = document.createElement('a');
   resume.href = link((next ?? data.rows[0]).id);
   resume.textContent = (done === 0 ? 'Start learning' : next ? 'Continue' : 'Review') + ' →';
-  intro.append(label, meter, resume);
-  box.replaceChildren(intro);
+  const path = document.createElement('p');
+  path.className = 'course-path';
+  path.textContent =
+    'Make a prediction in Explore, then try the example. Open Theory for the idea, Simulate for an experiment or Derive for the steps. Solve the Challenge to track your progress on this device.';
+  const by = document.createElement('div');
+  by.className = 'course-view';
+  by.setAttribute('role', 'group');
+  by.setAttribute('aria-label', 'Browse lessons by');
+  const titles: Text[] = [];
+  const topics = document.createElement('button'),
+    questions = document.createElement('button');
+  topics.textContent = 'Topics';
+  questions.textContent = 'Questions';
+  function displayGoals(show: boolean) {
+    questions.setAttribute('aria-pressed', String(show));
+    topics.setAttribute('aria-pressed', String(!show));
+    titles.forEach((title, i) => {
+      const row = data.rows[i];
+      title.data = show ? row.goal : row.title;
+      title.parentElement!.title = show ? row.title : (row.goal ?? '');
+    });
+  }
+  topics.onclick = () => displayGoals(false);
+  questions.onclick = () => displayGoals(true);
+  by.append(topics, questions);
+  const jump = document.createElement('select');
+  jump.setAttribute('aria-label', 'Jump to chapter');
+  jump.add(new Option('Jump to chapter', ''));
+  const chapters: HTMLElement[] = [];
+  jump.onchange = () => {
+    const section = chapters[jump.selectedIndex - 1];
+    if (!section) return;
+    section.querySelector('a')?.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start' });
+    jump.selectedIndex = 0;
+  };
+  intro.append(label, meter, resume, by, jump);
+  box.replaceChildren(path, intro);
   let section = document.createElement('section');
   let chapter = '';
-  let count = 0;
   for (const row of data.rows) {
     if (row.chapter !== chapter) {
       section = document.createElement('section');
       chapter = row.chapter;
+      chapters.push(section);
+      jump.add(new Option(chapter));
       const h = document.createElement('h3');
       h.textContent = chapter;
       section.append(h);
       box.append(section);
-      count++;
     }
     const a = document.createElement('a');
     a.href = link(row.id);
@@ -99,16 +136,22 @@ export async function outline(course: string, signal: AbortSignal) {
       mark.className = 'passed';
       mark.setAttribute('aria-label', 'Solved');
     }
-    a.append(num, row.title, mark);
+    const topic = document.createTextNode(row.title);
+    titles.push(topic);
+    a.append(num, topic, mark);
     section.append(a);
   }
+  displayGoals(false);
+  by.hidden = !data.rows.every((row) => row.goal);
+  const count = chapters.length;
+  jump.hidden = count < 2;
   $('result-count').textContent =
     data.rows.length + ' interactive lessons · ' + count + (count === 1 ? ' chapter' : ' chapters');
   const lessons = Array.from(box.querySelectorAll(':scope > section a'));
   document.addEventListener(
     'keydown',
     (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.target === jump) return;
       if (e.key === 'Escape') $('return').click();
       if (e.key === '/') {
         e.preventDefault();

@@ -3,7 +3,7 @@
   "number": 45,
   "chapter": "Walks and Gaussian processes",
   "explore": {
-    "goal": "How many patterns does a random function need?",
+    "goal": "How many modes describe a random curve?",
     "action": "Press Play to add one mode at a time. Watch the gold approximation approach the dashed full draw.",
     "label": "Try linear",
     "set": {
@@ -22,6 +22,7 @@
     "Orthogonality makes the expected squared error the sum of all discarded eigenvalues. The first r modes minimize this error among r-dimensional linear subspaces."
   ],
   "question": "If the leading modes account for 95% of total variance, what remains in expected squared reconstruction error?",
+  "hint": "Each discarded mode contributes its eigenvalue to expected squared error. What share of the total have you left out?",
   "choices": [
     "5% of total variance",
     "25% of total variance",

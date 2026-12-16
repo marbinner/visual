@@ -24,6 +24,7 @@
     "For a draw from this Gaussian, D² = U² + V² with independent standard normal coordinates. Integrating in polar coordinates gives P(D² ≤ q) = 1 − exp(−q/2) for q ≥ 0."
   ],
   "question": "What proportion of a nonsingular 2D Gaussian lies inside Mahalanobis radius one?",
+  "hint": "A squared radius in two dimensions has a chi-square law with two degrees of freedom. Evaluate its CDF at 1.",
   "choices": [
     "68.3%",
     "95%",

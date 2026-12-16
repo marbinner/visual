@@ -20,6 +20,7 @@
     "Since u ln u − u + 1 ≥ 0 for u ≥ 0, set u = q/p and integrate against p. The extra terms cancel, proving the gap is nonnegative. Equality requires q = p almost everywhere."
   ],
   "question": "If every observation is multiplied by 2, how does differential entropy in nats change?",
+  "hint": "Stretching the horizontal axis by 2 spreads the same area over twice the width. What happens to −ln of the density?",
   "choices": [
     "It doubles",
     "It increases by ln 2",

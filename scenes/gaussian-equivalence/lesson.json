@@ -22,6 +22,7 @@
     "Keep the linear term and replace each residual by rε with independent standard normal ε. Only the linear term contributes cross-covariance, and the absolute gap is at most r²c²."
   ],
   "question": "For f(z) = z² and c = −0.5, what is the true feature covariance?",
+  "hint": "Squaring is even. Substitute the negative correlation into the quadratic covariance term 2c².",
   "choices": [
     "0",
     "−0.5",

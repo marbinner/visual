@@ -22,6 +22,7 @@
     "For a tiny width h, F(a+h) − F(a) ≈ h f(a). Dividing by h and taking a limit gives F′(a) = f(a)."
   ],
   "question": "Can a Gaussian density at zero exceed 1?",
+  "hint": "Try μ = 0 and reduce σ. Read the height at the peak, then compare it with the area between the endpoints.",
   "choices": [
     "Yes, with sufficiently small σ and μ = 0",
     "No, it is a probability",

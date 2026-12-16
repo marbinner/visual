@@ -21,6 +21,7 @@
     "Set b² + c² = σᵧ² and take the positive square root. This gives c = σᵧ√(1−ρ²)."
   ],
   "question": "For σᵧ = 2 and ρ = 0.6, what is the scale of independent noise added to Y?",
+  "hint": "The independent component supplies a fraction 1 − ρ² of the Y variance. Convert that variance into a scale.",
   "choices": [
     "1.2",
     "1.6",

@@ -20,6 +20,7 @@
     "That squared length is (Aᵀu)ᵀ(Aᵀu) = uᵀΣu. A projection onto an eigenvector therefore has variance equal to its eigenvalue."
   ],
   "question": "If u is replaced by −u, what happens to the variance?",
+  "hint": "Count how many copies of u appear in the variance formula. Each one picks up a minus sign.",
   "choices": [
     "It changes sign",
     "It is unchanged",

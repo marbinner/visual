@@ -23,6 +23,7 @@
     "Sum expected squared coordinates. The expected squared distance is dσ²t + μ²t² for d spatial dimensions."
   ],
   "question": "With zero drift, how does RMS displacement change when elapsed time quadruples?",
+  "hint": "Start with how the variance grows with time. RMS displacement takes a square root at the end.",
   "choices": [
     "It quadruples",
     "It doubles",

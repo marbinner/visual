@@ -28,6 +28,7 @@ test('lesson content and links are validated at build time', () => {
     { steps: ['one'] },
     { course: '../bad' },
     { formula: '' },
+    { hint: '' },
     { explore: undefined },
     { explore: { ...bell.explore, action: '' } },
     { explore: { ...bell.explore, notice: '' } },
@@ -62,11 +63,15 @@ test('lesson changes reuse Wasm, keep navigation lazy and save solved prediction
   await guide.getByText('Next step').click();
   assert.match(await guide.innerText(), /2 \/ 3/);
   await view.press('m');
+  await guide.getByText('Hint', { exact: true }).click();
+  assert.equal(await guide.getByRole('status').innerText(), bell.hint);
+  assert.equal(await guide.getByRole('link').count(), 0);
   await guide.getByText('It doubles', { exact: true }).click();
-  assert.match(await guide.innerText(), /Try again/);
+  assert.equal(await guide.getByRole('status').innerText(), 'Try again. ' + bell.hint);
   assert.equal(await page.evaluate(() => localStorage.getItem('visual.solved.normal')), null);
   await guide.getByText('It halves', { exact: true }).click();
   assert.match(await guide.innerText(), /Correct/);
+  assert.equal(await guide.getByRole('link').getAttribute('href'), '#/interval');
   await view.press('}');
   await page.locator('#left').waitFor();
   assert.ok(!extra.some((path) => path.endsWith('.wasm') || path.includes('/catalog/')));
@@ -269,4 +274,40 @@ test('guided examples compare with a custom starting point and preserve independ
   await scene(page, url, 'normal?sigma=2', 'The bell curve');
   await example.getByRole('button', { name: 'See default' }).click();
   assert.equal(await sigma.inputValue(), '1');
+});
+
+test('the course can be browsed by question and chapter with an unobstructed first view', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 320, height: 568 } },
+    'normal',
+  );
+  await page.locator('.lesson-index').click();
+  const first = page.locator('#curriculum section a').first();
+  await first.waitFor();
+  assert.match(await first.innerText(), /The bell curve/);
+  await page.getByRole('button', { name: 'Questions', exact: true }).click();
+  assert.ok((await first.innerText()).includes(bell.explore.goal));
+  assert.equal(await first.getAttribute('href'), '#/normal');
+  await page.getByLabel('Jump to chapter').selectOption({ label: 'Several dimensions' });
+  assert.equal(await page.evaluate(() => document.activeElement.hash), '#/gaussian');
+  assert.ok(
+    await page.evaluate(() => scrollY > 0 && document.documentElement.scrollWidth <= innerWidth),
+  );
+  await page.keyboard.press('Enter');
+  await page.locator('#rho').waitFor();
+  await nextFrame(page);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  assert.equal(await page.locator('.lesson-example').isVisible(), true);
+  const guide = page.locator('.lesson-body');
+  await page.getByLabel('Lesson mode').selectOption({ label: 'Derive' });
+  await guide.getByText('Next step').click();
+  await guide.getByText('Next step').click();
+  await guide.getByText('Try the challenge →').click();
+  await guide.getByText('It falls to a quarter').click();
+  await guide.getByText('Next lesson →').click();
+  await page.locator('#varx').waitFor();
+  assert.equal(await page.locator('.lesson-example').isVisible(), true);
 });

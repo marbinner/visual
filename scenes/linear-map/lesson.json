@@ -24,6 +24,7 @@
     "Any projection uᵀX is a constant plus a linear combination of independent normal variables. This characterizes a multivariate Gaussian, even when A is singular."
   ],
   "question": "Which change moves the center without changing the covariance?",
+  "hint": "Center each transformed draw by subtracting the transformed mean. Which term cancels out?",
   "choices": [
     "Double A",
     "Add a constant vector",

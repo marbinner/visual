@@ -21,6 +21,7 @@
     "The limit is exp(−t²/2), the characteristic function of a standard normal. The continuity theorem yields convergence in distribution."
   ],
   "question": "What happens to Var(Sₙ) as n increases in this experiment?",
+  "hint": "First find the variance of an unscaled sum of n independent unit-variance draws. Then account for division by √n.",
   "choices": [
     "It shrinks like 1/n",
     "It grows like n",

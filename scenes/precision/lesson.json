@@ -23,6 +23,7 @@
     "Invert that block and divide its covariance by the two standard deviations. The determinant cancels, leaving the negative normalized off-diagonal entry."
   ],
   "question": "When a = 0.8, b = 0.7 and r = 0, what is Corr(X,Y)?",
+  "hint": "Each variable contains a multiple of Z plus its residual. Set the residual correlation to zero and keep the shared term.",
   "choices": [
     "0",
     "0.75",

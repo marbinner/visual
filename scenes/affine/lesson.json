@@ -20,6 +20,7 @@
     "For c ≠ 0, the density is fₓ((y−d)/c)/|c| by change of variables. At c = 0 use P(Y = d) = 1 instead."
   ],
   "question": "If X has standard deviation 3, what is the standard deviation of −2X + 5?",
+  "hint": "Consider separately what translation, reflection and scaling do to the distance between a draw and its mean.",
   "choices": [
     "−6",
     "6",

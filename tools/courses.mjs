@@ -21,7 +21,7 @@ export function courses(scenes) {
       !slug(course) ||
       !Number.isSafeInteger(number) ||
       number < 1 ||
-      ![chapter, formula, theory, simulate, question, why].every(text) ||
+      ![chapter, formula, theory, simulate, question, lesson.hint, why].every(text) ||
       !list(steps) ||
       !list(choices) ||
       new Set(choices).size !== choices.length ||
@@ -32,7 +32,7 @@ export function courses(scenes) {
       throw new Error(id + ': invalid lesson');
     }
     if (!groups.has(course)) groups.set(course, []);
-    groups.get(course).push({ id, title: scene.title, chapter, number });
+    groups.get(course).push({ id, title: scene.title, chapter, number, goal: example.goal });
   }
   const links = new Map();
   const outlines = [];

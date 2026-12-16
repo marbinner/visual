@@ -21,6 +21,7 @@
     "Multiply the residual by σ and add the straight line tx₁. At 0 and 1 the random part vanishes."
   ],
   "question": "Where is the variance of one bridge coordinate largest?",
+  "hint": "Trace the product t(1 − t). Where is it biggest between its two zeros?",
   "choices": [
     "At t = 0",
     "At t = 1",

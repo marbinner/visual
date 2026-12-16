@@ -22,6 +22,7 @@
     "The coefficients are nonnegative and sum to one. The largest possible variance is therefore λ₁ and the smallest is λ₂."
   ],
   "question": "If a covariance eigenvalue quadruples, what happens to the corresponding semi-axis of a fixed probability ellipse?",
+  "hint": "An eigenvalue gives the variance along its axis. Which measure of spread has the same units as length?",
   "choices": [
     "It quadruples",
     "It is unchanged",

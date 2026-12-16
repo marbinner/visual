@@ -20,6 +20,7 @@
     "Take logs. The result is a parabola with curvature −1/σ². Differentiating f twice gives f″(x) = f(x)((x − μ)² − σ²)/σ⁴, so the inflection points are μ ± σ."
   ],
   "question": "If σ doubles and μ stays fixed, what happens to the height of the peak?",
+  "hint": "Set x equal to the mean in the density formula. Which factor still contains σ?",
   "choices": [
     "It doubles",
     "It halves",

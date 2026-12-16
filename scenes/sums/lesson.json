@@ -23,6 +23,7 @@
     "Add their variances and expand the squares. The ρ² terms cancel, leaving σₓ² + 2cρσₓσᵧ + c²σᵧ²."
   ],
   "question": "With unit spreads and ρ = 0.75, what is Var(X − Y)?",
+  "hint": "Put c = −1 in the variance formula. Pay attention to the sign of the covariance term.",
   "choices": [
     "0.5",
     "1.5",

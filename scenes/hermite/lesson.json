@@ -21,6 +21,7 @@
     "Pythagoras gives the mean square error after degree m as the total second moment minus the sum of the first m+1 squared coefficients."
   ],
   "question": "For f(z) = z², which degrees carry all the energy?",
+  "hint": "A square is even and has a positive mean. Which degree supplies that constant part?",
   "choices": [
     "1 and 2",
     "0 and 2",

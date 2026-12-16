@@ -22,6 +22,7 @@
     "Every pair contributes a covariance. For two standardized variables a pair of like factors contributes 1 and a mixed pair contributes ρ. Group the products by cross-pair count."
   ],
   "question": "If X and Y are standard jointly Gaussian with correlation ρ, what is E[X²Y²]?",
+  "hint": "Name the factors X₁, X₂, Y₁, Y₂. Match X₁ with each of the other three factors in turn and multiply the two pair weights.",
   "choices": [
     "1 + 2ρ²",
     "2ρ",

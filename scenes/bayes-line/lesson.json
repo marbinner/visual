@@ -20,6 +20,7 @@
     "For h = (1, x*)ᵀ the latent variance is hᵀCh. Add σ² for a future noisy observation. The prior induces a function kernel τ²(1 + xx′)."
   ],
   "question": "With fixed observation noise and inputs, which change affects the posterior covariance of the weights?",
+  "hint": "Move just the target vertically. Check the width of the weight ellipse, then change the prior spread.",
   "choices": [
     "Adding 1 to each target",
     "Changing the seed of posterior draws",

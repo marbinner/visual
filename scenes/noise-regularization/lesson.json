@@ -22,6 +22,7 @@
     "Add squared bias to variance. Differentiating the risk in λ = τ² gives 2(λ−σ²/n)/(1+λ)³. The optimum is τ = σ/√n for this model."
   ],
   "question": "With σ = 2 and n = 16, which input noise standard deviation minimizes expected excess risk?",
+  "hint": "First find the best penalty σ²/n. The input slider controls the standard deviation whose square equals that penalty.",
   "choices": [
     "0.25",
     "0.5",

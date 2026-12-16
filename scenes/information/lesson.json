@@ -24,6 +24,7 @@
     "For quadratic transport in one dimension, matching equal quantiles is optimal. Write both variables with the same standard normal Z and average their squared difference."
   ],
   "question": "The means match and the standard deviations are 1 and 3. What is W₂?",
+  "hint": "Equal means remove the translation term. The formula gives a squared distance, and the question asks for a distance.",
   "choices": [
     "2",
     "4",

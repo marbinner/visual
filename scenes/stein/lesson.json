@@ -21,6 +21,7 @@
     "Let a go to infinity. With vanishing boundary terms and integrable derivatives, the two expectations agree. For a general Gaussian, E[(X−μ)f(X)] = σ²E[f′(X)]."
   ],
   "question": "Taking f(z) = z³, which moment does Stein’s identity give?",
+  "hint": "Write Zf(Z) on one side and f′(Z) on the other. What is the expectation of the square of a standard normal?",
   "choices": [
     "E[Z⁴] = 1",
     "E[Z⁴] = 3",

@@ -20,6 +20,7 @@
     "In n independent trials the expected hit count is np and the chance of zero hits is (1 − p)ⁿ. For small p this is approximately exp(−np)."
   ],
   "question": "If a rare event has one expected hit in a large sample, roughly how often will the sample have zero hits?",
+  "hint": "If one trial hits with probability 1/n, its chance of missing is 1 − 1/n. Raise that to the power n.",
   "choices": [
     "37%",
     "0%",

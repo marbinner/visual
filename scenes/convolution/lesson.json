@@ -22,6 +22,7 @@
     "Completing the square in x leaves an exponential in s with center μₓ + μᵧ and variance σₓ² + σᵧ². Its area is one because both input densities integrate to one."
   ],
   "question": "If two independent standard Gaussian densities are convolved, what is the output variance?",
+  "hint": "Think of the sum X + Y. Independence sets the covariance term to zero.",
   "choices": [
     "½",
     "1",

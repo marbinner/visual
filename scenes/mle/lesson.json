@@ -22,6 +22,7 @@
     "Differentiate in σ² at the fitted mean. The optimum divides the residual sum of squares by n. Dividing by n−1 instead corrects the variance bias."
   ],
   "question": "For unknown mean and n = 10, what is the expectation of the Gaussian variance MLE?",
+  "hint": "Fitting the mean leaves nine independent residual directions. Check which denominator the likelihood estimate uses.",
   "choices": [
     "σ²",
     "0.9σ²",

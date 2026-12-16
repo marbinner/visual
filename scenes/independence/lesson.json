@@ -20,6 +20,7 @@
     "Mix the two expectations and subtract 1 to get covariance 2p. Each squared coordinate has variance 2."
   ],
   "question": "At p = 1, do we have a jointly Gaussian pair?",
+  "hint": "Set Shared magnitude to 1. If X and Y were independent, could knowing X² determine Y² exactly?",
   "choices": [
     "Yes, both marginals are normal",
     "No, the squares are identical despite zero correlation",

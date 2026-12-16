@@ -3,7 +3,7 @@
   "number": 42,
   "chapter": "Walks and Gaussian processes",
   "explore": {
-    "goal": "How strongly are two times linked?",
+    "goal": "How well does an earlier step predict a later one?",
     "action": "Drag the earlier time toward the later one. Watch the pairs of values gather around the diagonal.",
     "label": "Try s = t",
     "set": {
@@ -22,6 +22,7 @@
     "Exchange the times to obtain min(s,t). Divide by √(st) for positive times. If either variance vanishes, the correlation is undefined."
   ],
   "question": "For standard Brownian motion at s = 0.25 and t = 1, which is the covariance?",
+  "hint": "Draw both time intervals from zero. Count only the duration of the increments they share.",
   "choices": [
     "0.25",
     "0.5",

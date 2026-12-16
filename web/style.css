@@ -297,7 +297,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 
 /* Course navigation occupies one row in the plot, including in focus mode. */
 #stage { grid-template-columns: minmax(0,1fr); container: stage / inline-size }
-#stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto }
+#stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(230px,1fr) auto }
 #stage:has(> .activity) { grid-template-rows: minmax(0,1fr) auto auto }
 #stage:has(> .activity):has(#study:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto auto }
 #study { background: var(--chrome); border-bottom: 1px solid var(--edge); min-width: 0 }
@@ -325,6 +325,10 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .lesson-body button { color: var(--text); background: var(--control); padding: 4px 10px; height: auto; min-height: 28px; font-size: 12px; margin: 7px 6px 0 0; text-align: left }
 .lesson-body button:hover { background: #31435c }
 .lesson-body button:disabled { opacity: .4; cursor: default }
+.lesson-body:has([role=status]) { max-height: none }
+.lesson-body .lesson-hint { color: var(--accent); background: transparent }
+.lesson-body a { display: inline-block; margin-top: 7px; font-weight: 550; color: var(--accent) }
+.lesson-body a:hover { text-decoration: underline }
 .lesson-body [data-result=no] { color: #ffc293; background: #483136 }
 .lesson-body [data-result=yes] { color: var(--accent); background: #1c4349 }
 #course-links { display: flex; flex-wrap: wrap; margin: -6px 0 20px; gap: 8px }
@@ -333,9 +337,26 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 #curriculum { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(335px,100%),1fr)); gap: 16px; align-items: start }
 #curriculum section { min-width: 0; padding: 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--chrome) }
 .course-intro { grid-column: 1 / -1; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; color: #c3d0e0; font-size: 13px }
+.course-path { grid-column: 1 / -1; max-width: 92ch; font-size: 14px; line-height: 1.6; color: #c3d0e0 }
+.course-view { margin-left: auto; display: flex; padding: 3px; border-radius: 8px; background: #0a1526 }
+.course-view button { height: 29px; padding-inline: 13px }
+.course-view button[aria-pressed=true] { color: var(--accent); background: #193642 }
+.course-intro select { width: 169px; height: 34px }
+#curriculum section { scroll-margin-block-start: 12px }
+@media (max-width: 850px) {
+  .course-view { margin-left: 0 }
+  .course-intro { gap: 10px }
+}
+@media (max-width: 520px) {
+  .course-intro select { flex: 1 1 125px; min-width: 0; padding-inline: 4px }
+  .course-view button { padding-inline: 7px; font-size: 12px }
+  .course-intro progress { display: none }
+  .course-path { font-size: 13px }
+}
 .course-intro progress { flex: 1 0 80px; max-width: 260px; height: 6px; accent-color: var(--accent) }
 #curriculum h3 { font-size: 16px; margin: 5px 8px 10px; color: var(--bright); font-weight: 550; letter-spacing: -.25px }
-#curriculum section a { display: grid; grid-template-columns: 28px 1fr 18px; align-items: center; border-radius: 6px; padding: 9px 8px; color: #c3d0e0 }
+#curriculum section a { display: grid; grid-template-columns: 26px 1fr 14px; gap: 4px; align-items: center; border-radius: 6px; padding: 9px 8px; color: #c3d0e0 }
+#curriculum section span:last-child { text-align: right }
 #curriculum section span { font: 12px var(--mono); color: var(--low) }
 #curriculum section a:hover { background: #182d45; color: white }
 #curriculum .passed, .lesson-bar .passed, #all-scenes { color: var(--accent) }
@@ -435,7 +456,8 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 }
 @media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
   main:has(.equations:not([hidden])) { min-height: 425px }
-  main[data-study=open]:has(.equations:not([hidden])) { min-height: 500px }
+  main[data-study=open]:has(.equations:not([hidden])) { height: auto; min-height: 500px }
+  main[data-study=open] aside { max-height: 540px }
 }
 
 .math-sheet { width: min(660px, 94vw); max-height: 92dvh; padding: clamp(14px,3vw,26px) }

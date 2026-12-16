@@ -21,6 +21,7 @@
     "Differentiate the log radial density. Its derivative (d−1)/r − r vanishes at √(d−1)."
   ],
   "question": "In 101 dimensions, where does the density of the radius peak?",
+  "hint": "The radial density contains the surface factor r raised to d − 1. Set the derivative of its logarithm to zero.",
   "choices": [
     "0",
     "10",

@@ -20,6 +20,7 @@
     "The antiderivative is −exp(−r²/2). The disk volume is 2π(1 − exp(−R²/2)). Send R to infinity and take the positive square root to obtain I = √(2π)."
   ],
   "question": "To sample uniformly by area in a unit disk, which radius should you use with a uniform U on (0,1) and an independent uniform angle?",
+  "hint": "Compare the area of a disk of radius r with the area of the full unit disk. Set that fraction equal to U.",
   "choices": [
     "U",
     "√U",

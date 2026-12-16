@@ -21,6 +21,7 @@
     "Apply the same argument to −f and add the two tails. For a pair distance use the combined input (X,Y), giving L = √2."
   ],
   "question": "Which example reaches the two-sided Gaussian bound for every positive t?",
+  "hint": "Compare the mint and violet curves over a range of cutoffs. Look for a function with an exact standard normal distribution.",
   "choices": [
     "The first coordinate",
     "The length in 100 dimensions",

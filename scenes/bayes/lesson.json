@@ -20,6 +20,7 @@
     "Complete the square to find the posterior mean. To predict an independent future response, add the observation variance to the posterior variance."
   ],
   "question": "A prior and one observation each have variance 1. What is the posterior variance of the mean?",
+  "hint": "Add the inverse variances of the prior and the observation. Invert once more to get the variance of the mean.",
   "choices": [
     "2",
     "0.5",

@@ -3,7 +3,7 @@
   "number": 7,
   "chapter": "Where Gaussians come from",
   "explore": {
-    "goal": "Why do balls pile up in some bins?",
+    "goal": "Why do balls pile up near the middle?",
     "action": "Press Play to follow a ball. Lower the chance of turning right and compare the landing bins with the mint dots.",
     "label": "Try p = 0.2",
     "set": {
@@ -22,6 +22,7 @@
     "Write K as a sum of n indicators. Add their means and variances. For large np and n(1−p), integrate a matching normal density from k−½ to k+½ to approximate a bin."
   ],
   "question": "With 20 rows and p = 0.25, what is the expected number of right turns?",
+  "hint": "Start with the chance of a right turn on a single row. Add that contribution for each of the 20 rows.",
   "choices": [
     "5",
     "10",

@@ -24,6 +24,7 @@
     "Expand the map at c = 1. The linear term multiplies the previous gap by χ. Away from the fixed point the higher-order terms matter."
   ],
   "question": "If χ = 1.2, what happens to a sufficiently small positive correlation gap in the next layer?",
+  "hint": "Multiply a starting gap of 0.001 by χ. Compare the result with the starting gap.",
   "choices": [
     "It grows by about 20%",
     "It shrinks by about 20%",

@@ -22,6 +22,7 @@
     "Thus c² ≤ ab is necessary and sufficient together with nonnegative diagonal entries. If a = 0 this forces c = 0, which also gives a valid covariance."
   ],
   "question": "With variances 1 and 4, what is the largest possible absolute covariance?",
+  "hint": "The determinant must be nonnegative. Substitute 1 and 4 on the diagonal and solve the inequality for |c|.",
   "choices": [
     "2",
     "4",

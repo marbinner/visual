@@ -5,6 +5,13 @@ import { equations } from './equations.ts';
 import { example } from './example.ts';
 
 const modes = ['Explore', 'Theory', 'Simulate', 'Derive', 'Challenge'];
+const descriptions = [
+  'Try the guided example or change the controls yourself',
+  'Connect the diagram to the formulas',
+  'Run an experiment and compare the observations',
+  'Work through the calculation step by step',
+  'Test your understanding with a prediction',
+];
 
 function button(label: string, run: () => void) {
   const el = document.createElement('button');
@@ -41,7 +48,9 @@ export function study(
   chooser.onchange = () => show(chooser.selectedIndex);
   const tabs = modes.map((label, i) => {
     chooser.add(new Option(label, String(i)));
-    return button(label, () => show(i));
+    const tab = button(label, () => show(i));
+    tab.title = descriptions[i];
+    return tab;
   });
   const group = document.createElement('div');
   group.className = 'lesson-tabs';
@@ -73,6 +82,7 @@ export function study(
     if (!lesson) return;
     current = mode;
     chooser.selectedIndex = mode;
+    chooser.title = descriptions[mode];
     tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === mode)));
     body.replaceChildren();
     body.hidden = mode === 0;
@@ -92,6 +102,11 @@ export function study(
         draw();
       });
       const forward = button('Next step', () => {
+        if (step === lesson.steps.length - 1) {
+          show(4);
+          body.querySelector('button')?.focus({ preventScroll: true });
+          return;
+        }
         step++;
         draw();
       });
@@ -101,7 +116,7 @@ export function study(
           lesson.steps[step],
         );
         back.disabled = step === 0;
-        forward.disabled = step === lesson.steps.length - 1;
+        forward.textContent = step === lesson.steps.length - 1 ? 'Try the challenge →' : 'Next step';
       };
       draw();
       if (!scene.math) body.append(text('strong', lesson.formula));
@@ -109,22 +124,33 @@ export function study(
     } else if (mode === 4) {
       const result = document.createElement('p');
       result.setAttribute('role', 'status');
+      const onward = document.createElement('a');
+      onward.href = lesson.next ? link(lesson.next) : indexURL(lesson.course);
+      onward.textContent = lesson.next ? 'Next lesson →' : 'Review the course →';
+      onward.hidden = true;
+      const hint = button('Hint', () => {
+        result.textContent = lesson.hint;
+      });
+      hint.className = 'lesson-hint';
+      hint.hidden = !lesson.hint;
       const answers = lesson.choices.map((choice, i) =>
         button(choice, () => {
           const correct = i === lesson.answer;
           answers.forEach((b, k) => {
             b.dataset.result = k === i ? (correct ? 'yes' : 'no') : '';
           });
+          hint.hidden = true;
+          onward.hidden = !correct;
           if (correct) {
             record(scene.id);
             index.classList.add('passed');
           }
           result.textContent = correct
             ? 'Correct. ' + lesson.why
-            : 'Try again. Check the theory or change the parameters.';
+            : 'Try again. ' + (lesson.hint || lesson.theory);
         }),
       );
-      body.append(text('p', lesson.question), ...answers, result);
+      body.append(text('p', lesson.question), ...answers, hint, result, onward);
     }
     body.scrollTop = 0;
     update();

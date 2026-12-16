@@ -21,6 +21,7 @@
     "Choosing rotation Q gives ZCA. Alternatively Σ = LLᵀ implies L⁻¹ΣL⁻ᵀ = I. The invertibility assumption excludes collapsed axes."
   ],
   "question": "If W whitens X, does RW also whiten X for any orthogonal R?",
+  "hint": "Start with the identity covariance. An extra rotation changes it to RIRᵀ. Use the definition of orthogonality.",
   "choices": [
     "Yes",
     "Only if R is the identity",

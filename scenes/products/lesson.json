@@ -3,7 +3,7 @@
   "number": 14,
   "chapter": "Gaussian algebra",
   "explore": {
-    "goal": "What exactly are you multiplying?",
+    "goal": "Do two kinds of Gaussian product agree?",
     "action": "Narrow Spread X and move Mean X. Compare the gold product of densities with the histogram of products XY.",
     "label": "Try a narrow X",
     "set": {
@@ -24,6 +24,7 @@
     "For independent draws, E[XY] = μ₁μ₂ and E[X²Y²] = (σ₁²+μ₁²)(σ₂²+μ₂²). Subtract the squared mean to get the product variance. Independent standard normals give E[(XY)⁴] = 9, while a unit Gaussian has fourth moment 3."
   ],
   "question": "Two standard normal densities are multiplied and normalized. What is the resulting variance?",
+  "hint": "Write both exponentials at the same x and add their exponents. Read the coefficient of −x²/2 as a precision.",
   "choices": [
     "½",
     "1",

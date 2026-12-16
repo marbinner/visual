@@ -23,6 +23,7 @@
     "For zero bias, choose the multiplier to equal one. Linear layers use g² = 1. ReLU uses 2. A negative slope α gives 2/(1+α²)."
   ],
   "question": "With ReLU, zero bias and g² = 1, what happens to the wide-network second moment each layer?",
+  "hint": "Split the second moment of a centered Gaussian at zero. Only the positive side passes through ReLU.",
   "choices": [
     "It doubles",
     "It stays constant",

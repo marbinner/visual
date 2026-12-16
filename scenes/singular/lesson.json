@@ -21,6 +21,7 @@
     "The covariance has one positive and one zero eigenvalue. There is a one-dimensional Gaussian along its range and a point mass along its null direction."
   ],
   "question": "At ρ = 1 with positive spreads, what is the probability of landing exactly on the support line?",
+  "hint": "Set ρ to exactly 1 and resample. Can the independent noise term move any point away from the line?",
   "choices": [
     "0",
     "½",

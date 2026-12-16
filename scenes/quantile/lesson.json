@@ -22,6 +22,7 @@
     "For U uniform on (0,1), P(Q(U) ≤ x) = P(U ≤ F(x)) = F(x). This gives an inverse-transform sampler."
   ],
   "question": "For a centered interval containing 95% of a standard Gaussian, which percentile gives the right endpoint?",
+  "hint": "The central interval leaves 5% outside. How much of that belongs to the right tail alone?",
   "choices": [
     "90th",
     "95th",

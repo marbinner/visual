@@ -3,7 +3,7 @@
   "number": 60,
   "chapter": "Gaussians in deep learning",
   "explore": {
-    "goal": "Why does a maximum shrink as correlation grows?",
+    "goal": "Why does the expected maximum shrink as correlation grows?",
     "action": "Raise Shared variance toward 1. Compare the histogram of maxima with the curve for a single standard normal.",
     "label": "Try ρ = 1",
     "set": {
@@ -20,6 +20,7 @@
     "More generally, interpolate covariances and smooth the maximum with log(∑ exp(βxᵢ))/β. Its off-diagonal second derivatives are −βpᵢpⱼ for softmax weights p. Gaussian integration by parts gives a nonpositive derivative when off-diagonal covariances increase and variances stay fixed. Let β grow."
   ],
   "question": "What fraction of the independent expected maximum remains when ρ = 0.75?",
+  "hint": "The shared term shifts every coordinate by the same mean-zero amount. Which scale multiplies the independent part?",
   "choices": [
     "One quarter",
     "Three quarters",

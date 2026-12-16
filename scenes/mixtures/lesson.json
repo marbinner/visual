@@ -25,6 +25,7 @@
     "By total variance, Var = wσ₁² + (1−w)σ₂² + w(1−w)(μ₁−μ₂)². Separation contributes spread even with fixed component variances."
   ],
   "question": "If the component densities are identical and w = 0.3, how likely is the first component after observing x?",
+  "hint": "When both densities give x the same likelihood, how much evidence does the observation offer for either population?",
   "choices": [
     "It depends on x",
     "30%",

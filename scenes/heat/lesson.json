@@ -21,6 +21,7 @@
     "Solving gives an attenuation factor exp(−Dtω²). Combining the exponentials shows the new component variance is σ² + 2Dt."
   ],
   "question": "Doubling frequency changes the exponential decay rate by what factor?",
+  "hint": "In the exponential factor, find the quantity multiplying time. What power of frequency appears there?",
   "choices": [
     "Two",
     "One half",

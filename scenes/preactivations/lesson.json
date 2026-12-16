@@ -22,6 +22,7 @@
     "If the largest squared weight tends to zero, these bounded sign inputs satisfy the central limit conditions. A persistent dominant input can preserve a non-Gaussian component."
   ],
   "question": "Which choice is exactly Gaussian at every fan-in and every δ?",
+  "hint": "Give one coefficient all the weight. The sum then has the distribution of a single input.",
   "choices": [
     "Independent Gaussian inputs",
     "Sparse signs",

@@ -21,6 +21,7 @@
     "Divide the mean coordinate by the square root of that independent sum divided by n−1. This is Student’s t with n−1 degrees of freedom."
   ],
   "question": "For a normal sample of size 8, how many degrees of freedom does the scaled sample variance have?",
+  "hint": "Once you subtract the sample mean, the deviations must add up to zero. How many can you still choose freely?",
   "choices": [
     "8",
     "64",

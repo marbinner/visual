@@ -22,6 +22,7 @@
     "For Gaussian X, substitute x = μ + σz in the density and multiply by dx/dz = σ. The result is φ(z), so P(X ≤ x) = Φ((x − μ)/σ)."
   ],
   "question": "For μ = 1, σ = 2 and x = −3, what is the z-score?",
+  "hint": "Count how far x lies below the mean. How many steps of size 2 is that, and what sign should the result have?",
   "choices": [
     "−1",
     "2",

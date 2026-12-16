@@ -21,6 +21,7 @@
     "Integrate over the angular sector where both projections are positive. The normalized ReLU kernel is 1 at equal inputs, 1/π at right angles and 0 at opposite inputs."
   ],
   "question": "What is the limiting covariance of orthogonal unit inputs?",
+  "hint": "At 90° the projections are independent. Use the mean positive part of a standard normal, 1/√(2π), and the kernel’s factor of 2.",
   "choices": [
     "0",
     "1/π",

@@ -3,7 +3,7 @@
   "number": 16,
   "chapter": "Several dimensions",
   "explore": {
-    "goal": "Which way does the cloud tilt?",
+    "goal": "How does correlation tilt the cloud?",
     "action": "Move Correlation through zero. Follow the tilt of the ellipses and the two off-diagonal numbers in the matrix.",
     "label": "Try ρ = −0.8",
     "set": {
@@ -21,6 +21,7 @@
     "Transforming the circular density gives the quadratic form in the exponent. The mass within squared distance d² in two dimensions is 1 − exp(−d²/2)."
   ],
   "question": "If both standard deviations double while correlation stays fixed, what happens to the peak density?",
+  "hint": "Stretch both axes by 2. What factor multiplies the area of a contour, and how should density compensate?",
   "choices": [
     "It doubles",
     "It falls to a quarter",

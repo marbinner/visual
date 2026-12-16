@@ -3,7 +3,7 @@
   "number": 44,
   "chapter": "Walks and Gaussian processes",
   "explore": {
-    "goal": "Where is a fitted function most certain?",
+    "goal": "Where is a Gaussian process most certain?",
     "action": "Drag a gold point up, then sideways. Watch the mean and the band width. Click the plot to add a point.",
     "label": "Try no noise",
     "set": {
@@ -22,6 +22,7 @@
     "Subtract the covariance explained by training observations from the prior test covariance. This Schur complement controls the band and the residual draws."
   ],
   "question": "At fixed inputs, kernel and known noise, what does changing a target value affect?",
+  "hint": "Drag a gold point straight up while keeping its input fixed. Compare the center of the band with its width.",
   "choices": [
     "Only the covariance",
     "Only the posterior mean",

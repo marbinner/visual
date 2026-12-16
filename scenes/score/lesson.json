@@ -24,6 +24,7 @@
     "An Euler step for Langevin diffusion adds h times the score and independent noise of variance 2h. The continuous process preserves the target density. A finite step generally changes the stationary law."
   ],
   "question": "For a single centered Gaussian of variance v, where does the score point at positive y?",
+  "hint": "Sketch the log density as a downward parabola centered at zero. What is its slope to the right of the peak?",
   "choices": [
     "Toward larger y",
     "Toward zero",

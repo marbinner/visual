@@ -22,6 +22,7 @@
     "Invert the two-sided pivot inequality to obtain the interval. Using z with S covers with probability P(|T| ≤ z), which is smaller than the requested level."
   ],
   "question": "What does 95% coverage mean for the Student interval under this model?",
+  "hint": "Imagine repeating the experiment many times. Which moves between repetitions, the intervals or the true mean?",
   "choices": [
     "95% of repeated intervals cover the fixed mean in the long run",
     "95% of future observations lie inside",

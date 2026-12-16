@@ -21,6 +21,7 @@
     "Each second moment is 1/d. Large cosines become rare. Spherical coordinates give an angle density proportional to sin(θ) raised to d−2."
   ],
   "question": "If the dimension quadruples, what happens to the root mean square cosine?",
+  "hint": "The mean of the squared cosine is 1/d. Take its square root before comparing the two dimensions.",
   "choices": [
     "It quadruples",
     "It falls to one quarter",

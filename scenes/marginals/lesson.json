@@ -21,6 +21,7 @@
     "Integrate the conditional density over all Y. Its integral is one, leaving just the density of X."
   ],
   "question": "With σₓ fixed, what happens to the marginal variance of X when ρ doubles?",
+  "hint": "Find the matrix entry that measures variation of X alone. Is that the entry controlled by ρ?",
   "choices": [
     "It doubles",
     "It stays fixed",

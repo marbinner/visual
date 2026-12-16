@@ -25,6 +25,7 @@
     "A spherical shell has area 4πr². Integrating its radial density from 0 to R gives P(D ≤ R) = 2Φ(R) − 1 − 2Rφ(R)."
   ],
   "question": "Which distribution gives the squared standardized radius of a nonsingular centered 3D Gaussian?",
+  "hint": "Whiten the three coordinates and write the squared distance as a sum of independent squared standard normals.",
   "choices": [
     "Standard normal",
     "Chi-square with 3 degrees of freedom",

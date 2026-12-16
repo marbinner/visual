@@ -22,6 +22,7 @@
     "Combine the normalized features with independent weights and a shared bias. The bias contributes b to covariance, while the features contribute (1−b)K(c)."
   ],
   "question": "Which activation sends c and −c to the same next correlation?",
+  "hint": "Look at the graph on both sides of zero. Which listed activation treats a negative input exactly like its positive counterpart?",
   "choices": [
     "Linear",
     "Sign",

@@ -83,6 +83,8 @@ async function open() {
   const { signal } = navigation;
   try {
     const { id, params } = route(location.hash);
+    // A scrolled outline or lesson must not conceal the next opening question.
+    if (id !== active?.scene?.id) window.scrollTo(0, 0);
     if (id === 'catalog') {
       if (active?.scene) returnTo = active.snapshot();
       show('catalog');

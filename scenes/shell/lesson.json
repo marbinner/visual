@@ -21,6 +21,7 @@
     "Take the square root. A first-order expansion near 1 gives a length close to √d with standard deviation approaching 1/√2."
   ],
   "question": "If dimension increases from 100 to 10,000, how does the reference radius change?",
+  "hint": "The reference length is the square root of the dimension. Compare the two square roots.",
   "choices": [
     "It grows by a factor of 10",
     "It grows by a factor of 100",

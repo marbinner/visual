@@ -20,6 +20,7 @@
     "At that slope the covariance of X with Y−bX is zero. The residual and X are jointly Gaussian because they are linear combinations."
   ],
   "question": "At the population optimum, which property follows from joint Gaussianity?",
+  "hint": "At the best slope the residual has zero covariance with X. What additional conclusion is available for a Gaussian pair?",
   "choices": [
     "The residual is independent of X",
     "Every residual vanishes",

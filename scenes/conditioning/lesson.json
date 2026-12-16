@@ -20,6 +20,7 @@
     "Read off the mean from the fixed term. Squaring the coefficient of V gives the conditional variance, the Schur complement."
   ],
   "question": "If ρ = 0.8, what fraction of the original Y variance remains once X is known?",
+  "hint": "Compare conditional variance with σᵧ². Cancel their common factor before substituting 0.8 for the correlation.",
   "choices": [
     "20%",
     "64%",

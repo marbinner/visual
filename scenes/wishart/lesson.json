@@ -21,6 +21,7 @@
     "As d and n grow with d/n approaching γ, the Marchenko–Pastur law places its continuous part between (1−√γ)² and (1+√γ)². This is a limit theorem."
   ],
   "question": "With d = 128 and n = 32, how many eigenvalues of XXᵀ/n are zero almost surely?",
+  "hint": "Each column supplies at most one new direction. Subtract the number of independent columns from the dimension.",
   "choices": [
     "32",
     "96",
