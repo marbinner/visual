@@ -1,0 +1,19 @@
+{
+  "id": "gaussian-equivalence",
+  "version": 1,
+  "title": "Gaussian feature surrogates",
+  "order": 67,
+  "family": "features",
+  "presentation": "surrogate",
+  "description": "Match a feature’s mean, variance and linear projection. See what the Gaussian surrogate misses as correlations grow.",
+  "tags": [
+    "Gaussian",
+    "equivalence",
+    "Hermite",
+    "distribution",
+    "projection",
+    "features"
+  ],
+  "defaults": {},
+  "preview": "gaussian-equivalence"
+}

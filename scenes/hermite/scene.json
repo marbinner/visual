@@ -1,0 +1,18 @@
+{
+  "id": "hermite",
+  "version": 1,
+  "title": "Hermite expansions",
+  "order": 66,
+  "family": "features",
+  "description": "Build a nonlinearity from orthogonal Gaussian polynomials. Track each degree’s contribution to its energy.",
+  "tags": [
+    "Gaussian",
+    "polynomials",
+    "activation",
+    "Hermite",
+    "projection",
+    "Parseval"
+  ],
+  "defaults": {},
+  "preview": "hermite"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "noise-regularization",
+  "version": 1,
+  "title": "Noise as regularization",
+  "order": 69,
+  "family": "features",
+  "presentation": "noise",
+  "description": "Inject Gaussian noise into scalar linear regression and compare training loss, squared bias and sampling variance.",
+  "tags": [
+    "Gaussian",
+    "regression",
+    "noise",
+    "ridge",
+    "risk",
+    "bias",
+    "variance"
+  ],
+  "defaults": {},
+  "preview": "noise-regularization"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "singular-values",
+  "version": 1,
+  "title": "Singular values of random weights",
+  "order": 68,
+  "family": "features",
+  "presentation": "spectrum",
+  "description": "Compare the stretching of a Gaussian layer in its strongest and weakest row-space directions.",
+  "tags": [
+    "Gaussian",
+    "weights",
+    "Marchenko-Pastur",
+    "random-matrices",
+    "spectra",
+    "conditioning"
+  ],
+  "defaults": {},
+  "preview": "singular-values"
+}

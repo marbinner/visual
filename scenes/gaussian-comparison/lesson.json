@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 60,
+  "chapter": "Gaussians in deep learning",
+  "formula": "Gᵢ = √ρ Z₀ + √(1−ρ) Zᵢ,  E max Gᵢ = √(1−ρ) M_d",
+  "theory": "Each coordinate is standard normal. Increasing their shared variance ρ leaves each marginal unchanged while decreasing the expected maximum. This is an explicit example of Slepian’s comparison for centered Gaussian vectors with equal corresponding variances and ordered pairwise covariances.",
+  "simulate": "Drag ρ from zero to one. The histogram moves from the mint independent maximum density toward the purple standard normal. Compare the gold sample mean with the mint prediction. At ρ = 1 all coordinates move together.",
+  "steps": [
+    "For d independent normals, P(max Zᵢ ≤ x) = Φ(x)ᵈ. Differentiate and integrate x against the density to find the mean M_d.",
+    "The same random shift √ρ Z₀ appears in every coordinate. Pull it and the nonnegative scale √(1−ρ) outside the maximum. Taking expectations gives the curve.",
+    "More generally, interpolate covariances and smooth the maximum with log(∑ exp(βxᵢ))/β. Its off-diagonal second derivatives are −βpᵢpⱼ for softmax weights p. Gaussian integration by parts gives a nonpositive derivative when off-diagonal covariances increase and variances stay fixed. Let β grow."
+  ],
+  "question": "What fraction of the independent expected maximum remains when ρ = 0.75?",
+  "choices": [
+    "One quarter",
+    "Three quarters",
+    "One half"
+  ],
+  "answer": 2,
+  "why": "The common shift has mean zero. The remaining standard deviation is √(1−0.75) = 0.5."
+}

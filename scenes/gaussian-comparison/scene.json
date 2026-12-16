@@ -1,0 +1,19 @@
+{
+  "id": "gaussian-comparison",
+  "version": 1,
+  "title": "Gaussian comparison",
+  "order": 70,
+  "family": "features",
+  "presentation": "interpolation",
+  "description": "Interpolate between independent and shared Gaussian signals. Watch the expected maximum shrink as correlation increases.",
+  "tags": [
+    "Gaussian",
+    "Slepian",
+    "interpolation",
+    "maxima",
+    "extremes",
+    "comparison"
+  ],
+  "defaults": {},
+  "preview": "gaussian-comparison"
+}

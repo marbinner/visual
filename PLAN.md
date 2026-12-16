@@ -122,9 +122,10 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | Area | Available now | Next measurement or extension |
 | --- | --- | --- |
 | Browser foundation | On-demand views, typed Wasm bindings, input, GPU fallback, CI, Pages and authoring commands | Track transferred bytes and memory while switching between larger families. |
+| Gaussian course | 60 linked lessons in 11 chapters, key equations, live calculations, derivations, simulations and locally scored predictions | Verify course navigation and rendering as new subjects are added. |
 | Gaussian explorer | Linked 2D and 3D views, share links and frame meter | Profile a physical integrated-GPU laptop. Add direct manipulation of the covariance ellipse. |
 | Random walks | Time scrubber, spatial paths, linked marker and path selection, endpoint conditioning | Benchmark larger ensembles. Compare GPU compute with the current seeded Wasm model before adding complexity. |
-| Gaussian processes | Kernel explorer, editable observations, uncertainty bands, covariance map and surface, bridge verification | Compare the selected pair with the theoretical Gaussian. Try kernel eigenfunctions using the same matrix. |
+| Gaussian processes | Kernel explorer, editable observations, uncertainty bands, covariance map and surface, bridge verification | Compare the selected pair with the theoretical Gaussian. Benchmark larger grids in the kernel eigenfunction explorer. |
 | New experiments | A preset, view and family generator plus per-view benchmarks | Use an existing model for random-walk convergence. Consider a separate family for Gaussian fields. |
 
 Use `web/` for the shell, `runtime/` for shared browser behavior, `rendering/` for reusable plotting code, `scenes/<id>/` for manifests, `families/<name>/` for models and views, `crates/` for reusable Rust libraries and `tests/` for browser scenarios. The release build compiles the workspace for `wasm32-unknown-unknown` and bundles the browser code into a disposable `dist/`. The [scale test](tests/catalog.test.mjs) exercises the production packager and router with up to 10,000 synthetic scenes.

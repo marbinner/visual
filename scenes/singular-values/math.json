@@ -1,0 +1,14 @@
+[
+  [
+    "Gaussian weights",
+    "W_{ij}\\sim\\mathcal N(0,1/n)"
+  ],
+  [
+    "Limiting edges",
+    "s_\\pm=1\\pm\\sqrt{d/n}"
+  ],
+  [
+    "Condition number",
+    "\\kappa=\\frac{s_{\\mathrm{max}}}{s_{\\mathrm{min}}}"
+  ]
+]

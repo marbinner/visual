@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 59,
+  "chapter": "Gaussians in deep learning",
+  "formula": "Lτ(w) = L₀(w) + τ²w²,   ŵ = ȳ/(1+τ²)",
+  "theory": "Each input is 1, each label is 1 + σε, with independent standard normal errors. Fit a scalar weight without an intercept. Averaging squared loss over fresh input noise τZ adds an exact ridge penalty. Excess risk here measures error in predicting the clean signal 1.",
+  "simulate": "On the left compare clean loss (mint) with noise-averaged loss (gold). On the right drag τ. Watch squared bias in purple rise as variance in blue falls. The mint total has a purple minimum. Gold estimates it over repeated training sets.",
+  "steps": [
+    "Expand (y − w(1+τZ))². The cross term vanishes on averaging over Z, and E[Z²] = 1 gives the penalty τ²w².",
+    "Differentiate the averaged training loss. The minimizer divides the sample mean by 1+τ². Its expectation is 1/(1+τ²) and its variance is σ²/[n(1+τ²)²].",
+    "Add squared bias to variance. Differentiating the risk in λ = τ² gives 2(λ−σ²/n)/(1+λ)³. The optimum is τ = σ/√n for this model."
+  ],
+  "question": "With σ = 2 and n = 16, which input noise standard deviation minimizes expected excess risk?",
+  "choices": [
+    "0.25",
+    "0.5",
+    "2"
+  ],
+  "answer": 1,
+  "why": "The best penalty is σ²/n = 0.25. The slider sets its square root, τ = 0.5."
+}

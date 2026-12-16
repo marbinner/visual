@@ -135,6 +135,17 @@ test('every published lesson draws on narrow screens and exposes both live expla
       el('study').querySelectorAll('.lesson-tabs button')[2].click();
       return {
         theory,
+        // Firefox rejects scripts and fractions with extra MathML children,
+        // even when the visual HTML produced by the typesetter looks correct.
+        invalid: Array.from(
+          document.querySelectorAll(
+            '.identities math :is(msub,msup,mfrac,mroot,munder,mover,msubsup,munderover)',
+          ),
+        )
+          .filter(
+            (el) => el.childElementCount !== (['msubsup', 'munderover'].includes(el.localName) ? 3 : 2),
+          )
+          .map((el) => el.outerHTML),
         math: Array.from(document.querySelectorAll('.identities button:not([hidden]) .katex')).filter(
           (n) => n.clientHeight || n.getBoundingClientRect().height > 0,
         ).length,
@@ -146,6 +157,7 @@ test('every published lesson draws on narrow screens and exposes both live expla
         room: el('settings').getBoundingClientRect().top - el('viewport').getBoundingClientRect().bottom,
       };
     });
+    assert.deepEqual(result.invalid, [], id + ' has malformed MathML');
     assert.ok(result.math >= 2, id + ' has missing formulas');
     assert.ok(result.theory && result.simulate, id + ' needs live values');
     assert.doesNotMatch(result.theory + result.simulate + result.summary, /NaN|undefined|Infinity/, id);

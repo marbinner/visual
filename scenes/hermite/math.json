@@ -1,0 +1,14 @@
+[
+  [
+    "Orthogonal expansion",
+    "f_m=\\sum_{k=0}^m a_k h_k"
+  ],
+  [
+    "Projection",
+    "a_k=\\mathbb E[f(Z)h_k(Z)]"
+  ],
+  [
+    "Mean square error",
+    "\\|f-f_m\\|_2^2=\\sum_{k>m}a_k^2"
+  ]
+]

@@ -1,0 +1,14 @@
+[
+  [
+    "Training loss",
+    "L_\\tau(w)=L_0(w)+\\tau^2w^2"
+  ],
+  [
+    "Estimate",
+    "\\hat w=\\frac{\\bar y}{1+\\tau^2}"
+  ],
+  [
+    "Excess risk",
+    "R=\\frac{\\tau^4+\\sigma^2/n}{(1+\\tau^2)^2}"
+  ]
+]

@@ -10,6 +10,22 @@ Key equations stay above the plot. Click one to enlarge it, read the explanation
 
 **Explore** changes the model directly. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
 
+The 60 lessons are grouped into 11 chapters. Each link opens an experiment with a particular question to investigate.
+
+| Lessons | Chapter | Try it |
+| --- | --- | --- |
+| 01–05 | The bell curve | [Which cutoff leaves 2.5% in one tail?](https://marbinner.github.io/visual/#/quantile?prob=97.5) |
+| 06–10 | Where Gaussians come from | [When does averaging fail?](https://marbinner.github.io/visual/#/clt-limits) |
+| 11–15 | Gaussian algebra | [How does multiplying densities differ from multiplying random variables?](https://marbinner.github.io/visual/#/products) |
+| 16–20 | Several dimensions | [What happens when the covariance loses rank?](https://marbinner.github.io/visual/#/singular) |
+| 21–25 | Geometry and transformations | [How can a change of coordinates remove correlation?](https://marbinner.github.io/visual/#/whitening) |
+| 26–30 | Dependence and conditioning | [How much uncertainty remains after observing one coordinate?](https://marbinner.github.io/visual/#/conditioning?rho=0.8&sy=1) |
+| 31–35 | High dimensions | [Where do most samples fall?](https://marbinner.github.io/visual/#/shell) |
+| 36–40 | Learning from data | [How often does a confidence interval cover the mean?](https://marbinner.github.io/visual/#/coverage) |
+| 41–45 | Walks and Gaussian processes | [What functions make up a kernel?](https://marbinner.github.io/visual/#/kernels) |
+| 46–50 | Identities and information | [How does a score field denoise samples?](https://marbinner.github.io/visual/#/score) |
+| 51–60 | Gaussians in deep learning | [How well do a few Hermite polynomials approximate an activation?](https://marbinner.github.io/visual/#/hermite) |
+
 ## More experiments
 
 | Experiment | Try this |

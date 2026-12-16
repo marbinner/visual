@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 56,
+  "chapter": "Gaussians in deep learning",
+  "formula": "f = ∑ aₖ hₖ,  aₖ = E[f(Z)hₖ(Z)]",
+  "theory": "For Z standard normal, the normalized probabilists’ Hermite polynomials hₖ form an orthonormal basis under Gaussian weighting. Degree zero captures the mean of f(z) = φ(βz), degree one its linear projection. The squared coefficients partition the second moment, including the squared mean.",
+  "simulate": "Play through degrees. The gold dashed polynomial approaches the mint activation. Each bar is one term’s share of energy and the mint line is cumulative. Compare square with sign. Tail events can make a finite sample underestimate the error.",
+  "steps": [
+    "Start with h₀(z) = 1 and h₁(z) = z. Compute √(k+1) hₖ₊₁(z) = z hₖ(z) − √k hₖ₋₁(z).",
+    "Multiply the expansion by hⱼ and average over Z. Orthogonality leaves only aⱼ.",
+    "Pythagoras gives the mean square error after degree m as the total second moment minus the sum of the first m+1 squared coefficients."
+  ],
+  "question": "For f(z) = z², which degrees carry all the energy?",
+  "choices": [
+    "1 and 2",
+    "0 and 2",
+    "2 alone"
+  ],
+  "answer": 1,
+  "why": "Here h₂(z) = (z²−1)/√2, so z² = h₀(z) + √2 h₂(z). The two squared coefficients sum to 3."
+}

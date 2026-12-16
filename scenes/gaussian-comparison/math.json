@@ -1,0 +1,14 @@
+[
+  [
+    "Interpolation",
+    "G_i=\\sqrt\\rho\\,Z_0+\\sqrt{1-\\rho}\\,Z_i"
+  ],
+  [
+    "Independent maximum",
+    "P(\\max_i Z_i\\le x)=\\Phi(x)^d"
+  ],
+  [
+    "Mean maximum",
+    "\\mathbb E\\max_i G_i=\\sqrt{1-\\rho}\\,M_d"
+  ]
+]

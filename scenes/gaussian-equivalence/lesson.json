@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 57,
+  "chapter": "Gaussians in deep learning",
+  "formula": "g = a₀ + a₁Z + rε,   r² = Var(f(Z)) − a₁²",
+  "theory": "Replace each feature’s nonlinear remainder by independent Gaussian noise. The surrogate matches each marginal mean and variance and its covariance with the input. For two correlated standard normals the missing covariance starts at degree two. This illustrates one ingredient of Gaussian equivalence. Full learning guarantees require further assumptions on the model and scaling.",
+  "simulate": "Compare mint nonlinear features with gold surrogates. Try square and drag c toward either endpoint. Even at c = 1 the two surrogate features use separate residuals. Switch the sample display to see the different marginal laws.",
+  "steps": [
+    "For f with Hermite coefficients aₖ, correlated Gaussian inputs satisfy E[hⱼ(Z₁)hₖ(Z₂)] = 𝟙{j=k} cᵏ.",
+    "Subtracting the product of the means removes k = 0. The remaining covariance is the sum of aₖ² cᵏ over positive k.",
+    "Keep the linear term and replace each residual by rε with independent standard normal ε. Only the linear term contributes cross-covariance, and the absolute gap is at most r²c²."
+  ],
+  "question": "For f(z) = z² and c = −0.5, what is the true feature covariance?",
+  "choices": [
+    "0",
+    "−0.5",
+    "0.5"
+  ],
+  "answer": 2,
+  "why": "The only nonconstant term is √2 h₂. Its covariance is 2c² = 0.5. The linear surrogate predicts zero."
+}

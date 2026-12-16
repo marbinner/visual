@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 58,
+  "chapter": "Gaussians in deep learning",
+  "formula": "W = X/√n,  s± = 1 ± √(d/n)",
+  "theory": "Let W map n inputs to d outputs, with n ≥ d and independent Gaussian entries of variance 1/n. Its d positive singular values measure stretching on the row space. The remaining n−d directions are killed. In large matrices at fixed aspect ratio, the extreme gains approach the edges of the limiting spectrum.",
+  "simulate": "Set extra inputs to zero and inspect the weakest direction. Then widen the input. Gold shows one draw and mint the limiting prediction. The squared gains average near one in both cases. A finite draw can cross an edge.",
+  "steps": [
+    "Diagonalize WWᵀ. Its eigenvalues are the squared singular values, including the square of the operator norm.",
+    "For independent standard Gaussians, the limiting eigenvalue edges are (1 ± √(d/n))². Taking square roots gives the gain edges.",
+    "Divide the largest gain by the smallest positive one for the condition number on the row space. The lower edge reaches zero in the square limit."
+  ],
+  "question": "When d/n = 1/4, which interval describes the limiting singular values?",
+  "choices": [
+    "0.5 to 1.5",
+    "0.25 to 2.25",
+    "0 to 2"
+  ],
+  "answer": 0,
+  "why": "The square root of the aspect ratio is 0.5. Squaring the gain edges gives the corresponding covariance eigenvalue edges."
+}

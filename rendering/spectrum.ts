@@ -27,7 +27,14 @@ export function spectrum(eigen: Float32Array, n: number, singular = false) {
     const base = Math.sqrt((hi - y) * (y - lo)) / (2 * Math.PI * gamma * y);
     return singular ? 2 * x * base : base;
   };
-  const peak = Math.max((hist.peak * rank) / d, density(Math.max(a + hist.width * 0.4, (a + b) / 4)));
+  // For singular values the continuous density peaks at s² = |1−γ|.
+  // In the square case its right limit at zero is 2/π.
+  const height = singular
+    ? gamma === 1
+      ? 2 / Math.PI
+      : density(Math.sqrt(Math.abs(1 - gamma)))
+    : density(Math.max(a + hist.width * 0.4, (a + b) / 4));
+  const peak = Math.max((hist.peak * rank) / d, height);
   return {
     gamma,
     a,

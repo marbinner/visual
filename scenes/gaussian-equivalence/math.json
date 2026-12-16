@@ -1,0 +1,14 @@
+[
+  [
+    "Surrogate",
+    "g=a_0+a_1 Z+r\\varepsilon"
+  ],
+  [
+    "Residual",
+    "r^2=\\mathrm{Var}(f)-a_1^2"
+  ],
+  [
+    "Covariance gap",
+    "\\Delta(c)=\\sum_{k\\ge2}a_k^2 c^k"
+  ]
+]
