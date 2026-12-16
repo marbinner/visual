@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 55,
+  "chapter": "Gaussians in deep learning",
+  "formula": "χ = (1−b) E[φ′(Z)²]/E[φ(Z)²]",
+  "theory": "The gain χ is the derivative of the correlation map at identical inputs. With unit preactivation variance, small gaps contract for χ below 1 and grow for χ above 1. This local stability criterion describes the specified random network at initialization.",
+  "simulate": "Drag the bias share past the critical line. Play through depth and compare the mint recursion with its dashed linear approximation. Increase the initial gap and see when the two diverge. The graph floors gaps at 10⁻¹⁴.",
+  "steps": [
+    "For a Gaussian pair with correlation c, differentiating the expected activation product with respect to c gives the expected product of derivatives.",
+    "Set c = 1, normalize by the activation second moment and multiply by the feature share 1−b. This gives χ.",
+    "Expand the map at c = 1. The linear term multiplies the previous gap by χ. Away from the fixed point the higher-order terms matter."
+  ],
+  "question": "If χ = 1.2, what happens to a sufficiently small positive correlation gap in the next layer?",
+  "choices": [
+    "It grows by about 20%",
+    "It shrinks by about 20%",
+    "It stays exactly fixed"
+  ],
+  "answer": 0,
+  "why": "The first-order update multiplies a small gap by 1.2. This local approximation does not predict unlimited growth."
+}

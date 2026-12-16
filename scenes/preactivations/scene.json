@@ -1,0 +1,20 @@
+{
+  "id": "preactivations",
+  "version": 1,
+  "title": "When neurons look Gaussian",
+  "order": 62,
+  "family": "networks",
+  "presentation": "preactivation",
+  "description": "Sum standardized inputs. Increase fan-in or let a single input dominate and inspect the effect on normality.",
+  "tags": [
+    "Gaussian",
+    "CLT",
+    "neural-networks",
+    "preactivation",
+    "cumulants",
+    "Lindeberg",
+    "kurtosis"
+  ],
+  "defaults": {},
+  "preview": "preactivations"
+}

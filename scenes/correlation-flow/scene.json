@@ -1,0 +1,20 @@
+{
+  "id": "correlation-flow",
+  "version": 1,
+  "title": "Correlation through a network",
+  "order": 64,
+  "family": "networks",
+  "presentation": "correlation",
+  "description": "Iterate a Gaussian activation kernel and compare its fixed points with finite-width trajectories.",
+  "tags": [
+    "Gaussian",
+    "neural-networks",
+    "correlation",
+    "recursion",
+    "fixed-point",
+    "ReLU",
+    "kernel"
+  ],
+  "defaults": {},
+  "preview": "correlation-flow"
+}

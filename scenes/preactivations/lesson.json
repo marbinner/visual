@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 52,
+  "chapter": "Gaussians in deep learning",
+  "formula": "κ₄(S) = κ₄(ξ) Σ aᵢ⁴",
+  "theory": "The coefficients have total squared length one. The first gets squared weight δ + (1−δ)/m and each other coefficient gets (1−δ)/m. Gaussian inputs give an exactly Gaussian sum. For signs, use the CDF to compare a discrete law with a continuous limit.",
+  "simulate": "With fair signs and δ = 0, increase fan-in. Repeat with sparse signs, which are zero seven times out of eight. Then set δ = 0.8. Compare the fourth cumulant and the empirical CDF gap at large fan-in.",
+  "steps": [
+    "Independence and unit variance give Var(S) = Σaᵢ² = 1.",
+    "Fourth cumulants add for independent inputs. Scaling by a multiplies a fourth cumulant by a⁴. For a standardized input this cumulant is its excess kurtosis.",
+    "If the largest squared weight tends to zero, these bounded sign inputs satisfy the central limit conditions. A persistent dominant input can preserve a non-Gaussian component."
+  ],
+  "question": "Which choice is exactly Gaussian at every fan-in and every δ?",
+  "choices": [
+    "Independent Gaussian inputs",
+    "Sparse signs",
+    "Fair signs with equal weights"
+  ],
+  "answer": 0,
+  "why": "A fixed linear combination of independent Gaussians remains Gaussian. Discrete signs approach a normal CDF only under suitable conditions."
+}

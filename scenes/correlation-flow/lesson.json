@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 54,
+  "chapter": "Gaussians in deep learning",
+  "formula": "cₗ₊₁ = b + (1−b)K(cₗ)",
+  "theory": "K is the expected product of two activated, correlated standard normals divided by their common second moment. We normalize the features by their RMS and add a shared bias with variance fraction b. The dashed diagonal marks fixed points of the resulting map.",
+  "simulate": "Drag the initial correlation below zero. Play the recursion for ReLU, sign and square. Compare the gold finite-width trace with the mint prediction. Switch to linear with b = 0 to see the identity map.",
+  "steps": [
+    "Draw U,V as independent standard normals. Form the second input cU + √(1−c²)V to obtain correlation c.",
+    "Apply the activation to both inputs and divide the product expectation by the second moment. For squaring, Wick’s formula gives (1+2c²)/3.",
+    "Combine the normalized features with independent weights and a shared bias. The bias contributes b to covariance, while the features contribute (1−b)K(c)."
+  ],
+  "question": "Which activation sends c and −c to the same next correlation?",
+  "choices": [
+    "Linear",
+    "Sign",
+    "Square"
+  ],
+  "answer": 2,
+  "why": "Squaring erases the signs. Its kernel depends only on c². The absolute value activation also has this symmetry."
+}

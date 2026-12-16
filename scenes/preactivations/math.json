@@ -1,0 +1,10 @@
+[
+  [
+    "Independent standardized inputs",
+    "S=\\sum_{j=1}^m a_j\\xi_j,\\quad\\sum_j a_j^2=1"
+  ],
+  [
+    "Fourth cumulant",
+    "\\kappa_4(S)=\\kappa_4(\\xi)\\sum_j a_j^4"
+  ]
+]

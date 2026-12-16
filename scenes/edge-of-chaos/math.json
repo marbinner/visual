@@ -1,0 +1,14 @@
+[
+  [
+    "Local gain at c = 1",
+    "\\chi=(1-b)\\frac{\\mathbb E[\\phi'(Z)^2]}{\\mathbb E[\\phi(Z)^2]}"
+  ],
+  [
+    "Small gaps",
+    "1-c_{\\ell+1}\\approx\\chi(1-c_\\ell)"
+  ],
+  [
+    "Criticality",
+    "\\chi=1"
+  ]
+]

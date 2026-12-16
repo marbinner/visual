@@ -1,0 +1,20 @@
+{
+  "id": "initialization",
+  "version": 1,
+  "title": "Variance through depth",
+  "order": 61,
+  "family": "networks",
+  "description": "Trace a signal through 64 random layers. Compare Xavier and He scaling with one finite network.",
+  "tags": [
+    "Gaussian",
+    "neural-networks",
+    "Xavier",
+    "He",
+    "Kaiming",
+    "initialization",
+    "mean-field",
+    "propagation"
+  ],
+  "defaults": {},
+  "preview": "initialization"
+}

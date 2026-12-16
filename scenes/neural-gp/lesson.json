@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 53,
+  "chapter": "Gaussians in deep learning",
+  "formula": "K(θ) = [sin θ + (π−θ) cos θ]/π",
+  "theory": "Each input lies on the unit semicircle. The hidden weights and readout coefficients are independent standard Gaussians. Given the hidden features, the readout is Gaussian with a random covariance. Gold below shows one row of that covariance. Mint is the infinite-width kernel.",
+  "simulate": "Keep the seed and grow the hidden layer. Drag the reference to compare kernel rows. Switch between finite readouts and independent GP draws. Compare distributions and covariances rather than expecting individual paths to coincide.",
+  "steps": [
+    "Condition on m hidden weights. Since the readout coefficients are Gaussian, the covariance is the average product of the scaled ReLU features.",
+    "The law of large numbers sends that random matrix to the expected feature product. Rotational symmetry reduces the two-input expectation to their angle in radians.",
+    "Integrate over the angular sector where both projections are positive. The normalized ReLU kernel is 1 at equal inputs, 1/π at right angles and 0 at opposite inputs."
+  ],
+  "question": "What is the limiting covariance of orthogonal unit inputs?",
+  "choices": [
+    "0",
+    "1/π",
+    "1"
+  ],
+  "answer": 1,
+  "why": "At a right angle the projections are independent. Their positive parts have nonzero means, giving 2 × (1/√(2π))² = 1/π."
+}

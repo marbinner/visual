@@ -1,0 +1,20 @@
+{
+  "id": "edge-of-chaos",
+  "version": 1,
+  "title": "The edge of chaos",
+  "order": 65,
+  "family": "networks",
+  "presentation": "edge",
+  "description": "Locate the point where a normalized network switches from shrinking to expanding small correlation gaps.",
+  "tags": [
+    "Gaussian",
+    "deep-learning",
+    "edge-of-chaos",
+    "derivatives",
+    "Jacobian",
+    "mean-field",
+    "stability"
+  ],
+  "defaults": {},
+  "preview": "edge-of-chaos"
+}

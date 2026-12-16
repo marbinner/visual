@@ -1,0 +1,30 @@
+[
+  [
+    "Independent weights",
+    "W_{ij}\\sim\\mathcal N(0,g^2/n)"
+  ],
+  [
+    "ReLU",
+    "q_{\\ell+1}=\\frac{g^2}2q_\\ell+\\sigma_b^2",
+    [
+      "activation",
+      "relu"
+    ]
+  ],
+  [
+    "Linear",
+    "q_{\\ell+1}=g^2q_\\ell+\\sigma_b^2",
+    [
+      "activation",
+      "linear"
+    ]
+  ],
+  [
+    "Leaky ReLU",
+    "q_{\\ell+1}=\\frac{1+0.2^2}{2}g^2q_\\ell+\\sigma_b^2",
+    [
+      "activation",
+      "leaky"
+    ]
+  ]
+]

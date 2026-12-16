@@ -1,0 +1,10 @@
+[
+  [
+    "Finite network",
+    "f_m(x)=\\sqrt{\\frac2m}\\sum_j a_j[w_j^\\top x]_+"
+  ],
+  [
+    "Unit inputs at angle θ",
+    "K(\\theta)=\\frac{\\sin\\theta+(\\pi-\\theta)\\cos\\theta}{\\pi}"
+  ]
+]

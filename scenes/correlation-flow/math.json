@@ -1,0 +1,46 @@
+[
+  [
+    "Unit-variance recursion",
+    "c_{\\ell+1}=b+(1-b)K(c_\\ell)"
+  ],
+  [
+    "ReLU · θ = arccos c",
+    "K(c)=\\frac{\\sin\\theta+(\\pi-\\theta)c}{\\pi}",
+    [
+      "activation",
+      "relu"
+    ]
+  ],
+  [
+    "Sign",
+    "K(c)=\\frac2\\pi\\arcsin c",
+    [
+      "activation",
+      "sign"
+    ]
+  ],
+  [
+    "Square",
+    "K(c)=\\frac{1+2c^2}3",
+    [
+      "activation",
+      "square"
+    ]
+  ],
+  [
+    "Absolute value",
+    "K(c)=\\frac2\\pi(\\sqrt{1-c^2}+c\\arcsin c)",
+    [
+      "activation",
+      "absolute"
+    ]
+  ],
+  [
+    "Linear",
+    "K(c)=c",
+    [
+      "activation",
+      "linear"
+    ]
+  ]
+]

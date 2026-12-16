@@ -1,0 +1,20 @@
+{
+  "id": "neural-gp",
+  "version": 1,
+  "title": "From a network to a Gaussian process",
+  "order": 63,
+  "family": "networks",
+  "presentation": "process",
+  "description": "Grow a ReLU hidden layer on a semicircle of unit inputs and compare its kernel to the GP limit.",
+  "tags": [
+    "Gaussian",
+    "NNGP",
+    "infinite-width",
+    "kernel",
+    "ReLU",
+    "arc-cosine",
+    "neural-networks"
+  ],
+  "defaults": {},
+  "preview": "neural-gp"
+}
