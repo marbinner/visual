@@ -3,8 +3,8 @@ import test from 'node:test';
 
 import { chromium, firefox } from 'playwright';
 
-import { markers, pathFrame } from '../families/walks/web/views/two-times/timeline.ts';
 import { split } from '../rendering/panels.ts';
+import { markers, pathFrame } from '../rendering/series.ts';
 import { canvasDigest, openSite, nextFrame, scene } from './browser.mjs';
 
 async function layout(page) {
@@ -228,6 +228,9 @@ test('high-DPI motion and settling never redraw the retained Firefox background'
   assert.ok(during[1] < width);
   await page.waitForFunction((full) => document.getElementById('ink').width === full, width);
   assert.equal(await page.evaluate(() => window.strokes), 0);
+  assert.equal(await page.locator('#ink').evaluate((c) => c.style.imageRendering), '');
+  assert.ok(await page.locator('#plot').isHidden());
+  assert.ok(await page.locator('#ink').isVisible());
   await page.locator('#sample').click();
   await nextFrame(page);
   assert.equal(await page.evaluate(() => window.strokes), 256);

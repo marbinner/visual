@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "gaussian-process"
+version = "0.1.0"
+dependencies = [
+ "sampling",
+]
+
+[[package]]
 name = "probability"
 version = "0.1.0"
 dependencies = [

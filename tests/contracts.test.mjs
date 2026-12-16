@@ -79,6 +79,12 @@ test('each presentation supplies benchmark cases using its actual controls', asy
     ['pan'],
   );
   assert.ok((await replayCases('gaussian')).some((c) => c.field === 'rho' && c.size === 100_000));
+  assert.throws(
+    () => planReplays(config, { motions: [{ name: 'edit', keys: ['x'] }] }),
+    /benchmark keys/,
+  );
+  const gp = await replayCases('gaussian-process');
+  assert.ok(gp.some((c) => c.motion === '3D target' && c.keys[0] === 'ArrowUp' && c.size === 32));
   const walk = await replayCases('random-walk');
   assert.ok(walk.some((c) => c.motion === 'scrub'));
   assert.deepEqual(walk, await replayCases('brownian-bridge'));

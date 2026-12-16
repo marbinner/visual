@@ -1,4 +1,4 @@
-import type { Choice, Config, Range, Scene, State, Toggle, Value } from './api.ts';
+import type { Choice, Config, Field, Range, Scene, State, Stored, Toggle, Value } from './api.ts';
 // The build and the browser use exactly the same rules for scene state.
 export const pageSize = 24;
 export const slug = (id: unknown): id is string =>
@@ -13,9 +13,9 @@ const reserved = new Set(
   ),
 );
 
-type Spec = Choice | Range | Toggle;
+type Spec = Choice | Range | Toggle | Stored;
 export function fields(config: Config) {
-  const all: Record<string, Spec> = { ...config.parameters, ...config.display };
+  const all: Record<string, Spec> = { ...config.parameters, ...config.display, ...config.storage };
   all.view = { options: Object.keys(config.views), value: Object.keys(config.views)[0] };
   if (config.seeded) all.seed = { min: 0, max: 0xffffffff, step: 1, value: 42 };
   if (config.timeline) {
@@ -25,6 +25,7 @@ export function fields(config: Config) {
 }
 
 export function valid(field: Spec, value: unknown): value is Value {
+  if ('accept' in field) return typeof value === 'string' && field.accept(value);
   if (field.options) return field.options.some((option) => option === value);
   if (!('min' in field)) return typeof value === 'boolean';
   if (!inRange(value, field.min, field.max)) return false;
@@ -43,14 +44,23 @@ export function checkConfig(config: Config, domIds: string[] = []) {
     throw new Error('Expected a 2d or 3d view with a name');
   }
   const names = new Set([...reserved, ...domIds]);
-  for (const group of [config.parameters, config.display]) {
+  for (const group of [config.parameters, config.display, config.storage]) {
     if (group !== undefined && !object(group)) throw new Error('Invalid control group');
-    for (const [id, field] of Object.entries(group ?? {})) {
-      if (!slug(id) || names.has(id) || names.has('out-' + id) || !object(field) || !text(field.label))
+    for (const [id, field] of Object.entries<Field | Range | Stored>(group ?? {})) {
+      if (
+        !slug(id) ||
+        names.has(id) ||
+        names.has('out-' + id) ||
+        !object(field) ||
+        (group !== config.storage && !('label' in field && text(field.label)))
+      )
         throw new Error('Invalid or repeated control ' + id);
       names.add(id);
       names.add('out-' + id);
-      if (field.options) {
+      if ('accept' in field) {
+        if (group !== config.storage || typeof field.accept !== 'function' || !text(field.value))
+          throw new Error('Invalid stored value for ' + id);
+      } else if (field.options) {
         if (
           !Array.isArray(field.options) ||
           !field.options.every((v) => text(v) || Number.isFinite(v)) ||
@@ -147,15 +157,18 @@ export function stateFrom(config: Config, scene: Scene, params = new URLSearchPa
     const raw = params.get(name);
     if (raw === null || raw === '' || (params.has('v') && params.get('v') !== String(scene.version)))
       continue;
-    const value = field.options
-      ? field.options.find((option) => String(option) === raw)
-      : typeof field.value === 'boolean'
-        ? raw === 'true'
-          ? true
-          : raw === 'false'
-            ? false
-            : undefined
-        : Number(raw);
+    const value =
+      'accept' in field
+        ? raw
+        : field.options
+          ? field.options.find((option) => String(option) === raw)
+          : typeof field.value === 'boolean'
+            ? raw === 'true'
+              ? true
+              : raw === 'false'
+                ? false
+                : undefined
+            : Number(raw);
     if (valid(field, value)) result[name] = value;
   }
   boundFields(specs, result);

@@ -90,7 +90,7 @@ test('keyboard catalog search hands focus to the selected experiment', async (t)
   await page.keyboard.press('k');
   assert.equal(await focus(), '#/gaussian');
   await page.keyboard.press('/');
-  await page.locator('#search').fill('Gaussian process');
+  await page.locator('#search').fill('Brownian bridge');
   await page.keyboard.press('Enter');
   await page.locator('#explorer:not([inert])').waitFor();
   assert.equal(await focus(), 'viewport');

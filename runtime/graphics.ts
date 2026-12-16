@@ -23,6 +23,7 @@ function link(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
 
 interface Attempt {
   canvas: HTMLCanvasElement;
+  ink: HTMLCanvasElement;
   events: AbortController;
   device?: GPUDevice;
   context?: GPUCanvasContext;
@@ -38,12 +39,14 @@ function dispose(driver?: object) {
 // fallback order. A failed, lost or superseded attempt must release resources.
 export function connect({
   renderers,
+  layered,
   model,
   signal,
   activate,
   fail,
 }: {
   renderers: Family['renderers'];
+  layered: boolean;
   model: Model;
   signal: AbortSignal;
   activate: (renderer: Renderer | null) => void;
@@ -52,11 +55,10 @@ export function connect({
   const order = ['webgpu', 'webgl2', 'canvas'] as const;
   const names = { webgpu: 'WebGPU', webgl2: 'WebGL2', canvas: 'Canvas' } as const;
   const preference = new URLSearchParams(location.search).get('renderer');
-  const ink = $('ink');
   let current: Attempt | null;
   function release() {
     if (!current) return;
-    const { canvas, device, context, gl, driver, events } = current;
+    const { canvas, ink, device, context, gl, driver, events } = current;
     current = null;
     events.abort();
     dispose(driver);
@@ -64,15 +66,9 @@ export function connect({
     device?.destroy();
     if (gl && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
     canvas.width = canvas.height = 1;
+    ink.width = ink.height = 1;
   }
-  signal.addEventListener(
-    'abort',
-    () => {
-      release();
-      ink.width = ink.height = 1;
-    },
-    { once: true },
-  );
+  signal.addEventListener('abort', release, { once: true });
 
   async function attempt(first: number) {
     for (let i = first; i < order.length && !signal.aborted; i++) {
@@ -81,7 +77,9 @@ export function connect({
       if (kind !== 'canvas' && !renderers?.[kind]) continue;
       const canvas = document.createElement('canvas');
       canvas.id = 'plot';
-      const resources: Attempt = { canvas, events: new AbortController() };
+      const ink = document.createElement('canvas');
+      ink.id = 'ink';
+      const resources: Attempt = { canvas, ink, events: new AbortController() };
       current = resources;
       const options = { signal: resources.events.signal, once: true };
       let lost = false,
@@ -144,13 +142,18 @@ export function connect({
           continue;
         }
         resources.driver = driver;
-        const layered = !!renderers?.layered;
         ink.hidden = !(gpu || layered);
-        const background = !ink.hidden && !gpu ? ctx : undefined;
-        const overlay = ink.hidden ? ctx : required(ink.getContext('2d'), 'Overlay unavailable');
+        // A fresh overlay permits an opaque Canvas surface after GPU loss.
+        // GPU backends need transparency to show the device canvas beneath.
+        const background = layered && !gpu ? ctx : undefined;
+        const overlay = ink.hidden
+          ? ctx
+          : required(ink.getContext('2d', { alpha: gpu }), 'Overlay unavailable');
+        canvas.hidden = !!background;
+        $('ink').replaceWith(ink);
         $('plot').replaceWith(canvas);
         ready = true;
-        activate({ driver, canvas, ctx: overlay, background, layered, gpu, name: names[kind] });
+        activate({ driver, canvas, ctx: overlay, background, gpu, name: names[kind] });
         return;
       } catch (error) {
         if (signal.aborted) return;

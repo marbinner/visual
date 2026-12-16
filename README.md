@@ -7,6 +7,7 @@
 | [Bivariate Gaussian](https://marbinner.github.io/visual/#/gaussian) | Move the correlation through zero. Switch to 3D to see how the probability contours sit on the density surface. |
 | [Random walks](https://marbinner.github.io/visual/#/random-walk) | Press Play and follow the gold path. Compare Gaussian increments with equal-probability positive and negative increments. |
 | [Two-time walks](https://marbinner.github.io/visual/#/two-times) | Drag the two markers together. Pick a dot to find its walk, or click a walk to find its dot. |
+| [Gaussian processes](https://marbinner.github.io/visual/#/gaussian-process) | Drag a gold observation up and down, then sideways. Which motion changes the uncertainty? |
 | [Brownian bridge](https://marbinner.github.io/visual/#/brownian-bridge) | Change the target and advance to the final step. Every path meets the target, even after resampling. |
 
 The walks use 256 time intervals on [0, 1]. The 2D view shows the first two coordinates of each path. The 3D view adds the third. The dashed circle shows the theoretical root mean square distance from the origin in the selected dimension. The readout compares it with the observed value across the paths.
@@ -14,6 +15,10 @@ The walks use 256 time intervals on [0, 1]. The 2D view shows the first two coor
 In [Two-time walks](https://marbinner.github.io/visual/#/two-times?v=1&s=64&step=256), each path contributes its first coordinate at two times. The theoretical covariance is `min(s,t)` for a walk and `min(s,t) − st` for a bridge pinned at zero. The sample correlation fluctuates around the theoretical value. Set `s = ¼` and `t = 1` for a Gaussian walk with correlation ½.
 
 The contours enclose 50% and 90% probability for nonsingular Gaussian pairs. 3D height shows density relative to its peak. Coincident times give a line, and a fixed coordinate makes correlation undefined (—). For symmetric walks, height shows the observed frequency of each pair relative to the most common pair.
+
+In [Gaussian processes](https://marbinner.github.io/visual/#/gaussian-process), click the function plot to add a measurement, drag a gold dot to move it, or clear the observations to see the prior. The band is a pointwise 95% interval for the underlying function. Drag the `s` and `t` labels or select a cell in the covariance map. Press `v` to see the same matrix as a surface. Changing a measurement’s value shifts the mean. Moving it in time also changes the covariance.
+
+Try the [noise-free Brownian endpoint](https://marbinner.github.io/visual/#/gaussian-process?v=1&kernel=brownian&noise=0&obs=256%3A0&s=64&t=192). One observation at time 1 pins every draw to zero. The [model notes](families/gaussian-process/README.md) explain how this matches the bridge experiment.
 
 ## Controls
 
@@ -27,7 +32,9 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 | `Shift + r` | Resample with a new seed |
 | `Space` `,` `.` | Play or pause, step back, step forward |
 | `g` `G` `r` | First step, final step, replay the same sample |
-| `[` `]` | Select the previous or next path in Two-time walks |
+| `[` `]` | Select the previous or next path in Two-time walks or observation in Gaussian processes |
+| `a` `x`, arrow keys | Add or remove an observation, or move the selected one |
+| `s` `t`, `S` `T` | Advance a Gaussian process marker or move it back |
 | `/` | Open the catalog. The experiment title does this too. |
 
 Type a count before a motion. For example, `10l` moves ten increments to the right, `5.` advances five steps and `3]` skips ahead three paths. Escape or leaving the plot cancels a pending count.
@@ -50,14 +57,14 @@ Every command creates a scene in `scenes/<id>/scene.json`. Edit its description,
 - The [scale test](tests/catalog.test.mjs) uses the production packager, actual Rust/Wasm models and Chromium. It checks identical direct-link requests and bytes with 1, 1,000 and 10,000 scenes.
 - The [shared runtime](runtime/) owns browser navigation, controls, input, timing, graphics selection and cleanup. Presets of one view can reuse its graphics resources. Switching views directly within a family keeps its Wasm instance.
 
-The [project plan](PLAN.md) describes how these experiments lead into Gaussian processes.
+The [project plan](PLAN.md) covers design goals, performance targets and future experiments.
 
 ## Rendering
 
 The status button below the controls shows the active renderer. Click it and drag continuously to see the recent update rate. Paused plots stop drawing once input settles.
 
-- **WebGPU and WebGL2** keep Gaussian samples and walk vertices on the GPU. Camera changes, covariance edits and scrubbing update small uniform buffers. Rust generates the samples and paths in WebAssembly.
-- **Canvas** handles browsers without an accelerated adapter. The Gaussian renderer uses a reusable Rust bitmap. Walks use native Canvas strokes over the same Rust coordinates. Both support 2D and 3D.
+- **WebGPU and WebGL2** keep Gaussian samples, walk vertices and function draws on the GPU. Camera changes and scrubbing reuse these buffers. Rust generates the samples and solves the Gaussian process in WebAssembly.
+- **Canvas** handles browsers without an accelerated adapter. The Gaussian renderer uses a reusable Rust bitmap. Walks and function plots use native Canvas strokes. Linked plots cache the full-resolution paths and composite them into one opaque surface. All experiments support 2D and 3D.
 - **Motion quality** adapts to screen size and draw time. The plot keeps all samples and sharpens after the interaction ends. Playback derives the simulation step from elapsed time and pauses on hidden tabs.
 
 For comparison, request [Canvas](https://marbinner.github.io/visual/?renderer=canvas), [WebGL2](https://marbinner.github.io/visual/?renderer=webgl2) or [WebGPU](https://marbinner.github.io/visual/?renderer=webgpu). The diagnostic links allow software GPU implementations and fall back when unavailable. Share leaves renderer selection up to the recipient’s device.
@@ -85,7 +92,7 @@ npm test
 
 ### Measure interaction speed
 
-Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, plot and overlay dimensions, first input to submission, updates per second and 95th-percentile times for frame intervals, callbacks and input to submission. GPU submission is asynchronous. These timings exclude final display scanout.
+Run `npm run benchmark` after building. The default replay uses Firefox at 1440 × 900. It exercises sliders, panning and orbiting with 10,000 and 100,000 samples. The walk replays test 24 and 256 paths, including scrubbing. Gaussian process replays change the length scale and one target value separately with 8 and 32 draws. Each case warms up for 20 frames and measures the next 120. The report includes the renderer, plot and overlay dimensions, first input to submission, updates per second and 95th-percentile times for frame intervals, callbacks and input to submission. GPU submission is asynchronous. These timings exclude final display scanout.
 
 Each view supplies a separate `benchmark.ts`. Use `--scene <id>` to replay it with a preset. `--full` locks the drawing scale at the resting resolution. Without that flag the site adapts to slow frames. Use `--renderer canvas`, `--renderer webgl2` or `--renderer webgpu` to request a backend and check which one the report used. For laptop measurements keep the browser window visible and in the foreground.
 
@@ -94,6 +101,7 @@ npm run benchmark -- --headed
 npm run benchmark -- --scene random-walk --headed --full --warmup 60
 npm run benchmark -- --scene brownian-bridge --browser chromium --dpr 2
 npm run benchmark -- --scene two-times --renderer canvas --dpr 2
+npm run benchmark -- --scene gaussian-process --renderer canvas --headed
 VISUAL_URL=https://marbinner.github.io/visual/ node tools/benchmark.mjs --frames 300 --json > /tmp/visual-frames.json
 ```
 

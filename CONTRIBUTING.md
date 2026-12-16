@@ -54,7 +54,7 @@ npm run new-family -- example "Example"
 
 The [starter](tools/family-template/) draws a helix with a slider, playback and three renderers. The command creates the package and its first scene and runs `cargo check --offline` to update `Cargo.lock`. Commit the lockfile along with the new directories. Replace the sample curve, its numerical test and preview with your own model.
 
-Use [walks](families/walks/) for a time-dependent model and [probability](families/probability/) for a static one. The workspace discovers `families/*` and `crates/*` automatically. A family named `example` needs these files.
+See [walks](families/walks/) for playback, [probability](families/probability/) for a point cloud and [Gaussian processes](families/gaussian-process/) for editable measurements and linked plots. The workspace discovers `families/*` and `crates/*` automatically. A family named `example` needs these files.
 
 | File | Purpose |
 | --- | --- |
@@ -95,12 +95,15 @@ export const config = {
 export type State = StateOf<typeof config>;
 ```
 
+Use `storage` for additional model state that belongs in reset and share links and has custom controls. A stored field can be a numeric range or a string with a default `value` and an `accept(text)` validator. Bound its size and range, and make encoding deterministic. The Gaussian process [observation codec](families/gaussian-process/web/observations.ts) uses sorted grid indices and integer hundredths. The packager rejects malformed scene defaults. Invalid URL values fall back to the preset.
+
 ### Lifecycle
 
 The runtime calls `create({model, readout, legend, signal, rename, set})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
 
 | Method | Use |
 | --- | --- |
+| `drawBase(frame)` | Optional. Update the full-resolution base via `frame.renderer.driver`. The runtime presents it before calling `draw`. |
 | `draw({state, camera, renderer, ctx, w, h, dpr, motion, time})` | Required. Paint one frame. Dimensions use CSS pixels, `dpr` is the current drawing scale and `time` is an animation timestamp in milliseconds. |
 | `describe(state)` | Refresh statistics or cached samples when settings change. Optionally return `summary` for assistive technology, `note` for a caption, `hint` for the toolbar and `disabled` for controls that currently have no effect. |
 | `change(state, name)` | Apply a dependent setting before the UI refreshes. For example, choosing a new count can enable sample points. |
@@ -108,6 +111,7 @@ The runtime calls `create({model, readout, legend, signal, rename, set})` once w
 | `cameraSize()` | Give the camera the dimensions of a subregion so that drags track the pointer. |
 | `shortcuts` | Add entries with a label, description, key bindings and an optional repeat flag. Repeatable actions receive the numeric prefix. |
 | `fit(state)` | Return the zoom factor for the fit action. |
+| `refine(state)` | Return true to request a final detailed frame when motion stops, even if the pixel ratio stayed constant. Use this for a coarser mesh while dragging. |
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
 
@@ -117,14 +121,16 @@ The runtime owns the frame loop, controls, camera, resizing and disposal. It reu
 
 Use one experiment, the shared clock and a single state snapshot for all plots. `layout: 'split'` reserves room on phones. Use the [panel helpers](rendering/panels.ts) for layout, clipping and point selection. Reuse each point’s projected position when hit testing. Call `set(name, value)` from drags and shortcuts to update native controls, shared links and rendering in sync. Setting `step` pauses playback. A range can use `limitBy: 'count'` to clamp the selected path to a numeric dropdown.
 
-For a stationary path ensemble, set `layered: true` on the renderers. The driver draws the full-resolution background, and `draw` receives a separate `ctx` for a transparent overlay. During motion only the overlay changes resolution. Redraw the background when the driver, data, size or pixel ratio changes. The [high-DPI test](tests/two-times.test.mjs) checks that starting and ending a drag draw zero new background paths.
+Create [`linkedPaths()`](rendering/series.ts) once to draw a stationary ensemble on the first panel. Call it from `drawBase(frame)` and reuse the returned layout in `draw` and `hit`. It redraws the paths when the driver, data, axes, size or pixel ratio changes. The [high-DPI test](tests/two-times.test.mjs) checks that starting and ending a drag draw zero new background paths.
+
+The runtime keeps the base at full resolution while adapting the overlay. With WebGPU and WebGL2 the overlay is transparent. With Canvas the runtime copies the retained base into one opaque surface each frame. In both cases draw annotations on `ctx` without clearing the background. [`fieldPlot()`](rendering/field.ts) can display a row-major scalar field as a map or a surface in the second panel. Increment its revision when the values change.
 
 ### Rendering
 
 Canvas works by default. Paint an opaque background and the plot with `ctx`. For acceleration, export a `renderers` object with optional factories named `webgpu`, `webgl2` and `canvas`. Import optional drivers lazily as in [the Gaussian entry point](families/probability/web/index.ts).
 
 - Each factory receives `canvas`, `ctx` and `model`. WebGPU receives `device`, `context` and `format`. WebGL2 receives `gl` and a shader-linking helper `program(vertex, fragment)`.
-- Return the drawing methods your family needs. The runtime exposes them on `renderer.driver`. The `renderer` also carries `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas, it is the plot itself unless layered drawing is enabled.
+- Return the drawing methods your family needs. The runtime exposes them on `renderer.driver`. The `renderer` also carries `name`, `gpu`, `canvas` and `ctx`. On GPU backends, `ctx` is a transparent overlay for labels and guides. On Canvas it is the visible plot.
 - Keep GPU buffers across frames and replace them only when data changes. A device loss can change the renderer without replacing the experiment. Upload to the new driver before using it.
 - The build bundles each family separately. Keep shared math under `crates/`, common browser behavior in `runtime/` and scene-specific imports inside the family. New presets require no edits to the router or global import list.
 
@@ -142,6 +148,8 @@ export const benchmark = {
   sliders: [{ field: 'sigma', min: 0.2, max: 2 }],
 } satisfies Benchmark<State>;
 ```
+
+For keyboard changes, add `motions: [{ name: 'target', keys: ['ArrowUp', 'ArrowDown'] }]`. Choose a pair of repeatable commands that will continue to cause visible edits. Compare a cheap interaction and a costly one separately, as in the [Gaussian process replay](families/gaussian-process/web/benchmark.ts).
 
 Run `npm run benchmark -- --scene example --headed --full` after rebuilding. Compare the same browser, device, seed and workload. The [benchmark options](README.md#measure-interaction-speed) include a JSON export for raw frame intervals. Keep timing thresholds out of shared CI runners.
 

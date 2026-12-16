@@ -1,0 +1,10 @@
+{
+  "id": "gaussian-process",
+  "version": 1,
+  "title": "Gaussian processes",
+  "order": 3,
+  "family": "gaussian-process",
+  "description": "Move an observation and watch the fitted functions bend. Explore how the kernel and noise change uncertainty.",
+  "tags": ["Gaussian process", "kernel", "regression", "covariance", "Brownian motion", "uncertainty"],
+  "defaults": { "seed": 42, "kernel": "rbf", "length": 0.16, "noise": 0.1, "obs": "42:93,122:-88,208:62", "count": 8 }
+}

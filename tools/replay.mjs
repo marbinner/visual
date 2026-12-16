@@ -6,13 +6,14 @@ import { fields, slug, valid } from '../runtime/schema.ts';
 
 export function planReplays(config, benchmark) {
   const specs = fields(config);
+  const controls = { ...config.parameters, ...config.display };
   const { workload, sliders = [] } = benchmark;
   const sizes = workload?.values ?? [null];
   if (
     workload &&
     (!Array.isArray(workload.values) ||
       !sizes.length ||
-      !specs[workload.field] ||
+      !controls[workload.field] ||
       !sizes.every((v) => valid(specs[workload.field], v)))
   ) {
     throw new Error('Invalid benchmark workload');
@@ -21,10 +22,28 @@ export function planReplays(config, benchmark) {
   for (const view of Object.keys(config.views)) {
     for (const { field, min, max } of sliders) {
       const spec = specs[field];
-      if (!spec || !('min' in spec) || !valid(spec, min) || !valid(spec, max) || min >= max) {
+      if (
+        !controls[field] ||
+        !spec ||
+        !('min' in spec) ||
+        !valid(spec, min) ||
+        !valid(spec, max) ||
+        min >= max
+      ) {
         throw new Error('Invalid benchmark slider ' + field);
       }
       motions.push({ view, motion: view.toUpperCase() + ' ' + field, field, min, max });
+    }
+    for (const { name, keys } of benchmark.motions ?? []) {
+      if (
+        typeof name !== 'string' ||
+        !name.trim() ||
+        !Array.isArray(keys) ||
+        keys.length !== 2 ||
+        !keys.every((key) => typeof key === 'string' && key.length)
+      )
+        throw new Error('Invalid benchmark keys');
+      motions.push({ view, motion: view.toUpperCase() + ' ' + name, keys });
     }
     motions.push({ view, motion: view === '3d' ? 'orbit' : 'pan' });
   }
@@ -98,7 +117,8 @@ export async function replay({ scenario, frames, warmup }) {
         slider.value = min + (max - min) * (0.5 + 0.5 * Math.sin((i * Math.PI) / 32));
         slider.dispatchEvent(new Event('input'));
       } else {
-        const key = motion === 'orbit' || i % 24 < 12 ? 'h' : 'l';
+        const key =
+          scenario.keys?.[i % 24 < 12 ? 0 : 1] ?? (motion === 'orbit' || i % 24 < 12 ? 'h' : 'l');
         viewport.dispatchEvent(new KeyboardEvent('keydown', { key }));
       }
       await next();

@@ -37,3 +37,27 @@ export function nearest(points: Point[], at: { x: number; y: number }, radius: n
   }
   return index;
 }
+
+export function heading(ctx: Context2D, panel: Bounds, title: string, info: string, color: string) {
+  const compact = panel.h < 270 || panel.w < 300;
+  const pad = compact ? 12 : 20;
+  const y = panel.y + (compact ? 14 : 24);
+  ctx.save();
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#edf4ff';
+  ctx.font = '600 ' + (compact ? 12 : 14) + 'px system-ui, sans-serif';
+  ctx.fillText(title, panel.x + pad, y);
+  const label = ctx.measureText(title).width;
+  ctx.font = (compact ? 10 : 12) + 'px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = color;
+  if (info && label + ctx.measureText(info).width + 2 * pad + 8 < panel.w)
+    ctx.fillText(info, panel.x + panel.w - pad, y);
+  ctx.restore();
+}
+
+export function divider(ctx: Context2D, second: Bounds, across: boolean) {
+  ctx.fillStyle = '#293b55';
+  if (across) ctx.fillRect(second.x, 0, 1, second.h);
+  else ctx.fillRect(0, second.y, second.w, 1);
+}

@@ -162,6 +162,14 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 #step-out { flex: none; min-width: 9ch; text-align: right; color: #c5d5e7; font-family: var(--mono) }
 .metrics { margin: 13px 0 0; gap: 10px; color: #c3d0e0 }
 .metrics dd { font: 13px var(--mono); color: var(--accent) }
+.point-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px }
+.point-tools button { min-width: 26px; height: 27px; padding: 0 7px; background: var(--control); color: var(--text); font-size: 12px }
+.point-tools button:enabled:hover { background: #304460 }
+.point-tools button:disabled { opacity: .4; cursor: default }
+.point-value { color: var(--accent); font: 12px/1.45 var(--mono); margin-top: 8px }
+.fit-note { color: #ffc66f; font-size: 11px; margin-top: 8px }
+.sliders label:has(:disabled) { opacity: .55 }
+.sliders :disabled { cursor: default }
 #catalog, #problem { max-width: 1180px; margin: 0 auto; padding: clamp(28px,4vw,54px) var(--pad) }
 .catalog-head { justify-content: space-between; gap: 14px; flex-wrap: wrap }
 #catalog h2, #problem h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.7px }

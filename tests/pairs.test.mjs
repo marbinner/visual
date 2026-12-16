@@ -5,8 +5,9 @@ import test from 'node:test';
 import { ensemble } from '../families/walks/web/model.ts';
 import { config } from '../families/walks/web/views/two-times/config.ts';
 import { moments, pairs } from '../families/walks/web/views/two-times/pairs.ts';
-import { extent, markers, pathFrame, pathHit } from '../families/walks/web/views/two-times/timeline.ts';
+import { extent, pathHit } from '../families/walks/web/views/two-times/timeline.ts';
 import { split } from '../rendering/panels.ts';
+import { markers, pathFrame } from '../rendering/series.ts';
 import { checkConfig, checkScene, stateFrom } from '../runtime/schema.ts';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url));

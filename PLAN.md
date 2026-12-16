@@ -1,6 +1,6 @@
 # Visual · a browser lab for probability
 
-[The live catalog](https://marbinner.github.io/visual/#/catalog) has a bivariate Gaussian, random walks, a Brownian bridge and a linked two-time distribution. Two Rust/Wasm families share the controls, cameras, deterministic sampling, graphics selection and lifecycle. See the [authoring guide](CONTRIBUTING.md) to extend them. The remaining sections describe the direction for future experiments, including Gaussian processes.
+[The live catalog](https://marbinner.github.io/visual/#/catalog) includes a bivariate Gaussian, random walks, a Brownian bridge, a linked two-time distribution and Gaussian processes. Three Rust/Wasm families share controls, cameras, deterministic sampling, graphics selection and lifecycle. The [authoring guide](CONTRIBUTING.md) covers the current interfaces. This plan describes the mathematical connections and the next experiments.
 
 **Start with a question.** If you see a random path a quarter of the way through, how much do you know about where it ends?
 
@@ -8,7 +8,7 @@ Open [Two-time walks](https://marbinner.github.io/visual/#/two-times?v=1&s=64&st
 
 The first collection brings together linked plots, 3D navigation, GPU rendering and reproducible sampling. Target modern laptops and desktops, with lighter modes for phones and older devices.
 
-## Three experiments that share a model
+## Three questions about Gaussian distributions
 
 ### 1. Shape a Gaussian
 
@@ -29,10 +29,11 @@ Generate paths on a fixed grid over [0, 1]. Offer independent Gaussian increment
 
 ### 3. Explore Gaussian processes
 
-Start with the [Brownian covariance](https://www.biostat.umn.edu/~baolin/teaching/probmods/ipm-ch10.html) `k(s,t) = min(s,t)`. The two markers select a 2 × 2 block of the kernel matrix. Switch to a squared-exponential kernel and adjust its length scale. Link the matrix heatmap, sampled functions and two-time distribution. Add and move observations to see the posterior mean, pointwise uncertainty and conditional draws.
+Open the [Brownian prior](https://marbinner.github.io/visual/#/gaussian-process?v=1&kernel=brownian&obs=none&s=64&t=192). The markers select the entry `k(s,t) = min(s,t)` in the covariance map. [Pin the endpoint](https://marbinner.github.io/visual/#/gaussian-process?v=1&kernel=brownian&noise=0&obs=256%3A0&s=64&t=192) and compare the covariance with the bridge. Switch to [smooth functions](https://marbinner.github.io/visual/#/gaussian-process) and adjust the length scale. Add and move observations to see the posterior mean, pointwise uncertainty and conditional draws. The [model notes](families/gaussian-process/README.md) explain the exact grid calculation and tests.
 
 - Use [Cholesky solves](https://gaussianprocess.org/gpml/chapters/RW2.pdf#page=13) in Rust with `f64` for the small reference problem. Avoid forming a matrix inverse. Cache factors across camera changes, target-value edits and resampling. Invalidate affected factors when inputs, kernel parameters, grid or noise change.
 - Keep observation noise, numerical stabilization and latent uncertainty distinct. Handle deterministic coordinates, duplicate observations and failed factorizations explicitly. Verify that a noiseless endpoint reproduces the bridge above.
+- A future linked view could use the selected pair of means and the corresponding 2 × 2 covariance block to show the distribution of two function values alongside the matrix.
 - Later add a two-input GP with a 2D heatmap and 3D surface. Benchmark the cost of larger grids before choosing an approximation. Label any approximate mode and compare it against the exact small case.
 
 ## One interaction language
@@ -98,7 +99,7 @@ Use a Cargo workspace with shared Rust libraries and family entry points. Keep s
 
 1. **Full.** Request a WebGPU [adapter](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and device. Check limits, shader compilation and successful drawing. On [device loss](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost), recreate resources from the saved setup and report any restart.
 2. **Light.** Keep WebGPU where available. Reduce pixel density, surface tessellation and the number of visible trails first. Label any change to ensemble size, discretization or approximation. Never silently alter the underlying model.
-3. **Compatibility.** Both existing families use WebGL2 for accelerated plotting when WebGPU is unavailable. Both keep the same seeded Rust model and switch to Canvas 2D if the GPU paths fail. Both views work on every path. Future scenes that require GPU compute need explicit alternatives because [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
+3. **Compatibility.** All three families use WebGL2 for accelerated plotting when WebGPU is unavailable. They keep the same seeded Rust model and switch to Canvas 2D if the GPU paths fail. The 2D and 3D views work on every path. Future scenes that require GPU compute need explicit alternatives because [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
 
 ## Performance and correctness
 
@@ -108,7 +109,7 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | --- | --- | --- |
 | Gaussian | Drag covariance with 10k, 100k and 1M samples. Orbit a 256 × 256 density surface. | Compare CPU transformation plus upload with a vertex shader on identical data. Verify the covariance and selected sample coordinates. |
 | Walks | 4,096 paths × 512 increments. Draw 128 representative trails and aggregate all paths. | Compare CPU and compute shader updates. Check endpoint moments, covariance at both markers and the pinned endpoint. |
-| GP | 32 observations and 256 prediction sites. Drag one target, then change length scale. | Time the two edits separately. Check a cached solve against a fresh solve and test uncertainty at observed locations. |
+| GP | 32 observations and 257 prediction sites. Drag one target, then change length scale. | Time the two edits separately. Check a cached solve against a fresh solve and test uncertainty at observed locations. |
 
 - **Reference setup.** Start on an integrated-GPU laptop at 1920 × 1080, 60 Hz. Test a discrete GPU at 120 Hz and a phone at its light preset separately. Record hardware, browser, OS, power mode, effective pixel size, adapter, build, seed and parameters.
 - **Frame pacing.** At 60 Hz aim for a 95th-percentile frame interval under 18 ms, fewer than 1% over 25 ms, and no lost simulation time. Measure input event to submission of the first affected frame, targeting p95 below 33 ms for camera and Gaussian edits. Report GP solve time separately. Submission excludes display delay.
@@ -116,15 +117,15 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 - **Efficiency.** Measure cold load to first interaction and transfer sizes. The gallery should load zero Wasm bytes. Confirm static scenes stop rendering and resource counts stabilize across 20 switches. Bound trajectory history and GPU buffers by a per-device memory budget.
 - **Accuracy.** Test the Rust reference against analytic cases. Compare GPU output on fixed inputs with explicit tolerances. Use sampling error estimates for ensemble statistics. Record the generator version with the seed and avoid promises of bitwise equality across hardware.
 
-## Delivery sequence
+## Progress and next experiments
 
-| Step | Deliverable | Ready when |
+| Area | Available now | Next measurement or extension |
 | --- | --- | --- |
-| 1. Browser foundation | A single probability family, static shell, WebGPU draw, camera, action map and missing-adapter state | A release served under `/visual/` loads, resizes, accepts keyboard and touch, and recovers gracefully without WebGPU. |
-| 2. Gaussian explorer | Linked 2D and 3D views, presets, selection, share links and first performance panel | A visitor can reproduce the same samples across views. The first laptop comparison is recorded. |
-| 3. Random walks | Time scrubber, path ensemble, linked markers, endpoint conditioning and GPU compute | Selecting a point selects the right path. The two-time and bridge tests pass. |
-| 4. Gaussian processes | Kernel explorer, observations, conditional samples and numerical diagnostics | Conditioning agrees with the bridge. Moving the camera does zero solver work. |
-| 5. More experiments | Spatial walks, Gaussian fields, kernel eigenfunctions and random-walk convergence | New experiments reuse the camera, controls and measurements. Independent families stay out of the initial download. |
+| Browser foundation | On-demand views, typed Wasm bindings, input, GPU fallback, CI, Pages and authoring commands | Track transferred bytes and memory while switching between larger families. |
+| Gaussian explorer | Linked 2D and 3D views, share links and frame meter | Profile a physical integrated-GPU laptop. Add direct manipulation of the covariance ellipse. |
+| Random walks | Time scrubber, spatial paths, linked marker and path selection, endpoint conditioning | Benchmark larger ensembles. Compare GPU compute with the current seeded Wasm model before adding complexity. |
+| Gaussian processes | Kernel explorer, editable observations, uncertainty bands, covariance map and surface, bridge verification | Compare the selected pair with the theoretical Gaussian. Try kernel eigenfunctions using the same matrix. |
+| New experiments | A preset, view and family generator plus per-view benchmarks | Use an existing model for random-walk convergence. Consider a separate family for Gaussian fields. |
 
 Use `web/` for the shell, `runtime/` for shared browser behavior, `rendering/` for reusable plotting code, `scenes/<id>/` for manifests, `families/<name>/` for models and views, `crates/` for reusable Rust libraries and `tests/` for browser scenarios. The release build compiles the workspace for `wasm32-unknown-unknown` and bundles the browser code into a disposable `dist/`. The [scale test](tests/catalog.test.mjs) exercises the production packager and router with up to 10,000 synthetic scenes.
 

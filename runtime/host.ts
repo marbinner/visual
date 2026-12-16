@@ -76,7 +76,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       throw new RangeError('Invalid value for ' + name);
     if (name === 'step') return seek(Number(value));
     if (state[name] === value) return;
-    const motion = 'min' in spec && name !== 'seed';
+    const motion = ('min' in spec && name !== 'seed') || 'accept' in spec;
     if (motion) inputs.field(name, value);
     change(name, value, motion);
   }
@@ -137,8 +137,16 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
           if (!dirty && !moving) return;
         }
       }
-      if (dirty) describe();
-      const scaled = screen.paint(renderer, state, camera(), w, h, moving || !!playing, time);
+      const scaled = screen.paint(
+        renderer,
+        state,
+        camera(),
+        w,
+        h,
+        moving || !!playing,
+        time,
+        dirty ? describe : undefined,
+      );
       moving = false;
       clearTimeout(settle);
       if (scaled && !playing) settle = setTimeout(() => request(), 135);
@@ -217,6 +225,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   resize.observe(view);
   connect({
     renderers,
+    layered: !!experiment.drawBase,
     model,
     signal,
     fail,

@@ -21,4 +21,33 @@ impl SplitMix64 {
         let (sin, cos) = (TAU * self.open_unit()).sin_cos();
         [(r * cos) as f32, (r * sin) as f32, height as f32]
     }
+
+    /// Unit-time walk on a regular grid. The first coordinate is the
+    /// Brownian prior used by the Gaussian process explorer for the same seed.
+    pub fn walk_xyz(&mut self, path: &mut [[f32; 4]], symmetric: bool) {
+        assert!(
+            path.len() >= 2,
+            "a walk needs a starting point and at least one step"
+        );
+        let steps = path.len() - 1;
+        let scale = 1.0 / (steps as f32).sqrt();
+        path[0] = [0.0; 4];
+        let mut pos = [0.; 3];
+        let mut spare = None;
+        for (i, point) in path.iter_mut().enumerate().skip(1) {
+            for axis in &mut pos {
+                let increment = if symmetric {
+                    if self.open_unit() < 0.5 { -1. } else { 1. }
+                } else if let Some(z) = spare.take() {
+                    z
+                } else {
+                    let [x, y, _] = self.next_point();
+                    spare = Some(y);
+                    x
+                };
+                *axis += increment * scale;
+            }
+            *point = [pos[0], pos[1], pos[2], i as f32 / steps as f32];
+        }
+    }
 }

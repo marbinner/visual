@@ -17,6 +17,7 @@ export type Choice = {
   options: readonly (string | number)[];
   labels?: readonly string[];
 };
+export type Stored = { value: string; accept: (value: string) => boolean; options?: never };
 export type Toggle = { value: boolean; options?: never };
 export type Field = (Range | Choice | Toggle) & { label: string; symbol?: string };
 export interface Config {
@@ -24,6 +25,7 @@ export interface Config {
   views: Partial<Record<View, string>>;
   parameters?: Record<string, Field>;
   display?: Record<string, Field>;
+  storage?: Record<string, Stored | Range>;
   seeded?: boolean;
   timeline?: {
     last: number;
@@ -52,12 +54,15 @@ export type State = Record<string, Value> & { view: View };
 type Fields<T> = {
   -readonly [K in keyof T]: T[K] extends Choice
     ? T[K]['options'][number]
-    : T[K] extends Toggle
-      ? boolean
-      : number;
+    : T[K] extends Stored
+      ? string
+      : T[K] extends Toggle
+        ? boolean
+        : number;
 };
 export type StateOf<C extends Config> = Fields<C['parameters']> &
-  Fields<C['display']> & { view: keyof C['views'] & View } & (C extends { seeded: true }
+  Fields<C['display']> &
+  Fields<C['storage']> & { view: keyof C['views'] & View } & (C extends { seeded: true }
     ? { seed: number }
     : unknown) &
   (C extends { timeline: object } ? { step: number } : unknown);
@@ -66,6 +71,7 @@ type NumericField<S> = { [K in keyof S]: S[K] extends number ? K : never }[keyof
 export type Benchmark<S> = {
   workload?: { [K in keyof S]: { field: K; values: readonly S[K][] } }[keyof S];
   sliders?: readonly { field: NumericField<S>; min: number; max: number }[];
+  motions?: readonly { name: string; keys: readonly [string, string] }[];
 };
 
 // Argument names double as documentation and determine the callable signatures.
@@ -86,8 +92,6 @@ export type { Canvas, GL, GPU, Context2D } from '../rendering/types.ts';
 
 type Factory<T, D> = (options: T) => D | Promise<D>;
 export interface Renderers<M, D> {
-  /** Keep a full-resolution background and adapt only the overlay during motion. */
-  layered?: boolean;
   canvas: Factory<Canvas<M>, D>;
   webgl2?: Factory<GL<M>, D>;
   webgpu?: Factory<GPU<M>, D>;
@@ -95,7 +99,6 @@ export interface Renderers<M, D> {
 export interface Renderer<D = object> {
   driver: D;
   background?: Context2D;
-  layered: boolean;
   canvas: HTMLCanvasElement;
   ctx: Context2D;
   gpu: boolean;
@@ -146,7 +149,10 @@ export interface Experiment<S = State, D = object> {
   cameraSize?(): { w: number; h: number } | undefined;
   shortcuts?: Shortcut[];
   fit?(state: Readonly<S>): number;
+  refine?(state: Readonly<S>): boolean;
   motionLimit?(state: Readonly<S>, width: number): number;
+  /** Optional retained plot. The runtime presents it before drawing the overlay. */
+  drawBase?(frame: Omit<Frame<S, D>, 'ctx'>): void;
   draw(frame: Frame<S, D>): void;
   dispose?(): void;
 }

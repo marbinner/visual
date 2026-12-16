@@ -58,9 +58,12 @@ function canvas({ ctx }: Canvas): Trails {
         ctx.clip();
       }
       // Firefox can stroke thin trails much faster than wide, joined lines.
-      // Dense bundles keep a one-device-pixel stroke. Individual trails
-      // need a minimum CSS width on high-DPI screens for legibility.
-      const width = Math.max(count >= 48 ? 0 : 0.85, Math.min(1.4, 0.99 / f.dpr));
+      // Dense bundles and background paths share one-device-pixel strokes.
+      // Give individual foreground trails a minimum readable CSS width.
+      const width = Math.max(
+        count >= 48 || (f.clip && count >= 8) ? 0 : 0.85,
+        Math.min(1.4, 0.99 / f.dpr),
+      );
       ctx.lineWidth = width;
       ctx.lineJoin = 'round';
       ctx.globalAlpha = Math.min(1, opacity * Math.sqrt(1.4 / width));

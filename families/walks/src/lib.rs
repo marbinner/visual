@@ -6,6 +6,7 @@ use std::cell::RefCell;
 const STEPS: usize = 256;
 const STRIDE: usize = STEPS + 1;
 const MAX_PATHS: usize = 256;
+#[cfg(test)]
 const DT_SQRT: f32 = 1.0 / 16.0;
 type Point = [f32; 4];
 
@@ -40,25 +41,10 @@ pub extern "C" fn generate(count: usize, seed: u32, kind: u32) -> *const Point {
     PATHS.with_borrow_mut(|data| {
         data.resize(count * STRIDE, [0.; 4]);
         for path in data.chunks_exact_mut(STRIDE) {
-            let mut pos = [0.; 3];
-            let mut spare = None;
-            for (i, point) in path.iter_mut().enumerate().skip(1) {
-                for axis in &mut pos {
-                    let increment = if kind == SYMMETRIC {
-                        if rng.open_unit() < 0.5 { -1. } else { 1. }
-                    } else if let Some(z) = spare.take() {
-                        z
-                    } else {
-                        let [x, y, _] = rng.next_point();
-                        spare = Some(y);
-                        x
-                    };
-                    *axis += increment * DT_SQRT;
-                }
-                *point = [pos[0], pos[1], pos[2], i as f32 / STEPS as f32];
-            }
+            rng.walk_xyz(path, kind == SYMMETRIC);
             if kind == BRIDGE {
                 // B(t) - t B(1) has variance t(1-t) and is exactly zero at 1.
+                let pos = path[STEPS];
                 for p in &mut path[1..] {
                     for k in 0..3 {
                         p[k] -= p[3] * pos[k];

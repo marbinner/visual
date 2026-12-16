@@ -8,10 +8,10 @@ import {
   type Camera,
   type Point,
 } from '../../../../../rendering/projection.ts';
+import { dot, gold } from '../../../../../rendering/series.ts';
 import type { Context2D } from '../../../../../runtime/api.ts';
 import type { PairState } from './config.ts';
 import type { Pairs } from './pairs.ts';
-import { dot, gold } from './timeline.ts';
 
 const levels = [
   { mass: 0.5, color: '#6ce7d4' },
