@@ -1,0 +1,21 @@
+{
+  "id": "heat",
+  "version": 1,
+  "title": "Fourier transforms and heat",
+  "order": 58,
+  "family": "identities",
+  "presentation": "heat",
+  "description": "Watch diffusion smooth two peaks while it attenuates the high frequencies of their Fourier transform.",
+  "tags": [
+    "Gaussian",
+    "Fourier",
+    "transform",
+    "diffusion",
+    "heat",
+    "kernel",
+    "smoothing",
+    "characteristic-function"
+  ],
+  "defaults": {},
+  "preview": "heat"
+}

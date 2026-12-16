@@ -1,0 +1,20 @@
+{
+  "id": "information",
+  "version": 1,
+  "title": "Information and transport",
+  "order": 59,
+  "family": "identities",
+  "presentation": "information",
+  "description": "Compare the cost of coding with the wrong Gaussian to the cost of moving probability mass.",
+  "tags": [
+    "Gaussian",
+    "entropy",
+    "KL",
+    "divergence",
+    "Wasserstein",
+    "distance",
+    "optimal-transport"
+  ],
+  "defaults": {},
+  "preview": "information"
+}

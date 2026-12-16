@@ -1,0 +1,14 @@
+[
+  [
+    "Heat equation",
+    "\\partial_t p=D\\partial_{xx}p"
+  ],
+  [
+    "Fourier decay",
+    "\\varphi_t(\\omega)=\\varphi_0(\\omega)e^{-Dt\\omega^2}"
+  ],
+  [
+    "Component variance",
+    "v=\\sigma^2+2Dt"
+  ]
+]

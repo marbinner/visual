@@ -1,0 +1,10 @@
+[
+  [
+    "Centered Gaussian moment",
+    "\\mathbb E\\!\\left[\\prod_i Z_i\\right]=\\sum_\\pi\\prod_{(i,j)\\in\\pi}\\Sigma_{ij}"
+  ],
+  [
+    "Cross pairs",
+    "\\mathbb E[X^aY^b]=\\sum_k N_k\\rho^k"
+  ]
+]

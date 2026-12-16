@@ -350,9 +350,6 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   .lesson-body { font-size: 12px; padding-block: 8px }
   .lesson-body strong { font-size: 14px }
 }
-@media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
-  main[data-study=open]:has(aside:not([hidden])) { grid-template-rows: minmax(548px,1fr) auto }
-}
 @media (max-width:430px) {
   main[data-study] .sliders label { min-width: 0; font-size: 12px }
   main[data-study] .sliders output { font-size: 12px }
@@ -413,7 +410,11 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 @media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
   main:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(438px,1fr) auto }
   main[data-layout=split]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(534px,1fr) auto }
-  main[data-study=open]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(646px,1fr) auto }
+  /* Let multi-line math and the current explanation determine the height.
+     Keep both charts readable even when three equations wrap on a phone. */
+  main[data-study=open]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(min-content,1fr) auto }
+  main[data-study=open]:has(aside:not([hidden])) #stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(var(--min-plot,300px),1fr) auto }
+  main[data-layout=split] { --min-plot: 340px }
 }
 @media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
   .lesson-bar { min-height: 34px; padding-block: 2px }

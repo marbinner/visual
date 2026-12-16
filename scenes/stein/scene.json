@@ -1,0 +1,18 @@
+{
+  "id": "stein",
+  "version": 1,
+  "title": "Gaussian integration by parts",
+  "order": 57,
+  "family": "identities",
+  "presentation": "stein",
+  "description": "Move a boundary and watch two different integrands produce the same expectation over the whole line.",
+  "tags": [
+    "Gaussian",
+    "Stein",
+    "derivatives",
+    "integration-by-parts",
+    "calculus"
+  ],
+  "defaults": {},
+  "preview": "stein"
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 47,
+  "chapter": "Identities and information",
+  "formula": "E[Zf(Z)] = E[f′(Z)]",
+  "theory": "For standard normal Z the density satisfies φ′(z) = −zφ(z). Mint represents zf(z)φ(z) and violet represents f′(z)φ(z). Their integrals up to a differ by exactly the boundary term. The displayed test functions all make that term vanish in the tails.",
+  "simulate": "Switch to the sine function and increase β. Drag the gold cutoff across the oscillations. At a zero of f the cumulative curves meet. Move into the right tail and compare the two sample estimates over the whole line.",
+  "steps": [
+    "Differentiate the product f(z)φ(z). The result is f′(z)φ(z) − zf(z)φ(z).",
+    "Integrate up to a. If the lower boundary term vanishes, the difference of those integrals equals f(a)φ(a).",
+    "Let a go to infinity. With vanishing boundary terms and integrable derivatives, the two expectations agree. For a general Gaussian, E[(X−μ)f(X)] = σ²E[f′(X)]."
+  ],
+  "question": "Taking f(z) = z³, which moment does Stein’s identity give?",
+  "choices": [
+    "E[Z⁴] = 1",
+    "E[Z⁴] = 3",
+    "E[Z⁴] = 9"
+  ],
+  "answer": 1,
+  "why": "Differentiating z³ gives 3z². Its standard normal expectation is 3."
+}

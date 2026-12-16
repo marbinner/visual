@@ -143,13 +143,14 @@ test('every published lesson draws on narrow screens and exposes both live expla
         width: document.documentElement.scrollWidth,
         settings: el('settings').scrollWidth,
         height: el('viewport').clientHeight,
+        room: el('settings').getBoundingClientRect().top - el('viewport').getBoundingClientRect().bottom,
       };
     });
     assert.ok(result.math >= 2, id + ' has missing formulas');
     assert.ok(result.theory && result.simulate, id + ' needs live values');
     assert.doesNotMatch(result.theory + result.simulate + result.summary, /NaN|undefined|Infinity/, id);
     assert.ok(
-      result.width <= 340 && result.settings <= 340 && result.height >= 225,
+      result.width <= 340 && result.settings <= 340 && result.height >= 225 && result.room >= 0,
       id + ' ' + JSON.stringify(result),
     );
   }

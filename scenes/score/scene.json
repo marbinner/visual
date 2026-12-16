@@ -1,0 +1,20 @@
+{
+  "id": "score",
+  "version": 1,
+  "title": "Scores, denoising and Langevin dynamics",
+  "order": 60,
+  "family": "identities",
+  "presentation": "score",
+  "description": "Denoise a noisy Gaussian mixture and use the same score field to move an ensemble of particles.",
+  "tags": [
+    "Gaussian",
+    "Tweedie",
+    "Langevin",
+    "score",
+    "diffusion",
+    "denoising",
+    "mixture"
+  ],
+  "defaults": {},
+  "preview": "score"
+}

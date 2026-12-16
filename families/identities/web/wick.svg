@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+<rect x="0" y="0" width="360" height="180" fill="#0d1a2f"/>
+<g opacity=".45" stroke="#28405d"><path d="M30 30H330M30 60H330M30 90H330M30 120H330M30 150H330M60 20V160M120 20V160M180 20V160M240 20V160M300 20V160"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M180 22L230.9 138.1" stroke="#69e0d1" stroke-width="3" fill="none" />
+<path d="M230.9 41.9L108 90" stroke="#ffc477" stroke-width="3" fill="none" />
+<path d="M252 90L129.1 138.1" stroke="#ffc477" stroke-width="3" fill="none" />
+<path d="M180 158L129.1 41.9" stroke="#b4a3ff" stroke-width="3" fill="none" />
+<circle cx="180" cy="22" r="8" fill="#69e0d1"/>
+<circle cx="230.9" cy="41.9" r="8" fill="#69e0d1"/>
+<circle cx="252" cy="90" r="8" fill="#69e0d1"/>
+<circle cx="230.9" cy="138.1" r="8" fill="#69e0d1"/>
+<circle cx="180" cy="158" r="8" fill="#b4a3ff"/>
+<circle cx="129.1" cy="138.1" r="8" fill="#b4a3ff"/>
+<circle cx="108" cy="90" r="8" fill="#b4a3ff"/>
+<circle cx="129.1" cy="41.9" r="8" fill="#b4a3ff"/>
+</g>
+</svg>

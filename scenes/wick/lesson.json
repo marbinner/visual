@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 46,
+  "chapter": "Identities and information",
+  "formula": "E[∏Zᵢ] = Σπ ∏(i,j)∈π Cov(Zᵢ,Zⱼ)",
+  "theory": "X and Y are centered jointly Gaussian with unit variance. Each node is a separate occurrence of a factor. Mint and violet pairs contribute 1. A gold pair joins X to Y and contributes ρ. The bars count the matchings Nₖ with k gold pairs.",
+  "simulate": "Click the ring to step through pairings. For X²Y² find one pairing with no cross pairs and two with two cross pairs. Increase the powers and resample. High-order moments are particularly sensitive to rare large observations.",
+  "steps": [
+    "The moment generating function of a centered Gaussian vector is exp(tᵀΣt/2). Moments are its mixed derivatives at zero.",
+    "The exponent is quadratic. A surviving derivative term at zero must assign its factors in pairs. Odd orders have no complete pairing.",
+    "Every pair contributes a covariance. For two standardized variables a pair of like factors contributes 1 and a mixed pair contributes ρ. Group the products by cross-pair count."
+  ],
+  "question": "If X and Y are standard jointly Gaussian with correlation ρ, what is E[X²Y²]?",
+  "choices": [
+    "1 + 2ρ²",
+    "2ρ",
+    "3ρ⁴"
+  ],
+  "answer": 0,
+  "why": "Label the four occurrences. Pairing the two X factors leaves the two Y factors together. The other two matchings each contribute ρ²."
+}

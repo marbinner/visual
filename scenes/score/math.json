@@ -1,0 +1,14 @@
+[
+  [
+    "Score",
+    "s(y)=\\partial_y\\log p_Y(y)"
+  ],
+  [
+    "Tweedie’s formula",
+    "\\mathbb E[X\\mid Y=y]=y+\\tau^2s(y)"
+  ],
+  [
+    "Langevin step",
+    "\\Delta y=hs(y)+\\sqrt{2h}\\,Z"
+  ]
+]

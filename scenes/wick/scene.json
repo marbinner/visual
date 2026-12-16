@@ -1,0 +1,18 @@
+{
+  "id": "wick",
+  "version": 1,
+  "title": "Wick’s pairing formula",
+  "order": 56,
+  "family": "identities",
+  "description": "Pair Gaussian factors and turn a high-order moment into a polynomial in the correlation.",
+  "tags": [
+    "Gaussian",
+    "Isserlis",
+    "Wick",
+    "moments",
+    "combinatorics",
+    "pairings"
+  ],
+  "defaults": {},
+  "preview": "wick"
+}

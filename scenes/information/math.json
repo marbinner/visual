@@ -1,0 +1,22 @@
+[
+  [
+    "Differential entropy",
+    "h(P)=\\tfrac12\\log(2\\pi e\\sigma_P^2)"
+  ],
+  [
+    "Relative entropy",
+    "D(P\\|Q)=\\int p\\log\\frac{p}{q}\\,dx",
+    [
+      "comparison",
+      "kl"
+    ]
+  ],
+  [
+    "Transport cost",
+    "W_2^2=(\\mu_P-\\mu_Q)^2+(\\sigma_P-\\sigma_Q)^2",
+    [
+      "comparison",
+      "transport"
+    ]
+  ]
+]

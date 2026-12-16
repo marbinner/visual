@@ -1,0 +1,10 @@
+[
+  [
+    "Stein’s identity",
+    "\\mathbb E[Zf(Z)]=\\mathbb E[f'(Z)]"
+  ],
+  [
+    "Up to a",
+    "\\int_{-\\infty}^a(f'-zf)\\phi\\,dz=f(a)\\phi(a)"
+  ]
+]

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 48,
+  "chapter": "Identities and information",
+  "formula": "φₜ(ω) = cos(aω) exp[−(σ²+2Dt)ω²/2]",
+  "theory": "The initial density mixes equal Gaussians centered at ±a. Heat flow adds independent Gaussian noise of variance 2Dt. Violet shows the initial curves and mint their current values. Symmetry keeps the imaginary part of the characteristic function zero.",
+  "simulate": "Drag the frequency and play the timeline. Try ω = 0 and then a high frequency. The zero-frequency coefficient stays one because total mass is conserved. Set a to zero for a single Gaussian.",
+  "steps": [
+    "The characteristic function of one centered Gaussian is exp(−σ²ω²/2). Averaging translations by ±a multiplies it by cos(aω).",
+    "Fourier transformation turns two spatial derivatives into multiplication by −ω². Each coefficient obeys a scalar decay equation.",
+    "Solving gives an attenuation factor exp(−Dtω²). Combining the exponentials shows the new component variance is σ² + 2Dt."
+  ],
+  "question": "Doubling frequency changes the exponential decay rate by what factor?",
+  "choices": [
+    "Two",
+    "One half",
+    "Four"
+  ],
+  "answer": 2,
+  "why": "The rate is Dω². Doubling ω multiplies its square by four."
+}
