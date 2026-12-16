@@ -1,6 +1,6 @@
 //! Geometry of isotropic Gaussian vectors without allocating d coordinates.
 use distributions::{chi_square, log_gamma, radial_mass, radial_pdf, radial_quantile, wishart};
-use sampling::SplitMix64;
+use sampling::{Variates, replay};
 use std::f64::consts::PI;
 normal::export_math!();
 
@@ -38,19 +38,25 @@ pub extern "C" fn angular(d: u32, theta: f64) -> f64 {
 }
 
 fn sample(seed: u32, d: u32, kind: u32, values: &mut [f32]) {
-    let mut rng = SplitMix64(seed.into());
-    for out in values {
-        *out = match kind {
-            // Rotate the first direction to the x-axis. The remaining d−1
-            // coordinates of the second vector contribute an independent χ length.
-            1 => {
-                let z = f64::from(rng.next_point()[0]);
-                chi_square(&mut rng, d - 1).sqrt().atan2(z).to_degrees()
-            }
-            2 => f64::from(rng.next_point()[0]),
-            _ => chi_square(&mut rng, d).sqrt(),
-        } as f32;
-    }
+    let words = match kind {
+        1 => 6,
+        2 => 2,
+        _ => 4,
+    };
+    replay(seed, words * values.len(), |rng| {
+        for out in values {
+            *out = match kind {
+                // Rotate the first direction to the x-axis. The remaining d−1
+                // coordinates of the second vector contribute an independent χ length.
+                1 => {
+                    let z = f64::from(rng.normal());
+                    chi_square(rng, d - 1).sqrt().atan2(z).to_degrees()
+                }
+                2 => f64::from(rng.normal()),
+                _ => chi_square(rng, d).sqrt(),
+            } as f32;
+        }
+    });
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn ensemble(seed: u32, d: u32, kind: u32, count: u32) -> *const f32 {

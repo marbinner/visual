@@ -46,3 +46,53 @@ test('squared dependence and the missing XY edge are visible at zero correlation
   await nextFrame(page);
   assert.ok(+(await matrix.nth(1).textContent()) > 0);
 });
+
+test('dense scatter panels match native Canvas coverage at fractional pixel density', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 1190, height: 760 }, deviceScaleFactor: 1.5 },
+    'regression?count=8192&offset=0.2&zoom=1.4&dx=-0.1',
+  );
+  await nextFrame(page);
+  const png = await page.locator('#plot').evaluate((canvas) => canvas.toDataURL());
+
+  // Report a skewed matrix to select the native path without actually
+  // transforming the canvas. Compare the same seed, camera and both panels.
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const transform = proto.getTransform;
+    window.transforms = 0;
+    proto.getTransform = function () {
+      const matrix = transform.call(this);
+      window.transforms++;
+      matrix.b = 1;
+      return matrix;
+    };
+  });
+  await page.reload();
+  await page.locator('#offset').waitFor();
+  await nextFrame(page);
+  const result = await page.locator('#plot').evaluate(async (canvas, png) => {
+    const im = new Image();
+    im.src = png;
+    await im.decode();
+    const { width, height } = canvas;
+    const ctx = canvas.getContext('2d');
+    const a = ctx.getImageData(0, 0, width, height).data;
+    ctx.resetTransform();
+    ctx.drawImage(im, 0, 0);
+    const b = ctx.getImageData(0, 0, width, height).data;
+    let changed = 0,
+      error = 0;
+    for (let i = 0; i < a.length; i++) {
+      const diff = Math.abs(a[i] - b[i]);
+      error += diff;
+      if (diff) changed++;
+    }
+    return { transforms: window.transforms, changed, error: error / a.length };
+  }, png);
+  assert.ok(result.transforms >= 2);
+  assert.ok(result.changed > 1000 && result.error < 0.3, JSON.stringify(result));
+});

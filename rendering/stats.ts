@@ -43,5 +43,7 @@ export function empirical(sorted: ArrayLike<number>, p: number) {
   return sorted[j] + (i - j) * (sorted[Math.ceil(i)] - sorted[j]);
 }
 export function sequence(n: number, value: (i: number) => number) {
-  return Float64Array.from({ length: n }, (_, i) => value(i));
+  const result = new Float64Array(n);
+  for (let i = 0; i < n; i++) result[i] = value(i);
+  return result;
 }

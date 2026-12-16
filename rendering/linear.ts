@@ -1,4 +1,5 @@
 import { type Surface, chart, type Chart, mint, blue, purple, gold } from './chart.ts';
+import { rasterCloud } from './points.ts';
 import type { Point, Bounds } from './projection.ts';
 
 /** Row-major 2 × 2 matrix, applied to column vectors. */
@@ -53,6 +54,7 @@ export function cloud(
 ) {
   const { ctx } = c;
   const w = x.length > 4000 ? 1.8 : x.length > 800 ? 2.4 : 3.2;
+  if (rasterCloud(c, x, y, color, stride, w)) return;
   ctx.fillStyle = color;
   for (let i = 0; i < x.length; i += stride) {
     ctx.fillRect(c.px(x[i]) - w / 2, c.py(y[i]) - w / 2, w, w);

@@ -1,12 +1,19 @@
 //! Deterministic streams shared by the probability experiments. Changing
 //! this sequence would change the samples in existing shared links.
+mod replay;
+pub use replay::{Replay, Variates, replay};
 use std::f64::consts::TAU;
 
 pub struct SplitMix64(pub u64);
 
 impl SplitMix64 {
+    const STEP: u64 = 0x9e37_79b9_7f4a_7c15;
+    fn at(seed: u32, word: usize) -> Self {
+        Self(u64::from(seed).wrapping_add(Self::STEP.wrapping_mul(word as u64)))
+    }
+
     pub fn word(&mut self) -> u64 {
-        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        self.0 = self.0.wrapping_add(Self::STEP);
         let mut z = self.0;
         z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
         z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);

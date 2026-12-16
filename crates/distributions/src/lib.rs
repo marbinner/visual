@@ -2,7 +2,7 @@
 //! positive degrees of freedom, from 1 through 10000.
 pub mod basis;
 pub mod wishart;
-use sampling::SplitMix64;
+use sampling::Variates;
 use std::f64::consts::{LN_2, PI};
 
 /// Move to the asymptotic region by the recurrence Γ(x+1) = xΓ(x).
@@ -120,23 +120,23 @@ pub fn radial_quantile(df: u32, p: f64) -> f64 {
 /// Marsaglia and Tsang, Gamma(df/2,1) sampling by normal rejection.
 /// df=1 uses the defining square directly. Cost stays bounded in expectation
 /// as the dimension grows.
-pub fn chi_square(rng: &mut SplitMix64, df: u32) -> f64 {
+pub fn chi_square(rng: &mut impl Variates, df: u32) -> f64 {
     if df == 0 {
         return 0.;
     }
     if df == 1 {
-        return f64::from(rng.next_point()[0]).powi(2);
+        return f64::from(rng.normal()).powi(2);
     }
     let d = 0.5 * f64::from(df) - 1. / 3.;
     let c = 1. / (9. * d).sqrt();
     loop {
-        let z = f64::from(rng.next_point()[0]);
+        let z = f64::from(rng.normal());
         let t = 1. + c * z;
         if t <= 0. {
             continue;
         }
         let v = t * t * t;
-        let u = rng.open_unit();
+        let u = rng.uniform();
         if u < 1. - 0.0331 * z.powi(4) || u.ln() < 0.5 * z * z + d * (1. - v + v.ln()) {
             return 2. * d * v;
         }
@@ -146,6 +146,7 @@ pub fn chi_square(rng: &mut SplitMix64, df: u32) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sampling::SplitMix64;
     #[test]
     fn half_normal_and_rayleigh_are_closed_forms() {
         assert!((log_gamma(0.5) - 0.5 * PI.ln()).abs() < 1e-13);

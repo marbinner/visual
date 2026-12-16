@@ -1,16 +1,18 @@
 //! Sampling statistics for a standard Gaussian population.
 use distributions::{chi_square, log_gamma};
-use sampling::SplitMix64;
+use sampling::{Variates, replay};
 use std::f64::consts::PI;
 
 pub(super) fn simulate(seed: u32, n: u32, values: &mut [f32]) {
-    let mut rng = SplitMix64(seed.into());
     let df = n - 1;
-    for row in values.chunks_exact_mut(2) {
-        // Independence lets us draw the two sufficient statistics directly.
-        row[0] = rng.next_point()[0] / (n as f32).sqrt();
-        row[1] = (chi_square(&mut rng, df) / f64::from(df)) as f32;
-    }
+    // Five words for a mean/variance pair plus room for rejected proposals.
+    replay(seed, 3 * values.len(), |rng| {
+        for row in values.chunks_exact_mut(2) {
+            // Independence lets us draw the two sufficient statistics directly.
+            row[0] = rng.normal() / (n as f32).sqrt();
+            row[1] = (chi_square(rng, df) / f64::from(df)) as f32;
+        }
+    });
 }
 
 #[unsafe(no_mangle)]
@@ -92,6 +94,21 @@ pub extern "C" fn critical(df: u32, prob: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn changing_degrees_of_freedom_preserves_the_seeded_statistics() {
+        let mut values = [0.; 2048];
+        for (seed, n) in [(0, 3), (0, 200), (42, 8), (42, 3), (42, 4), (0, 6)] {
+            simulate(seed, n, &mut values);
+            let mut stream = sampling::SplitMix64(seed.into());
+            for pair in values.chunks_exact(2) {
+                assert_eq!(pair[0], stream.next_point()[0] / (n as f32).sqrt());
+                assert_eq!(
+                    pair[1],
+                    (chi_square(&mut stream, n - 1) / f64::from(n - 1)) as f32
+                );
+            }
+        }
+    }
     #[test]
     fn reference_t_quantiles_and_special_cases() {
         for (v, t) in [
