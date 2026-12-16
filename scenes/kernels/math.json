@@ -1,7 +1,8 @@
 [
   [
     "Grid expansion",
-    "f_r=\\sum_{j=1}^{r} z_j\\sqrt{\\lambda_j}\\,q_j"
+    "f_r=\\sum_{j=1}^{r} z_j\\sqrt{\\lambda_j}\\,q_j",
+    "Each q is a pattern across the grid. Its eigenvalue λ sets the variance of its random weight. Step through the first r patterns and watch their weighted sum approach the full draw."
   ],
   [
     "RBF · h = |s − t|",
@@ -9,7 +10,8 @@
     [
       "kernel",
       "rbf"
-    ]
+    ],
+    "The gap h is measured in units of the length scale ℓ. A larger scale links more distant inputs. Compare the smooth paths with those from the exponential kernel."
   ],
   [
     "Exponential",
@@ -17,7 +19,8 @@
     [
       "kernel",
       "exponential"
-    ]
+    ],
+    "One length scale apart, the covariance is 1/e. The sharp change close to zero separation gives these paths a rough appearance even when neighbors are strongly related."
   ],
   [
     "Matérn · u = √3 |s − t| / ℓ",
@@ -25,7 +28,8 @@
     [
       "kernel",
       "matern"
-    ]
+    ],
+    "The variable u measures separation in rescaled units. This Matérn kernel gives paths smoother than exponential draws while retaining more short-range variation than the RBF kernel."
   ],
   [
     "Periodic · h = |s − t|",
@@ -33,7 +37,8 @@
     [
       "kernel",
       "periodic"
-    ]
+    ],
+    "Every time the gap h is a multiple of the period p, the sine is zero and the covariance returns to 1. Compare locations a period apart."
   ],
   [
     "Linear with intercept",
@@ -41,7 +46,8 @@
     [
       "kernel",
       "linear"
-    ]
+    ],
+    "The constant term gives every input a shared intercept. The second term adds a random slope. The entire grid can be described with just two independent weights."
   ],
   [
     "Brownian motion",
@@ -49,6 +55,7 @@
     [
       "kernel",
       "brownian"
-    ]
+    ],
+    "A Brownian path shares all its increments up to the earlier time. Its variance at time t is t. Compare the motion near the origin with the far end of the interval."
   ]
 ]

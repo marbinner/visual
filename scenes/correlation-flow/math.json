@@ -1,7 +1,8 @@
 [
   [
     "Unit-variance recursion",
-    "c_{\\ell+1}=b+(1-b)K(c_\\ell)"
+    "c_{\\ell+1}=b+(1-b)K(c_\\ell)",
+    "Start at correlation c, apply the activation map K, then mix in the shared bias fraction b. Use that result as the input to the next layer. The diagonal marks values that stay fixed."
   ],
   [
     "ReLU · θ = arccos c",
@@ -9,7 +10,8 @@
     [
       "activation",
       "relu"
-    ]
+    ],
+    "Convert c into an angle θ. At zero input correlation the angle is π/2, so the normalized ReLU product is 1/π. Inspect the height of the map at zero with bias off."
   ],
   [
     "Sign",
@@ -17,7 +19,8 @@
     [
       "activation",
       "sign"
-    ]
+    ],
+    "A sign keeps only which side of zero a value falls on. Equal signs contribute +1 and opposite signs −1. The arcsine curve averages those contributions for Gaussian inputs."
   ],
   [
     "Square",
@@ -25,7 +28,8 @@
     [
       "activation",
       "square"
-    ]
+    ],
+    "Squaring removes the distinction between c and −c. With zero bias, compare the next correlation from two starting points on opposite sides of zero."
   ],
   [
     "Absolute value",
@@ -33,7 +37,8 @@
     [
       "activation",
       "absolute"
-    ]
+    ],
+    "Taking absolute values removes signs while keeping sizes. The map gives the same value for opposite input correlations and reaches 1 at both endpoints."
   ],
   [
     "Linear",
@@ -41,6 +46,7 @@
     [
       "activation",
       "linear"
-    ]
+    ],
+    "A linear activation preserves correlation on its own. Turn up the shared bias and the next value moves a fraction b of the way toward 1."
   ]
 ]

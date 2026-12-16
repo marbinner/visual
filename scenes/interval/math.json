@@ -1,10 +1,12 @@
 [
   [
     "Probability",
-    "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx"
+    "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx",
+    "Take a and b in left-to-right order. The integral adds up thin strips of width dx and height f(x). Bring the markers together and the shaded area shrinks to zero."
   ],
   [
     "Cumulative difference",
-    "F(b)-F(a)"
+    "F(b)-F(a)",
+    "F(x) counts all the probability to the left of x. Subtract the two heights on the cumulative curve to keep just the probability between the markers."
   ]
 ]

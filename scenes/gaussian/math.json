@@ -1,10 +1,12 @@
 [
   [
     "Joint density",
-    "f(x)=\\frac{\\exp(-\\tfrac12 x^\\top\\Sigma^{-1}x)}{2\\pi\\sqrt{\\det\\Sigma}}"
+    "f(x)=\\frac{\\exp(-\\tfrac12 x^\\top\\Sigma^{-1}x)}{2\\pi\\sqrt{\\det\\Sigma}}",
+    "Here x is a pair of coordinates. The exponent measures distance from the center after accounting for the cloud’s shape. Points on one ellipse share a height. The denominator makes the total volume 1."
   ],
   [
     "Covariance",
-    "\\Sigma=\\begin{pmatrix}\\sigma_x^2&\\rho\\sigma_x\\sigma_y\\\\\\rho\\sigma_x\\sigma_y&\\sigma_y^2\\end{pmatrix}"
+    "\\Sigma=\\begin{pmatrix}\\sigma_x^2&\\rho\\sigma_x\\sigma_y\\\\\\rho\\sigma_x\\sigma_y&\\sigma_y^2\\end{pmatrix}",
+    "The diagonal entries are the two variances. The other two entries measure how the coordinates move together. Pass ρ through zero and watch their signs and the tilt change together."
   ]
 ]

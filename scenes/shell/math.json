@@ -1,10 +1,12 @@
 [
   [
     "Squared length",
-    "R^2=\\sum_{i=1}^d X_i^2\\sim\\chi_d^2"
+    "R^2=\\sum_{i=1}^d X_i^2\\sim\\chi_d^2",
+    "For each point, square its d coordinates and add. This gives a chi-square draw with d degrees of freedom. Taking its square root gives the radius represented by a dot."
   ],
   [
     "Relative spread",
-    "\\operatorname{Var}(R^2/d)=2/d"
+    "\\operatorname{Var}(R^2/d)=2/d",
+    "The squared radius per coordinate has mean 1. Its variance falls as d grows, so the band becomes narrow relative to the typical radius √d."
   ]
 ]

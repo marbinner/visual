@@ -1,10 +1,12 @@
 [
   [
     "Mixture",
-    "q(x)=w f(x)+(1-w)g(x)"
+    "q(x)=w f(x)+(1-w)g(x)",
+    "At each x, multiply the component heights by their mixing weights and add. You can also sample this density by choosing the first population with probability w before drawing a value."
   ],
   [
     "Component probability",
-    "P(A\\mid x)=\\frac{w f(x)}{q(x)}"
+    "P(A\\mid x)=\\frac{w f(x)}{q(x)}",
+    "For an observed x, divide the first component’s weighted height by the total height. Move x toward a tail to see which population accounts for most of the density there."
   ]
 ]

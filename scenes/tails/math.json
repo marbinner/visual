@@ -1,10 +1,12 @@
 [
   [
     "Right tail",
-    "P(Z\\ge z)=\\Phi(-z)"
+    "P(Z\\ge z)=\\Phi(-z)",
+    "Reflect the shaded right tail across zero. The area now lies to the left of −z, where Φ can measure even a tiny probability directly."
   ],
   [
     "Two tails for z ≥ 0",
-    "P(|Z|\\ge z)=2\\Phi(-z)"
+    "P(|Z|\\ge z)=2\\Phi(-z)",
+    "The absolute value counts draws at least z standard deviations from the center in either direction. Reflect the right tail to include an equal area on the left."
   ]
 ]

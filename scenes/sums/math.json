@@ -1,10 +1,12 @@
 [
   [
     "Linear combination",
-    "S=X+cY"
+    "S=X+cY",
+    "Each paired draw contributes one x and one y. Multiply y by c and add it to x. A weight of −1 turns the sum into a difference."
   ],
   [
     "Variance",
-    "\\sigma_S^2=\\sigma_X^2+c^2\\sigma_Y^2+2c\\rho\\sigma_X\\sigma_Y"
+    "\\sigma_S^2=\\sigma_X^2+c^2\\sigma_Y^2+2c\\rho\\sigma_X\\sigma_Y",
+    "The last term accounts for how the inputs move together. Watch it change sign with either c or ρ. For independent inputs only the two squared spreads remain."
   ]
 ]

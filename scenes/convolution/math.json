@@ -1,10 +1,12 @@
 [
   [
     "Independent sum",
-    "f_{X+Y}(s)=\\int f_X(x)f_Y(s-x)\\,dx"
+    "f_{X+Y}(s)=\\int f_X(x)f_Y(s-x)\\,dx",
+    "Choose a possible total s. Every pair x and s − x gives that sum. The integral adds their joint densities across all x, which is the overlap area you see."
   ],
   [
     "Spread",
-    "\\sigma_{X+Y}^2=\\sigma_X^2+\\sigma_Y^2"
+    "\\sigma_{X+Y}^2=\\sigma_X^2+\\sigma_Y^2",
+    "Independent inputs contribute their variances. For two standard normals this gives variance 2, so the standard deviation of the sum is √2."
   ]
 ]

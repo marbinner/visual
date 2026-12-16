@@ -1,14 +1,17 @@
 [
   [
     "Point density",
-    "p(x)\\propto e^{-r^2/2}"
+    "p(x)\\propto e^{-r^2/2}",
+    "The proportionality sign hides a constant that stays fixed as you vary the radius r. Point density is highest at the center and falls as you move outward."
   ],
   [
     "Radial density",
-    "f_R(r)\\propto r^{d-1}e^{-r^2/2}"
+    "f_R(r)\\propto r^{d-1}e^{-r^2/2}",
+    "To find probability in a thin shell you also need its surface area. The factor r raised to d − 1 grows rapidly in many dimensions, giving the radial curve a peak away from zero."
   ],
   [
     "Radial mode",
-    "r_*=\\sqrt{d-1}"
+    "r_*=\\sqrt{d-1}",
+    "The balance between growing surface area and falling point density puts the most likely radius near √d. Raise d and track how far the radial peak moves."
   ]
 ]

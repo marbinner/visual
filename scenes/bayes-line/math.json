@@ -1,14 +1,17 @@
 [
   [
     "Weight precision",
-    "C^{-1}=\\frac{I}{\\tau^2}+\\frac{X^\\top X}{\\sigma^2}"
+    "C^{-1}=\\frac{I}{\\tau^2}+\\frac{X^\\top X}{\\sigma^2}",
+    "C is the posterior covariance of intercept and slope. Each row of X is a pair (1, x). Moving an input changes which combinations of those two weights the data constrain."
   ],
   [
     "Weight mean",
-    "m=\\frac{CX^\\top y}{\\sigma^2}"
+    "m=\\frac{CX^\\top y}{\\sigma^2}",
+    "This vector gives the center of the weight cloud. Move an observed response vertically to change the typical fitted line while keeping the inputs fixed."
   ],
   [
     "Latent variance",
-    "v_*=h^\\top Ch"
+    "v_*=h^\\top Ch",
+    "At the prediction input, h is the column vector with entries 1 and x. This expression measures uncertainty in the fitted line there. A new noisy response adds σ² to that variance."
   ]
 ]

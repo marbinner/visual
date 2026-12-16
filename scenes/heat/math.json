@@ -1,14 +1,17 @@
 [
   [
     "Heat equation",
-    "\\partial_t p=D\\partial_{xx}p"
+    "\\partial_t p=D\\partial_{xx}p",
+    "Read the left side as change over time and the right side as local curvature times the diffusion rate D. The rounded top of a peak has negative curvature, so its height falls."
   ],
   [
     "Fourier decay",
-    "\\varphi_t(\\omega)=\\varphi_0(\\omega)e^{-Dt\\omega^2}"
+    "\\varphi_t(\\omega)=\\varphi_0(\\omega)e^{-Dt\\omega^2}",
+    "A frequency ω describes variation on a particular scale. Doubling it multiplies the decay rate by four. Follow a high frequency through time and compare it with zero."
   ],
   [
     "Component variance",
-    "v=\\sigma^2+2Dt"
+    "v=\\sigma^2+2Dt",
+    "Heat adds Gaussian noise of variance 2Dt to each starting component. Track the width of either peak. Their centers stay fixed even as the peaks merge."
   ]
 ]

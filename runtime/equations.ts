@@ -54,6 +54,14 @@ export function equations(signal: AbortSignal, pause: () => void) {
   const sheet = document.createElement('dialog');
   sheet.className = 'math-sheet';
   sheet.setAttribute('aria-label', 'Enlarged formulas');
+  sheet.onclose = () => {
+    if (!sheet.open) sheet.replaceChildren();
+  };
+  sheet.onclick = (e) => {
+    if (e.target !== sheet) return;
+    const { left, right, top, bottom } = sheet.getBoundingClientRect();
+    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) sheet.close();
+  };
   document.body.append(sheet);
   signal.addEventListener(
     'abort',
@@ -65,7 +73,8 @@ export function equations(signal: AbortSignal, pause: () => void) {
   );
   const rules: { element: HTMLElement; field: string; values: Value[] }[] = [];
   let scene: Manifest;
-  function enlarge() {
+  function enlarge(selected?: HTMLElement) {
+    if (region.hidden) return;
     pause();
     const title = document.createElement('h2');
     title.textContent = scene.title;
@@ -76,8 +85,9 @@ export function equations(signal: AbortSignal, pause: () => void) {
     const head = document.createElement('div');
     head.className = 'panel-title';
     head.append(title, close);
-    sheet.replaceChildren(head);
-    for (const entry of identities.children) {
+    sheet.replaceChildren(head, numbers.cloneNode(true));
+    let target: HTMLElement | undefined;
+    for (const [index, entry] of Array.from(identities.children).entries()) {
       if (entry.hasAttribute('hidden')) continue;
       const formula = document.createElement('section');
       const label = document.createElement('h3');
@@ -97,18 +107,27 @@ export function equations(signal: AbortSignal, pause: () => void) {
         }
       };
       formula.append(label, expression.cloneNode(true), copy);
+      const reading = scene.math?.[index]?.[3];
+      if (reading) {
+        const note = document.createElement('p');
+        note.textContent = reading;
+        formula.append(note);
+      }
+      if (entry === selected) target = formula;
       sheet.append(formula);
     }
-    sheet.append(numbers.cloneNode(true));
-    if (scene.lesson) {
+    if (scene.lesson && !sheet.querySelector('section p')) {
       const context = document.createElement('p');
       context.textContent = scene.lesson.theory;
       sheet.append(context);
     }
     sheet.showModal();
+    sheet.scrollTop = 0;
+    target?.scrollIntoView({ block: 'nearest' });
   }
   return {
     region,
+    enlarge,
     attach(active: Manifest) {
       sheet.close();
       scene = active;
@@ -116,10 +135,11 @@ export function equations(signal: AbortSignal, pause: () => void) {
       region.hidden = !equations.length;
       rules.length = 0;
       identities.replaceChildren(
-        ...equations.map(([label, html, condition]) => {
+        ...equations.map(([label, html, condition, reading]) => {
           const section = document.createElement('button');
-          section.title = 'Enlarge formulas';
-          section.onclick = enlarge;
+          section.title = reading ? 'Explain this formula (f)' : 'Enlarge formulas (f)';
+          section.onclick = () => enlarge(section);
+          if (reading) section.className = 'has-reading';
           section.setAttribute('aria-haspopup', 'dialog');
           const name = document.createElement('span');
           name.className = 'formula-name';

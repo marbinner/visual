@@ -1,14 +1,17 @@
 [
   [
     "Surrogate",
-    "g=a_0+a_1 Z+r\\varepsilon"
+    "g=a_0+a_1 Z+r\\varepsilon",
+    "Keep the mean a₀ and the part a₁Z that follows the input. Replace the remaining variation with independent Gaussian noise ε, scaled by r."
   ],
   [
     "Residual",
-    "r^2=\\mathrm{Var}(f)-a_1^2"
+    "r^2=\\mathrm{Var}(f)-a_1^2",
+    "The linear part already contributes variance a₁² because Z has unit variance. Choose the residual variance to make up the difference from the original feature."
   ],
   [
     "Covariance gap",
-    "\\Delta(c)=\\sum_{k\\ge2}a_k^2 c^k"
+    "\\Delta(c)=\\sum_{k\\ge2}a_k^2 c^k",
+    "Each omitted degree k contributes its squared coefficient times the input correlation raised to k. At c = 0 every term vanishes. Try a square feature to see what happens near c = 1."
   ]
 ]

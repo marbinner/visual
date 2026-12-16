@@ -1,10 +1,12 @@
 [
   [
     "Gaussian log likelihood",
-    "\\ell=C-n\\log\\sigma-\\frac{\\sum_i(x_i-\\mu)^2}{2\\sigma^2}"
+    "\\ell=C-n\\log\\sigma-\\frac{\\sum_i(x_i-\\mu)^2}{2\\sigma^2}",
+    "Treat the data as fixed. A wide bell pays a penalty through log σ. A very narrow bell pays heavily for any observation far from μ. Find the best tradeoff on the contour plot."
   ],
   [
     "Maximum",
-    "\\hat\\mu=\\bar x,\\quad\\hat\\sigma^2=\\frac{\\sum_i(x_i-\\bar x)^2}{n}"
+    "\\hat\\mu=\\bar x,\\quad\\hat\\sigma^2=\\frac{\\sum_i(x_i-\\bar x)^2}{n}",
+    "At the peak, use the sample mean and divide the sum of squared deviations by n. The unbiased variance estimate divides by n − 1 instead. Compare them for a small sample."
   ]
 ]

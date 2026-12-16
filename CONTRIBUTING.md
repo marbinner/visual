@@ -173,6 +173,6 @@ For either implementation, return a live equation as `formula` and a measured re
 
 ### Visible math
 
-Put the mathematical relationships in [math.json](scenes/normal/math.json) alongside the scene. Each entry has a short label and a TeX string. An optional third item is an array containing a choice field followed by its matching values. See [the walk](scenes/random-walk/math.json) for a change of process that changes the applicable equations. All current scenes have visible formulas, including scenes outside the course.
+Put the mathematical relationships in [math.json](scenes/normal/math.json) alongside the scene. Use `[label, tex, explanation]` for a formula that always applies. For a conditional formula use `[label, tex, [field, ...values], explanation]` as in [the walk](scenes/random-walk/math.json). Keep the explanation to a few sentences. Translate an unfamiliar symbol, then tie it to a control, a marked quantity or a calculation the learner can check. Clicking a formula or pressing `f` with the plot focused opens the explanations for the current selections. All current scenes have visible formulas, including scenes outside the course.
 
 The build uses KaTeX to produce HTML and accessible MathML. The local preview and Pages serve the same WOFF2 assets. No TeX compiler runs in the browser. On each update, the viewer changes only the live result and visibility of conditional expressions. Use the enlarged view to check readability and test a 320 px window for overflow before publishing.

@@ -1,10 +1,12 @@
 [
   [
     "Optimal slope",
-    "b_*=\\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{Var}(X)}=\\rho\\frac{\\sigma_y}{\\sigma_x}"
+    "b_*=\\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{Var}(X)}=\\rho\\frac{\\sigma_y}{\\sigma_x}",
+    "The optimal slope is the covariance divided by the variance of X. Compare the gold prediction line with the dashed line as you change the slope."
   ],
   [
     "Residual variance",
-    "\\mathbb E[(Y-b_*X)^2]=\\sigma_y^2(1-\\rho^2)"
+    "\\mathbb E[(Y-b_*X)^2]=\\sigma_y^2(1-\\rho^2)",
+    "Subtract the best prediction from each Y. The resulting errors have mean zero, so their mean square is their variance. Larger absolute correlation leaves less variation to predict."
   ]
 ]

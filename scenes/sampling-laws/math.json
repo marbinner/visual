@@ -1,7 +1,8 @@
 [
   [
     "Independent statistics",
-    "\\bar X\\perp S^2,\\quad\\nu=n-1"
+    "\\bar X\\perp S^2,\\quad\\nu=n-1",
+    "The symbol ⊥ means independence. For samples from a normal population, knowing the mean gives no information about the sample variance. Each dot pairs the two statistics from one sample."
   ],
   [
     "Mean",
@@ -9,7 +10,8 @@
     [
       "statistic",
       "mean"
-    ]
+    ],
+    "Every sample mean has variance 1/n here. Multiply the sample size by four and the standard deviation of the histogram halves."
   ],
   [
     "Scaled variance",
@@ -17,7 +19,8 @@
     [
       "statistic",
       "variance"
-    ]
+    ],
+    "The deviations from the sample mean sum to zero, leaving ν = n − 1 independent directions. Their squared lengths add to the statistic in the histogram."
   ],
   [
     "Student statistic",
@@ -25,6 +28,7 @@
     [
       "statistic",
       "t"
-    ]
+    ],
+    "S is the estimated standard deviation. When it happens to be small, dividing by it magnifies the statistic. Compare the t curve to the normal reference for small samples."
   ]
 ]

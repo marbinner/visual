@@ -10,6 +10,15 @@ test('formula build rejects malformed TeX and invalid switching rules', () => {
     () => typeset('bad', [['x', 'y', ['x', 1]]], { parameters: {} }),
     /invalid equation selector/,
   );
+  assert.throws(() => typeset('bad', [['Name', 'x', '  ']]), /invalid formula explanation/);
+  assert.throws(() => typeset('bad', [['Name', 'x', 'a', 'b']]), /invalid formula explanation/);
+  const [[, , selector, reading]] = typeset(
+    'moment',
+    [['Name', 'x', ['kind', 'walk'], 'Read this point.']],
+    { parameters: { kind: { options: ['walk'] } } },
+  );
+  assert.deepEqual(selector, ['kind', 'walk']);
+  assert.equal(reading, 'Read this point.');
   const [[, html]] = typeset('constant', [['Half', '\\frac{1}{2}']]);
   assert.match(html, /katex-html/);
   assert.match(html, /<math/);
@@ -36,10 +45,19 @@ test('equations change with the process, enlarge on demand, copy TeX and pause p
   await dialog.waitFor();
   assert.equal(await page.locator('#play').getAttribute('aria-label'), 'Play');
   assert.equal(await dialog.locator('.katex').count(), 2);
+  assert.match(await dialog.locator('section p').first().innerText(), /random endpoint/);
+  assert.doesNotMatch(await dialog.innerText(), /steady drift/);
   await dialog.getByText('Copy TeX').first().click();
   assert.match(await page.evaluate(() => window.tex), /W_t-tW_1/);
   await page.keyboard.press('Escape');
   assert.ok(await dialog.isHidden());
+  await page.locator('#kind').selectOption('gaussian');
+  await nextFrame(page);
+  await page.locator('#viewport').press('f');
+  assert.match(await dialog.locator('section p').first().innerText(), /steady drift/);
+  assert.doesNotMatch(await dialog.innerText(), /random endpoint/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'viewport');
 });
 test('singular and invalid covariance remain distinct in the chart', async (t) => {
   const { page, url } = await openSite(t, 'Canvas', undefined, {}, 'covariance?varx=1&vary=1&cross=2');

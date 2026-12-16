@@ -1,10 +1,12 @@
 [
   [
     "Cumulative probability",
-    "F(x)=\\Phi\\!\\left(\\frac{x-\\mu}{\\sigma}\\right)"
+    "F(x)=\\Phi\\!\\left(\\frac{x-\\mu}{\\sigma}\\right)",
+    "F(x) is the area to the left of x. The standard normal cumulative function Φ takes the same reading after you convert x to standard deviations."
   ],
   [
     "Quantile",
-    "Q(p)=\\mu+\\sigma\\Phi^{-1}(p)"
+    "Q(p)=\\mu+\\sigma\\Phi^{-1}(p)",
+    "Start with a probability p between 0 and 1. The inverse Φ⁻¹ gives its location on a standard bell. Rescale and shift that location to read the cutoff in the original units."
   ]
 ]

@@ -1,10 +1,12 @@
 [
   [
     "Precision matrix",
-    "K=\\Sigma^{-1}"
+    "K=\\Sigma^{-1}",
+    "Inverting the covariance matrix gives K. Read its rows and columns in the order X, Y, Z. The entry in row 1, column 2 helps describe the X–Y link after accounting for Z."
   ],
   [
     "Partial correlation",
-    "\\rho_{XY\\cdot Z}=\\frac{-K_{12}}{\\sqrt{K_{11}K_{22}}}"
+    "\\rho_{XY\\cdot Z}=\\frac{-K_{12}}{\\sqrt{K_{11}K_{22}}}",
+    "Reverse the sign of that entry and divide by the geometric mean of the two diagonal entries. The result is the correlation you expect in the residual plot after controlling for Z."
   ]
 ]

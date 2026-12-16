@@ -1,7 +1,8 @@
 [
   [
     "Median bound",
-    "P(|f-m|\\ge t)\\le2\\Phi(-t/L)"
+    "P(|f-m|\\ge t)\\le2\\Phi(-t/L)",
+    "Read the left side as the chance of landing at least t from the median m. The constant L limits how quickly the function can change. A smaller L gives a tighter upper bound at a fixed t."
   ],
   [
     "Norm",
@@ -9,7 +10,8 @@
     [
       "quantity",
       "radius"
-    ]
+    ],
+    "Moving a point one unit can change its distance from the origin by at most one unit. That makes L equal to 1 for length."
   ],
   [
     "Distance",
@@ -17,7 +19,8 @@
     [
       "quantity",
       "distance"
-    ]
+    ],
+    "Both endpoints can move. Opposite movements along the line between them add, giving a factor of √2 when measured against the combined Euclidean movement."
   ],
   [
     "Coordinate",
@@ -25,6 +28,7 @@
     [
       "quantity",
       "coordinate"
-    ]
+    ],
+    "One coordinate of a standard Gaussian vector already has a standard normal distribution. Its median is zero and its tail matches the bound for every positive t."
   ]
 ]

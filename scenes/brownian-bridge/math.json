@@ -5,7 +5,8 @@
     [
       "kind",
       "bridge"
-    ]
+    ],
+    "Start with the straight route from zero to the target x₁. Add the random deviation Wₜ − tW₁. Check both endpoints to see why changing σ leaves them fixed."
   ],
   [
     "Variance of Xₜ",
@@ -13,7 +14,8 @@
     [
       "kind",
       "bridge"
-    ]
+    ],
+    "The factor t(1 − t) is symmetric about ½. Compare a quarter of the way through with three quarters. The centers can differ while the spread is the same."
   ],
   [
     "Coordinate with drift",
@@ -22,7 +24,8 @@
       "kind",
       "gaussian",
       "symmetric"
-    ]
+    ],
+    "With the endpoint constraint removed, μt sets the center of the first coordinate. The random displacement scales with σ. Try resampling at the last step."
   ],
   [
     "Variance of Xₜ",
@@ -31,6 +34,7 @@
       "kind",
       "gaussian",
       "symmetric"
-    ]
+    ],
+    "Add the variance of each independent increment up to time t. The final variance is σ², so paths can finish at different points."
   ]
 ]

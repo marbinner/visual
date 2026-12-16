@@ -1,7 +1,8 @@
 [
   [
     "Independent weights",
-    "W_{ij}\\sim\\mathcal N(0,g^2/n)"
+    "W_{ij}\\sim\\mathcal N(0,g^2/n)",
+    "Each unit combines n inputs. Giving each independent weight variance g²/n keeps the total contribution from growing just because you added more inputs."
   ],
   [
     "ReLU",
@@ -9,7 +10,8 @@
     [
       "activation",
       "relu"
-    ]
+    ],
+    "q is the average squared signal entering an activation. ReLU drops the negative half of a symmetric signal. With no bias, setting g² to 2 offsets that loss each layer."
   ],
   [
     "Linear",
@@ -17,7 +19,8 @@
     [
       "activation",
       "linear"
-    ]
+    ],
+    "A linear activation passes the entire signal through. At g² = 1, each layer contributes exactly its bias variance to the predicted second moment."
   ],
   [
     "Leaky ReLU",
@@ -25,6 +28,7 @@
     [
       "activation",
       "leaky"
-    ]
+    ],
+    "Negative inputs keep 20% of their amplitude and 4% of their squared size. Average that contribution with the unchanged positive half to get the multiplier in front of g²."
   ]
 ]

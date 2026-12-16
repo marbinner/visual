@@ -1,10 +1,12 @@
 [
   [
     "Differential entropy",
-    "h(q)=-\\int q\\ln q\\,dx"
+    "h(q)=-\\int q\\ln q\\,dx",
+    "At each x, −ln q(x) measures the surprise associated with density q(x). Averaging it under q gives the differential entropy, measured here in nats."
   ],
   [
     "Gaussian upper bound",
-    "h(q)\\le\\frac12\\ln(2\\pi e\\sigma^2)"
+    "h(q)\\le\\frac12\\ln(2\\pi e\\sigma^2)",
+    "Hold the variance σ² fixed. The right side is the entropy of the Gaussian. The area in the lower plot measures how far the alternative falls below that bound."
   ]
 ]

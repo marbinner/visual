@@ -1,14 +1,17 @@
 [
   [
     "Training loss",
-    "L_\\tau(w)=L_0(w)+\\tau^2w^2"
+    "L_\\tau(w)=L_0(w)+\\tau^2w^2",
+    "Averaging over input noise adds a penalty proportional to the squared weight. Double the noise standard deviation τ and the penalty at any fixed weight becomes four times as large."
   ],
   [
     "Estimate",
-    "\\hat w=\\frac{\\bar y}{1+\\tau^2}"
+    "\\hat w=\\frac{\\bar y}{1+\\tau^2}",
+    "Start from the mean of the training labels. Increasing the input noise divides that estimate by a larger number and pulls the fitted weight toward zero."
   ],
   [
     "Excess risk",
-    "R=\\frac{\\tau^4+\\sigma^2/n}{(1+\\tau^2)^2}"
+    "R=\\frac{\\tau^4+\\sigma^2/n}{(1+\\tau^2)^2}",
+    "The two numerator terms account for squared bias and sampling variance, with the same denominator. Increase the label noise σ or reduce the sample size n and check where the total has its minimum."
   ]
 ]

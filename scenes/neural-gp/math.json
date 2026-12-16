@@ -1,10 +1,12 @@
 [
   [
     "Finite network",
-    "f_m(x)=\\sqrt{\\frac2m}\\sum_j a_j[w_j^\\top x]_+"
+    "f_m(x)=\\sqrt{\\frac2m}\\sum_j a_j[w_j^\\top x]_+",
+    "The brackets keep the positive part of each hidden response. The readout adds m such responses with random signed weights. The square-root factor keeps the output scale stable as m grows."
   ],
   [
     "Unit inputs at angle θ",
-    "K(\\theta)=\\frac{\\sin\\theta+(\\pi-\\theta)\\cos\\theta}{\\pi}"
+    "K(\\theta)=\\frac{\\sin\\theta+(\\pi-\\theta)\\cos\\theta}{\\pi}",
+    "Use the angle between the reference input and a second input. The curve gives their predicted output covariance at infinite width. Try angle zero, then a right angle."
   ]
 ]

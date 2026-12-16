@@ -1,10 +1,12 @@
 [
   [
     "Covariance",
-    "\\Sigma=\\begin{pmatrix}a&c\\\\c&b\\end{pmatrix}"
+    "\\Sigma=\\begin{pmatrix}a&c\\\\c&b\\end{pmatrix}",
+    "Read a and b as squared spreads along the coordinate axes. The repeated entry c measures how changes along one axis tend to accompany changes along the other."
   ],
   [
     "Feasibility",
-    "a,b\\ge0,\\quad c^2\\le ab"
+    "a,b\\ge0,\\quad c^2\\le ab",
+    "With a and b fixed, the largest possible magnitude of c is √(ab). At the boundary at least one direction has zero variance. Beyond it a direction would need negative variance."
   ]
 ]

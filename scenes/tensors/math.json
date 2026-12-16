@@ -5,7 +5,8 @@
     [
       "operation",
       "contract"
-    ]
+    ],
+    "Fix i, j and ℓ from the chosen output cell. Move k through the last axis of A and the first axis of B together. Multiply each highlighted pair and add the products."
   ],
   [
     "Matrix product",
@@ -13,7 +14,8 @@
     [
       "operation",
       "matmul"
-    ]
+    ],
+    "Fix row i of A and column j of B. Move k along that row and down that column together. Sum the products of the matching positions."
   ],
   [
     "Dot product",
@@ -21,7 +23,8 @@
     [
       "operation",
       "dot"
-    ]
+    ],
+    "Multiply entries at the same position in the two vectors. Add all the products. The output has no free index, so it is a single number."
   ],
   [
     "Outer product",
@@ -29,7 +32,8 @@
     [
       "operation",
       "outer"
-    ]
+    ],
+    "Pick position i in the first vector and j in the second. Every pair gives a different output cell containing one product."
   ],
   [
     "Matrix × vector",
@@ -37,7 +41,8 @@
     [
       "operation",
       "matvec"
-    ]
+    ],
+    "Choose row i of A. Multiply its entries by the corresponding entries of vector B and add across j. Repeat with another row to get the next output."
   ],
   [
     "Trace",
@@ -45,7 +50,8 @@
     [
       "operation",
       "trace"
-    ]
+    ],
+    "The repeated i inside A selects positions whose row and column match. Add those diagonal entries to get one number."
   ],
   [
     "Diagonal",
@@ -53,7 +59,8 @@
     [
       "operation",
       "diagonal"
-    ]
+    ],
+    "The repeated i selects the diagonal. Since i also appears on the output, keep each diagonal entry in its own position."
   ],
   [
     "Transpose",
@@ -61,7 +68,8 @@
     [
       "operation",
       "transpose"
-    ]
+    ],
+    "The output indices reverse the input order. To find an entry, swap the row and column of the selected output and read that input cell."
   ],
   [
     "Permute axes",
@@ -69,7 +77,8 @@
     [
       "operation",
       "permute"
-    ]
+    ],
+    "Read the output coordinates in order k, i, j. Move the first one to the end to find the matching position i, j, k in A."
   ],
   [
     "Sum an axis",
@@ -77,7 +86,8 @@
     [
       "operation",
       "reduce"
-    ]
+    ],
+    "Fix the two output positions i and k. Sweep the middle index j across its full range and add the entries you visit."
   ],
   [
     "Elementwise",
@@ -85,7 +95,8 @@
     [
       "operation",
       "hadamard"
-    ]
+    ],
+    "Use the same row and column in both matrices. Each cell keeps its own product because both indices appear on the output."
   ],
   [
     "Scale columns",
@@ -93,7 +104,8 @@
     [
       "operation",
       "scale"
-    ]
+    ],
+    "Each column j uses a single multiplier from B. Change the row i within that column and check which input value stays fixed."
   ],
   [
     "Double contraction",
@@ -101,7 +113,8 @@
     [
       "operation",
       "double"
-    ]
+    ],
+    "Hold i and ℓ fixed. For each j, move k through all its positions. Multiply the two entries at the same j and k, then sum over every pair."
   ],
   [
     "Frobenius product",
@@ -109,7 +122,8 @@
     [
       "operation",
       "frobenius"
-    ]
+    ],
+    "Pair entries at the same row and column, multiply, then add across the entire grid. Both indices disappear into a single number."
   ],
   [
     "Batched product",
@@ -117,7 +131,8 @@
     [
       "operation",
       "batch"
-    ]
+    ],
+    "Choose a batch b first. Within that batch, multiply row i of A by column j of B as a dot product. Each batch keeps its own output matrix."
   ],
   [
     "Attention scores",
@@ -125,7 +140,8 @@
     [
       "operation",
       "scores"
-    ]
+    ],
+    "In one batch b, choose query q and key k. Multiply corresponding features d and sum them to form one score. Changing the key switches the second vector."
   ],
   [
     "Rank-four output",
@@ -133,7 +149,8 @@
     [
       "operation",
       "rankfour"
-    ]
+    ],
+    "Fix the first two positions of A and the last two positions of B. Move k through the matching axes and add the products to get one cell with four coordinates."
   ],
   [
     "Bilinear form",
@@ -141,7 +158,8 @@
     [
       "operation",
       "bilinear"
-    ]
+    ],
+    "For each pair i, j, take the entry of B at that position and multiply it by A at i and C at j. Add these three-factor products over the whole matrix."
   ],
   [
     "Three matrices",
@@ -149,7 +167,8 @@
     [
       "operation",
       "chain"
-    ]
+    ],
+    "Follow a path through the three matrices from i to ℓ. Each choice of intermediate positions j and k gives one product of three entries. Sum all those paths."
   ],
   [
     "Contraction",
@@ -157,10 +176,12 @@
     [
       "operation",
       "custom"
-    ]
+    ],
+    "Fix every label that appears in the output. For each assignment of the remaining labels, take one entry per input and multiply them. Add the products. The same label always uses the same position."
   ],
   [
     "Terms per cell · S summed",
-    "N=\\prod_{s\\in S}d_s"
+    "N=\\prod_{s\\in S}d_s",
+    "Each summed label s has dₛ possible positions. Multiply those lengths, counting each label once. With no summed labels, there is one term per output cell."
   ]
 ]

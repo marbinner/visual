@@ -1,14 +1,17 @@
 [
   [
     "GP prediction",
-    "m_*=K_{*X}A^{-1}y"
+    "m_*=K_{*X}A^{-1}y",
+    "X lists the observed inputs and y their values. The star marks inputs you want to predict. The kernel and observation noise determine the weights that turn y into a mean curve."
   ],
   [
     "Noisy observations",
-    "A=K_{XX}+\\sigma^2 I"
+    "A=K_{XX}+\\sigma^2 I",
+    "K pairs every observed input with every other one. Independent noise of variance σ² adds only to the diagonal. Raise the noise to reduce how tightly the curve follows the observations."
   ],
   [
     "Posterior covariance",
-    "K_{**}-K_{*X}A^{-1}K_{X*}"
+    "K_{**}-K_{*X}A^{-1}K_{X*}",
+    "Start with the prior covariance between prediction inputs and subtract what the observations explain. Its diagonal sets the band width. Moving an observation vertically leaves this expression unchanged."
   ]
 ]

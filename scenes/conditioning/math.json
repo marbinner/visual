@@ -1,10 +1,12 @@
 [
   [
     "Conditional mean",
-    "\\mathbb E[Y\\mid X=x]=\\rho\\,\\frac{\\sigma_y}{\\sigma_x}x"
+    "\\mathbb E[Y\\mid X=x]=\\rho\\,\\frac{\\sigma_y}{\\sigma_x}x",
+    "The vertical bar means “given”. Fix X at the value x. The formula gives the center of the Y values in that slice. Move the slice and follow the center."
   ],
   [
     "Conditional variance",
-    "\\operatorname{Var}(Y\\mid X)=\\sigma_y^2(1-\\rho^2)"
+    "\\operatorname{Var}(Y\\mid X)=\\sigma_y^2(1-\\rho^2)",
+    "For a Gaussian pair all slices have the same conditional spread. The fraction of the original variance left after learning X is 1 − ρ²."
   ]
 ]

@@ -1,10 +1,12 @@
 [
   [
     "Binomial probability",
-    "P(K=k)=\\binom{n}{k}p^k(1-p)^{n-k}"
+    "P(K=k)=\\binom{n}{k}p^k(1-p)^{n-k}",
+    "K counts right turns. Pick k of the n rows for those turns, then multiply the number of possible paths by the probability of one such path."
   ],
   [
     "Variance",
-    "\\operatorname{Var}(K)=np(1-p)"
+    "\\operatorname{Var}(K)=np(1-p)",
+    "Each independent turn adds p(1−p) to the variance. Try p near ½ and near either end of the slider to see where the pile spreads out most."
   ]
 ]

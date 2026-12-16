@@ -6,7 +6,8 @@
       "kind",
       "gaussian",
       "symmetric"
-    ]
+    ],
+    "Follow the first coordinate. The term μt is a steady drift. W is the zero-drift walk with variance t. Volatility σ scales the random motion around the drift."
   ],
   [
     "Variance of Xₜ",
@@ -15,7 +16,8 @@
       "kind",
       "gaussian",
       "symmetric"
-    ]
+    ],
+    "Variance grows in proportion to elapsed time. Its square root gives the typical spread in one coordinate. Compare t = ¼ with t = 1."
   ],
   [
     "Pinned coordinate",
@@ -23,7 +25,8 @@
     [
       "kind",
       "bridge"
-    ]
+    ],
+    "A bridge subtracts a fraction t of each path’s random endpoint and adds the same fraction of the target. At t = 1 the entire random endpoint cancels."
   ],
   [
     "Variance of Xₜ",
@@ -31,6 +34,7 @@
     [
       "kind",
       "bridge"
-    ]
+    ],
+    "The factor 1 − t brings the spread back down as the end approaches. Scrub to the midpoint, where the cloud can spread out the most."
   ]
 ]

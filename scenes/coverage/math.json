@@ -6,7 +6,8 @@
       "method",
       "student",
       "plugin"
-    ]
+    ],
+    "Each interval extends c estimated standard errors on either side of its sample mean. Two samples of the same size can give different widths because their estimates S differ."
   ],
   [
     "Interval",
@@ -14,7 +15,8 @@
     [
       "method",
       "known"
-    ]
+    ],
+    "When the population spread σ is known, the standard error is fixed at σ/√n. All intervals for a given n and confidence level have the same width."
   ],
   [
     "Student cutoff",
@@ -22,7 +24,8 @@
     [
       "method",
       "student"
-    ]
+    ],
+    "If the target is 95%, α is 5%. Leave 2.5% in each tail of a t distribution with n − 1 degrees of freedom. The positive cutoff sets the width."
   ],
   [
     "Normal cutoff",
@@ -31,7 +34,8 @@
       "method",
       "known",
       "plugin"
-    ]
+    ],
+    "Leave half the allowed error α in each tail of the standard bell. For 95% the positive cutoff is about 1.96. Check the coverage when you also estimate the spread."
   ],
   [
     "Actual coverage",
@@ -39,6 +43,7 @@
     [
       "method",
       "plugin"
-    ]
+    ],
+    "Estimating the spread makes the standardized error follow a t distribution. The area of that distribution between −c and c gives the actual chance of covering the true mean."
   ]
 ]

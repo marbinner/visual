@@ -1,14 +1,17 @@
 [
   [
     "Orthogonal expansion",
-    "f_m=\\sum_{k=0}^m a_k h_k"
+    "f_m=\\sum_{k=0}^m a_k h_k",
+    "The h terms are polynomials that are orthogonal under a standard Gaussian. Start with a constant, then add a line, a quadratic and higher degrees. Each step updates the gold approximation."
   ],
   [
     "Projection",
-    "a_k=\\mathbb E[f(Z)h_k(Z)]"
+    "a_k=\\mathbb E[f(Z)h_k(Z)]",
+    "Average the product of the function and one normalized polynomial under the Gaussian. A large positive or negative coefficient means that pattern makes a large contribution."
   ],
   [
     "Mean square error",
-    "\\|f-f_m\\|_2^2=\\sum_{k>m}a_k^2"
+    "\\|f-f_m\\|_2^2=\\sum_{k>m}a_k^2",
+    "Each squared coefficient measures a contribution to the total second moment. Add the omitted squares to get the remaining mean squared error. Compare that tail with the cumulative proportion captured."
   ]
 ]

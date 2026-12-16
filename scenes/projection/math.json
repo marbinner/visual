@@ -1,10 +1,12 @@
 [
   [
     "Coordinate",
-    "T=u^\\top X"
+    "T=u^\\top X",
+    "Take the dot product with the unit vector u. This gives each point a signed position along the line. Rotate u to change how much each coordinate contributes."
   ],
   [
     "Gaussian projection",
-    "T\\sim\\mathcal N(u^\\top\\mu,u^\\top\\Sigma u)"
+    "T\\sim\\mathcal N(u^\\top\\mu,u^\\top\\Sigma u)",
+    "Project the center with the same dot product. The second number is the variance along u. Its square root sets the width of the bell over the histogram."
   ]
 ]

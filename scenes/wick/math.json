@@ -1,10 +1,12 @@
 [
   [
     "Centered Gaussian moment",
-    "\\mathbb E\\!\\left[\\prod_i Z_i\\right]=\\sum_\\pi\\prod_{(i,j)\\in\\pi}\\Sigma_{ij}"
+    "\\mathbb E\\!\\left[\\prod_i Z_i\\right]=\\sum_\\pi\\prod_{(i,j)\\in\\pi}\\Sigma_{ij}",
+    "Treat each factor as a separate position. Join positions in pairs, multiply their covariances and add across all pairings. With an odd number of factors there is no complete pairing, so the moment is zero."
   ],
   [
     "Cross pairs",
-    "\\mathbb E[X^aY^b]=\\sum_k N_k\\rho^k"
+    "\\mathbb E[X^aY^b]=\\sum_k N_k\\rho^k",
+    "With standard normal coordinates each like pair contributes 1. Each cross pair contributes ρ. Count the pairings with exactly k cross pairs to get the coefficient Nₖ."
   ]
 ]

@@ -1,10 +1,12 @@
 [
   [
     "Determinant",
-    "\\det\\Sigma=\\sigma_x^2\\sigma_y^2(1-\\rho^2)"
+    "\\det\\Sigma=\\sigma_x^2\\sigma_y^2(1-\\rho^2)",
+    "Each spread contributes a squared factor, and correlation contributes 1 − ρ². Move ρ close to either endpoint to watch the area of an ellipse shrink toward zero."
   ],
   [
     "Rank one at |ρ| = 1",
-    "Y=\\rho\\frac{\\sigma_y}{\\sigma_x}X"
+    "Y=\\rho\\frac{\\sigma_y}{\\sigma_x}X",
+    "At perfect correlation one coordinate determines the other. Read the factor multiplying X as the slope of the line containing every draw."
   ]
 ]

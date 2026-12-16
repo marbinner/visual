@@ -4,7 +4,7 @@ import { showSettings } from './controls.ts';
 import { $ } from './dom.ts';
 type Run = () => void;
 interface Actions {
-  study: { compare(): void; cycle(): void; previous(): void; next(): void };
+  study: { formulas(): void; compare(): void; cycle(): void; previous(): void; next(): void };
   hit?(at: Pointer): Hit | undefined;
   shortcuts?: Shortcut[];
   move(dx: number, dy: number): void;
@@ -155,16 +155,13 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
     description: string,
     bindings: Shortcut['bindings'],
     repeat = false,
-    study = false,
+    scope = '',
   ) {
     const term = document.createElement('dt');
     const value = document.createElement('dd');
     term.textContent = label;
     value.textContent = description;
-    if (study) {
-      term.className = 'study-key';
-      value.className = 'study-key';
-    }
+    if (scope) term.className = value.className = scope;
     list.append(term, value);
     for (const [key, run] of Object.entries(bindings)) {
       if (keys.has(key) || /^[1-9]$/.test(key) || key === 'Escape')
@@ -217,8 +214,10 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
     row(label, description, bindings, repeat);
   function courseShortcut(label: string, description: string, bindings: Shortcut['bindings']) {
     if (Object.keys(bindings).some((key) => keys.has(key))) return;
-    row(label, description, bindings, false, true);
+    row(label, description, bindings, false, 'study-key');
   }
+  if (!keys.has('f'))
+    row('f', 'Explain the formulas', { f: actions.study.formulas }, false, 'formula-key');
   courseShortcut('e', 'Try or restore the lesson example', { e: actions.study.compare });
   courseShortcut('m', 'Cycle lesson modes', { m: actions.study.cycle });
   courseShortcut('{ }', 'Previous or next lesson', {

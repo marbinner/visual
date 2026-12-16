@@ -6,7 +6,8 @@
       "kind",
       "gaussian",
       "symmetric"
-    ]
+    ],
+    "Both readings come from one walk. They share all increments up to the earlier time. Increments after that time affect just one reading, so they contribute no covariance."
   ],
   [
     "Bridge covariance",
@@ -14,10 +15,12 @@
     [
       "kind",
       "bridge"
-    ]
+    ],
+    "Pinning the endpoint removes a shared random part. Subtract the product st from the ordinary walk covariance. At either endpoint the bridge has no uncertainty left."
   ],
   [
     "Correlation when defined",
-    "\\rho=\\frac{K(s,t)}{\\sqrt{K(s,s)K(t,t)}}"
+    "\\rho=\\frac{K(s,t)}{\\sqrt{K(s,s)K(t,t)}}",
+    "Divide the covariance by both standard deviations. Moving the two markers together gives correlation 1 whenever there is still variation. A zero spread makes the ratio undefined."
   ]
 ]

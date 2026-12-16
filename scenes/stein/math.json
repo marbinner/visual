@@ -1,10 +1,12 @@
 [
   [
     "Stein’s identity",
-    "\\mathbb E[Zf(Z)]=\\mathbb E[f'(Z)]"
+    "\\mathbb E[Zf(Z)]=\\mathbb E[f'(Z)]",
+    "For a standard normal input Z, averaging the slope of a smooth function can give the same answer as averaging Z times the function. Compare the two estimates over the whole line."
   ],
   [
     "Up to a",
-    "\\int_{-\\infty}^a(f'-zf)\\phi\\,dz=f(a)\\phi(a)"
+    "\\int_{-\\infty}^a(f'-zf)\\phi\\,dz=f(a)\\phi(a)",
+    "Stop the integrals at the gold marker a. The difference between the violet and mint areas equals the function height f(a) times the standard normal density φ(a). Watch what happens when f(a) crosses zero."
   ]
 ]

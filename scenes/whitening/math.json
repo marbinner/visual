@@ -1,7 +1,8 @@
 [
   [
     "Target covariance",
-    "W\\Sigma W^\\top=I"
+    "W\\Sigma W^\\top=I",
+    "W transforms both coordinates. Identity covariance means unit variance on each axis and zero covariance between them. Compare the final round cloud with the starting ellipse."
   ],
   [
     "PCA map",
@@ -9,7 +10,8 @@
     [
       "method",
       "pca"
-    ]
+    ],
+    "Rotate into the principal axes with Qᵀ, then divide each coordinate by its own standard deviation. The new axes describe the original directions of greatest and least spread."
   ],
   [
     "ZCA map",
@@ -17,7 +19,8 @@
     [
       "method",
       "zca"
-    ]
+    ],
+    "Use the same scaling as PCA, then rotate the result back with Q. Compare where the marked point lands under the two maps."
   ],
   [
     "Cholesky map",
@@ -25,6 +28,7 @@
     [
       "method",
       "triangular"
-    ]
+    ],
+    "L mixes independent inputs to create the original covariance. Its inverse undoes that mixing, starting with the first coordinate."
   ]
 ]

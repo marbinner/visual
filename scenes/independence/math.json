@@ -1,10 +1,12 @@
 [
   [
     "Signed values",
-    "\\operatorname{Corr}(X,Y)=0"
+    "\\operatorname{Corr}(X,Y)=0",
+    "The random sign makes positive and negative products cancel on average. The signed correlation stays zero even when you see two distinct lines in the cloud."
   ],
   [
     "Shared magnitude",
-    "\\operatorname{Corr}(X^2,Y^2)=p"
+    "\\operatorname{Corr}(X^2,Y^2)=p",
+    "Squaring erases the sign. Each pair has probability p of sharing a magnitude by construction, placing it on the diagonal. The population correlation of the squares recovers p."
   ]
 ]

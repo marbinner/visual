@@ -1,10 +1,12 @@
 [
   [
     "Distance from the mean",
-    "D^2=(x-\\mu)^\\top\\Sigma^{-1}(x-\\mu)"
+    "D^2=(x-\\mu)^\\top\\Sigma^{-1}(x-\\mu)",
+    "Subtract the center, then measure the offset in units of the cloud’s spread in each principal direction. The same physical step costs more across the narrow part of the ellipse."
   ],
   [
     "Gaussian mass in 2D",
-    "P(D^2\\le r^2)=1-e^{-r^2/2}"
+    "P(D^2\\le r^2)=1-e^{-r^2/2}",
+    "For a two-dimensional Gaussian, the probability inside a standardized radius r depends only on r. At r = 1 the ellipse holds about 39% of the probability."
   ]
 ]

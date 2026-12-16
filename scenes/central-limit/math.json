@@ -1,10 +1,12 @@
 [
   [
     "Standardized sum",
-    "S_n=\\frac{X_1+\\cdots+X_n}{\\sqrt n}"
+    "S_n=\\frac{X_1+\\cdots+X_n}{\\sqrt n}",
+    "Here each input is centered and has variance 1. The sum of n independent inputs has variance n. Dividing by √n keeps its spread fixed as you add terms."
   ],
   [
     "Limit for IID, mean 0 and variance 1",
-    "S_n\\xrightarrow{d}\\mathcal N(0,1)"
+    "S_n\\xrightarrow{d}\\mathcal N(0,1)",
+    "The arrow means convergence in distribution. With independent, identically distributed inputs of finite variance, compare the shape of the standardized sum to the bell as n increases."
   ]
 ]

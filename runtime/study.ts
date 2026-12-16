@@ -91,6 +91,11 @@ export function study(
     if (mode === 1) {
       if (!scene.math) body.append(text('strong', lesson.formula));
       body.append(text('p', lesson.theory));
+      if (scene.math?.some((entry) => entry[3])) {
+        const read = button('Explain the formulas', () => math.enlarge());
+        read.setAttribute('aria-haspopup', 'dialog');
+        body.append(read);
+      }
     } else if (mode === 2) {
       body.append(text('p', lesson.simulate), live);
       if (!$('seed-row').hidden) body.append(button('Run again', () => $('sample').click()));
@@ -201,6 +206,7 @@ export function study(
       return current ? '&mode=' + modes[current].toLowerCase() : '';
     },
     commands: {
+      formulas: () => math.enlarge(),
       compare: () => {
         if (!scene.lesson?.explore) return;
         if (current !== 0) show(0);

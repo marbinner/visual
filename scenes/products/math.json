@@ -1,10 +1,12 @@
 [
   [
     "Combined precision",
-    "\\tau_*=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}"
+    "\\tau_*=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}",
+    "Precision is the reciprocal of variance. Multiplying Gaussian densities adds their precisions, so the normalized product has a smaller spread than either input."
   ],
   [
     "Product density after normalization",
-    "\\mu_*=\\frac{\\mu_1/\\sigma_1^2+\\mu_2/\\sigma_2^2}{\\tau_*}"
+    "\\mu_*=\\frac{\\mu_1/\\sigma_1^2+\\mu_2/\\sigma_2^2}{\\tau_*}",
+    "Each center gets a weight proportional to its precision. Narrow one density and watch the gold peak move toward its center. The histogram below uses products of individual draws."
   ]
 ]

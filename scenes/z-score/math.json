@@ -1,10 +1,12 @@
 [
   [
     "Standardization",
-    "Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal N(0,1)"
+    "Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal N(0,1)",
+    "Subtract the mean to center the measurement, then divide by σ to express the distance in standard deviations. Negative z puts the marker left of the center."
   ],
   [
     "Inverse map",
-    "X=\\mu+\\sigma Z"
+    "X=\\mu+\\sigma Z",
+    "Start at μ and take z steps of size σ. With μ = 1 and σ = 2, a z-score of 1 puts the marker at x = 3. Try those three settings together."
   ]
 ]

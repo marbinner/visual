@@ -134,11 +134,23 @@ test('every published lesson draws on narrow screens and exposes both live expla
     const { id, title } = row;
     const { lesson, math } = read('dist/scenes/' + id + '/scene.json');
     assert.ok(math.length >= 2, id + ' needs visible key formulas');
+    assert.ok(
+      math.every((entry) => entry[3]?.trim()),
+      id + ' needs an explanation for each formula',
+    );
     assert.equal(lesson.previous, rows[index - 1]?.id, id);
     assert.equal(lesson.next, rows[index + 1]?.id, id);
     await scene(page, url, id + '?mode=theory', title);
     const result = await page.evaluate(() => {
       const el = (id) => document.getElementById(id);
+      document.querySelector('.lesson-body button[aria-haspopup=dialog]').click();
+      const sheet = document.querySelector('.math-sheet');
+      const notes = Array.from(sheet.querySelectorAll('section p'), (n) => n.textContent);
+      const fits =
+        sheet.open &&
+        sheet.scrollWidth <= sheet.clientWidth + 1 &&
+        [...sheet.querySelectorAll('.expression')].every((e) => e.scrollWidth <= e.clientWidth + 1);
+      sheet.close();
       const live = () => el('study').querySelector('.lesson-body output')?.textContent;
       const theory = el('study').querySelector('.calculation')?.textContent;
       const example = el('study').querySelector('.lesson-example');
@@ -156,6 +168,8 @@ test('every published lesson draws on narrow screens and exposes both live expla
       el('study').querySelectorAll('.lesson-tabs button')[2].click();
       return {
         theory,
+        notes,
+        fits,
         instruction,
         label,
         observed,
@@ -192,6 +206,12 @@ test('every published lesson draws on narrow screens and exposes both live expla
     assert.equal(result.delta, 0, id + ' should keep a stable comparison');
     assert.deepEqual(result.invalid, [], id + ' has malformed MathML');
     assert.ok(result.math >= 2, id + ' has missing formulas');
+    assert.equal(result.notes.length, result.math, id);
+    assert.ok(
+      result.notes.every((note) => math.some((entry) => entry[3] === note)),
+      id,
+    );
+    assert.ok(result.fits, id + ' has overflowing equation notes');
     assert.ok(result.theory && result.simulate, id + ' needs live values');
     assert.doesNotMatch(result.theory + result.simulate + result.summary, /NaN|undefined|Infinity/, id);
     assert.ok(

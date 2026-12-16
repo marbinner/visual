@@ -1,14 +1,17 @@
 [
   [
     "Interpolation",
-    "G_i=\\sqrt\\rho\\,Z_0+\\sqrt{1-\\rho}\\,Z_i"
+    "G_i=\\sqrt\\rho\\,Z_0+\\sqrt{1-\\rho}\\,Z_i",
+    "All d coordinates use the same Z₀ and each also has an independent draw Zᵢ. The squared weights sum to 1, keeping each coordinate standard normal as you change ρ."
   ],
   [
     "Independent maximum",
-    "P(\\max_i Z_i\\le x)=\\Phi(x)^d"
+    "P(\\max_i Z_i\\le x)=\\Phi(x)^d",
+    "The largest of d independent draws is below x only when all d are below x. Multiply the d identical probabilities. Compare the resulting maximum with a single standard draw."
   ],
   [
     "Mean maximum",
-    "\\mathbb E\\max_i G_i=\\sqrt{1-\\rho}\\,M_d"
+    "\\mathbb E\\max_i G_i=\\sqrt{1-\\rho}\\,M_d",
+    "At ρ = 0 the right side is just the mean maximum of d independent standard normals. As ρ grows, the shared draw shifts every coordinate equally and averages to zero. Only the independent part raises the expected maximum."
   ]
 ]

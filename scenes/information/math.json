@@ -1,7 +1,8 @@
 [
   [
     "Differential entropy",
-    "h(P)=\\tfrac12\\log(2\\pi e\\sigma_P^2)"
+    "h(P)=\\tfrac12\\log(2\\pi e\\sigma_P^2)",
+    "For a Gaussian, entropy depends only on spread. Double the spread and the entropy increases by ln 2 nats. Move the center separately to check that it has no effect."
   ],
   [
     "Relative entropy",
@@ -9,7 +10,8 @@
     [
       "comparison",
       "kl"
-    ]
+    ],
+    "Imagine drawing x from P. At each x compare how much density P and Q assign there. Averaging the log ratio under P gives the extra log loss from using Q."
   ],
   [
     "Transport cost",
@@ -17,6 +19,7 @@
     [
       "comparison",
       "transport"
-    ]
+    ],
+    "Pair equal percentiles of the two bells. The mean squared distance between the paired values splits into a cost for shifting the centers and a cost for changing the spreads."
   ]
 ]

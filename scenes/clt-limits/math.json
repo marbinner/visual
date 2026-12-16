@@ -5,7 +5,8 @@
     [
       "law",
       3
-    ]
+    ],
+    "The small d above the equals sign means the two random variables have the same distribution. Compare the middle half of the averages as you increase n."
   ],
   [
     "Characteristic function",
@@ -13,7 +14,8 @@
     [
       "law",
       3
-    ]
+    ],
+    "A characteristic function encodes the distribution. Averaging n independent Cauchy draws replaces t by t/n and raises the result to power n. The two changes cancel."
   ],
   [
     "Shared noise",
@@ -21,7 +23,8 @@
     [
       "law",
       4
-    ]
+    ],
+    "Every observation contains the same random value U. The Z terms are independent, so averaging smooths only that part. Raise ρ to increase the shared part."
   ],
   [
     "Variance floor",
@@ -29,6 +32,7 @@
     [
       "law",
       4
-    ]
+    ],
+    "Try a very large n. The second term shrinks while the first stays at ρ. The width of the distribution of averages therefore approaches √ρ."
   ]
 ]

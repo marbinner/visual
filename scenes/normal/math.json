@@ -1,10 +1,12 @@
 [
   [
     "Density",
-    "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)"
+    "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)",
+    "Read f(x) as the height of the bell at x. At the gold dot x = μ, the exponential equals 1. The factor in front tells you exactly how the peak changes when you move σ."
   ],
   [
     "Mean and variance",
-    "X\\sim\\mathcal N(\\mu,\\sigma^2)"
+    "X\\sim\\mathcal N(\\mu,\\sigma^2)",
+    "The symbol ∼ means “has the distribution” and N stands for normal. The first number is the center μ. The second is the variance σ², so a standard deviation of 2 gives a variance of 4."
   ]
 ]

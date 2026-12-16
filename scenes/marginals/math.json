@@ -5,7 +5,8 @@
     [
       "axis",
       "x"
-    ]
+    ],
+    "For one horizontal position x, add the joint density over every height y. A thin vertical strip of points supplies one bar in the histogram of X."
   ],
   [
     "Integrate out X",
@@ -13,7 +14,8 @@
     [
       "axis",
       "y"
-    ]
+    ],
+    "The plot puts Y on the horizontal axis in this view. At each y, the integral collects all possible values of X in the vertical direction."
   ],
   [
     "Marginal law",
@@ -21,7 +23,8 @@
     [
       "axis",
       "x"
-    ]
+    ],
+    "The center is zero and the variance is σₓ². Correlation changes which Y goes with each X, so you can tilt the cloud while every X stays in its bin."
   ],
   [
     "Marginal law",
@@ -29,6 +32,7 @@
     [
       "axis",
       "y"
-    ]
+    ],
+    "The bell for Y has center zero and standard deviation σᵧ. Changing ρ can move individual Y draws among bins while leaving this predicted density unchanged."
   ]
 ]

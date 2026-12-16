@@ -169,10 +169,17 @@ test('custom einsum, first-attempt practice and shared input state stay separate
   assert.match(await page.locator('.tensor-solution').innerText(), /Correct.*ik,kj->ij/);
   await page.locator('#task').selectOption('axes');
   assert.doesNotMatch(await page.locator('.identities').innerText(), /ik|kj/);
+  const notes = page.locator('.math-sheet section p').first();
+  await page.locator('#viewport').press('f');
+  assert.match(await notes.innerText(), /every label that appears in the output/);
+  await page.keyboard.press('Escape');
   await answer.fill('k');
   await answer.press('Enter');
   await nextFrame(page);
   assert.match(await page.locator('.tensor-solution').innerText(), /Sum over k/);
+  await page.locator('#viewport').press('f');
+  assert.match(await notes.innerText(), /Move k along that row/);
+  await page.keyboard.press('Escape');
   await page.locator('#task').selectOption('explore');
   await page.getByText('Customize expression').click();
   const expr = page.getByRole('textbox', { name: 'Einsum expression' });

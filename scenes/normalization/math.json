@@ -1,10 +1,12 @@
 [
   [
     "Gaussian integral",
-    "\\int_{-\\infty}^{\\infty}e^{-x^2/2}\\,dx=\\sqrt{2\\pi}"
+    "\\int_{-\\infty}^{\\infty}e^{-x^2/2}\\,dx=\\sqrt{2\\pi}",
+    "This bell has peak height 1. Its area is about 2.5066, so dividing the whole curve by √(2π) gives the standard normal density with total area 1."
   ],
   [
     "Disk volume",
-    "V(R)=2\\pi(1-e^{-R^2/2})"
+    "V(R)=2\\pi(1-e^{-R^2/2})",
+    "The squared area of the one-dimensional bell is a volume. As you grow the disk, the missing fraction of that volume is exp(−R²/2). Watch it approach zero."
   ]
 ]

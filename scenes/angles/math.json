@@ -1,10 +1,12 @@
 [
   [
     "Angle density",
-    "f_\\Theta(\\theta)\\propto\\sin^{d-2}\\theta"
+    "f_\\Theta(\\theta)\\propto\\sin^{d-2}\\theta",
+    "The sine reaches 1 at 90°. Raising it to a large power suppresses other angles. In two dimensions the exponent is zero, so the angle density is flat."
   ],
   [
     "Squared cosine",
-    "\\mathbb E[\\cos^2\\Theta]=\\frac1d"
+    "\\mathbb E[\\cos^2\\Theta]=\\frac1d",
+    "The cosine is the dot product of the two unit directions. Squaring keeps acute and obtuse angles from canceling. Its average falls by a factor of ten when d increases tenfold."
   ]
 ]

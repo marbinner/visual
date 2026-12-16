@@ -1,10 +1,12 @@
 [
   [
     "Independent standardized inputs",
-    "S=\\sum_{j=1}^m a_j\\xi_j,\\quad\\sum_j a_j^2=1"
+    "S=\\sum_{j=1}^m a_j\\xi_j,\\quad\\sum_j a_j^2=1",
+    "The inputs have mean zero and variance one. Each squared weight gives that input’s share of the variance of S. The shares add to 1 even when a single term dominates."
   ],
   [
     "Fourth cumulant",
-    "\\kappa_4(S)=\\kappa_4(\\xi)\\sum_j a_j^4"
+    "\\kappa_4(S)=\\kappa_4(\\xi)\\sum_j a_j^4",
+    "For variance one, the fourth cumulant is the fourth moment minus 3. Equal weights divide the input cumulant by m. A large weight can keep the sum far from a bell even at high fan-in."
   ]
 ]

@@ -2,7 +2,7 @@
 
 [Open the trainer](https://marbinner.github.io/visual/#/tensors). Each exercise draws small integer tensors. The highlighted output is a question. Solid input cells belong to the current summand, while outlines mark other contributors in view. Coordinates start at zero.
 
-Use **Operation** to choose what to compute and **Exercise** to choose what to predict. Read the prompt below the grids, type your answer and press Enter. If you get stuck, select **Hint**. After checking, step through the sum again to match each highlighted product to its input cells. Press **p** to see the value range and shuffle options.
+Use **Operation** to choose what to compute and **Exercise** to choose what to predict. Read the prompt below the grids, type your answer and press Enter. If you get stuck, select **Hint**. Click a formula or press **f** on the plot for an explanation of the operation. While you practice finding the summed labels, this shows the general rule until you answer correctly or reveal the solution. After checking, step through the sum again to match each highlighted product to its input cells. Press **p** to see the value range and shuffle options.
 
 ## Reading a contraction
 

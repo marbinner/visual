@@ -1,14 +1,17 @@
 [
   [
     "Score",
-    "s(y)=\\partial_y\\log p_Y(y)"
+    "s(y)=\\partial_y\\log p_Y(y)",
+    "The score is the slope of the noisy log density at y. A positive value points right toward higher density. At a stationary point the score is zero, even in the valley between peaks."
   ],
   [
     "Tweedie’s formula",
-    "\\mathbb E[X\\mid Y=y]=y+\\tau^2s(y)"
+    "\\mathbb E[X\\mid Y=y]=y+\\tau^2s(y)",
+    "Start at the noisy observation y and add the score times the noise variance. The result is the average clean value compatible with y. Compare it with the peaks in the conditional density."
   ],
   [
     "Langevin step",
-    "\\Delta y=hs(y)+\\sqrt{2h}\\,Z"
+    "\\Delta y=hs(y)+\\sqrt{2h}\\,Z",
+    "Each step follows the score by an amount proportional to h and adds a fresh Gaussian kick with standard deviation √(2h). Increase h and see how the finite step affects the particle distribution."
   ]
 ]

@@ -1,10 +1,12 @@
 [
   [
     "Affine image",
-    "X=\\mu+AZ"
+    "X=\\mu+AZ",
+    "Each column of A shows where a unit step along one input axis lands. Combine the two steps using the coordinates of Z, then add the shift μ."
   ],
   [
     "Output covariance",
-    "\\Sigma_X=AA^\\top"
+    "\\Sigma_X=AA^\\top",
+    "The superscript T means transpose. With independent standard inputs, each diagonal entry is a squared row length. The off-diagonal entry is the dot product of the two rows."
   ]
 ]

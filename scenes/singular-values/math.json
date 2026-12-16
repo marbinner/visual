@@ -1,14 +1,17 @@
 [
   [
     "Gaussian weights",
-    "W_{ij}\\sim\\mathcal N(0,1/n)"
+    "W_{ij}\\sim\\mathcal N(0,1/n)",
+    "Each row contains n independent weights of variance 1/n. Its expected squared length is 1. This scaling lets you change the number of inputs while keeping the typical row size stable."
   ],
   [
     "Limiting edges",
-    "s_\\pm=1\\pm\\sqrt{d/n}"
+    "s_\\pm=1\\pm\\sqrt{d/n}",
+    "These are the large-matrix predictions for the weakest and strongest positive stretches when n ≥ d. Extra inputs shrink the ratio d/n and bring both edges closer to 1."
   ],
   [
     "Condition number",
-    "\\kappa=\\frac{s_{\\mathrm{max}}}{s_{\\mathrm{min}}}"
+    "\\kappa=\\frac{s_{\\mathrm{max}}}{s_{\\mathrm{min}}}",
+    "Divide the largest stretch by the smallest positive stretch. A large value signals that some directions in the row space are amplified much more than others."
   ]
 ]

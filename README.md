@@ -10,7 +10,7 @@ Solve a contraction one entry at a time or [fill a whole output](https://marbinn
 
 Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag the gold peak or the violet shoulder. See how the same operation changes the histogram and the quadratic log density. Try [a one-in-a-billion tail](https://marbinner.github.io/visual/#/tails?cutoff=6&mode=simulate) or [find the boundary of a central 95% interval](https://marbinner.github.io/visual/#/quantile?prob=97.5&mode=derive).
 
-Key equations stay above the plot. Click one to enlarge it, read the explanation or copy the TeX. On an animation this pauses playback at the displayed values. The build pre-renders the math with KaTeX and serves its fonts locally.
+Key equations stay above the plot. Click one or press `f` with the plot focused. Each explanation connects the symbols to an observation or calculation you can try. The dialog pauses playback, shows the current values and lets you copy the TeX. Press Escape to return. The build pre-renders the math with KaTeX and serves its fonts locally.
 
 **Explore** opens with a question and a suggested change. Predict what will happen, use the example button or press `e`, then compare the graph with the explanation. Choose **Restore** to return to your previous values. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. Select **Hint** for a way into the problem. A correct answer unlocks a direct link to the next lesson. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
 
@@ -60,6 +60,7 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 | `h j k l` | Pan in 2D or orbit in 3D |
 | `+` `-` `0` | Zoom in, zoom out, fit |
 | `v` `p` | Switch view, toggle the parameter panel |
+| `f` | Explain the visible formulas |
 | `e` | Try the guided experiment or restore the previous settings |
 | `m` `{` `}` | Cycle lesson modes, previous lesson, next lesson |
 | `Shift + r` | Resample with a new seed |

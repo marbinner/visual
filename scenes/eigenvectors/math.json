@@ -1,10 +1,12 @@
 [
   [
     "Eigenvectors",
-    "\\Sigma v_i=\\lambda_i v_i"
+    "\\Sigma v_i=\\lambda_i v_i",
+    "The matrix Σ stretches an eigenvector v along its own line by λ. For a covariance matrix, λ is the variance along that line, so the ellipse radius scales with √λ."
   ],
   [
     "Directional variance",
-    "\\operatorname{Var}(u^\\top X)=u^\\top\\Sigma u"
+    "\\operatorname{Var}(u^\\top X)=u^\\top\\Sigma u",
+    "Project every point onto the unit direction u. As you rotate u, the largest and smallest variances you can read are the two eigenvalues."
   ]
 ]

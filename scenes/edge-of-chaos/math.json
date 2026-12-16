@@ -1,14 +1,17 @@
 [
   [
     "Local gain at c = 1",
-    "\\chi=(1-b)\\frac{\\mathbb E[\\phi'(Z)^2]}{\\mathbb E[\\phi(Z)^2]}"
+    "\\chi=(1-b)\\frac{\\mathbb E[\\phi'(Z)^2]}{\\mathbb E[\\phi(Z)^2]}",
+    "The numerator measures the average squared slope of the activation. The denominator measures its average squared output. Increasing the shared bias fraction b reduces the gain."
   ],
   [
     "Small gaps",
-    "1-c_{\\ell+1}\\approx\\chi(1-c_\\ell)"
+    "1-c_{\\ell+1}\\approx\\chi(1-c_\\ell)",
+    "The gap 1 − c measures how far two signals are from perfect correlation. Near c = 1, each layer multiplies that gap by about χ. Compare the dashed approximation with the exact recursion."
   ],
   [
     "Criticality",
-    "\\chi=1"
+    "\\chi=1",
+    "At the critical value a tiny gap has no first-order tendency to shrink or grow. At a visible gap, higher-order effects can still make the two curves drift apart."
   ]
 ]

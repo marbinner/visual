@@ -1,10 +1,12 @@
 [
   [
     "Spatial Gaussian",
-    "X=AZ,\\quad Z\\sim\\mathcal N(0,I_3)"
+    "X=AZ,\\quad Z\\sim\\mathcal N(0,I_3)",
+    "Z is a column of three independent standard normal draws. I₃ is the identity matrix. Each row of A mixes those draws to make one coordinate of the cloud."
   ],
   [
     "Ellipsoid",
-    "X^\\top\\Sigma^{-1}X\\le R^2"
+    "X^\\top\\Sigma^{-1}X\\le R^2",
+    "The left side measures squared distance after undoing the stretching and mixing. R sets a boundary in these standardized units. Follow the outline where the moving plane cuts it."
   ]
 ]

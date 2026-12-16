@@ -1,14 +1,17 @@
 [
   [
     "Covariance and ratio",
-    "S=XX^\\top\\!/n,\\quad\\gamma=d/n"
+    "S=XX^\\top\\!/n,\\quad\\gamma=d/n",
+    "The columns of X are n observations in d dimensions. Average their outer products to estimate covariance around the known zero mean. The ratio γ says how many dimensions you have per observation."
   ],
   [
     "Limiting edges",
-    "\\lambda_\\pm=(1\\pm\\sqrt\\gamma)^2"
+    "\\lambda_\\pm=(1\\pm\\sqrt\\gamma)^2",
+    "These are the limiting edges of the continuous spectrum when d and n grow together. Increase n at fixed d to see both edges move toward 1."
   ],
   [
     "Density between edges",
-    "f(x)=\\frac{\\sqrt{(\\lambda_+-x)(x-\\lambda_-)}}{2\\pi\\gamma x}"
+    "f(x)=\\frac{\\sqrt{(\\lambda_+-x)(x-\\lambda_-)}}{2\\pi\\gamma x}",
+    "The curve describes the positive eigenvalues in the large-sample limit. When d exceeds n, the remaining mass sits exactly at zero because the data span at most n directions."
   ]
 ]

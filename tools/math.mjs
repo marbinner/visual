@@ -26,13 +26,20 @@ export function typeset(id, expressions, config) {
   return expressions.map((pair) => {
     if (
       !Array.isArray(pair) ||
-      ![2, 3].includes(pair.length) ||
+      ![2, 3, 4].includes(pair.length) ||
       pair.slice(0, 2).some((v) => typeof v !== 'string' || !v.trim())
     )
       throw new Error(id + ': invalid math expression');
-    const [label, tex, condition] = pair;
-    if (condition !== undefined) {
-      const [field, ...values] = Array.isArray(condition) ? condition : [];
+    const [label, tex, third, fourth] = pair;
+    const condition = Array.isArray(third) ? third : undefined;
+    const reading = condition ? fourth : third;
+    if (
+      (!condition && pair.length === 4) ||
+      (reading !== undefined && (typeof reading !== 'string' || !reading.trim()))
+    )
+      throw new Error(id + ': invalid formula explanation');
+    if (condition) {
+      const [field, ...values] = condition;
       const options = config?.parameters?.[field]?.options ?? config?.display?.[field]?.options;
       if (!options || !values.length || !values.every((v) => options.includes(v)))
         throw new Error(id + ': invalid equation selector');
@@ -45,6 +52,7 @@ export function typeset(id, expressions, config) {
         output: 'htmlAndMathml',
         maxExpand: 500,
       });
+      if (reading) return [label, html, condition ?? null, reading];
       return condition ? [label, html, condition] : [label, html];
     } catch (error) {
       throw new Error(id + ' / ' + label + ' has invalid TeX: ' + error.message);

@@ -59,7 +59,7 @@ export interface Manifest extends Scene {
   revision: string;
   stylesheet?: boolean;
   lesson?: import('./course.ts').Lesson;
-  math?: [string, string, [string, ...Value[]]?][];
+  math?: [label: string, html: string, condition?: [string, ...Value[]] | null, reading?: string][];
 }
 export type State = Record<string, Value> & { view: View };
 type Fields<T> = {

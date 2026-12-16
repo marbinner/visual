@@ -1,10 +1,12 @@
 [
   [
     "Triangular factor",
-    "L=\\begin{pmatrix}\\sigma_x&0\\\\\\rho\\sigma_y&\\sigma_y\\sqrt{1-\\rho^2}\\end{pmatrix}"
+    "L=\\begin{pmatrix}\\sigma_x&0\\\\\\rho\\sigma_y&\\sigma_y\\sqrt{1-\\rho^2}\\end{pmatrix}",
+    "The first row uses only the first standard draw. The second row reuses part of that draw and adds an independent one. Increase the magnitude of ρ to reduce the independent part."
   ],
   [
     "Covariance",
-    "\\Sigma=LL^\\top"
+    "\\Sigma=LL^\\top",
+    "Multiply L by its transpose to recover the desired covariance. The dot product of the rows gives ρσₓσᵧ. Compare it with the off-diagonal entry at the end of the transformation."
   ]
 ]
