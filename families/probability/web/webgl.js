@@ -55,31 +55,8 @@ void main() {
   }
 }`;
 
-export function webgl(canvas, lost, force) {
-  const gl = canvas.getContext('webgl2', {
-    alpha: false, antialias: false, depth: false, stencil: false,
-    failIfMajorPerformanceCaveat: !force,
-  });
-  if (!gl) return null;
-  // Some Linux drivers accept failIfMajorPerformanceCaveat even when every
-  // fragment runs on the CPU. Wasm is faster for these software renderers.
-  if (!force && /llvmpipe|softpipe|swiftshader|swrast|software rasterizer/i.test(gl.getParameter(gl.RENDERER))) {
-    return null;
-  }
-  const program = gl.createProgram();
-  function attach(type, source) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  attach(gl.VERTEX_SHADER,vertex);
-  attach(gl.FRAGMENT_SHADER,fragment);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program));
-  }
+export function webgl({canvas,gl,program:compile}) {
+  const program = compile(vertex,fragment);
   gl.useProgram(program);
   const layer = gl.getUniformLocation(program,'layer');
   const frame = gl.getUniformLocation(program,'frame[0]');
@@ -104,10 +81,7 @@ export function webgl(canvas, lost, force) {
   let count = 0;
   gl.clearColor(13/255,26/255,47/255,1);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  canvas.addEventListener('webglcontextlost', lost, {once:true});
   return {
-    name: 'WebGL2',
-    gpu: true,
     upload(buffer) {
       gl.bindBuffer(gl.ARRAY_BUFFER,points);
       gl.bufferData(gl.ARRAY_BUFFER,buffer,gl.STATIC_DRAW);

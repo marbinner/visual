@@ -1,5 +1,7 @@
 # Visual · a browser lab for probability
 
+[The live catalog](https://marbinner.github.io/visual/#/catalog) has a bivariate Gaussian, random walks and a Brownian bridge. Two Rust/Wasm families share the controls, cameras, deterministic sampling, graphics selection and lifecycle. See the [authoring guide](CONTRIBUTING.md) to extend them. The remaining sections describe the direction for future experiments, including linked selections and Gaussian processes.
+
 **Start with a question.** If you see a random path a quarter of the way through, how much do you know about where it ends?
 
 Show a family of paths with two draggable time markers. Every path contributes one point to a neighboring scatterplot. Select a point and its path lights up in both views. Slide the markers together and the cloud narrows toward a line. Press `v` to lift the density contours into a 3D surface. Pin an endpoint to see how an observation changes the whole family of paths.
@@ -37,7 +39,7 @@ Start with the [Brownian covariance](https://www.biostat.umn.edu/~baolin/teachin
 
 The canvas gets most of the screen. Keep a compact parameter panel beside it, a status line with the focused view, mode, seed and playback time, and a short explanation of the mathematics. On phones, use a collapsible panel and a switcher for linked plots. Show performance statistics on demand.
 
-Use [Vim's directional motions and counts](https://vimhelp.org/motion.txt.html) as the starting point. The following bindings are proposed defaults for the focused viewport.
+Use [Vim's directional motions and counts](https://vimhelp.org/motion.txt.html) as the starting point. The following table includes proposed commands for linked plots. See the [current shortcuts](README.md#controls) for the supported subset.
 
 | Keys | Normal mode | Pointer or touch equivalent |
 | --- | --- | --- |
@@ -80,10 +82,10 @@ Use a Cargo workspace with shared Rust libraries and family entry points. Keep s
 
 | Layer | Owns | Update rule |
 | --- | --- | --- |
-| HTML, CSS and small JavaScript modules | Static gallery, DOM controls, focus, keyboard and pointer input, URL, accessibility | Load only the active experiment. Batch input and update text when values change. |
-| Rust compiled to Wasm with [wasm-bindgen](https://rustwasm.github.io/docs/wasm-bindgen/examples/without-a-bundler.html) | Parameters, selection, seeded generators, reference math, simulation clock, camera and commands | Apply a batch of actions, mark affected data dirty and encode one frame. Keep math testable outside the browser. |
-| Rust [wgpu](https://docs.rs/wgpu/latest/wgpu/) targeting [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) | One device and canvas, viewports, buffers, textures and pipelines | Reuse allocations, cache pipelines and draw linked panels from the same data. |
-| WGSL shaders | Transform instances, evaluate densities, draw paths and surfaces, advance large independent ensembles | Keep large state on the GPU. Read small selections or summaries back asynchronously. |
+| HTML, CSS and JavaScript modules | Gallery, controls, camera, keyboard and pointer input, URL, accessibility and clock | Load only the active family. Coalesce input and update text when values change. |
+| Rust compiled to Wasm | Seeded generators, reference math, simulation data and the Gaussian software renderer | Read bulk arrays through typed views. Keep the math testable outside the browser. |
+| [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) and WebGL2 | Device, canvas, buffers, textures and pipelines | Reuse allocations, cache pipelines and upload samples only when they change. |
+| WGSL and GLSL shaders | Transform instances, evaluate densities, draw surfaces and paths | Keep large state on the GPU. Add compute passes where the measured benefit justifies them. |
 
 **Choose the cheapest operation for each interaction.** A million pairs of 32-bit floats take 8 MB. Re-uploading them every frame at 60 Hz would cost 480 MB/s in payload alone. Upload the base samples once and transform them with a small matrix in the vertex shader. A dedicated compute pass becomes useful when results persist across steps or feed several views, as with walk ensembles and histograms.
 
@@ -96,7 +98,7 @@ Use a Cargo workspace with shared Rust libraries and family entry points. Keep s
 
 1. **Full.** Request a WebGPU [adapter](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and device. Check limits, shader compilation and successful drawing. On [device loss](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost), recreate resources from the saved setup and report any restart.
 2. **Light.** Keep WebGPU where available. Reduce pixel density, surface tessellation and the number of visible trails first. Label any change to ensemble size, discretization or approximation. Never silently alter the underlying model.
-3. **Compatibility.** The Gaussian explorer uses WebGL2 for accelerated plotting when WebGPU is unavailable. It keeps the same seeded model and switches to a Rust software renderer with Canvas 2D if both GPU paths fail. Both views work on every path. Future scenes that require GPU compute need explicit alternatives because [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
+3. **Compatibility.** Both existing families use WebGL2 for accelerated plotting when WebGPU is unavailable. Both keep the same seeded Rust model and switch to Canvas 2D if the GPU paths fail. Both views work on every path. Future scenes that require GPU compute need explicit alternatives because [WebGL2 lacks compute shaders](https://docs.rs/wgpu/latest/wgpu/struct.DownlevelFlags.html#associatedconstant.COMPUTE_SHADERS).
 
 ## Performance and correctness
 
@@ -124,8 +126,8 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | 4. Gaussian processes | Kernel explorer, observations, conditional samples and numerical diagnostics | Conditioning agrees with the bridge. Moving the camera does zero solver work. |
 | 5. More experiments | Spatial walks, Gaussian fields, kernel eigenfunctions and random-walk convergence | New experiments reuse the camera, controls and measurements. Independent families stay out of the initial download. |
 
-Use `web/` for the shell, `scenes/<id>/` for manifests and explanations, `families/<name>/` for Rust and WGSL, `crates/` for reusable libraries and `tests/` for browser scenarios. Start with one family. Pin the Rust toolchain, lock dependencies and match the `wasm-bindgen` CLI version. Build each family for `wasm32-unknown-unknown` in release mode and package with `--target web` into a disposable `dist/`.
+Use `web/` for the shell, `runtime/` for shared browser behavior, `scenes/<id>/` for manifests, `families/<name>/` for models and views, `crates/` for reusable Rust libraries and `tests/` for browser scenarios. The release build compiles the workspace for `wasm32-unknown-unknown` and bundles the browser code into a disposable `dist/`. The [scale test](tests/catalog.test.mjs) exercises the production packager and router with up to 10,000 synthetic scenes.
 
 Use relative asset URLs and hash routes for the [Pages project path](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). CI should run formatting, Clippy, native tests, Wasm compilation and browser tests against the built artifact. Check refresh on a shared link, keyboard focus, the [Wasm MIME type](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) and both missing-adapter and software-GPU behavior. Reserve speed comparisons for real hardware.
 
-Once Pages is enabled, [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) can publish the tested artifact from `main` at `https://marbinner.github.io/visual/`. Verify a direct scene link on the live site. Keep publishing independent of developer SSH keys.
+[GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) publishes the tested artifact from `main` at `https://marbinner.github.io/visual/`. Verify a direct scene link on the live site. Keep publishing independent of developer SSH keys.

@@ -1,7 +1,7 @@
 // Match the project subdirectory and MIME types on Pages for browser tests.
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname } from 'node:path';
+import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const types = {
@@ -9,7 +9,7 @@ const types = {
   '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml',
 };
 
-export function preview(port = 0) {
+export function preview(port = 0, root = fileURLToPath(new URL('../dist/',import.meta.url))) {
   const server = createServer(async (req,res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path === '/' || path === '/visual') {
@@ -20,8 +20,8 @@ export function preview(port = 0) {
     const type = types[extname(name)];
     if (path.startsWith('/visual/') && type && /^[a-z0-9_/-]+\.[a-z]+$/i.test(name)) {
       try {
-        const body = await readFile(new URL('../dist/'+name, import.meta.url));
-        res.writeHead(200, {'content-type':type, 'cache-control':'no-store'}).end(body);
+        const body = await readFile(join(root,name));
+        res.writeHead(200, {'content-type':type, 'content-length':body.length, 'cache-control':'no-store'}).end(body);
         return;
       } catch (error) {
         if (error.code !== 'ENOENT') console.error(error);

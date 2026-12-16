@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs prototypes/catalog/*.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "new-scene": "node tools/new-scene.mjs",
     "benchmark": "node tools/benchmark.mjs",
     "build": "bash tools/build.sh",
     "preview": "node tools/serve.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "playwright": "1.60.0"
   }
 }

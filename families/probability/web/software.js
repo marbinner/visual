@@ -1,11 +1,8 @@
 // Only one opaque bitmap crosses the Wasm boundary. Reuse the view unless
 // a resize or Wasm memory growth invalidates its backing store.
-export function software(canvas, model) {
-  const ctx = canvas.getContext('2d', {alpha:false});
+export function software({canvas,ctx,model}) {
   let image;
   return {
-    name: 'Canvas',
-    overlay: ctx,
     draw({dpr,cx,cy,x,y,peak}, radius, alpha) {
       const {width,height} = canvas;
       const address = model.rasterize(width,height,cx*dpr,cy*dpr,

@@ -53,13 +53,7 @@ fn transform(uv: vec2f) -> vec2f {
   return vec4f(vec3f(0.31,0.84,1.0)*alpha,alpha);
 }`;
 
-export async function webgpu(canvas, lost, force) {
-  const adapter = await navigator.gpu.requestAdapter();
-  if (!adapter || (!force && adapter.info?.isFallbackAdapter)) return null;
-  const device = await adapter.requestDevice();
-  device.lost.then(lost);
-  device.addEventListener('uncapturederror',lost,{once:true});
-  const format = navigator.gpu.getPreferredCanvasFormat();
+export async function webgpu({device,context,format}) {
   const module = device.createShaderModule({code:shader});
   const group = device.createBindGroupLayout({
     entries: [{binding:0, visibility:GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, buffer:{}}],
@@ -82,8 +76,6 @@ export async function webgpu(canvas, lost, force) {
     pipeline('samples','shadeSamples','instance','triangle-strip'),
   ]);
 
-  const context = canvas.getContext('webgpu');
-  context.configure({device,format,alphaMode:'opaque'});
   const values = new Float32Array(16);
   const uniform = device.createBuffer({size:values.byteLength, usage:GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST});
   const bind = device.createBindGroup({layout:group,entries:[{binding:0,resource:{buffer:uniform}}]});
@@ -98,8 +90,6 @@ export async function webgpu(canvas, lost, force) {
   const indexCount = mesh.indices.length;
   let points, count;
   return {
-    name:'WebGPU',
-    gpu:true,
     upload(data) {
       count = data.length/3;
       if (!points || points.size < data.byteLength) {

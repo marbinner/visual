@@ -4,6 +4,7 @@ import {chromium,firefox} from 'playwright';
 import {preview} from './serve.mjs';
 
 const {values} = parseArgs({options:{
+  scene:{type:'string', default:'gaussian'},
   browser:{type:'string', default:'firefox'},
   dpr:{type:'string', default:'1'},
   frames:{type:'string', default:'120'},
@@ -11,6 +12,8 @@ const {values} = parseArgs({options:{
   json:{type:'boolean'},
 }});
 const engine = new Map([['firefox',firefox],['chromium',chromium]]).get(values.browser);
+const walks = ['random-walk','brownian-bridge'].includes(values.scene);
+if (!walks && values.scene!=='gaussian') throw new Error('No replay for '+values.scene);
 const frames = Number(values.frames);
 if (!engine || !Number.isInteger(frames) || frames < 2 || !(Number(values.dpr)>0)) {
   throw new Error('Use --browser firefox or chromium, --frames >= 2 and a positive --dpr');
@@ -21,7 +24,7 @@ if (!engine || !Number.isInteger(frames) || frames < 2 || !(Number(values.dpr)>0
 async function replay({motion, count, frames}) {
   const el = id => document.getElementById(id);
   const view = el('viewport');
-  const slider = el('rho');
+  const slider = el('rho') || el('sigma');
   const canvas = el('plot');
   const request = window.requestAnimationFrame;
   const next = () => new Promise(resolve => request.call(window,resolve));
@@ -44,8 +47,12 @@ async function replay({motion, count, frames}) {
   try {
     for (let i=0; i<warmup+frames; i++) {
       if (motion.endsWith('slider')) {
-        slider.value = (0.84*Math.sin(i*Math.PI/32)).toFixed(2);
+        slider.value = ((slider.id==='sigma' ? 1 : 0) + 0.84*Math.sin(i*Math.PI/32)).toFixed(2);
         slider.dispatchEvent(new Event('input'));
+      } else if (motion==='scrub') {
+        const scrub = el('scrub');
+        scrub.value = Math.round(+scrub.max*(0.8+0.2*Math.sin(i*Math.PI/32)));
+        scrub.dispatchEvent(new Event('input'));
       } else {
         const key = motion === 'orbit' || i%24 < 12 ? 'h' : 'l';
         view.dispatchEvent(new KeyboardEvent('keydown',{key}));
@@ -74,17 +81,21 @@ try {
   const page = await browser.newPage({viewport,deviceScaleFactor:Number(values.dpr)});
   const errors = [];
   page.on('pageerror',error => errors.push(error.message));
-  await page.goto(process.env.VISUAL_URL || site.url);
+  const url = new URL(process.env.VISUAL_URL || site.url);
+  url.hash = '/'+values.scene;
+  await page.goto(url.href);
   await page.locator('#loading').waitFor({state:'hidden'});
   const measurements = [];
-  for (const count of [10_000,100_000]) {
-    for (const motion of ['2D slider','pan','orbit','3D slider']) {
+  const motions = ['2D slider','pan','orbit','3D slider'];
+  if (walks) motions.push('scrub');
+  for (const count of walks ? [24,256] : [10_000,100_000]) {
+    for (const motion of motions) {
       const result = await page.evaluate(replay,{motion,count,frames});
       if (errors.length) throw new Error(errors.join('\n'));
       measurements.push(result);
     }
   }
-  const setup = {browser:values.browser,version:browser.version(),headed:!!values.headed,
+  const setup = {scene:values.scene,browser:values.browser,version:browser.version(),headed:!!values.headed,
     viewport,dpr:Number(values.dpr),frames};
   if (values.json) {
     console.log(JSON.stringify({setup,measurements}));

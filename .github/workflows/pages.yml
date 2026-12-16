@@ -25,10 +25,10 @@ jobs:
           cargo fmt --all --check
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace
+          npm ci --ignore-scripts
           ./tools/build.sh
       - name: Test the packaged site and catalog in Chromium and Firefox
         run: |
-          npm ci --ignore-scripts
           npx playwright install --with-deps --only-shell chromium firefox
           npm test
       - name: Package only the static site
@@ -55,14 +55,17 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish
-      - name: Verify the public page and Wasm content type
+      - name: Verify the public page, catalog and Wasm content type
         env:
           SITE_URL: ${{ steps.publish.outputs.page_url }}
         run: |
           base="${SITE_URL%/}"
           curl --fail --silent --show-error --location --retry 5 \
             --max-time 15 "$base/" -o index.html
-          grep -Fq 'src="./main.js?v=' index.html
+          grep -Fq 'src="./runtime/main.js?v=' index.html
+          curl --fail --silent --show-error --location --retry 5 \
+            --max-time 15 "$base/catalog/1.json" -o catalog.json
+          jq -e '.total >= 1 and (.entries | length) <= .pageSize' catalog.json
           mime=$(curl --fail --silent --show-error --location --retry 5 \
             --max-time 15 "$base/families/probability/model.wasm" -o model.wasm -w '%{content_type}')
           echo "Wasm content type: $mime"

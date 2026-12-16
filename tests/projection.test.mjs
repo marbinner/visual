@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {uniforms} from '../web/geometry.js';
-import {frame} from '../web/plot.js';
+import {uniforms} from '../families/probability/web/geometry.js';
+import {frame} from '../families/probability/web/plot.js';
 
 const camera = {angle:0, tilt:0, dx:0, dy:0, zoom:1};
 

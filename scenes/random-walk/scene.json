@@ -1,0 +1,10 @@
+{
+  "id": "random-walk",
+  "version": 1,
+  "title": "Random walks",
+  "order": 1,
+  "family": "walks",
+  "description": "Follow paths from the origin and see how far they wander as time passes.",
+  "tags": ["Brownian motion", "random walk", "diffusion", "simulation"],
+  "defaults": { "kind": "gaussian", "seed": 42, "count": 24 }
+}

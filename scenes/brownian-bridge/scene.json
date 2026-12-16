@@ -1,0 +1,10 @@
+{
+  "id": "brownian-bridge",
+  "version": 1,
+  "title": "Brownian bridge",
+  "family": "walks",
+  "description": "Watch paths spread out and meet again at a fixed endpoint. Move the target along the x-axis.",
+  "tags": ["Brownian motion", "conditioning", "Gaussian process", "simulation"],
+  "preview": "bridge",
+  "defaults": { "kind": "bridge", "seed": 76, "step": 169, "drift": 1.15, "sigma": 1.3, "count": 24 }
+}

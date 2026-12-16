@@ -3,5 +3,7 @@
   "version": 1,
   "title": "Bivariate Gaussian",
   "family": "probability",
+  "description": "Change the correlation and spread of a point cloud, then lift its density into 3D.",
+  "tags": ["Gaussian", "density", "covariance"],
   "defaults": { "sx": 1.35, "sy": 0.95, "rho": 0.65, "seed": 42, "count": 10000 }
 }
