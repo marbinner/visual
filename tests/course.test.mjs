@@ -123,17 +123,21 @@ test('every published lesson draws on narrow screens and exposes both live expla
   );
   for (const [index, row] of rows.entries()) {
     const { id, title } = row;
-    const { lesson } = read('dist/scenes/' + id + '/scene.json');
+    const { lesson, math } = read('dist/scenes/' + id + '/scene.json');
+    assert.ok(math.length >= 2, id + ' needs visible key formulas');
     assert.equal(lesson.previous, rows[index - 1]?.id, id);
     assert.equal(lesson.next, rows[index + 1]?.id, id);
     await scene(page, url, id + '?mode=theory', title);
     const result = await page.evaluate(() => {
       const el = (id) => document.getElementById(id);
       const live = () => el('study').querySelector('.lesson-body output')?.textContent;
-      const theory = live();
+      const theory = el('study').querySelector('.calculation')?.textContent;
       el('study').querySelectorAll('.lesson-tabs button')[2].click();
       return {
         theory,
+        math: Array.from(document.querySelectorAll('.identities button:not([hidden]) .katex')).filter(
+          (n) => n.clientHeight || n.getBoundingClientRect().height > 0,
+        ).length,
         simulate: live(),
         summary: el('summary').textContent,
         width: document.documentElement.scrollWidth,
@@ -141,6 +145,7 @@ test('every published lesson draws on narrow screens and exposes both live expla
         height: el('viewport').clientHeight,
       };
     });
+    assert.ok(result.math >= 2, id + ' has missing formulas');
     assert.ok(result.theory && result.simulate, id + ' needs live values');
     assert.doesNotMatch(result.theory + result.simulate + result.summary, /NaN|undefined|Infinity/, id);
     assert.ok(

@@ -1,0 +1,21 @@
+{
+  "id": "ellipsoid",
+  "version": 1,
+  "title": "A Gaussian in 3D",
+  "order": 29,
+  "family": "geometry",
+  "presentation": "ellipsoid",
+  "description": "Orbit a trivariate point cloud, slice its ellipsoid and switch to the XY projection.",
+  "tags": [
+    "Gaussian",
+    "ellipsoid",
+    "trivariate",
+    "density",
+    "projection",
+    "slice",
+    "chi-square",
+    "WebGPU"
+  ],
+  "defaults": {},
+  "preview": "ellipsoid"
+}

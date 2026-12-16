@@ -1,0 +1,10 @@
+[
+  [
+    "Combined precision",
+    "\\tau_*=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}"
+  ],
+  [
+    "Product density after normalization",
+    "\\mu_*=\\frac{\\mu_1/\\sigma_1^2+\\mu_2/\\sigma_2^2}{\\tau_*}"
+  ]
+]

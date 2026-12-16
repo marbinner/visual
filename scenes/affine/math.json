@@ -1,0 +1,10 @@
+[
+  [
+    "Transformation",
+    "Y=cX+d"
+  ],
+  [
+    "Resulting law",
+    "Y\\sim\\mathcal N(c\\mu+d,c^2\\sigma^2)"
+  ]
+]

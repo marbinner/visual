@@ -18,6 +18,7 @@ import { build } from 'esbuild';
 import { bindModel } from '../runtime/model.ts';
 import { checkConfig, checkScene, slug, pageSize } from '../runtime/schema.ts';
 import { courses } from './courses.mjs';
+import { addMathAssets, typeset } from './math.mjs';
 import { planReplays } from './replay.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -113,7 +114,7 @@ export function writeScenes(out, scenes, families, home) {
   const records = Array.from(scenes);
   const { outlines, links } = courses(records);
   for (const course of outlines) json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
-  for (const { id, scene, lesson } of records) {
+  for (const { id, scene, lesson, math } of records) {
     if (ids.has(id)) throw new Error('Duplicate scene ' + id);
     ids.add(id);
     const family = families.get(scene?.family);
@@ -129,6 +130,7 @@ export function writeScenes(out, scenes, families, home) {
       ...scene,
       revision: family.rev,
       lesson: lesson ? { ...lesson, ...links.get(id) } : undefined,
+      math: typeset(id, math, config),
     });
     entries.push({
       id,
@@ -164,6 +166,7 @@ export function writeScenes(out, scenes, families, home) {
 
 export async function packageSite(out, scenesDir = join(root, 'scenes')) {
   const shell = assets(join(root, 'web'));
+  addMathAssets(shell);
   const html = shell.get('index.html').toString();
   const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
   const home = html.match(/data-default-scene="([^"]+)"/)?.[1];
@@ -198,6 +201,9 @@ export async function packageSite(out, scenesDir = join(root, 'scenes')) {
   const scenes = directories(scenesDir).map((id) => ({
     id,
     scene: JSON.parse(readFileSync(join(scenesDir, id, 'scene.json'), 'utf8')),
+    math: existsSync(join(scenesDir, id, 'math.json'))
+      ? JSON.parse(readFileSync(join(scenesDir, id, 'math.json'), 'utf8'))
+      : undefined,
     lesson: existsSync(join(scenesDir, id, 'lesson.json'))
       ? JSON.parse(readFileSync(join(scenesDir, id, 'lesson.json'), 'utf8'))
       : undefined,

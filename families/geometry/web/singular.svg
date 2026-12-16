@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+<rect x="0" y="0" width="360" height="180" fill="#0d1a2f"/>
+<g opacity=".45" stroke="#28405d"><path d="M30 30H330M30 60H330M30 90H330M30 120H330M30 150H330M60 20V160M120 20V160M180 20V160M240 20V160M300 20V160"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="180" cy="90" rx="111" ry="8" transform="rotate(-22 180 90)" fill="none" stroke="#b4a3ffad" stroke-width="1.6"/>
+<ellipse cx="180" cy="90" rx="111" ry="22" transform="rotate(-22 180 90)" fill="none" stroke="#b4a3ffad" stroke-width="1.6"/>
+<ellipse cx="180" cy="90" rx="111" ry="36" transform="rotate(-22 180 90)" fill="none" stroke="#b4a3ffad" stroke-width="1.6"/>
+<ellipse cx="180" cy="90" rx="111" ry="50" transform="rotate(-22 180 90)" fill="none" stroke="#b4a3ffad" stroke-width="1.6"/>
+<ellipse cx="180" cy="90" rx="111" ry="4" transform="rotate(-22 180 90)" fill="none" stroke="#69e0d1" stroke-width="2"/>
+<path d="M53 141L307 39" stroke="#ffc477" stroke-width="1.6" fill="none" />
+</g>
+</svg>

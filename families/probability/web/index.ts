@@ -39,6 +39,16 @@ export const create: Family<GaussianState, GaussianModel, GaussianDriver>['creat
   }
   let sampleKey: string, samples: Float32Array<ArrayBuffer>;
   let uploaded: Renderer<GaussianDriver> | undefined;
+  let within = 0;
+  function prepare(count: number, seed: number) {
+    const key = seed + '-' + count;
+    if (key === sampleKey) return;
+    samples = floats(model, model.sample(count, seed), count * 3);
+    sampleKey = key;
+    uploaded = undefined;
+    within = 0;
+    for (let i = 2; i < samples.length; i += 3) if (samples[i] >= 0.1) within++;
+  }
   return {
     change(state, name) {
       if (name === 'count' || name === 'seed') state.points = true;
@@ -47,7 +57,8 @@ export const create: Family<GaussianState, GaussianModel, GaussianDriver>['creat
       const zoom = Math.min(1.35 / sx, 0.95 / sy);
       return view === '3d' ? Math.min(1, zoom) : zoom;
     },
-    describe({ sx, sy, rho, count, view, points, contours }) {
+    describe({ sx, sy, rho, count, seed, view, points, contours }) {
+      prepare(count, seed);
       legend.hidden = !contours;
       const cov = sx * sy * rho;
       const values = [sx * sx, cov, cov, sy * sy];
@@ -57,6 +68,18 @@ export const create: Family<GaussianState, GaussianModel, GaussianDriver>['creat
       });
       const peak = 1 / (2 * Math.PI * sx * sy * Math.sqrt(1 - rho * rho));
       return {
+        formula:
+          'det Σ = ' +
+          (sx * sx * sy * sy * (1 - rho * rho)).toFixed(5) +
+          '   ·   Peak density = ' +
+          peak.toFixed(4),
+        evidence:
+          within +
+          ' of ' +
+          count +
+          ' samples inside the 90% contour (' +
+          ((100 * within) / count).toFixed(2) +
+          '%)',
         note: view === '3d' ? 'Height relative to peak density (' + peak.toFixed(3) + ')' : '',
         summary:
           'Centered bivariate Gaussian with correlation ' +
@@ -75,14 +98,8 @@ export const create: Family<GaussianState, GaussianModel, GaussianDriver>['creat
       return points && count >= 50_000 ? 0.84 / radius(count, w) : Infinity;
     },
     draw({ renderer, ctx, state, camera, w, h, dpr }) {
-      const { count, seed, points } = state;
+      const { count, points } = state;
       const f = frame(w, h, dpr, state, camera);
-      const key = seed + '-' + count;
-      if (points && key !== sampleKey) {
-        samples = floats(model, model.sample(count, seed), count * 3);
-        sampleKey = key;
-        uploaded = undefined;
-      }
       if (points && uploaded !== renderer) {
         renderer.driver.upload?.(samples);
         uploaded = renderer;

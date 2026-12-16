@@ -1,0 +1,10 @@
+[
+  [
+    "Standardization",
+    "Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal N(0,1)"
+  ],
+  [
+    "Inverse map",
+    "X=\\mu+\\sigma Z"
+  ]
+]

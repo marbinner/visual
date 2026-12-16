@@ -11,6 +11,8 @@ const types = {
   '.json': 'application/json',
   '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain',
 };
 
 export function preview(port = 0, root = fileURLToPath(new URL('../dist/', import.meta.url))) {
@@ -22,7 +24,7 @@ export function preview(port = 0, root = fileURLToPath(new URL('../dist/', impor
     }
     const name = path === '/visual/' ? 'index.html' : path.slice('/visual/'.length);
     const type = types[extname(name)];
-    if (path.startsWith('/visual/') && type && /^[a-z0-9_/-]+\.[a-z]+$/i.test(name)) {
+    if (path.startsWith('/visual/') && type && /^[a-z0-9_/-]+\.[a-z0-9]+$/i.test(name)) {
       try {
         const body = await readFile(join(root, name));
         res

@@ -1,0 +1,10 @@
+[
+  [
+    "Mixture",
+    "q(x)=w f(x)+(1-w)g(x)"
+  ],
+  [
+    "Component probability",
+    "P(A\\mid x)=\\frac{w f(x)}{q(x)}"
+  ]
+]

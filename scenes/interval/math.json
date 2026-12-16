@@ -1,0 +1,10 @@
+[
+  [
+    "Probability",
+    "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx"
+  ],
+  [
+    "Cumulative difference",
+    "F(b)-F(a)"
+  ]
+]

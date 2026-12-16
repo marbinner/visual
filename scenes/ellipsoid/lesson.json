@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 19,
+  "chapter": "Several dimensions",
+  "formula": "D² = XᵀΣ⁻¹X ∼ χ²₃   ·   Σ = AAᵀ",
+  "theory": "All three coordinates are random. The ellipsoid encloses points whose standardized radius is at most R. Gold samples lie in a thin slab of half-width 0.14σz. The gold ring is the boundary at its center plane. The ring disappears when the plane misses the ellipsoid.",
+  "simulate": "Rotate the cloud. Increase XZ correlation and move the gold plane. Press v for the XY projection and compare the selected points. Change R and check observed mass against the chi-square prediction.",
+  "steps": [
+    "Let U, V and W be independent standard normals. Set X = σₓ(√(1−ρ²)U + ρW), Y = σᵧV and Z = σzW. This is an invertible map A.",
+    "The quadratic form in the original coordinates reduces to U² + V² + W², the sum of three independent squared standard normals.",
+    "A spherical shell has area 4πr². Integrating its radial density from 0 to R gives P(D ≤ R) = 2Φ(R) − 1 − 2Rφ(R)."
+  ],
+  "question": "Which distribution gives the squared standardized radius of a nonsingular centered 3D Gaussian?",
+  "choices": [
+    "Standard normal",
+    "Chi-square with 3 degrees of freedom",
+    "Chi-square with 2 degrees of freedom"
+  ],
+  "answer": 1,
+  "why": "Whitening leaves three independent standard normal coordinates. Their squared sum has three degrees of freedom."
+}

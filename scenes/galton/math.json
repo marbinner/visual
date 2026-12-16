@@ -1,0 +1,10 @@
+[
+  [
+    "Binomial probability",
+    "P(K=k)=\\binom{n}{k}p^k(1-p)^{n-k}"
+  ],
+  [
+    "Variance",
+    "\\operatorname{Var}(K)=np(1-p)"
+  ]
+]

@@ -1,0 +1,23 @@
+[
+  [
+    "Walk covariance",
+    "K(s,t)=\\min(s,t)",
+    [
+      "kind",
+      "gaussian",
+      "symmetric"
+    ]
+  ],
+  [
+    "Bridge covariance",
+    "K(s,t)=\\min(s,t)-st",
+    [
+      "kind",
+      "bridge"
+    ]
+  ],
+  [
+    "Correlation when defined",
+    "\\rho=\\frac{K(s,t)}{\\sqrt{K(s,s)K(t,t)}}"
+  ]
+]

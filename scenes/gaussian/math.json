@@ -1,0 +1,10 @@
+[
+  [
+    "Joint density",
+    "f(x)=\\frac{\\exp(-\\tfrac12 x^\\top\\Sigma^{-1}x)}{2\\pi\\sqrt{\\det\\Sigma}}"
+  ],
+  [
+    "Covariance",
+    "\\Sigma=\\begin{pmatrix}\\sigma_x^2&\\rho\\sigma_x\\sigma_y\\\\\\rho\\sigma_x\\sigma_y&\\sigma_y^2\\end{pmatrix}"
+  ]
+]

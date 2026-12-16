@@ -1,0 +1,10 @@
+[
+  [
+    "Standardized sum",
+    "S_n=\\frac{X_1+\\cdots+X_n}{\\sqrt n}"
+  ],
+  [
+    "Limit for IID, mean 0 and variance 1",
+    "S_n\\xrightarrow{d}\\mathcal N(0,1)"
+  ]
+]

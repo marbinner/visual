@@ -1,0 +1,21 @@
+{
+  "id": "eigenvectors",
+  "version": 1,
+  "title": "Eigenvectors and spread",
+  "order": 28,
+  "family": "geometry",
+  "presentation": "axes",
+  "description": "Turn a direction across an ellipse to locate the largest and smallest projected variances.",
+  "tags": [
+    "Gaussian",
+    "eigenvalues",
+    "diagonalization",
+    "Rayleigh",
+    "variance",
+    "principal",
+    "axes",
+    "PCA"
+  ],
+  "defaults": {},
+  "preview": "eigenvectors"
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 18,
+  "chapter": "Several dimensions",
+  "formula": "Σ = QΛQᵀ   ·   Var(uᵀX) = uᵀΣu",
+  "theory": "The eigenvectors of a symmetric covariance matrix form an orthonormal coordinate system. The eigenvalues are the variances in these directions. The plotted ellipse has semi-axis lengths twice their square roots. Equal eigenvalues make every direction principal.",
+  "simulate": "Turn the gold direction until the variance reaches its maximum. Compare its angle to the major axis. Then make the two spreads equal and set correlation to zero.",
+  "steps": [
+    "Write a unit vector in the eigenbasis as u = v₁ cos α + v₂ sin α, with α measured from the major axis.",
+    "Because v₁ and v₂ are orthogonal, uᵀΣu = λ₁ cos² α + λ₂ sin² α.",
+    "The coefficients are nonnegative and sum to one. The largest possible variance is therefore λ₁ and the smallest is λ₂."
+  ],
+  "question": "If a covariance eigenvalue quadruples, what happens to the corresponding semi-axis of a fixed probability ellipse?",
+  "choices": [
+    "It quadruples",
+    "It is unchanged",
+    "It doubles"
+  ],
+  "answer": 2,
+  "why": "Lengths scale with standard deviation, the square root of variance."
+}

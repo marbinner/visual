@@ -80,6 +80,13 @@ export const create: Family<GPState, ProcessModel, Trails>['create'] = (context)
           '. '
         : '';
       return {
+        formula: 'k*(' + (state.s / steps).toFixed(2) + ', ' + (state.t / steps).toFixed(2) + ') = ' + k,
+        evidence:
+          state.count +
+          ' function draws · ' +
+          fit.points.length +
+          ' observations · First f(t) = ' +
+          fit.paths[state.t * 4].toFixed(3),
         disabled: state.kernel === 'brownian' ? ['length'] : [],
         hint: 'Click to add · Drag to move',
         summary:

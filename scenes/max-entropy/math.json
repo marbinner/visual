@@ -1,0 +1,10 @@
+[
+  [
+    "Differential entropy",
+    "h(q)=-\\int q\\ln q\\,dx"
+  ],
+  [
+    "Gaussian upper bound",
+    "h(q)\\le\\frac12\\ln(2\\pi e\\sigma^2)"
+  ]
+]

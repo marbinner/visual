@@ -1,0 +1,10 @@
+[
+  [
+    "Spatial Gaussian",
+    "X=AZ,\\quad Z\\sim\\mathcal N(0,I_3)"
+  ],
+  [
+    "Ellipsoid",
+    "X^\\top\\Sigma^{-1}X\\le R^2"
+  ]
+]

@@ -164,3 +164,9 @@ A scene can have an optional [lesson.json](scenes/normal/lesson.json) alongside 
 For a chart with a few curves and small point sets, [lab](runtime/lab.ts) creates typed controls, an updating statistics panel and a Canvas view. Its setup runs once per presentation. Compute simulation data on parameter changes and draw from it on camera changes. The [chart helpers](rendering/chart.ts) provide ticks, clipping, curves, markers, histograms and inverse pointer transforms. Finish each chart with `end()`. For larger geometry use the rendering drivers described above.
 
 For either implementation, return a live equation as `formula` and a measured result as `evidence` from the description. Keep the authored text valid across the control range, including degenerate cases. Use `?mode=theory`, `?mode=simulate`, `?mode=derive` or `?mode=challenge` after the scene ID to share a mode directly.
+
+### Visible math
+
+Put the mathematical relationships in [math.json](scenes/normal/math.json) alongside the scene. Each entry has a short label and a TeX string. An optional third item is an array containing a choice field followed by its matching values. See [the walk](scenes/random-walk/math.json) for a change of process that changes the applicable equations. All current scenes have visible formulas, including scenes outside the course.
+
+The build uses KaTeX to produce HTML and accessible MathML. The local preview and Pages serve the same WOFF2 assets. No TeX compiler runs in the browser. On each update, the viewer changes only the live result and visibility of conditional expressions. Use the enlarged view to check readability and test a 320 px window for overflow before publishing.

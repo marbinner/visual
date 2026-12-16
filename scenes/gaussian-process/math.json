@@ -1,0 +1,14 @@
+[
+  [
+    "GP prediction",
+    "m_*=K_{*X}A^{-1}y"
+  ],
+  [
+    "Noisy observations",
+    "A=K_{XX}+\\sigma^2 I"
+  ],
+  [
+    "Posterior covariance",
+    "K_{**}-K_{*X}A^{-1}K_{X*}"
+  ]
+]

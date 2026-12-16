@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 16,
+  "chapter": "Several dimensions",
+  "formula": "X ∼ N(0, Σ)   ·   det Σ = σₓ²σᵧ²(1 − ρ²)",
+  "theory": "For a centered bivariate Gaussian, spread along each coordinate and correlation determine the entire distribution. The nested curves enclose 50%, 90% and 99% of the probability. In 3D the vertical coordinate shows density relative to the peak.",
+  "simulate": "Move ρ through zero. Resample at 1,000 and 100,000 points. Check the fraction within the 90% contour while changing both spreads. Press v to compare the contours with the density surface.",
+  "steps": [
+    "Start with two independent standard normals U and V. Set X = σₓU and Y = σᵧ(ρU + √(1−ρ²)V).",
+    "This gives Var(X) = σₓ², Var(Y) = σᵧ² and Cov(X,Y) = ρσₓσᵧ. The transformation multiplies area by √det Σ.",
+    "Transforming the circular density gives the quadratic form in the exponent. The mass within squared distance d² in two dimensions is 1 − exp(−d²/2)."
+  ],
+  "question": "If both standard deviations double while correlation stays fixed, what happens to the peak density?",
+  "choices": [
+    "It doubles",
+    "It falls to a quarter",
+    "It stays fixed"
+  ],
+  "answer": 1,
+  "why": "Doubling both spreads multiplies area by four. The peak height scales inversely with this area."
+}

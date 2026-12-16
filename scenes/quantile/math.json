@@ -1,0 +1,10 @@
+[
+  [
+    "Cumulative probability",
+    "F(x)=\\Phi\\!\\left(\\frac{x-\\mu}{\\sigma}\\right)"
+  ],
+  [
+    "Quantile",
+    "Q(p)=\\mu+\\sigma\\Phi^{-1}(p)"
+  ]
+]

@@ -1,0 +1,10 @@
+[
+  [
+    "Linear combination",
+    "S=X+cY"
+  ],
+  [
+    "Variance",
+    "\\sigma_S^2=\\sigma_X^2+c^2\\sigma_Y^2+2c\\rho\\sigma_X\\sigma_Y"
+  ]
+]

@@ -1,0 +1,18 @@
+{
+  "id": "covariance",
+  "version": 1,
+  "title": "Covariance playground",
+  "order": 27,
+  "family": "geometry",
+  "description": "Drag the variance pair along the boundary of valid covariance matrices and find the first impossible direction.",
+  "tags": [
+    "Gaussian",
+    "matrix",
+    "PSD",
+    "determinant",
+    "eigenvalue",
+    "positive-semidefinite"
+  ],
+  "defaults": {},
+  "preview": "covariance"
+}

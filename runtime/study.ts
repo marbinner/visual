@@ -1,6 +1,7 @@
-import type { Manifest } from './api.ts';
+import type { Manifest, State } from './api.ts';
 import { indexURL, link, numberLabel, record, solved } from './course.ts';
 import { $ } from './dom.ts';
+import { equations } from './equations.ts';
 
 const modes = ['Explore', 'Theory', 'Simulate', 'Derive', 'Challenge'];
 
@@ -16,7 +17,7 @@ function text(tag: string, value: string) {
   return el;
 }
 
-export function study(signal: AbortSignal) {
+export function study(signal: AbortSignal, pause: () => void) {
   const box = $('study');
   const bar = document.createElement('div');
   bar.className = 'lesson-bar';
@@ -41,7 +42,8 @@ export function study(signal: AbortSignal) {
   group.className = 'lesson-tabs';
   group.append(...tabs);
   bar.append(previous, index, next, title, group, chooser);
-  box.replaceChildren(bar, body);
+  const math = equations(signal, pause);
+  box.replaceChildren(bar, math.region, body);
   signal.addEventListener(
     'abort',
     () => {
@@ -54,10 +56,9 @@ export function study(signal: AbortSignal) {
   let scene: Manifest;
   let current = 0;
   const live = document.createElement('output');
-  let expression = '',
-    observation = '';
+  let observation = '';
   function update() {
-    const value = current === 1 ? expression : observation;
+    const value = observation;
     if (live.textContent !== value) live.textContent = value;
     live.hidden = !value;
   }
@@ -71,7 +72,8 @@ export function study(signal: AbortSignal) {
     body.hidden = mode === 0;
     $('explorer').dataset.study = mode === 0 ? 'closed' : 'open';
     if (mode === 1) {
-      body.append(text('strong', lesson.formula), text('p', lesson.theory), live);
+      if (!scene.math) body.append(text('strong', lesson.formula));
+      body.append(text('p', lesson.theory));
     } else if (mode === 2) {
       body.append(text('p', lesson.simulate), live);
       if (!$('seed-row').hidden) body.append(button('Run again', () => $('sample').click()));
@@ -95,7 +97,8 @@ export function study(signal: AbortSignal) {
         forward.disabled = step === lesson.steps.length - 1;
       };
       draw();
-      body.append(text('strong', lesson.formula), line, back, forward);
+      if (!scene.math) body.append(text('strong', lesson.formula));
+      body.append(line, back, forward);
     } else if (mode === 4) {
       const result = document.createElement('p');
       result.setAttribute('role', 'status');
@@ -130,9 +133,12 @@ export function study(signal: AbortSignal) {
     attach(active: Manifest, params: URLSearchParams) {
       scene = active;
       const lesson = scene.lesson;
-      box.hidden = !lesson;
+      math.attach(scene);
+      box.hidden = !lesson && math.region.hidden;
+      bar.hidden = !lesson;
+      body.hidden = true;
       current = 0;
-      expression = observation = '';
+      observation = '';
       if (!lesson) {
         delete $('explorer').dataset.study;
         return;
@@ -151,10 +157,10 @@ export function study(signal: AbortSignal) {
         ),
       );
     },
-    update(formula = '', evidence = '') {
-      expression = formula;
+    update(state: State, formula = '', evidence = '') {
+      math.update(state, formula);
       observation = evidence;
-      if (current === 1 || current === 2) update();
+      if (current === 2) update();
     },
     snapshot() {
       return current ? '&mode=' + modes[current].toLowerCase() : '';

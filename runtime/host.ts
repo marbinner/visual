@@ -21,7 +21,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   const inputs = controls(config, change, signal);
   const experiment = family.create({ model, readout, legend, signal, rename, set });
   const screen = display(experiment);
-  const guide = study(signal);
+  const guide = study(signal, pause);
   $('explorer').dataset.layout = config.layout ?? 'single';
   const view = $('viewport');
   const scrub = $('scrub');
@@ -60,7 +60,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       formula,
       evidence,
     } = experiment.describe?.(state) ?? {};
-    guide.update(formula, evidence);
+    guide.update(state, formula, evidence);
     inputs.disable(disabled);
     if (hint && $('hint').textContent !== hint) $('hint').textContent = hint;
     $('summary').textContent = summary;

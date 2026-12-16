@@ -378,3 +378,67 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   main[data-study] aside:has(.sliders label:nth-child(5)) .metrics { margin-top: 9px; gap: 6px }
   main[data-study] aside:has(.sliders label:nth-child(5)) .layers { gap: 9px }
 }
+
+/* Math stays with the plot in every mode. Only the numerical result changes
+   on a slider input. The expressions themselves are typeset at build time. */
+.equations {
+  display: flex; align-items: center; gap: 16px; padding: 9px var(--pad) 11px;
+  border-top: 1px solid #243751; background: #122239; color: var(--bright);
+}
+.identities { display: flex; align-items: start; gap: clamp(16px, 3cqw, 44px); flex: 1 0 auto }
+.identities > button { display: grid; align-items: center; justify-content: start; gap: 4px; text-align: left; height: auto; min-width: 0; padding: 0; color: inherit; cursor: zoom-in }
+.identities > button:hover { background: transparent; color: var(--accent) }
+.identities > button > .formula-name { font-size: 11px; color: #a5bad4; font-weight: 500 }
+.expression { font-size: 16px; line-height: 1.4 }
+.expression .katex { font-size: 1.14em }
+.calculation { color: var(--accent); font: 12px/1.5 var(--mono); text-align: right; text-wrap: balance; overflow-wrap: anywhere }
+@container stage (width < 850px) {
+  .equations { gap: 7px 16px; flex-wrap: wrap; padding-block: 7px 9px }
+  .identities { flex: 1 1 auto; flex-wrap: wrap; gap: 8px 24px }
+  .calculation { font-size: 11px; text-align: left; flex: 1 1 150px }
+  .expression { font-size: 15px }
+}
+@container stage (width < 570px) {
+  .equations { padding: 7px 12px; gap: 5px }
+  .identities { flex-basis: 100%; gap: 4px 15px; justify-content: space-around }
+  .identities > button { gap: 2px; text-align: center }
+  .identities > button > .formula-name { font-size: 10px }
+  .expression { font-size: clamp(13px, 4.1cqw, 15px) }
+  .calculation { text-align: center }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
+  main:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(408px,1fr) auto }
+  main[data-layout=split]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(534px,1fr) auto }
+  main[data-study=open]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(646px,1fr) auto }
+}
+@media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
+  .lesson-bar { min-height: 34px; padding-block: 2px }
+  .equations { padding-block: 5px; gap: 4px }
+  .calculation { font-size: 10px }
+  .identities > button > .formula-name { display: none }
+  .expression { font-size: 13px }
+  .lesson-body { max-height: 82px }
+}
+
+@media (max-width:679px) and (orientation:portrait), (max-width:600px) {
+  main[data-layout=single] aside section { padding-block: 9px }
+  main[data-layout=single] .sliders { margin-top: 9px; gap: 7px }
+  main[data-layout=single] .sliders label:has(input[type=range]) { flex-wrap: nowrap; font-size: 12px }
+  main[data-layout=single] .sliders output { order: 2; min-width: 5ch; font-size: 12px; text-align: right }
+  main[data-layout=single] .sliders input[type=range] { width: auto; min-width: 62px; flex: 1 1 92px; margin-inline: 4px 1px }
+  main[data-layout=single] .layers { gap: 6px }
+}
+@media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
+  main:has(.equations:not([hidden])) { min-height: 425px }
+  main[data-study=open]:has(.equations:not([hidden])) { min-height: 500px }
+}
+
+.math-sheet { width: min(660px, 94vw); max-height: 92dvh; padding: clamp(14px,3vw,26px) }
+.math-sheet h2 { font-size: 18px }
+.math-sheet section { margin-top: 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); padding: 12px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center }
+.math-sheet h3 { color: #adc3df; font-size: 13px; font-weight: 500; margin: 0 }
+.math-sheet section button { font-size: 12px; color: var(--accent); height: 26px }
+.math-sheet .expression { grid-area: 2 / 1 / 3 / -1; padding: 15px 0; text-align: center; color: var(--bright); overflow-x: auto; font-size: clamp(16px, 4.3vw, 23px) }
+.math-sheet .calculation { margin: 16px 0; text-align: left }
+.math-sheet p { margin-bottom: 0; line-height: 1.6; color: #c0cee2 }
+.math-sheet code { user-select: all; overflow-wrap: anywhere; grid-column: 1 / -1 }

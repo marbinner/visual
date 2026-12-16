@@ -36,6 +36,15 @@ export const create: Family<WalkState, WalkModel, Trails>['create'] = ({ model, 
       observed.textContent = stats.observed.toFixed(3);
       theoretical.textContent = stats.theoretical.toFixed(3);
       return {
+        formula:
+          't = ' +
+          stats.t.toFixed(3) +
+          '   ·   RMS radius = ' +
+          theoretical.textContent +
+          '   ·   d = ' +
+          (state.view === '3d' ? 3 : 2),
+        evidence:
+          count + ' paths · RMS radius ' + observed.textContent + ' · Theory ' + theoretical.textContent,
         note:
           't = ' +
           stats.t.toFixed(3) +

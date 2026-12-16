@@ -70,6 +70,12 @@ export const create: Family<PairState, WalkModel, Trails>['create'] = ({ model, 
       const selected = stats.points[state.path - 1];
       const info = distribution(stats, state);
       return {
+        formula: 'Cov(s,t) = ' + cov.textContent + '   ·   ρ = ' + theory.textContent,
+        evidence:
+          'Sample covariance ' +
+          fixed(stats.observed.cov) +
+          ' · Sample correlation ' +
+          observed.textContent,
         disabled: stats.continuous ? [] : ['contours'],
         hint: 'Drag s or t · Select a path or point',
         summary: [

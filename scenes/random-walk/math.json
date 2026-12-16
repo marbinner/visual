@@ -1,0 +1,36 @@
+[
+  [
+    "Coordinate with drift",
+    "X_t=\\mu t+\\sigma W_t",
+    [
+      "kind",
+      "gaussian",
+      "symmetric"
+    ]
+  ],
+  [
+    "Variance",
+    "\\operatorname{Var}(X_t)=\\sigma^2 t",
+    [
+      "kind",
+      "gaussian",
+      "symmetric"
+    ]
+  ],
+  [
+    "Pinned coordinate",
+    "X_t=tx_1+\\sigma(W_t-tW_1)",
+    [
+      "kind",
+      "bridge"
+    ]
+  ],
+  [
+    "Variance",
+    "\\operatorname{Var}(X_t)=\\sigma^2 t(1-t)",
+    [
+      "kind",
+      "bridge"
+    ]
+  ]
+]

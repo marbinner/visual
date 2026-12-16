@@ -1,0 +1,10 @@
+[
+  [
+    "Covariance",
+    "\\Sigma=\\begin{pmatrix}a&c\\\\c&b\\end{pmatrix}"
+  ],
+  [
+    "Feasibility",
+    "a,b\\ge0,\\quad c^2\\le ab"
+  ]
+]

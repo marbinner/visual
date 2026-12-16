@@ -1,0 +1,19 @@
+{
+  "id": "singular",
+  "version": 1,
+  "title": "Singular Gaussians",
+  "order": 30,
+  "family": "geometry",
+  "presentation": "singular",
+  "description": "Take correlation all the way to ±1 and see a two-dimensional distribution collapse to a line.",
+  "tags": [
+    "Gaussian",
+    "singular",
+    "degenerate",
+    "rank",
+    "determinant",
+    "covariance"
+  ],
+  "defaults": {},
+  "preview": "singular"
+}

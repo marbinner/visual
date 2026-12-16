@@ -1,0 +1,10 @@
+[
+  [
+    "Gaussian integral",
+    "\\int_{-\\infty}^{\\infty}e^{-x^2/2}\\,dx=\\sqrt{2\\pi}"
+  ],
+  [
+    "Disk volume",
+    "V(R)=2\\pi(1-e^{-R^2/2})"
+  ]
+]

@@ -1,0 +1,34 @@
+[
+  [
+    "Cauchy averages",
+    "\\bar X_n\\overset{d}{=} X_1",
+    [
+      "law",
+      3
+    ]
+  ],
+  [
+    "Characteristic function",
+    "\\varphi_{\\bar X_n}(t)=e^{-|t|}",
+    [
+      "law",
+      3
+    ]
+  ],
+  [
+    "Shared noise",
+    "X_i=\\sqrt\\rho\\,U+\\sqrt{1-\\rho}\\,Z_i",
+    [
+      "law",
+      4
+    ]
+  ],
+  [
+    "Variance floor",
+    "\\operatorname{Var}(\\bar X_n)=\\rho+\\frac{1-\\rho}{n}",
+    [
+      "law",
+      4
+    ]
+  ]
+]

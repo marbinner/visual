@@ -1,0 +1,10 @@
+[
+  [
+    "Eigenvectors",
+    "\\Sigma v_i=\\lambda_i v_i"
+  ],
+  [
+    "Directional variance",
+    "\\operatorname{Var}(u^\\top X)=u^\\top\\Sigma u"
+  ]
+]

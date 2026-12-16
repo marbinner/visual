@@ -1,0 +1,10 @@
+[
+  [
+    "Right tail",
+    "P(Z\\ge z)=\\Phi(-z)"
+  ],
+  [
+    "Two tails for z ≥ 0",
+    "P(|Z|\\ge z)=2\\Phi(-z)"
+  ]
+]

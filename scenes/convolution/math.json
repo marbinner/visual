@@ -1,0 +1,10 @@
+[
+  [
+    "Independent sum",
+    "f_{X+Y}(s)=\\int f_X(x)f_Y(s-x)\\,dx"
+  ],
+  [
+    "Spread",
+    "\\sigma_{X+Y}^2=\\sigma_X^2+\\sigma_Y^2"
+  ]
+]

@@ -1,0 +1,10 @@
+[
+  [
+    "Determinant",
+    "\\det\\Sigma=\\sigma_x^2\\sigma_y^2(1-\\rho^2)"
+  ],
+  [
+    "Rank one at |ρ| = 1",
+    "Y=\\rho\\frac{\\sigma_y}{\\sigma_x}X"
+  ]
+]

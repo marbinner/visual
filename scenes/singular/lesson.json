@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 20,
+  "chapter": "Several dimensions",
+  "formula": "det Σ = σₓ²σᵧ²(1 − ρ²)   ·   |ρ| = 1 gives rank one",
+  "theory": "A Gaussian law can exist even when the covariance has no inverse. At perfect correlation one coordinate is determined by the other. Every draw lies on a line. The coordinate perpendicular to that line becomes a point mass at zero.",
+  "simulate": "Move ρ from 0.95 to 1 in small steps. Watch the minor standard deviation approach zero. Repeat near −1, then resample and inspect the support.",
+  "steps": [
+    "For independent U and V write Y = σᵧ(ρU + √(1−ρ²)V) and X = σₓU.",
+    "At |ρ| = 1 the independent term disappears. Then Y = ρσᵧX/σₓ for every sample, and the determinant is zero.",
+    "The covariance has one positive and one zero eigenvalue. There is a one-dimensional Gaussian along its range and a point mass along its null direction."
+  ],
+  "question": "At ρ = 1 with positive spreads, what is the probability of landing exactly on the support line?",
+  "choices": [
+    "0",
+    "½",
+    "1"
+  ],
+  "answer": 2,
+  "why": "Every draw satisfies the linear relation exactly. There is no density with respect to area on the plane."
+}

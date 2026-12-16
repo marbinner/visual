@@ -50,6 +50,7 @@ export interface Scene {
 export interface Manifest extends Scene {
   revision: string;
   lesson?: import('./course.ts').Lesson;
+  math?: [string, string, [string, ...Value[]]?][];
 }
 export type State = Record<string, Value> & { view: View };
 type Fields<T> = {

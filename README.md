@@ -6,12 +6,15 @@
 
 Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag the gold peak or the violet shoulder. See how the same operation changes the histogram and the quadratic log density. Try [a one-in-a-billion tail](https://marbinner.github.io/visual/#/tails?cutoff=6&mode=simulate) or [find the boundary of a central 95% interval](https://marbinner.github.io/visual/#/quantile?prob=97.5&mode=derive).
 
+Key equations stay above the plot. Click one to enlarge it, read the explanation or copy the TeX. On an animation this pauses playback at the displayed values. The build pre-renders the math with KaTeX and serves its fonts locally.
+
 **Explore** changes the model directly. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
 
 ## More experiments
 
 | Experiment | Try this |
 | --- | --- |
+| [A Gaussian in 3D](https://marbinner.github.io/visual/#/ellipsoid) | Rotate the cloud, move the gold slice and press `v` to view the same samples in projection. |
 | [Bivariate Gaussian](https://marbinner.github.io/visual/#/gaussian) | Move the correlation through zero. Switch to 3D to see how the probability contours sit on the density surface. |
 | [Random walks](https://marbinner.github.io/visual/#/random-walk) | Press Play and follow the gold path. Compare Gaussian increments with equal-probability positive and negative increments. |
 | [Two-time walks](https://marbinner.github.io/visual/#/two-times) | Drag the two markers together. Pick a dot to find its walk, or click a walk to find its dot. |
