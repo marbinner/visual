@@ -1,0 +1,10 @@
+[
+  [
+    "Distance from the mean",
+    "D^2=(x-\\mu)^\\top\\Sigma^{-1}(x-\\mu)"
+  ],
+  [
+    "Gaussian mass in 2D",
+    "P(D^2\\le r^2)=1-e^{-r^2/2}"
+  ]
+]

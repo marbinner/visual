@@ -102,3 +102,24 @@ for (const gpu of ['WebGL2', 'WebGPU'])
     assert.equal(await page.evaluate(() => window.uploads), 1);
     assert.match(await page.locator('#renderer').innerText(), new RegExp('^' + gpu));
   });
+
+test('linear maps show a live matrix and whitening recovers identity in three bases', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', undefined, {}, 'linear-map?a=1&b=1&c=1&d=1');
+  const summary = page.locator('#summary');
+  const cells = page.locator('.calculation .matrix div span');
+  assert.deepEqual(await cells.allTextContents(), ['1', '1', '1', '1']);
+  assert.match(await summary.textContent(), /√det Σ 0/);
+  await page.locator('#viewport').press(',');
+  await nextFrame(page);
+  assert.equal(await cells.nth(1).textContent(), '0.99');
+  await scene(page, url, 'whitening?rho=-0.8', 'Whitening a Gaussian');
+  for (const method of ['pca', 'zca', 'triangular']) {
+    await page.locator('#method').selectOption(method);
+    await nextFrame(page);
+    assert.match(await summary.textContent(), /Variance X 1.*Variance Y 1.*Covariance ≈?0.*√det Σ 1/);
+  }
+  await scene(page, url, 'mahalanobis?sx=1&sy=1&rho=0&x=1&y=0', 'Mahalanobis distance');
+  assert.match(await summary.textContent(), /Mahalanobis 1.*Enclosed 39.35%/);
+  await scene(page, url, 'projection?rotation=0', 'One-dimensional projections');
+  assert.match(await page.locator('.calculation').textContent(), /uᵀΣu = 1.96/);
+});

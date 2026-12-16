@@ -390,8 +390,12 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .identities > button:hover { background: transparent; color: var(--accent) }
 .identities > button > .formula-name { font-size: 11px; color: #a5bad4; font-weight: 500 }
 .expression { font-size: 16px; line-height: 1.4 }
+.identities .expression { min-height: 1.75em; display: flex; align-items: center; justify-content: center }
 .expression .katex { font-size: 1.14em }
 .calculation { color: var(--accent); font: 12px/1.5 var(--mono); text-align: right; text-wrap: balance; overflow-wrap: anywhere }
+.calculation .matrix { margin: 0; flex-wrap: wrap; gap: 5px 9px; white-space: nowrap; justify-content: center }
+.calculation .matrix div { font: inherit; line-height: 1.2; padding: 3px 8px; gap: 3px 8px }
+.calculation .matrix > span:empty { display: none }
 @container stage (width < 850px) {
   .equations { gap: 7px 16px; flex-wrap: wrap; padding-block: 7px 9px }
   .identities { flex: 1 1 auto; flex-wrap: wrap; gap: 8px 24px }

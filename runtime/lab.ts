@@ -5,6 +5,7 @@ import type {
   CreateContext,
   Experiment,
   Field,
+  Formula,
   Hit,
   ModelOf,
   Pointer,
@@ -45,7 +46,7 @@ export function snap(spec: Range, value: number) {
 export interface Illustration<S> {
   title: string;
   metrics: [string, string][];
-  formula: string;
+  formula: Formula;
   evidence: string;
   hint?: string;
   disabled?: readonly (keyof S & string)[];

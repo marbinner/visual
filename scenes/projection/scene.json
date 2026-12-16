@@ -1,0 +1,20 @@
+{
+  "id": "projection",
+  "version": 1,
+  "title": "One-dimensional projections",
+  "order": 35,
+  "family": "geometry",
+  "presentation": "projection",
+  "description": "Rotate an axis through the cloud and compare projected samples with their exact univariate law.",
+  "tags": [
+    "Gaussian",
+    "projection",
+    "linear",
+    "Gaussian",
+    "Cramer-Wold",
+    "covariance",
+    "axis"
+  ],
+  "defaults": {},
+  "preview": "projection"
+}

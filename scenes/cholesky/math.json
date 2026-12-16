@@ -1,0 +1,10 @@
+[
+  [
+    "Triangular factor",
+    "L=\\begin{pmatrix}\\sigma_x&0\\\\\\rho\\sigma_y&\\sigma_y\\sqrt{1-\\rho^2}\\end{pmatrix}"
+  ],
+  [
+    "Covariance",
+    "\\Sigma=LL^\\top"
+  ]
+]

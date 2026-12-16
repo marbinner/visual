@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 23,
+  "chapter": "Geometry and transformations",
+  "formula": "Cov(WX) = WΣWᵀ = I",
+  "theory": "Whitening a centered Gaussian produces independent standard normal coordinates. PCA first rotates into the eigenbasis. ZCA rotates back after rescaling. Inverting the Cholesky factor reverses triangular sampling. Their output distributions agree, though a given point can land in different places.",
+  "simulate": "Set a strong correlation. Replay each method to 100%. Compare the cloud shapes, grid orientations and marked draw. Check how close the sample covariance is to zero after whitening.",
+  "steps": [
+    "For Σ = QΛQᵀ with positive eigenvalues, QᵀX has diagonal covariance Λ.",
+    "Divide each rotated coordinate by its standard deviation. Then Λ⁻¹ᐟ²QᵀX has identity covariance. Any further orthogonal rotation preserves identity.",
+    "Choosing rotation Q gives ZCA. Alternatively Σ = LLᵀ implies L⁻¹ΣL⁻ᵀ = I. The invertibility assumption excludes collapsed axes."
+  ],
+  "question": "If W whitens X, does RW also whiten X for any orthogonal R?",
+  "choices": [
+    "Yes",
+    "Only if R is the identity",
+    "Only for diagonal covariance"
+  ],
+  "answer": 0,
+  "why": "The transformed covariance is RIRᵀ = RRᵀ = I."
+}

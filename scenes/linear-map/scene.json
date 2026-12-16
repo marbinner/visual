@@ -1,0 +1,21 @@
+{
+  "id": "linear-map",
+  "version": 1,
+  "title": "From circle to ellipse",
+  "order": 31,
+  "family": "geometry",
+  "presentation": "transform",
+  "description": "Scrub a two-dimensional linear map and see its columns transform the standard basis, grid and cloud.",
+  "tags": [
+    "Gaussian",
+    "linear",
+    "algebra",
+    "circle",
+    "ellipse",
+    "covariance",
+    "matrix",
+    "affine"
+  ],
+  "defaults": {},
+  "preview": "linear-map"
+}

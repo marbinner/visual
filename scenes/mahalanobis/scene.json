@@ -1,0 +1,19 @@
+{
+  "id": "mahalanobis",
+  "version": 1,
+  "title": "Mahalanobis distance",
+  "order": 34,
+  "family": "geometry",
+  "presentation": "distance",
+  "description": "Drag a point to compare ordinary distance with distance measured in the units of a Gaussian cloud.",
+  "tags": [
+    "Gaussian",
+    "Mahalanobis",
+    "inverse",
+    "precision",
+    "chi-square",
+    "outlier"
+  ],
+  "defaults": {},
+  "preview": "mahalanobis"
+}

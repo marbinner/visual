@@ -2,6 +2,14 @@
 import type { Camera, View } from '../rendering/projection.ts';
 export type { Camera, View };
 
+export type Formula =
+  | string
+  | {
+      symbol: string;
+      rows: readonly (readonly string[])[];
+      suffix?: string;
+    };
+
 export type Value = string | number | boolean;
 export type Range = {
   value: number;
@@ -143,7 +151,7 @@ export interface Experiment<S = State, D = object> {
   change?(state: S, name: keyof S): void;
   describe?(state: Readonly<S>): {
     summary?: string;
-    formula?: string;
+    formula?: Formula;
     evidence?: string;
     note?: string;
     hint?: string;

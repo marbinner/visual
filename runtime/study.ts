@@ -1,4 +1,4 @@
-import type { Manifest, State } from './api.ts';
+import type { Formula, Manifest, State } from './api.ts';
 import { indexURL, link, numberLabel, record, solved } from './course.ts';
 import { $ } from './dom.ts';
 import { equations } from './equations.ts';
@@ -157,7 +157,7 @@ export function study(signal: AbortSignal, pause: () => void) {
         ),
       );
     },
-    update(state: State, formula = '', evidence = '') {
+    update(state: State, formula: Formula = '', evidence = '') {
       math.update(state, formula);
       observation = evidence;
       if (current === 2) update();

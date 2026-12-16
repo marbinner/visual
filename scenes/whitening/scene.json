@@ -1,0 +1,21 @@
+{
+  "id": "whitening",
+  "version": 1,
+  "title": "Whitening a Gaussian",
+  "order": 33,
+  "family": "geometry",
+  "presentation": "whitening",
+  "description": "Compare three maps to identity covariance and follow how each rotates a marked draw.",
+  "tags": [
+    "Gaussian",
+    "whitening",
+    "PCA",
+    "ZCA",
+    "Cholesky",
+    "decorrelation",
+    "identity",
+    "covariance"
+  ],
+  "defaults": {},
+  "preview": "whitening"
+}

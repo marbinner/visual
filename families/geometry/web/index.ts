@@ -26,17 +26,14 @@ export const { config, contract, create } = lab({ ...settings, parameters }, mod
         ['Max |c|', fmt(bound)],
         ['Rank', valid ? String(rank) : '—'],
       ],
-      formula:
-        'Σ = [ ' +
-        fmt(a) +
-        ', ' +
-        fmt(c) +
-        ' / ' +
-        fmt(c) +
-        ', ' +
-        fmt(b) +
-        ' ]   ·   ab − c² = ' +
-        fmt(Math.abs(det) < 1e-10 ? 0 : det, 4),
+      formula: {
+        symbol: 'Σ',
+        rows: [
+          [fmt(a), fmt(c)],
+          [fmt(c), fmt(b)],
+        ],
+        suffix: 'det Σ = ' + fmt(Math.abs(det) < 1e-10 ? 0 : det, 4),
+      },
       evidence: sample
         ? 'Sample covariance ' + fmt(sample.xy, 4) + ' · Target ' + fmt(c)
         : 'A direction would have variance ' +

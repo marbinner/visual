@@ -1,0 +1,19 @@
+{
+  "id": "cholesky",
+  "version": 1,
+  "title": "Cholesky sampling",
+  "order": 32,
+  "family": "geometry",
+  "presentation": "cholesky",
+  "description": "Construct a correlated pair one row at a time with a triangular matrix.",
+  "tags": [
+    "Gaussian",
+    "factorization",
+    "Cholesky",
+    "sampling",
+    "triangular",
+    "covariance"
+  ],
+  "defaults": {},
+  "preview": "cholesky"
+}

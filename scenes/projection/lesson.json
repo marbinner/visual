@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 25,
+  "chapter": "Geometry and transformations",
+  "formula": "T = uᵀX ∼ N(uᵀμ, uᵀΣu)",
+  "theory": "Each perpendicular shadow on the line represents one scalar measurement. The gold handle sets its direction. Every linear projection of a Gaussian is normal. Conversely, normality of all linear combinations characterizes a Gaussian vector.",
+  "simulate": "Turn the axis to 0° and 90° to recover the marginal spreads. Find a direction with even greater variance. The violet point in the histogram tracks the highlighted projection.",
+  "steps": [
+    "Write X = μ + AZ with AAᵀ = Σ. Then T = uᵀμ + (Aᵀu)ᵀZ.",
+    "The components of Z are independent standard normals. Their weighted sum is Gaussian with variance equal to the squared length of its coefficient vector.",
+    "That squared length is (Aᵀu)ᵀ(Aᵀu) = uᵀΣu. A projection onto an eigenvector therefore has variance equal to its eigenvalue."
+  ],
+  "question": "If u is replaced by −u, what happens to the variance?",
+  "choices": [
+    "It changes sign",
+    "It is unchanged",
+    "It doubles"
+  ],
+  "answer": 1,
+  "why": "Both copies of u change sign in the quadratic form, so the signs cancel."
+}

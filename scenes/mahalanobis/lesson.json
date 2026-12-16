@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 24,
+  "chapter": "Geometry and transformations",
+  "formula": "D² = (x−μ)ᵀΣ⁻¹(x−μ)   ·   D² ∼ χ²₂ in this model",
+  "theory": "A step along a narrow direction is more unusual than an equally long step along a wide direction. Mahalanobis distance measures the Euclidean length after whitening. The gold ellipse encloses the same mass as the shaded area under the squared-distance density.",
+  "simulate": "Place the point on the long axis. Move it to the short axis at roughly the same ordinary distance. Increase correlation. Compare the mass indicated by the curve with the fraction of samples inside the ellipse.",
+  "steps": [
+    "Factor Σ = LLᵀ and solve Lu = x−μ. The point in standard coordinates is u.",
+    "Expand its squared length as uᵀu = (x−μ)ᵀL⁻ᵀL⁻¹(x−μ) = D².",
+    "For a draw from this Gaussian, D² = U² + V² with independent standard normal coordinates. Integrating in polar coordinates gives P(D² ≤ q) = 1 − exp(−q/2) for q ≥ 0."
+  ],
+  "question": "What proportion of a nonsingular 2D Gaussian lies inside Mahalanobis radius one?",
+  "choices": [
+    "68.3%",
+    "95%",
+    "39.3%"
+  ],
+  "answer": 2,
+  "why": "The two-dimensional mass is 1 − exp(−1/2) ≈ 0.3935. The familiar 68.3% describes a one-dimensional interval."
+}

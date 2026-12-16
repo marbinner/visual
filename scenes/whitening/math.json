@@ -1,0 +1,30 @@
+[
+  [
+    "Target covariance",
+    "W\\Sigma W^\\top=I"
+  ],
+  [
+    "PCA map",
+    "W=\\Lambda^{-1/2}Q^\\top",
+    [
+      "method",
+      "pca"
+    ]
+  ],
+  [
+    "ZCA map",
+    "W=Q\\Lambda^{-1/2}Q^\\top",
+    [
+      "method",
+      "zca"
+    ]
+  ],
+  [
+    "Cholesky map",
+    "W=L^{-1}",
+    [
+      "method",
+      "triangular"
+    ]
+  ]
+]

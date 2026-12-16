@@ -66,9 +66,11 @@ export async function openSite(t, renderer = 'Canvas', engine = chromium, option
 }
 
 export const nextFrame = (page) =>
-  page.evaluate(
-    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
-  );
+  page.evaluate(async () => {
+    // A web font can change a formula's height and trigger a canvas resize.
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  });
 
 export async function canvasDigest(page, selector = '#plot') {
   await nextFrame(page);

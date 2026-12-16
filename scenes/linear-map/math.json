@@ -1,0 +1,10 @@
+[
+  [
+    "Affine image",
+    "X=\\mu+AZ"
+  ],
+  [
+    "Output covariance",
+    "\\Sigma_X=AA^\\top"
+  ]
+]

@@ -1,0 +1,10 @@
+[
+  [
+    "Coordinate",
+    "T=u^\\top X"
+  ],
+  [
+    "Gaussian projection",
+    "T\\sim\\mathcal N(u^\\top\\mu,u^\\top\\Sigma u)"
+  ]
+]

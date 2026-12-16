@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 21,
+  "chapter": "Geometry and transformations",
+  "formula": "Z ∼ N(0,I)   ⇒   X = μ + AZ ∼ N(μ,AAᵀ)",
+  "theory": "The mint and violet arrows show where the two unit basis vectors go. Every point is transformed by the same matrix. The gold point away from the origin tracks one draw. The square root of the covariance determinant gives the area scaling from standard coordinates.",
+  "simulate": "Replay the transformation. Adjust the two columns until they become parallel. Try changing the shift while keeping the matrix fixed and compare the observed covariance. At time t the matrix is (1−t)I + tA and the shift is tμ.",
+  "steps": [
+    "By linearity of expectation, E[μ + AZ] = μ + A E[Z] = μ.",
+    "Subtract the mean from X. Then E[(X−μ)(X−μ)ᵀ] = A E[ZZᵀ] Aᵀ = AAᵀ.",
+    "Any projection uᵀX is a constant plus a linear combination of independent normal variables. This characterizes a multivariate Gaussian, even when A is singular."
+  ],
+  "question": "Which change moves the center without changing the covariance?",
+  "choices": [
+    "Double A",
+    "Add a constant vector",
+    "Set one row of A to zero"
+  ],
+  "answer": 1,
+  "why": "A constant disappears when the sample is centered."
+}

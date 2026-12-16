@@ -1,4 +1,45 @@
-import type { Manifest, State, Value } from './api.ts';
+import type { Formula, Manifest, State, Value } from './api.ts';
+
+function write(node: Element, value: string) {
+  if (node.textContent !== value) node.textContent = value;
+}
+
+// Reuse the cells so dragging a control doesn't rebuild the math panel.
+function calculator(numbers: HTMLElement) {
+  const matrix = document.createElement('span');
+  matrix.className = 'matrix';
+  const label = document.createElement('span');
+  const grid = document.createElement('div');
+  const suffix = document.createElement('span');
+  matrix.append(label, grid, suffix);
+  return (formula: Formula) => {
+    if (numbers.hidden === !!formula) numbers.hidden = !formula;
+    if (typeof formula === 'string') {
+      if (numbers.firstElementChild) numbers.replaceChildren();
+      write(numbers, formula);
+      return;
+    }
+    const cols = formula.rows[0].length;
+    if (grid.childElementCount !== formula.rows.length * cols) {
+      grid.replaceChildren(
+        ...formula.rows.flatMap((row, i) =>
+          row.map((_, j) => {
+            const cell = document.createElement('span');
+            cell.setAttribute('aria-label', 'Row ' + (i + 1) + ', column ' + (j + 1));
+            return cell;
+          }),
+        ),
+      );
+    }
+    if (numbers.firstChild !== matrix) numbers.replaceChildren(matrix);
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ', auto)';
+    write(label, formula.symbol + ' =');
+    write(suffix, formula.suffix ?? '');
+    formula.rows.forEach((row, i) =>
+      row.forEach((entry, j) => write(grid.children[i * cols + j], entry)),
+    );
+  };
+}
 
 export function equations(signal: AbortSignal, pause: () => void) {
   const region = document.createElement('section');
@@ -8,6 +49,7 @@ export function equations(signal: AbortSignal, pause: () => void) {
   identities.className = 'identities';
   const numbers = document.createElement('div');
   numbers.className = 'calculation';
+  const calculate = calculator(numbers);
   region.append(identities, numbers);
   const sheet = document.createElement('dialog');
   sheet.className = 'math-sheet';
@@ -96,13 +138,12 @@ export function equations(signal: AbortSignal, pause: () => void) {
         }),
       );
     },
-    update(state: State, formula: string) {
+    update(state: State, formula: Formula) {
       for (const { element, field, values } of rules) {
         const hidden = !values.includes(state[field]);
         if (hidden !== element.hidden) element.hidden = hidden;
       }
-      if (numbers.textContent !== formula) numbers.textContent = formula;
-      if (numbers.hidden === !!formula) numbers.hidden = !formula;
+      calculate(formula);
     },
   };
 }

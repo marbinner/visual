@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 22,
+  "chapter": "Geometry and transformations",
+  "formula": "Σ = LLᵀ   ·   X = LZ,   Z ∼ N(0,I)",
+  "theory": "The first output coordinate uses just the first independent draw. The second reuses some of that draw and adds a fresh contribution. The lower triangular factor with positive diagonal is unique for a positive definite covariance.",
+  "simulate": "Stop at 50% to see only the first axis scaled. Continue to add the second row. Vary correlation through zero. Compare the resulting sample covariance to ρσₓσᵧ.",
+  "steps": [
+    "Let L have rows (a,0) and (b,c). Then the entries of LLᵀ are a², ab and b²+c².",
+    "Matching the X variance gives a = σₓ. Matching covariance then gives b = ρσᵧ.",
+    "Set b² + c² = σᵧ² and take the positive square root. This gives c = σᵧ√(1−ρ²)."
+  ],
+  "question": "For σᵧ = 2 and ρ = 0.6, what is the scale of independent noise added to Y?",
+  "choices": [
+    "1.2",
+    "1.6",
+    "2"
+  ],
+  "answer": 1,
+  "why": "The remaining variance is 4(1−0.36) = 2.56. The scale is its square root."
+}
