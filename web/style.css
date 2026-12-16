@@ -294,3 +294,78 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   #legend i { width: 9px }
   .layers label, #count { font-size: 11px; gap: 2px }
 }
+
+/* Course navigation occupies one row in the plot, including in focus mode. */
+#stage { grid-template-columns: minmax(0,1fr); container: stage / inline-size }
+#stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto }
+#study { background: var(--chrome); border-bottom: 1px solid var(--edge); min-width: 0 }
+.lesson-bar, .lesson-tabs, .lesson-bar a, .course-intro { display: flex; align-items: center }
+.lesson-bar { min-height: 40px; padding: 4px clamp(7px,1vw,18px); gap: 3px; font-size: 12px }
+.lesson-bar a { justify-content: center; color: #bbcce3; min-height: 30px; border-radius: 5px }
+.lesson-bar a:not(.lesson-index) { font-size: 21px; min-width: 28px; line-height: 1 }
+.lesson-index { padding: 0 6px; font-weight: 550 }
+.lesson-bar a:hover { background: var(--control); color: var(--bright) }
+.lesson-name { padding-left: 8px; color: var(--low); text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
+.lesson-tabs, .lesson-bar select { margin-left: auto }
+.lesson-bar select { display: none }
+.lesson-tabs button { height: 29px; font-size: 12px; padding: 0 clamp(7px,.8vw,12px) }
+.lesson-tabs button[aria-pressed=true] { color: var(--accent); background: #193642 }
+.lesson-body {
+  border-top: 1px solid var(--edge); padding: 9px var(--pad) 11px;
+  max-height: min(31vh,190px); overflow-y: auto; scrollbar-width: thin;
+  font-size: 13px; line-height: 1.5; color: #c7d5e8; overflow-wrap: anywhere;
+}
+.lesson-body strong { font: 15px/1.55 Georgia,serif; color: var(--bright) }
+.lesson-body p { max-width: 100ch }
+.lesson-body strong + p, .lesson-body button + p:not(:empty) { margin-top: 4px }
+.lesson-body b { font: 12px var(--mono); color: var(--accent); margin-right: 5px }
+.lesson-body output { display: inline-block; margin: 5px 12px 0 0; font-size: 12px; line-height: 1.45 }
+.lesson-body button { color: var(--text); background: var(--control); padding: 4px 10px; height: auto; min-height: 28px; font-size: 12px; margin: 7px 6px 0 0; text-align: left }
+.lesson-body button:hover { background: #31435c }
+.lesson-body button:disabled { opacity: .4; cursor: default }
+.lesson-body [data-result=no] { color: #ffc293; background: #483136 }
+.lesson-body [data-result=yes] { color: var(--accent); background: #1c4349 }
+#course-links { display: flex; flex-wrap: wrap; margin: -6px 0 20px; gap: 8px }
+#course-links a, .course-intro a { font-weight: 550; color: var(--accent); background: #183642; padding: 8px 14px; border-radius: 7px; font-size: 13px }
+#course-links a:hover, .course-intro a:hover { background: #244550 }
+#curriculum { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(335px,100%),1fr)); gap: 16px; align-items: start }
+#curriculum section { min-width: 0; padding: 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--chrome) }
+.course-intro { grid-column: 1 / -1; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; color: #c3d0e0; font-size: 13px }
+.course-intro progress { flex: 1 0 80px; max-width: 260px; height: 6px; accent-color: var(--accent) }
+#curriculum h3 { font-size: 16px; margin: 5px 8px 10px; color: var(--bright); font-weight: 550; letter-spacing: -.25px }
+#curriculum section a { display: grid; grid-template-columns: 28px 1fr 18px; align-items: center; border-radius: 6px; padding: 9px 8px; color: #c3d0e0 }
+#curriculum section span { font: 12px var(--mono); color: var(--low) }
+#curriculum section a:hover { background: #182d45; color: white }
+#curriculum .passed, .lesson-bar .passed, #all-scenes { color: var(--accent) }
+.lesson-bar .passed::after { content: " ✓"; padding-left: 5px }
+@container stage (width < 860px) {
+  .lesson-name { display: none }
+  #hint { display: none }
+}
+@container stage (width < 600px) {
+  .lesson-bar select { display: block }
+  .lesson-tabs { display: none }
+  .lesson-bar { font-size: 11px; gap: 0 }
+  .lesson-index { padding: 0 3px }
+  .lesson-body { font-size: 12px; padding-block: 8px }
+  .lesson-body strong { font-size: 14px }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
+  main[data-study=open]:has(aside:not([hidden])) { grid-template-rows: minmax(548px,1fr) auto }
+}
+@media (max-width:430px) {
+  main[data-study] .sliders label { min-width: 0; font-size: 12px }
+  main[data-study] .sliders output { font-size: 12px }
+  .layers .select-row { flex-wrap: wrap }
+  .layers .select-row select { max-width: 100% }
+}
+
+@media (max-width:679px) and (orientation:portrait), (max-width:600px) {
+  main:has(.metrics) .seed-row { flex-wrap: wrap; gap: 6px; justify-content: space-between }
+  main:has(.metrics) #seed { position: static; font-size: 11px }
+  main:has(.metrics) #sample { padding-inline: 6px; min-width: 0 }
+  main:has(.metrics) #sample svg { display: none }
+  main:has(.metrics) .metrics { grid-template-columns: minmax(0,1fr) auto; overflow-wrap: anywhere }
+  main:has(.metrics) .metrics dd { max-width: 11ch }
+}
+#explorer:has(#study[hidden]) ~ #shortcuts .study-key { display: none }

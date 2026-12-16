@@ -10,6 +10,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "normal"
+version = "0.1.0"
+
+[[package]]
+name = "normal-curve"
+version = "0.1.0"
+dependencies = [
+ "normal",
+ "sampling",
+]
+
+[[package]]
 name = "probability"
 version = "0.1.0"
 dependencies = [

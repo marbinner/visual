@@ -1,0 +1,21 @@
+{
+  "id": "tails",
+  "version": 1,
+  "title": "Rare events and tails",
+  "order": 15,
+  "family": "normal-curve",
+  "presentation": "survival",
+  "description": "Follow a threshold out to ten standard deviations and compare expected exceedances with observed ones.",
+  "tags": [
+    "Gaussian",
+    "survival",
+    "probability",
+    "log",
+    "rare",
+    "tails",
+    "68-95-99.7",
+    "Mills"
+  ],
+  "defaults": {},
+  "preview": "tails"
+}

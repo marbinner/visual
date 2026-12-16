@@ -1,0 +1,20 @@
+{
+  "id": "quantile",
+  "version": 1,
+  "title": "CDF and quantiles",
+  "order": 14,
+  "family": "normal-curve",
+  "presentation": "percentile",
+  "description": "Set a target percentile or drag a cutoff to invert the Gaussian cumulative distribution.",
+  "tags": [
+    "Gaussian",
+    "percentile",
+    "median",
+    "CDF",
+    "inverse",
+    "quantile",
+    "sampling"
+  ],
+  "defaults": {},
+  "preview": "quantile"
+}

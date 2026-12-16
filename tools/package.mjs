@@ -17,6 +17,7 @@ import { build } from 'esbuild';
 
 import { bindModel } from '../runtime/model.ts';
 import { checkConfig, checkScene, slug, pageSize } from '../runtime/schema.ts';
+import { courses } from './courses.mjs';
 import { planReplays } from './replay.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -55,6 +56,7 @@ export function checkDependency(source, target) {
       ? shared ||
         target.startsWith('families/' + id + '/web/') ||
         target === 'runtime/model.ts' ||
+        target === 'runtime/lab.ts' ||
         target === 'runtime/api.ts'
       : layer === 'runtime'
         ? shared || target.startsWith('runtime/')
@@ -108,7 +110,10 @@ function json(path, data) {
 export function writeScenes(out, scenes, families, home) {
   const ids = new Set();
   const entries = [];
-  for (const { id, scene } of scenes) {
+  const records = Array.from(scenes);
+  const { outlines, links } = courses(records);
+  for (const course of outlines) json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
+  for (const { id, scene, lesson } of records) {
     if (ids.has(id)) throw new Error('Duplicate scene ' + id);
     ids.add(id);
     const family = families.get(scene?.family);
@@ -120,7 +125,11 @@ export function writeScenes(out, scenes, families, home) {
     if (!family.assets.has('web/' + art + '.svg')) throw new Error(id + ': missing preview ' + art);
     const { title, description, tags } = scene;
     const preview = './families/' + scene.family + '/web/' + art + '.svg?v=' + family.rev;
-    json(join(out, 'scenes', id, 'scene.json'), { ...scene, revision: family.rev });
+    json(join(out, 'scenes', id, 'scene.json'), {
+      ...scene,
+      revision: family.rev,
+      lesson: lesson ? { ...lesson, ...links.get(id) } : undefined,
+    });
     entries.push({
       id,
       title,
@@ -140,6 +149,7 @@ export function writeScenes(out, scenes, families, home) {
   for (let i = 0; i < total; i += pageSize) {
     json(join(out, 'catalog', String(1 + i / pageSize) + '.json'), {
       total,
+      courses: outlines.map(({ id, title, rows }) => ({ id, title, size: rows.length })),
       pageSize,
       entries: entries.slice(i, i + pageSize),
     });
@@ -188,6 +198,9 @@ export async function packageSite(out, scenesDir = join(root, 'scenes')) {
   const scenes = directories(scenesDir).map((id) => ({
     id,
     scene: JSON.parse(readFileSync(join(scenesDir, id, 'scene.json'), 'utf8')),
+    lesson: existsSync(join(scenesDir, id, 'lesson.json'))
+      ? JSON.parse(readFileSync(join(scenesDir, id, 'lesson.json'), 'utf8'))
+      : undefined,
   }));
   const total = writeScenes(out, scenes, families, home);
   return { total, home, families };

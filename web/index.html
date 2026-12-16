@@ -43,14 +43,17 @@
   </header>
   <section id="catalog" role="main" aria-label="Experiment catalog" hidden>
     <div class="catalog-head">
-      <h2>Experiments</h2>
+      <h2 id="library-title">Experiments</h2>
+      <a href="#/catalog" id="all-scenes" hidden>All experiments ↗</a>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="search" type="search" placeholder="Search experiments" aria-label="Search experiments" autocomplete="off">
         <kbd>/</kbd>
       </label>
     </div>
+    <div id="course-links" hidden></div>
     <p id="result-count" role="status"></p>
+    <div id="curriculum" hidden></div>
     <div id="entries"></div>
     <nav id="pages" aria-label="Experiment pages" hidden>
       <a id="prev-page">← Previous</a>
@@ -65,12 +68,13 @@
   </section>
   <main id="explorer" inert>
     <section id="stage" aria-label="Interactive plot">
+      <div id="study" hidden></div>
       <div id="viewport" tabindex="0" role="group" aria-label="Plot" aria-describedby="hint height-note summary">
         <canvas id="plot"></canvas>
         <canvas id="ink"></canvas>
         <kbd id="key-count" hidden></kbd>
+        <p id="height-note" hidden></p>
       </div>
-      <p id="height-note" hidden></p>
       <div class="plot-bar">
         <div id="legend" hidden></div>
         <div id="transport" role="group" aria-label="Playback" hidden>

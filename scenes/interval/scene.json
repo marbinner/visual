@@ -1,0 +1,20 @@
+{
+  "id": "interval",
+  "version": 1,
+  "title": "Density and probability",
+  "order": 12,
+  "family": "normal-curve",
+  "presentation": "area",
+  "description": "Drag two endpoints to connect the area under a density to the change in its cumulative probability.",
+  "tags": [
+    "Gaussian",
+    "area",
+    "interval",
+    "probability",
+    "pdf",
+    "cdf",
+    "empirical"
+  ],
+  "defaults": {},
+  "preview": "interval"
+}

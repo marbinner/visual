@@ -3,6 +3,7 @@ import { clamp } from './camera.ts';
 import { $ } from './dom.ts';
 type Run = () => void;
 interface Actions {
+  study: { cycle(): void; previous(): void; next(): void };
   hit?(at: Pointer): Hit | undefined;
   shortcuts?: Shortcut[];
   move(dx: number, dy: number): void;
@@ -152,6 +153,10 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
     const value = document.createElement('dd');
     term.textContent = label;
     value.textContent = description;
+    if (label === 'm' || label === '{ }') {
+      term.className = 'study-key';
+      value.className = 'study-key';
+    }
     list.append(term, value);
     for (const [key, run] of Object.entries(bindings)) {
       if (keys.has(key) || /^[1-9]$/.test(key) || key === 'Escape')
@@ -202,6 +207,10 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
 
   for (const { label, description, bindings, repeat } of actions.shortcuts ?? [])
     row(label, description, bindings, repeat);
+  if (!keys.has('m') && !keys.has('{') && !keys.has('}')) {
+    row('m', 'Cycle lesson modes', { m: actions.study.cycle });
+    row('{ }', 'Previous or next lesson', { '{': actions.study.previous, '}': actions.study.next });
+  }
   let prefix = '';
   function count(value = '') {
     if (prefix === value) return;

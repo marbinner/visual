@@ -1,8 +1,14 @@
+import { outline, indexURL } from './course.ts';
 import { $ } from './dom.ts';
 import { pageSize as limit } from './schema.ts';
 type Entry = { id: string; title: string; tags: string[]; description?: string; preview?: string };
 type Row = [string, string, string[]];
-type Page = { total: number; pageSize: number; entries: Entry[] };
+type Page = {
+  courses?: { id: string; title: string; size: number }[];
+  total: number;
+  pageSize: number;
+  entries: Entry[];
+};
 type Index = Array<Entry & { text: string }>;
 export type Session = { index?: Index };
 const path = (page: number, q: string) => {
@@ -33,6 +39,17 @@ function link(entry: Entry, compact: boolean) {
 export async function browse(params: URLSearchParams, signal: AbortSignal, session: Session) {
   const search = $('search');
   const results = $('entries');
+  const course = params.get('course');
+  const courses = $('course-links');
+  $('curriculum').hidden = !course;
+  $('all-scenes').hidden = !course;
+  $('library-title').textContent = 'Experiments';
+  $('pages').hidden = true;
+  courses.hidden = true;
+  results.hidden = !!course;
+  $('result-count').textContent = '';
+  if (search.parentElement) search.parentElement.hidden = !!course;
+  if (course) return outline(course, signal);
   search.value = params.get('q') || '';
   if (!matchMedia('(pointer: coarse)').matches) search.focus({ preventScroll: true });
   let index: Promise<Index> | Index | undefined,
@@ -72,9 +89,20 @@ export async function browse(params: URLSearchParams, signal: AbortSignal, sessi
         pageSize = limit;
         entries = matches.slice((page - 1) * pageSize, page * pageSize);
       } else {
-        ({ total, pageSize, entries } = await load<Page>(page));
+        const data = await load<Page>(page);
+        if (signal.aborted || sequence !== last) return;
+        ({ total, pageSize, entries } = data);
+        courses.replaceChildren(
+          ...(data.courses ?? []).map(({ id, title, size }) => {
+            const a = document.createElement('a');
+            a.href = indexURL(id);
+            a.textContent = title + ' · ' + size + ' lessons →';
+            return a;
+          }),
+        );
       }
       if (signal.aborted || sequence !== last) return;
+      courses.hidden = !!q || !courses.childElementCount;
       const pages = Math.ceil(total / pageSize);
       if (page > Math.max(1, pages)) throw new Error('Page unavailable');
       $('result-count').textContent = total

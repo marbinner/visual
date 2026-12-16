@@ -136,7 +136,7 @@ Canvas works by default. Paint an opaque background and the plot with `ctx`. For
 
 The [shared rendering modules](rendering/) provide orthographic projection, a grid and accelerated paths. A path has a fixed stride of `steps + 1` vertices. Pack each as `[x, y, z, time]` with time running from 0 to 1. Create `drawTrails()` once, pass the same array until the data change, and supply `clip` in CSS pixels for a subregion. The renderer tracks uploads separately for each driver.
 
-Browser imports are checked during bundling. A family can import its own modules, the shared rendering library, `runtime/api.ts` and `runtime/model.ts`. The runtime can import rendering code. Rendering modules depend only on each other. Extract reusable Rust code into `crates/`. Keep module initialization safe to run in Node, since the build loads each entry point before publishing.
+Browser imports are checked during bundling. A family can import its own modules, the shared rendering library, `runtime/api.ts`, `runtime/lab.ts` and `runtime/model.ts`. The runtime can import rendering code. Rendering modules depend only on each other. Extract reusable Rust code into `crates/`. Keep module initialization safe to run in Node, since the build loads each entry point before publishing.
 
 ## Benchmarks
 
@@ -156,3 +156,11 @@ Run `npm run benchmark -- --scene example --headed --full` after rebuilding. Com
 ## Checks before publishing
 
 Use `npm run format` to format browser code, tools and tests. `npm run check` runs strict TypeScript, lint and format checks. Follow the [local build and test commands](README.md#local-preview). Include an analytic or deterministic model test and exercise the actual scene through the packaged website. Check 2D and 3D behavior where supported, touch and keyboard controls, share, reset and renderer fallback. The [browser helpers](tests/browser.mjs) and [walk tests](tests/walks.test.mjs) show how to do that. For performance-sensitive changes, compare identical replays using the same device and browser.
+
+## Adding a lesson
+
+A scene can have an optional [lesson.json](scenes/normal/lesson.json) alongside its manifest. Choose a course slug, a unique positive number within that course and a chapter heading. Write a formula, a short explanation, an experiment that uses the controls, at least two derivation steps, a prediction with distinct choices, the zero-based answer index and its explanation. The build validates the lesson and generates the ordered outline and neighboring links. Only opening the outline loads all the titles. Progress stays on the device, keyed by stable scene ID.
+
+For a chart with a few curves and small point sets, [lab](runtime/lab.ts) creates typed controls, an updating statistics panel and a Canvas view. Its setup runs once per presentation. Compute simulation data on parameter changes and draw from it on camera changes. The [chart helpers](rendering/chart.ts) provide ticks, clipping, curves, markers, histograms and inverse pointer transforms. Finish each chart with `end()`. For larger geometry use the rendering drivers described above.
+
+For either implementation, return a live equation as `formula` and a measured result as `evidence` from the description. Keep the authored text valid across the control range, including degenerate cases. Use `?mode=theory`, `?mode=simulate`, `?mode=derive` or `?mode=challenge` after the scene ID to share a mode directly.

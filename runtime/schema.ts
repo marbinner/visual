@@ -8,7 +8,7 @@ const text = (value: unknown) => typeof value === 'string' && value.trim().lengt
 const inRange = (value: unknown, min: number, max: number): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
 const reserved = new Set(
-  'v view step seed angle tilt zoom dx dy plot ink settings panel help camera play reset renderer sample share viewport'.split(
+  'v view mode step seed angle tilt zoom dx dy plot ink settings panel help camera play reset renderer sample share viewport'.split(
     ' ',
   ),
 );

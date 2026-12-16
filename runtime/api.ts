@@ -49,6 +49,7 @@ export interface Scene {
 }
 export interface Manifest extends Scene {
   revision: string;
+  lesson?: import('./course.ts').Lesson;
 }
 export type State = Record<string, Value> & { view: View };
 type Fields<T> = {
@@ -141,6 +142,8 @@ export interface Experiment<S = State, D = object> {
   change?(state: S, name: keyof S): void;
   describe?(state: Readonly<S>): {
     summary?: string;
+    formula?: string;
+    evidence?: string;
     note?: string;
     hint?: string;
     disabled?: readonly (keyof S & string)[];

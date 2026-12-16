@@ -1,0 +1,18 @@
+{
+  "id": "normal",
+  "version": 1,
+  "title": "The bell curve",
+  "order": 11,
+  "family": "normal-curve",
+  "description": "Drag the peak and shoulder to see how mean and spread shape the density and its logarithm.",
+  "tags": [
+    "Gaussian",
+    "normal",
+    "pdf",
+    "mean",
+    "variance",
+    "symmetry"
+  ],
+  "defaults": {},
+  "preview": "normal"
+}

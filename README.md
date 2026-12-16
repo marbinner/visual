@@ -2,6 +2,14 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Gaussian course](https://marbinner.github.io/visual/#/catalog?course=gaussian)
+
+Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag the gold peak or the violet shoulder. See how the same operation changes the histogram and the quadratic log density. Try [a one-in-a-billion tail](https://marbinner.github.io/visual/#/tails?cutoff=6&mode=simulate) or [find the boundary of a central 95% interval](https://marbinner.github.io/visual/#/quantile?prob=97.5&mode=derive).
+
+**Explore** changes the model directly. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
+
+## More experiments
+
 | Experiment | Try this |
 | --- | --- |
 | [Bivariate Gaussian](https://marbinner.github.io/visual/#/gaussian) | Move the correlation through zero. Switch to 3D to see how the probability contours sit on the density surface. |
@@ -29,6 +37,7 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 | `h j k l` | Pan in 2D or orbit in 3D |
 | `+` `-` `0` | Zoom in, zoom out, fit |
 | `v` `p` | Switch view, toggle the parameter panel |
+| `m` `{` `}` | Cycle lesson modes, previous lesson, next lesson |
 | `Shift + r` | Resample with a new seed |
 | `Space` `,` `.` | Play or pause, step back, step forward |
 | `g` `G` `r` | First step, final step, replay the same sample |

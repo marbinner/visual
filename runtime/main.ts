@@ -66,7 +66,10 @@ async function open() {
       return;
     }
 
-    const fromCatalog = !!catalog;
+    const focus =
+      !!catalog ||
+      document.activeElement === $('viewport') ||
+      $('study').contains(document.activeElement);
     active?.suspend();
     show('scene');
     $('explorer').inert = true;
@@ -110,7 +113,7 @@ async function open() {
       active = host.createHost(key, family, bindModel(family.contract, wasm), fail);
     }
     $('tools').hidden = false;
-    active.restore(scene, params, fromCatalog);
+    active.restore(scene, params, focus);
     $('scene-title').textContent = scene.title;
     document.title = scene.title + ' · Visual';
   } catch (error) {
@@ -119,7 +122,8 @@ async function open() {
 }
 
 // Preserve the exact experiment when returning via browser history.
-$('browse').addEventListener('click', (event) => {
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element && event.target.closest('#browse, #study a'))) return;
   if (active?.scene && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     returnTo = active.snapshot();
     history.replaceState(null, '', returnTo);

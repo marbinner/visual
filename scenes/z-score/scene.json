@@ -1,0 +1,22 @@
+{
+  "id": "z-score",
+  "version": 1,
+  "title": "Standardization",
+  "order": 13,
+  "family": "normal-curve",
+  "presentation": "standard",
+  "description": "Match a raw measurement to its distance from the mean in standard deviations.",
+  "tags": [
+    "Gaussian",
+    "normal",
+    "standard",
+    "z-score",
+    "scale",
+    "affine"
+  ],
+  "defaults": {
+    "mu": 1,
+    "sigma": 2
+  },
+  "preview": "z-score"
+}

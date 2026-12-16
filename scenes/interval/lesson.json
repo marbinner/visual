@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 2,
+  "chapter": "The bell curve",
+  "formula": "P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx = F(b) − F(a)   for a ≤ b",
+  "theory": "Height is density per unit of x. Probability is area. A narrow Gaussian can have density above one while every interval has probability at most one. The bottom plot measures the same mass vertically.",
+  "simulate": "Set σ to 0.25. Narrow the interval around the peak, then set both endpoints to the mean. Check the shaded probability against the fraction of draws inside.",
+  "steps": [
+    "Define F(t) = P(X ≤ t). The events X ≤ a and a < X ≤ b partition X ≤ b.",
+    "Subtract F(a) from F(b). A continuous distribution assigns zero probability to either endpoint.",
+    "For a tiny width h, F(a+h) − F(a) ≈ h f(a). Dividing by h and taking a limit gives F′(a) = f(a)."
+  ],
+  "question": "Can a Gaussian density at zero exceed 1?",
+  "choices": [
+    "Yes, with sufficiently small σ and μ = 0",
+    "No, it is a probability",
+    "Only for negative σ"
+  ],
+  "answer": 0,
+  "why": "With μ = 0 and σ = 0.25 the density at zero is about 1.596. Its integral over the real line is still one."
+}

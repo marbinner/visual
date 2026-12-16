@@ -6,6 +6,7 @@ import { display } from './display.ts';
 import { $ } from './dom.ts';
 import { connect } from './graphics.ts';
 import { stateFrom, checkScene, fields, valid, boundFields } from './schema.ts';
+import { study } from './study.ts';
 
 // A host owns the controls, graphics and input for one presentation.
 // Direct preset changes reuse it without replacing its graphics device.
@@ -20,6 +21,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   const inputs = controls(config, change, signal);
   const experiment = family.create({ model, readout, legend, signal, rename, set });
   const screen = display(experiment);
+  const guide = study(signal);
   $('explorer').dataset.layout = config.layout ?? 'single';
   const view = $('viewport');
   const scrub = $('scrub');
@@ -42,7 +44,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     moving = false,
     dirty = false;
   const camera = () => views[state.view];
-  const link = () => snapshot(scene, state, camera());
+  const link = () => snapshot(scene, state, camera()) + guide.snapshot();
 
   function request(motion = false) {
     moving ||= motion;
@@ -50,7 +52,15 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       pending = requestAnimationFrame(draw);
   }
   function describe() {
-    const { summary = '', note = '', hint, disabled } = experiment.describe?.(state) ?? {};
+    const {
+      summary = '',
+      note = '',
+      hint,
+      disabled,
+      formula,
+      evidence,
+    } = experiment.describe?.(state) ?? {};
+    guide.update(formula, evidence);
     inputs.disable(disabled);
     if (hint && $('hint').textContent !== hint) $('hint').textContent = hint;
     $('summary').textContent = summary;
@@ -178,6 +188,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     if (timeline) playback(null);
     moving = false;
     inputs.show(state);
+    guide.attach(next, params);
     describe();
     request();
   }
@@ -186,6 +197,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     {
       hit: experiment.hit,
       shortcuts: experiment.shortcuts,
+      study: guide.commands,
       move(dx, dy) {
         const size = experiment.cameraSize?.();
         move(state.view, camera(), size?.w ?? w, size?.h ?? h, dx, dy);

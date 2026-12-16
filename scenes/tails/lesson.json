@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 5,
+  "chapter": "The bell curve",
+  "formula": "P(Z ≥ z) = Φ(−z)   ·   P(|Z| ≥ z) = 2Φ(−z)   for z ≥ 0",
+  "theory": "The lower axis counts powers of ten. The horizontal dashed line marks one expected exceedance. A sample with zero hits can still come from a distribution with positive tail probability. The calculation evaluates the small tail directly.",
+  "simulate": "At 65,536 draws, move from z = 3 to z = 5 and resample. Compare the expected and actual counts. At z = 9, read the probability from the lower curve.",
+  "steps": [
+    "Symmetry sends the right tail at z to the left tail at −z. For z > 0, bound φ(t) above by (t/z)φ(t) when t ≥ z.",
+    "Integrate and use φ′(t) = −tφ(t). The result is P(Z ≥ z) ≤ φ(z)/z. Integration by parts also gives P(Z ≥ z) ≥ zφ(z)/(1 + z²).",
+    "In n independent trials the expected hit count is np and the chance of zero hits is (1 − p)ⁿ. For small p this is approximately exp(−np)."
+  ],
+  "question": "If a rare event has one expected hit in a large sample, roughly how often will the sample have zero hits?",
+  "choices": [
+    "37%",
+    "0%",
+    "63%"
+  ],
+  "answer": 0,
+  "why": "With p = 1/n, the zero-hit probability approaches e⁻¹ ≈ 0.368."
+}

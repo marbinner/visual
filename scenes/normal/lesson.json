@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 1,
+  "chapter": "The bell curve",
+  "formula": "f(x) = exp(−(x − μ)² / (2σ²)) / (σ√(2π))",
+  "theory": "The center μ is the mean, median and mode. The standard deviation σ is the distance from the peak to either inflection point. The shaded band holds about 68.27% of the mass for every σ > 0.",
+  "simulate": "Start with 128 draws. Change σ from 1 to 2, then increase the draw count. Compare the blue histogram to the density and check which fraction stays the same.",
+  "steps": [
+    "Write X = μ + σZ with Z standard normal. A small interval of width dx maps to dz = dx/σ.",
+    "Conserve probability to get f(x) = φ((x − μ)/σ) / σ. The factor 1/σ keeps the total area equal to one.",
+    "Take logs. The result is a parabola with curvature −1/σ². Differentiating f twice gives f″(x) = f(x)((x − μ)² − σ²)/σ⁴, so the inflection points are μ ± σ."
+  ],
+  "question": "If σ doubles and μ stays fixed, what happens to the height of the peak?",
+  "choices": [
+    "It doubles",
+    "It halves",
+    "It stays fixed"
+  ],
+  "answer": 1,
+  "why": "At the center the exponential equals one. The remaining factor is proportional to 1/σ."
+}
