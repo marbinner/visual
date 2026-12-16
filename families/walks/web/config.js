@@ -1,3 +1,6 @@
+// Stable Wasm IDs. Menu order can change independently of the model.
+export const processIds = {gaussian:0,symmetric:1,bridge:2};
+
 export const config = {
   views: {'2d':'Planar paths', '3d':'Spatial paths'},
   parameters: {

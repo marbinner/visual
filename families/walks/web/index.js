@@ -1,4 +1,4 @@
-import {config} from './config.js';
+import {config,processIds} from './config.js';
 import {frame,statistics,paths,overlay} from './paths.js';
 export {config};
 
@@ -25,8 +25,7 @@ export function create({model,readout,drawGrid,rename}) {
       const {count,seed,kind} = state;
       const next = [count,seed,kind].join('-');
       if (key!==next) {
-        const index = config.parameters.kind.options.indexOf(kind);
-        const address = model.generate(count,seed,index);
+        const address = model.generate(count,seed,processIds[kind]);
         if (!address) throw new Error('Cannot generate these paths');
         data = new Float32Array(model.memory.buffer,address,count*stride*4);
         key = next;

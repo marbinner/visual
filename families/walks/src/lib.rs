@@ -9,6 +9,11 @@ const MAX_PATHS: usize = 256;
 const DT_SQRT: f32 = 1.0 / 16.0;
 type Point = [f32; 4];
 
+// Public process IDs in shared links are translated to this stable ABI.
+const GAUSSIAN: u32 = 0;
+const SYMMETRIC: u32 = 1;
+const BRIDGE: u32 = 2;
+
 thread_local! {
     static PATHS: RefCell<Vec<Point>> = const { RefCell::new(Vec::new()) };
 }
@@ -22,7 +27,7 @@ pub extern "C" fn steps() -> usize {
 /// axis, 2 = standard Brownian bridge. Volatility and drift are applied later.
 #[unsafe(no_mangle)]
 pub extern "C" fn generate(count: usize, seed: u32, kind: u32) -> *const Point {
-    if count == 0 || count > MAX_PATHS || kind > 2 {
+    if count == 0 || count > MAX_PATHS || !matches!(kind, GAUSSIAN | SYMMETRIC | BRIDGE) {
         return std::ptr::null();
     }
     let mut rng = SplitMix64(u64::from(seed));
@@ -33,7 +38,7 @@ pub extern "C" fn generate(count: usize, seed: u32, kind: u32) -> *const Point {
             let mut spare = None;
             for (i, point) in path.iter_mut().enumerate().skip(1) {
                 for axis in &mut pos {
-                    let increment = if kind == 1 {
+                    let increment = if kind == SYMMETRIC {
                         if rng.open_unit() < 0.5 { -1. } else { 1. }
                     } else if let Some(z) = spare.take() {
                         z
@@ -46,7 +51,7 @@ pub extern "C" fn generate(count: usize, seed: u32, kind: u32) -> *const Point {
                 }
                 *point = [pos[0], pos[1], pos[2], i as f32 / STEPS as f32];
             }
-            if kind == 2 {
+            if kind == BRIDGE {
                 // B(t) - t B(1) has variance t(1-t) and is exactly zero at 1.
                 for p in &mut path[1..] {
                     for k in 0..3 {
@@ -119,7 +124,7 @@ mod tests {
                     }
                 });
             }
-            let expected = if kind == 2 {
+            let expected = if kind == BRIDGE {
                 [0., 0.1875, 0.25, 0.125]
             } else {
                 [0., 0.25, 0.5, 0.25]
