@@ -1,0 +1,20 @@
+{
+  "id": "sums",
+  "version": 1,
+  "title": "Sums and differences",
+  "order": 22,
+  "family": "algebra",
+  "presentation": "combine",
+  "description": "Rotate lines of constant sum across correlated draws and watch the distribution of the weighted sum.",
+  "tags": [
+    "Gaussian",
+    "correlation",
+    "sum",
+    "difference",
+    "linear",
+    "covariance",
+    "projection"
+  ],
+  "defaults": {},
+  "preview": "sums"
+}

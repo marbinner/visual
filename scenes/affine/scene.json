@@ -1,0 +1,18 @@
+{
+  "id": "affine",
+  "version": 1,
+  "title": "Affine transformations",
+  "order": 21,
+  "family": "algebra",
+  "description": "Move one observation through a stretch, reflection and translation, including collapse to a point.",
+  "tags": [
+    "Gaussian",
+    "linear",
+    "scale",
+    "shift",
+    "reflection",
+    "degenerate"
+  ],
+  "defaults": {},
+  "preview": "affine"
+}

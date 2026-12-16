@@ -1,0 +1,19 @@
+{
+  "id": "convolution",
+  "version": 1,
+  "title": "Convolution",
+  "order": 23,
+  "family": "algebra",
+  "presentation": "convolution",
+  "description": "Slide a reflected density across another one. Each shaded overlap becomes one height in the sum density.",
+  "tags": [
+    "Gaussian",
+    "convolution",
+    "sum",
+    "integral",
+    "independent",
+    "overlap"
+  ],
+  "defaults": {},
+  "preview": "convolution"
+}

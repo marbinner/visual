@@ -177,3 +177,17 @@ test('the polar integral, animated bins, CLT comparison and entropy recompute fr
   await scene(page, url, 'max-entropy?fraction=0', 'Maximum entropy');
   assert.match(await summary.textContent(), /Gap 0,/);
 });
+
+test('Gaussian algebra preserves singular limits and the distinction between products', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', undefined, {}, 'affine?scale=0&shift=3');
+  const summary = page.locator('#summary');
+  assert.match(await summary.textContent(), /Mean 3, Variance 0/);
+  await scene(page, url, 'sums?rho=1&factor=-1', 'Sums and differences');
+  assert.match(await summary.textContent(), /Variance 0, SD 0, Sample SD 0/);
+  await scene(page, url, 'convolution?total=0', 'Convolution');
+  assert.match(await summary.textContent(), /Density 0.3192/);
+  await scene(page, url, 'products', 'Two kinds of product');
+  assert.match(await summary.textContent(), /Fused SD 0.707.*SD\(XY\) 1/);
+  await scene(page, url, 'mixtures?a=0&b=0&sx=1&sy=1&weight=0.3&value=3', 'Gaussian mixtures');
+  assert.match(await summary.textContent(), /From X 30%/);
+});

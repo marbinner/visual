@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 11,
+  "chapter": "Gaussian algebra",
+  "formula": "X ∼ N(μ, σ²)   ⇒   cX + d ∼ N(cμ + d, c²σ²)",
+  "theory": "Changing units shifts the center and rescales the spread. A negative multiplier reverses order. The gold markers follow the same draw on both axes. At c = 0 all draws coincide at d and there is no ordinary density.",
+  "simulate": "Mark a draw above the mean. Change c from positive to negative, stopping at zero. The gold point switches sides. Resample and compare the two histograms with their predicted shapes.",
+  "steps": [
+    "Write X = μ + σZ. Substitution gives Y = cμ + d + cσZ. The random part has mean zero.",
+    "A standard normal has the same law after reflection, so cσZ has the law of |c|σZ. Squaring the scale gives variance c²σ².",
+    "For c ≠ 0, the density is fₓ((y−d)/c)/|c| by change of variables. At c = 0 use P(Y = d) = 1 instead."
+  ],
+  "question": "If X has standard deviation 3, what is the standard deviation of −2X + 5?",
+  "choices": [
+    "−6",
+    "6",
+    "36"
+  ],
+  "answer": 1,
+  "why": "Offsets leave spread unchanged. The absolute multiplier doubles the standard deviation."
+}

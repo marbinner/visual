@@ -1,0 +1,21 @@
+{
+  "id": "products",
+  "version": 1,
+  "title": "Two kinds of product",
+  "order": 24,
+  "family": "algebra",
+  "presentation": "product",
+  "description": "Compare the normalized product of two Gaussian densities to a histogram of independent products XY.",
+  "tags": [
+    "Gaussian",
+    "precision",
+    "information",
+    "fusion",
+    "density",
+    "product",
+    "random",
+    "variable"
+  ],
+  "defaults": {},
+  "preview": "products"
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 15,
+  "chapter": "Gaussian algebra",
+  "formula": "q(x) = w f(x) + (1 − w) g(x)   ·   P(A | x) = w f(x) / q(x)",
+  "theory": "The model first chooses a population A or B and then samples its Gaussian. A mixture may have one peak or several. The gold curve is the sum of the weighted densities. Violet dots below show the observed fraction from A, the X component, in each bin.",
+  "simulate": "Make the means coincide and choose different spreads. Drag the observation far from the shared mean. Check which component dominates in the tails. Increase the draw count to stabilize the visible estimates.",
+  "steps": [
+    "Let A indicate selection of the first population, with P(A) = w. Apply total probability to get the mixture density.",
+    "Bayes’ rule gives the fraction from the first population at x as its weighted density divided by the total density.",
+    "By total variance, Var = wσ₁² + (1−w)σ₂² + w(1−w)(μ₁−μ₂)². Separation contributes spread even with fixed component variances."
+  ],
+  "question": "If the component densities are identical and w = 0.3, how likely is the first component after observing x?",
+  "choices": [
+    "It depends on x",
+    "30%",
+    "50%"
+  ],
+  "answer": 1,
+  "why": "The common density cancels from the numerator and denominator in Bayes’ rule."
+}

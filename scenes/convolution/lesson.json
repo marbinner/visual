@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 13,
+  "chapter": "Gaussian algebra",
+  "formula": "fₓ₊ᵧ(s) = ∫ fₓ(x) fᵧ(s − x) dx   for independent X and Y",
+  "theory": "To make a fixed total s, each possible value x needs a partner s − x. The gold area measures the product integrated over all such pairs. Sliding the reflected violet curve traces the density of the sum in the lower plot.",
+  "simulate": "Drag the violet peak toward the mint peak. The overlap is largest when their centers meet. Compare the count of sums near the marker with the expected count as you move into either tail.",
+  "steps": [
+    "Change variables from (x,y) to (x,s) with y = s−x. The absolute determinant of this change is one.",
+    "Independence factors the joint density into fₓ(x)fᵧ(s−x). Integrate out x to obtain the convolution.",
+    "Completing the square in x leaves an exponential in s with center μₓ + μᵧ and variance σₓ² + σᵧ². Its area is one because both input densities integrate to one."
+  ],
+  "question": "If two independent standard Gaussian densities are convolved, what is the output variance?",
+  "choices": [
+    "½",
+    "1",
+    "2"
+  ],
+  "answer": 2,
+  "why": "Convolution gives the law of the independent sum, so the two unit variances add."
+}

@@ -369,3 +369,12 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   main:has(.metrics) .metrics dd { max-width: 11ch }
 }
 #explorer:has(#study[hidden]) ~ #shortcuts .study-key { display: none }
+
+/* Keep six-parameter lessons within reach on a compact laptop. */
+@media (min-width: 1025px) and (max-height:850px), (min-width:601px) and (orientation:landscape) and (max-height:780px) {
+  main[data-study] aside:has(.sliders label:nth-child(5)) section { padding-block: 12px }
+  main[data-study] .sliders:has(label:nth-child(5)) { gap: 8px; margin-top: 10px }
+  main[data-study] .sliders:has(label:nth-child(5)) label { row-gap: 1px }
+  main[data-study] aside:has(.sliders label:nth-child(5)) .metrics { margin-top: 9px; gap: 6px }
+  main[data-study] aside:has(.sliders label:nth-child(5)) .layers { gap: 9px }
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 14,
+  "chapter": "Gaussian algebra",
+  "formula": "f(x) = p(x) q(x) / ∫ pq   ·   τ = 1/σ²   ·   τ* = τ₁ + τ₂",
+  "theory": "Multiplying two density values at the same x and normalizing gives a sharper Gaussian. Multiplying independent draws X and Y is a different experiment. The lower plot compares its blue histogram with the gold density from above. At zero means, the product piles up near zero and has heavier tails.",
+  "simulate": "Use two standard normals. Compare the fused SD with SD(XY). Make one spread small and move its mean. Which input pulls the fused density more strongly?",
+  "steps": [
+    "Take the logarithm of the density product. Up to an additive constant it equals −½[τ₁(x−μ₁)² + τ₂(x−μ₂)²].",
+    "Collect powers of x and complete the square. The fused mean is (τ₁μ₁ + τ₂μ₂)/(τ₁ + τ₂) and the variance is 1/(τ₁ + τ₂).",
+    "For independent draws, E[XY] = μ₁μ₂ and E[X²Y²] = (σ₁²+μ₁²)(σ₂²+μ₂²). Subtract the squared mean to get the product variance. Independent standard normals give E[(XY)⁴] = 9, while a unit Gaussian has fourth moment 3."
+  ],
+  "question": "Two standard normal densities are multiplied and normalized. What is the resulting variance?",
+  "choices": [
+    "½",
+    "1",
+    "2"
+  ],
+  "answer": 0,
+  "why": "Each density has precision one. Precision adds to two, so the variance is one half."
+}

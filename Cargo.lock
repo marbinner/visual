@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "algebra"
+version = "0.1.0"
+dependencies = [
+ "normal",
+ "sampling",
+]
+
+[[package]]
 name = "gaussian-process"
 version = "0.1.0"
 dependencies = [

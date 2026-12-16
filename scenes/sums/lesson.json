@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 12,
+  "chapter": "Gaussian algebra",
+  "formula": "Var(X + cY) = σₓ² + c²σᵧ² + 2cρσₓσᵧ",
+  "theory": "These centered variables are jointly Gaussian. Every weighted sum is Gaussian, possibly concentrated at one point. Parallel lines collect pairs with the same value of X + cY. The gold line marks zero. For any pair with finite variance the variance formula still holds.",
+  "simulate": "Set both spreads to 1. Switch c between +1 and −1. Increase ρ to 1 and then decrease it to −1. Check which combination collapses and which has the greatest spread.",
+  "steps": [
+    "With independent standard normals U and V, set X = σₓU and Y = σᵧ(ρU + √(1−ρ²)V).",
+    "Then X + cY = (σₓ + cρσᵧ)U + cσᵧ√(1−ρ²)V. Independent Gaussian terms add to a Gaussian.",
+    "Add their variances and expand the squares. The ρ² terms cancel, leaving σₓ² + 2cρσₓσᵧ + c²σᵧ²."
+  ],
+  "question": "With unit spreads and ρ = 0.75, what is Var(X − Y)?",
+  "choices": [
+    "0.5",
+    "1.5",
+    "3.5"
+  ],
+  "answer": 0,
+  "why": "Taking c = −1 gives 1 + 1 − 2 × 0.75 = 0.5."
+}

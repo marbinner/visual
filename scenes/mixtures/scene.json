@@ -1,0 +1,20 @@
+{
+  "id": "mixtures",
+  "version": 1,
+  "title": "Gaussian mixtures",
+  "order": 25,
+  "family": "algebra",
+  "presentation": "mixture",
+  "description": "Blend two populations, then infer which one generated an observation by moving a marker.",
+  "tags": [
+    "Gaussian",
+    "mixture",
+    "clustering",
+    "Bayes",
+    "multimodal",
+    "posterior",
+    "responsibility"
+  ],
+  "defaults": {},
+  "preview": "mixtures"
+}
