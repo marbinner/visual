@@ -88,11 +88,17 @@ impl Raster {
             let left = ((mid - span + 0.5) as usize).min(f.w);
             let right = ((mid + span + 0.5) as usize).min(f.w);
             let row = &mut self.pixels[py * f.w + left..py * f.w + right];
-            let inv = 1. / rx;
-            let start = left as f32 + 0.5 - mid;
-            for (i, pixel) in row.iter_mut().enumerate() {
-                let u = (start + i as f32) * inv;
-                *pixel = ramp[((1023. * (v * v + u * u)) as usize).min(1023)];
+            // Fixed-point coordinates avoid float-to-index conversions in
+            // the inner loop. Keep extra precision for stepping across a row.
+            let scale = (1 << 26) as f32 / rx;
+            let step = scale.round() as i32;
+            let mut pos = ((left as f32 + 0.5 - mid) * scale) as i32;
+            let vertical = (1024. * v * v) as usize;
+            for pixel in row {
+                let u = pos >> 11;
+                let horizontal = (u * u) as usize >> 20;
+                *pixel = ramp[(vertical + horizontal).min(1023)];
+                pos = pos.wrapping_add(step);
             }
         }
     }
@@ -172,6 +178,23 @@ impl Raster {
     }
 
     fn samples(&mut self, f: &Frame, radius: f32, alpha: f32) {
+        if radius < 0.85 {
+            // In reduced-resolution motion frames a dot can be smaller
+            // than a pixel. Preserve its integrated opacity in a single tap.
+            let area = std::f32::consts::PI * ((radius * 0.71).powi(2) + 1. / 12.);
+            let weight = (256. * (alpha * area).min(1.)) as u32;
+            BASE.with_borrow(|points| {
+                for &[u, v, z] in points {
+                    let x = f.cx + f.x[0] * u + f.y[0] * v;
+                    let y = f.cy + f.x[1] * u + f.y[1] * v - f.peak * z;
+                    if x >= 0. && x < f.w as f32 && y >= 0. && y < f.h as f32 {
+                        let pixel = &mut self.pixels[y as usize * f.w + x as usize];
+                        *pixel = mix(*pixel, POINT, weight);
+                    }
+                }
+            });
+            return;
+        }
         // Sixteen subpixel phases keep motion smooth. Compute each dot's
         // coverage mask once per frame instead of testing distances per point.
         const STRIDE: usize = 12;
@@ -261,6 +284,23 @@ pub extern "C" fn rasterize(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tiny_dots_keep_their_projected_position_and_clip_at_the_edge() {
+        let draw = || rasterize(64, 64, 32.25, 32.25, 4., 0., 0., -4., 2., 0.6, 0.7, 0.3);
+        BASE.with_borrow_mut(|points| points.clear());
+        draw();
+        let blank = RASTER.with_borrow(|r| r.pixels.clone());
+        BASE.with_borrow_mut(|points| {
+            points.extend([[0., 0., 1.], [-9., 0., 0.], [0., -9., 0.], [8., 0., 0.]]);
+        });
+        draw();
+        RASTER.with_borrow(|r| {
+            for (i, pixel) in r.pixels.iter().enumerate() {
+                assert_eq!(*pixel != blank[i], i == 30 * 64 + 32);
+            }
+        });
+    }
 
     #[test]
     fn clipped_software_frames_are_opaque_and_reuse_storage() {

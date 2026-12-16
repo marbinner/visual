@@ -172,6 +172,23 @@ test('Firefox coalesces slider input, restores sharpness and goes idle', async t
   assert.equal(sizes[1], full);
   assert.equal(await page.locator('#out-rho').innerText(),'0.75');
   assert.deepEqual(await page.locator('.matrix span').allTextContents(),['1.82','0.96','0.96','0.90']);
+  // Simulate expensive draws without imposing a timing threshold on CI.
+  const reduced = await page.evaluate(async () => {
+    let clock = 0;
+    performance.now = () => clock += 20;
+    try {
+      for (let i=0; i<6; i++) {
+        document.getElementById('viewport').dispatchEvent(new KeyboardEvent('keydown',{key:'h'}));
+        await new Promise(requestAnimationFrame);
+      }
+      return window.sizes.at(-1);
+    } finally {
+      delete performance.now;
+    }
+  });
+  assert.ok(reduced < sizes[0] && reduced <= 412_000);
+  await page.waitForFunction(pixels => window.sizes.at(-1) === pixels,full);
+  assert.equal(await page.locator('#count').inputValue(),'100000');
   await page.locator('[data-view="3d"]').click();
   await page.locator('#viewport').press('k');
   await page.locator('#points').uncheck();
@@ -189,6 +206,17 @@ test('Firefox coalesces slider input, restores sharpness and goes idle', async t
   });
   await meter.click();
   assert.match(await meter.innerText(),/Canvas · Rust\/Wasm/);
+});
+
+test('Firefox handles wheel input in pixels, lines and pages', async t => {
+  const {page} = await openSite(t,'Canvas',firefox);
+  for (const [mode,ticks] of [[0,72],[1,3],[2,1]]) {
+    for (const [delta,expected] of [[-ticks,'120%'],[ticks,'100%']]) {
+      await page.locator('#viewport').dispatchEvent('wheel',{deltaMode:mode,deltaY:delta});
+      await nextFrame(page);
+      assert.equal(await page.locator('#zoom').innerText(),expected);
+    }
+  }
 });
 
 test('plot and controls fit laptop, tablet and phone layouts', async t => {

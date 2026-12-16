@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs prototypes/catalog/*.test.mjs",
+    "benchmark": "node tools/benchmark.mjs",
     "build": "bash tools/build.sh",
     "preview": "node tools/serve.mjs"
   },

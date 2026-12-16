@@ -9,6 +9,7 @@ let plot = $('plot');
 const ink = $('ink');
 let width = 0, height = 0;
 let moving = false, settle, statsDirty = false, meter;
+let slowFrames = 0;
 const initialCameras = () => ({
   '2d': {angle: 0, tilt: 0, dx: 0, dy: 0, zoom: 1},
   '3d': {angle: -0.48, tilt: 0.47, dx: 0, dy: 0, zoom: 1},
@@ -148,12 +149,21 @@ function draw(time) {
   if (!w || !h) return;
   if (meter && moving) measureRate(time);
   if (statsDirty) showStats();
+  const density = Math.sqrt(10000/state.count);
+  const radius = clamp((w < 550 ? 1.3 : 1.8)*Math.sqrt(density), 0.85, 2.7);
   // Bound pixel work during motion on large/high-DPI displays. Keep every
   // sample and render one sharp frame after the last input, then go idle.
   const full = Math.min(devicePixelRatio, 2, 4096/w, 4096/h);
-  const pixels = renderer.gpu ? 2_000_000 : 1_000_000;
-  const dpr = moving ? Math.min(full, Math.sqrt(pixels/(w*h))) : full;
+  const reduced = slowFrames >= 4;
+  const motion = moving;
   moving = false;
+  let dpr = full;
+  if (motion) {
+    const pixels = renderer.gpu ? 2_000_000 : reduced ? 410_000 : 1_000_000;
+    dpr = Math.min(dpr, Math.sqrt(pixels/(w*h)));
+    // Dense clouds on slower devices can use the single-pixel dot path.
+    if (reduced && state.points && state.count >= 50_000) dpr = Math.min(dpr,0.84/radius);
+  }
   clearTimeout(settle);
   if (dpr < full) settle = setTimeout(requestDraw, 135);
   const bw = Math.max(1,Math.round(w*dpr)), bh = Math.max(1,Math.round(h*dpr));
@@ -173,20 +183,27 @@ function draw(time) {
     renderer.upload?.(new Float32Array(model.memory.buffer, at, state.count*3));
     sampleKey = key;
   }
-  const density = Math.sqrt(10000/state.count);
-  const radius = clamp((w < 550 ? 1.3 : 1.8)*Math.sqrt(density), 0.85, 2.7);
   const alpha = state.points ? (f.surface ? 0.23 : 0.67) * Math.min(1, density) : 0;
+  const start = renderer.gpu ? 0 : performance.now();
   renderer.draw(f,radius,alpha);
   const ctx = renderer.overlay;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if (!ink.hidden) ctx.clearRect(0,0,w,h);
   drawGrid(ctx,f);
   drawInk(ctx,f,state,model);
+  // Allow a few milliseconds for input and compositing at 60 Hz. Ignore
+  // isolated slow frames and keep the reduced scale stable across a drag.
+  if (!renderer.gpu) {
+    const duration = performance.now()-start;
+    if (motion && !reduced) slowFrames = duration > 13 ? slowFrames+1 : Math.max(0,slowFrames-1);
+    if (!motion && duration < 9) slowFrames = 0;
+  }
   if (!$('loading').hidden) $('loading').hidden = true;
 }
 
 function activate(next) {
   renderer = next;
+  slowFrames = 0;
   ink.hidden = !next.gpu;
   sampleKey = null;
   $('renderer').disabled = false;
@@ -287,7 +304,13 @@ function wireInputs() {
   };
   view.addEventListener('wheel', e => {
     e.preventDefault();
-    zoom(Math.exp(-Math.sign(e.deltaY)*Math.min(0.25,Math.abs(e.deltaY)*0.0025)));
+    // Read the unit first. Three lines or one page equals one zoom button
+    // step. Pixel-based trackpads retain their continuous sensitivity.
+    const mode = e.deltaMode;
+    if (!e.deltaY) return;
+    const unit = mode === WheelEvent.DOM_DELTA_LINE ? Math.log(1.2)/3
+      : mode === WheelEvent.DOM_DELTA_PAGE ? Math.log(1.2) : 0.0025;
+    zoom(Math.exp(clamp(-e.deltaY*unit,-0.25,0.25)));
   }, {passive:false});
   const pointers = new Map();
   const distance = () => {

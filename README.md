@@ -10,7 +10,7 @@ The status button below the controls shows the active renderer. Click it, then d
 
 - **WebGPU and WebGL2** keep the samples and density mesh on the GPU. Changing the covariance or camera updates a 64-byte block of parameters. The renderer tries WebGPU first, then WebGL2. It skips known software drivers when the browser identifies them.
 - **Canvas** uses a Rust/WebAssembly renderer. Rust draws the density, surface and samples into a reusable bitmap. Canvas receives the bitmap once per frame and adds the grid, labels and contours.
-- **High-density displays** use a smaller backing bitmap during motion when needed. The plot keeps every sample and sharpens after input stops. Changing views or moving the camera never changes the seed.
+- **Motion quality** adapts to the display size and Canvas rendering time. If frames repeatedly take over 13 ms to draw, Canvas reduces the bitmap size while dragging. The plot keeps every sample and sharpens after input stops. Changing views or moving the camera never changes the seed.
 
 To compare paths on the same device, open [Canvas](https://marbinner.github.io/visual/?renderer=canvas), [WebGL2](https://marbinner.github.io/visual/?renderer=webgl2) or [WebGPU](https://marbinner.github.io/visual/?renderer=webgpu). These links allow software GPU implementations for testing and fall back when unavailable. Check the status button to see which path actually ran. Shared experiments leave renderer selection up to the recipient's device.
 
@@ -54,6 +54,18 @@ Open [the local project path](http://127.0.0.1:8080/visual/). Run the checks in 
 cargo test --locked --workspace
 npx playwright install --only-shell chromium firefox
 npm test
+```
+
+### Measure interaction speed
+
+Run `npm run benchmark` after building. The replay uses Firefox at 1440 × 900 and tests the correlation slider, 2D panning and 3D orbiting with 10,000 and 100,000 samples. Each case warms up for 20 frames and measures the next 120. It reports the actual renderer, motion bitmap dimensions, updates per second, and the 95th percentile of both frame intervals and drawing callback times. GPU submission is asynchronous. These timings measure browser callbacks and exclude the final display scanout.
+
+Use a visible window on your laptop to exercise the available graphics driver. Keep the window in the foreground during the run.
+
+```sh
+npm run benchmark -- --headed
+npm run benchmark -- --browser chromium --dpr 2
+VISUAL_URL=https://marbinner.github.io/visual/ node tools/benchmark.mjs --frames 300 --json > /tmp/visual-frames.json
 ```
 
 ## GitHub Pages
