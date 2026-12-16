@@ -1,0 +1,10 @@
+[
+  [
+    "Posterior precision",
+    "v_n^{-1}=\\tau_0^{-2}+n\\sigma^{-2}"
+  ],
+  [
+    "Posterior mean",
+    "m_n=v_n\\left(\\frac{m_0}{\\tau_0^2}+\\frac{\\sum_i y_i}{\\sigma^2}\\right)"
+  ]
+]

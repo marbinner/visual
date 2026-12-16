@@ -1,0 +1,20 @@
+{
+  "id": "bayes-line",
+  "version": 1,
+  "title": "Bayesian linear regression",
+  "order": 50,
+  "family": "inference",
+  "presentation": "line",
+  "description": "Move an observation and link posterior weights to lines, credible bands and predictions.",
+  "tags": [
+    "Gaussian",
+    "Bayesian",
+    "regression",
+    "weight-space",
+    "ridge",
+    "uncertainty",
+    "prediction"
+  ],
+  "defaults": {},
+  "preview": "bayes-line"
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 37,
+  "chapter": "Learning from data",
+  "formula": "X̄ ∼ N(0,1/n), (n−1)S² ∼ χ²_{n−1}",
+  "theory": "Every point summarizes a sample of n independent standard normals. Its horizontal position is the mean. Its height is the sample variance with denominator n−1. These statistics are independent in the Gaussian model.",
+  "simulate": "Play through the samples and switch statistics. In the t view the violet dashed curve is standard normal. Start at n = 3 and increase n. Watch the extra tail weight disappear as the variance estimate stabilizes.",
+  "steps": [
+    "Project the n observations onto the unit vector with all entries 1/√n. The coordinate is √n times the sample mean.",
+    "The remaining n−1 coordinates in an orthonormal basis are independent standard normals. Their squared length is the residual sum of squares.",
+    "Divide the mean coordinate by the square root of that independent sum divided by n−1. This is Student’s t with n−1 degrees of freedom."
+  ],
+  "question": "For a normal sample of size 8, how many degrees of freedom does the scaled sample variance have?",
+  "choices": [
+    "8",
+    "64",
+    "7"
+  ],
+  "answer": 2,
+  "why": "The deviations from the fitted mean sum to zero. That leaves seven independent orthogonal coordinates."
+}

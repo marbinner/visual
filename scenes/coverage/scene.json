@@ -1,0 +1,20 @@
+{
+  "id": "coverage",
+  "version": 1,
+  "title": "Confidence interval coverage",
+  "order": 48,
+  "family": "inference",
+  "presentation": "coverage",
+  "description": "Count the intervals that cover the true mean. Compare known and estimated noise in small samples.",
+  "tags": [
+    "Gaussian",
+    "inference",
+    "interval",
+    "coverage",
+    "t",
+    "confidence",
+    "uncertainty"
+  ],
+  "defaults": {},
+  "preview": "coverage"
+}

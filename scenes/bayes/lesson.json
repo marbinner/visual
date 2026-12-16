@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 39,
+  "chapter": "Learning from data",
+  "formula": "vₙ⁻¹ = τ₀⁻² + nσ⁻², mₙ = vₙ(m₀/τ₀² + Σyᵢ/σ²)",
+  "theory": "Violet is your prior on the unknown mean. Mint is the likelihood normalized as a curve over the mean. Gold is the posterior. The history traces its mean and central 95% credible interval. The dashed line is the true data-generating mean.",
+  "simulate": "Scrub to zero observations. Drag the prior and press Play. Compare a concentrated prior with a broad one using the same data. Watch the uncertainty about the next measurement settle near the observation noise.",
+  "steps": [
+    "Multiply the prior density by the likelihood of n independent observations with known variance σ².",
+    "Collect the coefficient of μ² in the log posterior. Prior precision plus n times measurement precision gives the posterior precision.",
+    "Complete the square to find the posterior mean. To predict an independent future response, add the observation variance to the posterior variance."
+  ],
+  "question": "A prior and one observation each have variance 1. What is the posterior variance of the mean?",
+  "choices": [
+    "2",
+    "0.5",
+    "1"
+  ],
+  "answer": 1,
+  "why": "Their precisions add to 2. Inverting gives variance 0.5. A new observation has predictive variance 1.5."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bayes",
+  "version": 1,
+  "title": "Learning an unknown mean",
+  "order": 49,
+  "family": "inference",
+  "presentation": "posterior",
+  "description": "Watch a Gaussian prior update as noisy observations arrive. Compare uncertainty about the mean and a new response.",
+  "tags": [
+    "Gaussian",
+    "Bayesian",
+    "posterior",
+    "conjugate",
+    "sequential",
+    "prediction",
+    "precision"
+  ],
+  "defaults": {},
+  "preview": "bayes"
+}

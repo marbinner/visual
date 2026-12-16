@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 38,
+  "chapter": "Learning from data",
+  "formula": "CI = X̄ ± t_{n−1,1−α/2} S/√n",
+  "theory": "Each interval uses a new sample from N(0,1). Gold marks the true mean, and rose intervals miss it. Running coverage uses a logarithmic sample-count axis. Mint is exact coverage and the violet dash is the nominal level.",
+  "simulate": "Use n = 5 and 95% confidence. Switch from known σ to a z cutoff with estimated σ. Then use Student’s t. Compare widths and misses across different seeds.",
+  "steps": [
+    "With known σ, the standardized sample mean is standard normal. The two-sided normal cutoff gives the requested coverage.",
+    "Replacing σ with S changes the pivot to Student’s t. Its heavier tails require a larger cutoff.",
+    "Invert the two-sided pivot inequality to obtain the interval. Using z with S covers with probability P(|T| ≤ z), which is smaller than the requested level."
+  ],
+  "question": "What does 95% coverage mean for the Student interval under this model?",
+  "choices": [
+    "95% of repeated intervals cover the fixed mean in the long run",
+    "95% of future observations lie inside",
+    "Every batch of 100 intervals contains exactly five misses"
+  ],
+  "answer": 0,
+  "why": "The interval varies over repeated samples. The true mean is fixed. A particular finite batch can have more or fewer misses."
+}

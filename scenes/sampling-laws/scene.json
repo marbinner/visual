@@ -1,0 +1,20 @@
+{
+  "id": "sampling-laws",
+  "version": 1,
+  "title": "Sampling distributions",
+  "order": 47,
+  "family": "inference",
+  "presentation": "sampling",
+  "description": "Link the mean and variance from each sample to the normal, chi-square and Student’s t laws.",
+  "tags": [
+    "Gaussian",
+    "Student",
+    "chi-square",
+    "sampling",
+    "distributions",
+    "independence",
+    "t-test"
+  ],
+  "defaults": {},
+  "preview": "sampling-laws"
+}

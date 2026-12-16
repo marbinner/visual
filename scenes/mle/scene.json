@@ -1,0 +1,20 @@
+{
+  "id": "mle",
+  "version": 1,
+  "title": "Fitting a Gaussian",
+  "order": 46,
+  "family": "inference",
+  "description": "Drag a point on a likelihood landscape. Test the fit with a normal quantile plot and an outlier.",
+  "tags": [
+    "Gaussian",
+    "maximum-likelihood",
+    "MLE",
+    "quantiles",
+    "QQ",
+    "diagnostics",
+    "fit",
+    "variance"
+  ],
+  "defaults": {},
+  "preview": "mle"
+}

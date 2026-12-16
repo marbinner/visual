@@ -1,0 +1,10 @@
+[
+  [
+    "Gaussian log likelihood",
+    "\\ell=C-n\\log\\sigma-\\frac{\\sum_i(x_i-\\mu)^2}{2\\sigma^2}"
+  ],
+  [
+    "Maximum",
+    "\\hat\\mu=\\bar x,\\quad\\hat\\sigma^2=\\frac{\\sum_i(x_i-\\bar x)^2}{n}"
+  ]
+]

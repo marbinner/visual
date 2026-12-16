@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+<rect x="0" y="0" width="360" height="180" fill="#0d1a2f"/>
+<g opacity=".45" stroke="#28405d"><path d="M30 30H330M30 60H330M30 90H330M30 120H330M30 150H330M60 20V160M120 20V160M180 20V160M240 20V160M300 20V160"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="180" cy="85" rx="125" ry="65" transform="rotate(0 180 85)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<ellipse cx="180" cy="88" rx="104" ry="54" transform="rotate(0 180 88)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<ellipse cx="180" cy="91" rx="83" ry="43" transform="rotate(0 180 91)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<ellipse cx="180" cy="94" rx="62" ry="32" transform="rotate(0 180 94)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<ellipse cx="180" cy="97" rx="41" ry="21" transform="rotate(0 180 97)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<ellipse cx="180" cy="100" rx="20" ry="10" transform="rotate(0 180 100)" fill="#69e0d113" stroke="#69e0d1" stroke-width="1.7"/>
+<path d="M180 100L244 75" stroke="#ffc477" stroke-width="2" fill="none" />
+<circle cx="180" cy="100" r="5" fill="#69e0d1"/>
+<circle cx="244" cy="75" r="6" fill="#ffc477"/>
+</g>
+</svg>

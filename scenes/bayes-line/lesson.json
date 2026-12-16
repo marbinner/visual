@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 40,
+  "chapter": "Learning from data",
+  "formula": "C = (I/τ² + XᵀX/σ²)⁻¹, m = CXᵀy/σ²",
+  "theory": "Each point in weight space is an intercept and a slope. The gold pair generates the gold line. Mint shows the posterior mean and a pointwise 95% band for the latent function. The prior on both weights is centered with variance τ².",
+  "simulate": "Move the gold observation straight up. Check that the band width stays fixed at the violet prediction input. Move it sideways and check again. Reduce the number of other observations to zero and examine the remaining uncertainty.",
+  "steps": [
+    "Form a design matrix with rows (1, xᵢ) and multiply the Gaussian prior by the linear Gaussian likelihood.",
+    "Complete the square in both weights. The quadratic coefficient is the posterior precision and the linear coefficient determines the posterior mean.",
+    "For h = (1, x*)ᵀ the latent variance is hᵀCh. Add σ² for a future noisy observation. The prior induces a function kernel τ²(1 + xx′)."
+  ],
+  "question": "With fixed observation noise and inputs, which change affects the posterior covariance of the weights?",
+  "choices": [
+    "Adding 1 to each target",
+    "Changing the seed of posterior draws",
+    "Changing the prior spread"
+  ],
+  "answer": 2,
+  "why": "The covariance depends on the design matrix, the prior spread and the noise level. The targets enter the mean only."
+}

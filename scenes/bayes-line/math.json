@@ -1,0 +1,14 @@
+[
+  [
+    "Weight precision",
+    "C^{-1}=\\frac{I}{\\tau^2}+\\frac{X^\\top X}{\\sigma^2}"
+  ],
+  [
+    "Weight mean",
+    "m=\\frac{CX^\\top y}{\\sigma^2}"
+  ],
+  [
+    "Latent variance",
+    "v_*=h^\\top Ch"
+  ]
+]

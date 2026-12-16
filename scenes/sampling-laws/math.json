@@ -1,0 +1,30 @@
+[
+  [
+    "Independent statistics",
+    "\\bar X\\perp S^2,\\quad\\nu=n-1"
+  ],
+  [
+    "Mean",
+    "\\bar X\\sim\\mathcal N(0,1/n)",
+    [
+      "statistic",
+      "mean"
+    ]
+  ],
+  [
+    "Scaled variance",
+    "\\nu S^2=\\sum_i(X_i-\\bar X)^2\\sim\\chi^2_\\nu",
+    [
+      "statistic",
+      "variance"
+    ]
+  ],
+  [
+    "Student statistic",
+    "T=\\frac{\\sqrt n\\,\\bar X}{S}\\sim t_\\nu",
+    [
+      "statistic",
+      "t"
+    ]
+  ]
+]

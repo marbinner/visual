@@ -50,6 +50,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "inference"
+version = "0.1.0"
+dependencies = [
+ "distributions",
+ "normal",
+ "sampling",
+]
+
+[[package]]
 name = "normal"
 version = "0.1.0"
 

@@ -1,0 +1,44 @@
+[
+  [
+    "Interval",
+    "\\bar X\\pm c\\,\\frac{S}{\\sqrt n}",
+    [
+      "method",
+      "student",
+      "plugin"
+    ]
+  ],
+  [
+    "Interval",
+    "\\bar X\\pm c\\,\\frac{\\sigma}{\\sqrt n}",
+    [
+      "method",
+      "known"
+    ]
+  ],
+  [
+    "Student cutoff",
+    "c=t_{n-1,1-\\alpha/2}",
+    [
+      "method",
+      "student"
+    ]
+  ],
+  [
+    "Normal cutoff",
+    "c=\\Phi^{-1}(1-\\alpha/2)",
+    [
+      "method",
+      "known",
+      "plugin"
+    ]
+  ],
+  [
+    "Actual coverage",
+    "P(|T_{n-1}|\\le c)",
+    [
+      "method",
+      "plugin"
+    ]
+  ]
+]

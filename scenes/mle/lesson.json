@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 36,
+  "chapter": "Learning from data",
+  "formula": "μ̂ = x̄, σ̂² = Σ(xᵢ−x̄)²/n",
+  "theory": "The mint point maximizes likelihood for the observed data. Each contour joins equally likely parameter pairs. Gold shows your candidate. The Q–Q plot compares sorted observations with standard normal quantiles, so a Gaussian sample should roughly follow a straight line.",
+  "simulate": "Find the mint peak and compare the candidate and fitted curves. Switch to the Q–Q plot. Replace the first observation by 6 and look for a bend in the upper tail. Compare the two variance estimates as n grows.",
+  "steps": [
+    "The joint likelihood is the product of the n Gaussian densities. Take logs to turn the product into a sum.",
+    "At fixed σ, maximize by minimizing the squared deviations. Expanding around the sample mean gives the minimizer μ̂ = x̄.",
+    "Differentiate in σ² at the fitted mean. The optimum divides the residual sum of squares by n. Dividing by n−1 instead corrects the variance bias."
+  ],
+  "question": "For unknown mean and n = 10, what is the expectation of the Gaussian variance MLE?",
+  "choices": [
+    "σ²",
+    "0.9σ²",
+    "1.1σ²"
+  ],
+  "answer": 1,
+  "why": "Fitting the mean uses one degree of freedom. The expected residual sum of squares is 9σ², and the MLE divides by 10."
+}

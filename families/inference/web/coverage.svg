@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+<rect x="0" y="0" width="360" height="180" fill="#0d1a2f"/>
+<g opacity=".45" stroke="#28405d"><path d="M30 30H330M30 60H330M30 90H330M30 120H330M30 150H330M60 20V160M120 20V160M180 20V160M240 20V160M300 20V160"/></g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M180 16L180 166" stroke="#ffc477" stroke-width="1.7" fill="none" />
+<path d="M175 24L301 24" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="238" cy="24" r="3.8" fill="#69e0d1"/>
+<path d="M124 35L240.8 35" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="182.4" cy="35" r="3.8" fill="#69e0d1"/>
+<path d="M126.3 46L224 46" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="175.1" cy="46" r="3.8" fill="#69e0d1"/>
+<path d="M144.2 57L230.4 57" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="187.3" cy="57" r="3.8" fill="#69e0d1"/>
+<path d="M123.8 68L216.8 68" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="170.3" cy="68" r="3.8" fill="#69e0d1"/>
+<path d="M194.2 79L305.9 79" stroke="#ff93aa" stroke-width="2.4" fill="none" />
+<circle cx="250.1" cy="79" r="3.8" fill="#ff93aa"/>
+<path d="M103 90L228.2 90" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="165.6" cy="90" r="3.8" fill="#69e0d1"/>
+<path d="M136.2 101L257.2 101" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="196.7" cy="101" r="3.8" fill="#69e0d1"/>
+<path d="M109.5 112L212.6 112" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="161" cy="112" r="3.8" fill="#69e0d1"/>
+<path d="M157.3 123L245 123" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="201.1" cy="123" r="3.8" fill="#69e0d1"/>
+<path d="M170.1 134L259.3 134" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="214.7" cy="134" r="3.8" fill="#69e0d1"/>
+<path d="M152.3 145L258.4 145" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="205.4" cy="145" r="3.8" fill="#69e0d1"/>
+<path d="M91.2 156L214.1 156" stroke="#69e0d1" stroke-width="2.4" fill="none" />
+<circle cx="152.6" cy="156" r="3.8" fill="#69e0d1"/>
+</g>
+</svg>
