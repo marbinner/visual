@@ -27,7 +27,7 @@
   </header>
   <main>
     <section id="stage" aria-label="Interactive probability plot">
-      <div id="viewport" tabindex="0" role="group" aria-label="Gaussian plot" aria-describedby="hint summary">
+      <div id="viewport" tabindex="0" role="group" aria-label="Gaussian plot" aria-describedby="hint height-note summary">
         <canvas id="grid"></canvas>
         <canvas id="plot"></canvas>
         <canvas id="ink"></canvas>
@@ -35,13 +35,14 @@
       <div class="heading">
         <h1>Bivariate Gaussian</h1>
         <p id="hint">Drag to pan · Scroll to zoom</p>
+        <p id="height-note" hidden></p>
       </div>
       <div id="views" role="group" aria-label="View">
         <button data-view="2d" aria-pressed="true">2D</button>
         <button data-view="3d" aria-pressed="false">3D</button>
       </div>
       <div id="legend" aria-label="Enclosed probability">
-        <span>Probability</span>
+        <span>Enclosed probability</span>
         <span><i></i>50%</span><span><i></i>90%</span><span><i></i>99%</span>
       </div>
       <div id="camera" role="group" aria-label="Camera">
@@ -63,13 +64,13 @@
       </div>
       <div class="sliders">
         <label>Correlation <em>ρ</em><output for="rho" id="out-rho">0.65</output>
-          <input type="range" id="rho" min="-0.98" max="0.98" step="0.01" value="0.65">
+          <input type="range" id="rho" aria-label="Correlation" min="-0.98" max="0.98" step="0.01" value="0.65">
         </label>
         <label>Horizontal spread <em>σₓ</em><output for="sx" id="out-sx">1.35</output>
-          <input type="range" id="sx" min="0.25" max="2.5" step="0.01" value="1.35">
+          <input type="range" id="sx" aria-label="Horizontal spread" min="0.25" max="2.5" step="0.01" value="1.35">
         </label>
         <label>Vertical spread <em>σᵧ</em><output for="sy" id="out-sy">0.95</output>
-          <input type="range" id="sy" min="0.25" max="2.5" step="0.01" value="0.95">
+          <input type="range" id="sy" aria-label="Vertical spread" min="0.25" max="2.5" step="0.01" value="0.95">
         </label>
       </div>
       <div id="matrix-box">

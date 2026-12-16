@@ -7,10 +7,10 @@ export const contours = [
 export function frame(w,h,dpr,state,cam) {
   const {rho,sx,sy,view} = state;
   const surface = view === '3d';
-  const cx = w/2 + cam.dx;
-  const cy = h * (surface ? 0.635 : 0.515) + cam.dy;
+  const cx = w * (0.5 + cam.dx);
+  const cy = h * ((surface ? 0.635 : 0.515) + cam.dy);
   const fit = Math.min((w-48)/8.7, (h-136)/6.55);
-  const scale = fit * cam.zoom;
+  const scale = fit * cam.zoom * (surface ? 0.88 : 1);
   const c = Math.cos(cam.angle), s = Math.sin(cam.angle);
   const tilt = surface ? Math.sin(cam.tilt) : 1;
   const xx = c*scale, xy = -s*scale*tilt;
@@ -20,7 +20,7 @@ export function frame(w,h,dpr,state,cam) {
   const x = [xx*sx + yx*sy*rho, xy*sx + yy*sy*rho];
   const y = [yx*tail, yy*tail];
   return {w,h,dpr,cx,cy,xx,xy,yx,yy,x,y,scale,surface,tilt,
-    peak: Math.min(h * 0.46, w * 0.38) * Math.cos(cam.tilt) * cam.zoom};
+    peak: surface ? Math.min(h * 0.46, w * 0.38) * Math.cos(cam.tilt) * cam.zoom : 0};
 }
 
 export function drawGrid(ctx, f, state) {
@@ -43,8 +43,12 @@ export function drawGrid(ctx, f, state) {
     draw(yx*k-xx*span,yy*k-xy*span,yx*k+xx*span,yy*k+xy*span);
     if (!surface && n !== 0) {
       ctx.fillStyle = '#829ab5';
-      ctx.textAlign = 'center'; ctx.fillText(k,xx*k,18);
-      ctx.textAlign = 'right'; ctx.fillText(k,-10,yy*k+4);
+      if (cy > 84 && cy < h-85 && cx+xx*k > 14 && cx+xx*k < w-14) {
+        ctx.textAlign = 'center'; ctx.fillText(k,xx*k,18);
+      }
+      if (cy+yy*k > 78 && cy+yy*k < h-62) {
+        ctx.textAlign = 'right'; ctx.fillText(k,-10,yy*k+4);
+      }
     }
   }
   ctx.fillStyle = '#c1d4eb';
@@ -54,8 +58,8 @@ export function drawGrid(ctx, f, state) {
     ctx.fillText('x',xx*4.8,xy*4.8);
     ctx.fillText('y',yx*4.8,yy*4.8);
   } else {
-    ctx.fillText('x', w-cx-18, -10);
-    ctx.fillText('y', 13, 28-cy);
+    if (cy > 84 && cy < h-65) ctx.fillText('x', w-cx-18, -10);
+    ctx.fillText('y', 13, (cx < 340 ? 81 : 28)-cy);
   }
   ctx.transform(x[0],x[1],y[0],y[1],0,0);
   const fog = ctx.createRadialGradient(0,0,0,0,0,3.8);
@@ -65,25 +69,27 @@ export function drawGrid(ctx, f, state) {
   ctx.fillStyle = fog;
   ctx.fillRect(-4,-4,8,8);
   ctx.restore();
+  if (surface) drawSurface(ctx, f);
 }
 
 export function drawInk(ctx, f, state, model) {
-  const {w,h,cx,cy,x,y,surface} = f;
+  const {w,h,cx,cy,x,y,peak,surface} = f;
   ctx.clearRect(0,0,w,h);
   if (state.contours) {
     for (const {mass,color} of contours) {
       const r = model.radius(mass);
       ctx.save();
-      ctx.transform(x[0],x[1],y[0],y[1],cx,cy);
+      // At the radius enclosing mass p, density is 1-p times the peak.
+      ctx.transform(x[0],x[1],y[0],y[1],cx,cy-peak*(1-mass));
       ctx.beginPath();
-      ctx.arc(0,0,r,0,Math.PI*2);
+      const start = surface ? Math.atan2(-x[1],y[1]) : 0;
+      ctx.arc(0,0,r,start,start+(surface ? Math.PI : 2*Math.PI));
       ctx.restore();
-      ctx.strokeStyle = color; ctx.lineWidth = 1.65;
+      ctx.strokeStyle = color; ctx.lineWidth = surface ? 2.4 : 1.65;
       ctx.shadowColor = '#08162a'; ctx.shadowBlur = 4;
       ctx.stroke(); ctx.shadowBlur = 0;
     }
   }
-  if (surface) drawSurface(ctx, f);
 }
 
 // Back-to-front slices at constant camera depth. Factor the projected
@@ -102,8 +108,9 @@ function drawSurface(ctx, {cx,cy,x,y,peak}) {
   ctx.lineWidth = 1.25;
   ctx.strokeStyle = gradient;
   ctx.fillStyle = '#0f213bec';
-  for (let i=40; i>=-40; --i) {
-    const v = i*0.08;
+  const rows = Math.max(18, Math.min(40, Math.round(depth * 1.3)));
+  for (let i=rows; i>=-rows; --i) {
+    const v = i*3.2/rows;
     const bound = Math.sqrt(3.25**2-v*v);
     const base = cy - depth*v;
     const center = cx + skew*v;

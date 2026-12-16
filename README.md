@@ -1,6 +1,6 @@
 # Visual
 
-[Open Visual](https://marbinner.github.io/visual/) to experiment with a bivariate Gaussian. Change the correlation and spread, compare probability contours, and press `v` with the plot focused to switch between 2D and 3D. Share a link to reproduce the same samples.
+[Open Visual](https://marbinner.github.io/visual/) to experiment with a bivariate Gaussian. Change the correlation and spread, compare probability contours, and press `v` with the plot focused to switch between 2D and 3D. Share a link to reproduce the same samples, parameters and camera view.
 
 Rust compiles to a small WebAssembly module that generates the samples. A WebGPU vertex shader transforms the point cloud, with Rust and Canvas 2D as a fallback. Canvas layers draw the axes, probability contours and density surface.
 
@@ -48,4 +48,4 @@ npm test
 
 ## GitHub Pages
 
-Select **Settings → Pages → Build and deployment → Source → GitHub Actions** once. The [Pages workflow](.github/workflows/pages.yml) tests pull requests. On pushes to `main`, it publishes the tested `dist/` directory using GitHub's built-in Pages permissions. You can also run it manually from [Actions](https://github.com/marbinner/visual/actions/workflows/pages.yml). Keep generated files and private keys out of Git.
+Select **Settings → Pages → Build and deployment → Source → GitHub Actions** once. The [Pages workflow](.github/workflows/pages.yml) tests pull requests. On pushes to `main`, it publishes the tested `dist/` directory using GitHub’s built-in Pages permissions. The final step checks that the public page loads and the Wasm file has the right content type. You can also run it manually from [Actions](https://github.com/marbinner/visual/actions/workflows/pages.yml). Keep generated files and private keys out of Git.

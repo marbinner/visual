@@ -47,6 +47,9 @@ test('Pages subpath, keyboard, fallback, sharing and phone layout', async t => {
   }));
   await plot.press('v');
   assert.equal(await page.locator('[data-view="3d"]').getAttribute('aria-pressed'),'true');
+  assert.ok(await page.locator('#height-note').isVisible());
+  await plot.press('h');
+  await plot.press('=');
   await plot.press('?');
   assert.ok(await page.locator('#shortcuts').isVisible());
   await page.keyboard.press('Escape');
@@ -57,11 +60,17 @@ test('Pages subpath, keyboard, fallback, sharing and phone layout', async t => {
   await page.locator('#notice').waitFor();
   const link = await page.evaluate(() => navigator.clipboard.readText());
   assert.ok(link.startsWith(new URL('#/gaussian?',url).href));
+  const camera = new URLSearchParams(link.split('?')[1]);
+  assert.equal(camera.get('zoom'), '1.2');
+  assert.equal(camera.get('angle'), '-0.288');
+  const before = await page.locator('#ink').evaluate(canvas => canvas.toDataURL());
   await page.goto(link);
   await page.reload();
   await page.locator('#loading').waitFor({state:'hidden'});
   assert.equal(await page.locator('#out-rho').innerText(),'0.66');
   assert.equal(await page.locator('[data-view="3d"]').getAttribute('aria-pressed'),'true');
+  const after = await page.locator('#ink').evaluate(canvas => canvas.toDataURL());
+  assert.ok(before === after, 'the shared link should reproduce the same contours');
   await page.locator('#reset').click();
   assert.equal(await page.locator('#out-rho').innerText(),'0.65');
   for (const width of [320,390,768,800,1280]) {
@@ -72,6 +81,21 @@ test('Pages subpath, keyboard, fallback, sharing and phone layout', async t => {
 
 test('software WebGPU accepts the shader and draws both views', async t => {
   const {page} = await openSite(t,true);
+  const box = await page.locator('#plot').boundingBox();
+  const clip = {x:box.x + box.width/2 - 40, y:box.y + box.height/2 - 40, width:80, height:80};
+  const image = await page.screenshot({clip});
+  const painted = await page.evaluate(async data => {
+    const bitmap = await createImageBitmap(new Blob([data], {type:'image/png'}));
+    const ctx = new OffscreenCanvas(80,80).getContext('2d');
+    ctx.drawImage(bitmap,0,0);
+    const rgba = ctx.getImageData(0,0,80,80).data;
+    let count = 0;
+    for (let i=0;i<rgba.length;i+=4) {
+      if (rgba[i]<130 && rgba[i+1]>155 && rgba[i+2]>185) count++;
+    }
+    return count;
+  }, new Uint8Array(image));
+  assert.ok(painted > 25, 'the GPU layer must contain visible sample points');
   await page.locator('#count').selectOption('100000');
   await page.locator('#sample').click();
   await page.locator('[data-view="3d"]').click();
