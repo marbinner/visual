@@ -1,0 +1,10 @@
+[
+  [
+    "Precision matrix",
+    "K=\\Sigma^{-1}"
+  ],
+  [
+    "Partial correlation",
+    "\\rho_{XY\\cdot Z}=\\frac{-K_{12}}{\\sqrt{K_{11}K_{22}}}"
+  ]
+]

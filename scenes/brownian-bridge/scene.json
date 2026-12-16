@@ -2,6 +2,7 @@
   "id": "brownian-bridge",
   "version": 1,
   "title": "Brownian bridge",
+  "order": 4,
   "family": "walks",
   "description": "Watch paths spread out and meet again at a fixed endpoint. Move the target along the x-axis.",
   "tags": ["Brownian motion", "conditioning", "Gaussian process", "simulation"],

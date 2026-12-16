@@ -1,0 +1,10 @@
+[
+  [
+    "Signed values",
+    "\\operatorname{Corr}(X,Y)=0"
+  ],
+  [
+    "Shared magnitude",
+    "\\operatorname{Corr}(X^2,Y^2)=p"
+  ]
+]

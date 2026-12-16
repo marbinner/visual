@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 29,
+  "chapter": "Dependence and conditioning",
+  "formula": "Corr(X,Y)=0, Corr(X²,Y²)=p",
+  "theory": "Draw independent standard normals X and V. With probability p set Y to X times an independent fair sign. Otherwise use V. Both marginals are normal. Squaring removes the sign and reveals the shared magnitude.",
+  "simulate": "Set p to zero and resample several times. Increase p to one. The left scatterplot has two crossing lines, and every point on the right lies exactly on the diagonal. Mint shows the mean of Y² given X².",
+  "steps": [
+    "A fair random sign preserves the normal law and makes E[XY] vanish even when the magnitude is shared.",
+    "E[X²Y²] is 3 for shared magnitude because E[X⁴] = 3. It is 1 for independent draws.",
+    "Mix the two expectations and subtract 1 to get covariance 2p. Each squared coordinate has variance 2."
+  ],
+  "question": "At p = 1, do we have a jointly Gaussian pair?",
+  "choices": [
+    "Yes, both marginals are normal",
+    "No, the squares are identical despite zero correlation",
+    "Yes, every symmetric pair is Gaussian"
+  ],
+  "answer": 1,
+  "why": "If a jointly Gaussian pair has zero correlation, its coordinates are independent. Here |X| determines |Y| exactly."
+}

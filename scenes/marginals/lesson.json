@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 26,
+  "chapter": "Dependence and conditioning",
+  "formula": "f_X(x) = ∫ f(x,y) dy",
+  "theory": "Keeping X means summing over every possible Y. Each vertical strip contributes a bar to the histogram. The covariance controls the tilt of the joint cloud, while the spread of X alone determines the marginal curve.",
+  "simulate": "Keep X and move ρ from −0.9 to 0.9. The same X values remain in their bins. Switch to Y and compare the empirical bars with the fixed theoretical curve.",
+  "steps": [
+    "Write Y as ρσᵧX/σₓ plus independent Gaussian noise.",
+    "Factor the joint density as the density of X times the conditional density of Y.",
+    "Integrate the conditional density over all Y. Its integral is one, leaving just the density of X."
+  ],
+  "question": "With σₓ fixed, what happens to the marginal variance of X when ρ doubles?",
+  "choices": [
+    "It doubles",
+    "It stays fixed",
+    "It quadruples"
+  ],
+  "answer": 1,
+  "why": "The variance is the first diagonal entry of the covariance matrix. The correlation changes an off-diagonal entry."
+}

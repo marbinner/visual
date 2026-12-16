@@ -1,0 +1,10 @@
+[
+  [
+    "Optimal slope",
+    "b_*=\\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{Var}(X)}=\\rho\\frac{\\sigma_y}{\\sigma_x}"
+  ],
+  [
+    "Residual variance",
+    "\\mathbb E[(Y-b_*X)^2]=\\sigma_y^2(1-\\rho^2)"
+  ]
+]

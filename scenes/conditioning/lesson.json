@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 27,
+  "chapter": "Dependence and conditioning",
+  "formula": "Y | X=x ∼ N(ρσᵧx/σₓ, σᵧ²(1−ρ²))",
+  "theory": "Conditioning at a point uses the joint density divided by the marginal density of X. The gold interval covers one conditional standard deviation on each side of the mean. The dashed density shows Y before learning X.",
+  "simulate": "Drag the slice from the left tail to the right. The gold curve moves without changing shape. Increase |ρ| and watch it narrow. The blue histogram uses fresh conditional values generated from the same noise draws.",
+  "steps": [
+    "Write X = σₓU and Y = σᵧ(ρU + √(1−ρ²)V) with independent standard normals.",
+    "Fixing X at x sets U to x/σₓ. The independent V keeps its original distribution.",
+    "Read off the mean from the fixed term. Squaring the coefficient of V gives the conditional variance, the Schur complement."
+  ],
+  "question": "If ρ = 0.8, what fraction of the original Y variance remains once X is known?",
+  "choices": [
+    "20%",
+    "64%",
+    "36%"
+  ],
+  "answer": 2,
+  "why": "The variance fraction is 1 − 0.8² = 0.36. The standard deviation fraction is 0.6."
+}

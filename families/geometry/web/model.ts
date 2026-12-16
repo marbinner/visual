@@ -31,16 +31,4 @@ export function axes(model: Geometry, { sx, sy, rho }: { sx: number; sy: number;
   return factor(model, sx * sx, sx * sy * rho, sy * sy);
 }
 
-export function draws(model: Geometry) {
-  let previous = '',
-    data: Float32Array;
-  return ({ seed, count }: { seed: number; count: number }) => {
-    const key = seed + '/' + count;
-    if (previous !== key) {
-      // Copy this small source once. The next decomposition reuses Wasm output.
-      data = floats(model, model.coordinates(seed, count), count * 3).slice();
-      previous = key;
-    }
-    return data;
-  };
-}
+export { coordinateDraws as draws } from '../../../runtime/model.ts';

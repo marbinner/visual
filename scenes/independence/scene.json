@@ -1,0 +1,18 @@
+{
+  "id": "independence",
+  "version": 1,
+  "title": "Uncorrelated but dependent",
+  "order": 39,
+  "family": "dependence",
+  "presentation": "independence",
+  "description": "Mix independent draws with sign-flipped copies. Reveal a hidden relationship by squaring each value.",
+  "tags": [
+    "Gaussian",
+    "uncorrelated",
+    "independence",
+    "non-Gaussian",
+    "counterexample"
+  ],
+  "defaults": {},
+  "preview": "independence"
+}

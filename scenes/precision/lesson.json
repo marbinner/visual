@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 30,
+  "chapter": "Dependence and conditioning",
+  "formula": "K = Σ⁻¹, ρXY·Z = −K₁₂/√(K₁₁K₂₂)",
+  "theory": "An edge between two nodes represents their partial correlation given the third. Mint is positive and violet is negative. With the matrix ordered X, Y, Z, a zero at K₁₂ means X and Y are conditionally independent given Z.",
+  "simulate": "Set r to zero, with a and b positive. The original cloud still tilts. Select Control for Z to subtract each conditional mean and divide by its conditional spread. Then add a negative partial correlation.",
+  "steps": [
+    "Write X = aZ + √(1−a²)U and Y = bZ + √(1−b²)V. The pair U,V has correlation r and is independent of Z.",
+    "With Z fixed the quadratic terms in X,Y use the upper 2 × 2 block of the precision K.",
+    "Invert that block and divide its covariance by the two standard deviations. The determinant cancels, leaving the negative normalized off-diagonal entry."
+  ],
+  "question": "When a = 0.8, b = 0.7 and r = 0, what is Corr(X,Y)?",
+  "choices": [
+    "0",
+    "0.75",
+    "0.56"
+  ],
+  "answer": 2,
+  "why": "Both variables depend on Z. Their shared term contributes ab = 0.56 even when the residuals are independent."
+}

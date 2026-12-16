@@ -1,0 +1,18 @@
+{
+  "id": "regression",
+  "version": 1,
+  "title": "Prediction and residuals",
+  "order": 38,
+  "family": "dependence",
+  "presentation": "regression",
+  "description": "Fit a line to a centered Gaussian cloud. Remove the trend and see when the residual becomes independent.",
+  "tags": [
+    "Gaussian",
+    "regression",
+    "residuals",
+    "least-squares",
+    "MSE"
+  ],
+  "defaults": {},
+  "preview": "regression"
+}

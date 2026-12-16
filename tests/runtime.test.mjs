@@ -52,6 +52,8 @@ test('twenty family switches leave one active plot and no idle animation', async
   assert.equal(before.observers, 0);
   await page.waitForTimeout(250);
   assert.deepEqual(await page.evaluate(() => window.tracker), before);
+  // This lifecycle check also runs against catalogs larger than one page.
+  await page.locator('#search').fill('Brownian bridge');
   await page.locator('#entries a[href="#/brownian-bridge"]').click();
   await page.locator('#explorer:not([inert])').waitFor();
   assert.equal(await page.locator('#scrub').inputValue(), '169');

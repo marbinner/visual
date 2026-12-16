@@ -1,0 +1,34 @@
+[
+  [
+    "Integrate out Y",
+    "f_X(x)=\\int_{\\mathbb R} f_{X,Y}(x,y)\\,dy",
+    [
+      "axis",
+      "x"
+    ]
+  ],
+  [
+    "Integrate out X",
+    "f_Y(y)=\\int_{\\mathbb R} f_{X,Y}(x,y)\\,dx",
+    [
+      "axis",
+      "y"
+    ]
+  ],
+  [
+    "Marginal law",
+    "X\\sim\\mathcal N(0,\\sigma_x^2)",
+    [
+      "axis",
+      "x"
+    ]
+  ],
+  [
+    "Marginal law",
+    "Y\\sim\\mathcal N(0,\\sigma_y^2)",
+    [
+      "axis",
+      "y"
+    ]
+  ]
+]

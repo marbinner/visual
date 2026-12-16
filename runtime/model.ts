@@ -29,3 +29,17 @@ export function floats(model: Model, address: number, length: number): Float32Ar
   }
   return new Float32Array(model.memory.buffer, address, length);
 }
+
+export function coordinateDraws(model: Model & { coordinates(seed: number, count: number): number }) {
+  let previous = '',
+    data: Float32Array;
+  return ({ seed, count }: { seed: number; count: number }) => {
+    const key = seed + '/' + count;
+    if (previous !== key) {
+      // Copy this small source once. A subsequent model call reuses Wasm output.
+      data = floats(model, model.coordinates(seed, count), count * 3).slice();
+      previous = key;
+    }
+    return data;
+  };
+}

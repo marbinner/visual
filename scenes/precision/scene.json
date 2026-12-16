@@ -1,0 +1,20 @@
+{
+  "id": "precision",
+  "version": 1,
+  "title": "Precision and conditional independence",
+  "order": 40,
+  "family": "dependence",
+  "presentation": "precision",
+  "description": "Explore a three-node Gaussian graph. Compare ordinary correlations with the ones left after controlling for a third variable.",
+  "tags": [
+    "Gaussian",
+    "precision",
+    "conditional",
+    "graph",
+    "partial",
+    "correlation",
+    "inverse"
+  ],
+  "defaults": {},
+  "preview": "precision"
+}

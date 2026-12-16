@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 28,
+  "chapter": "Dependence and conditioning",
+  "formula": "b* = Cov(X,Y)/Var(X)",
+  "theory": "The mint line is the conditional mean. The gold line is your prediction. Violet segments show individual errors. For a jointly Gaussian pair the optimal residual has zero covariance with X and is independent of X.",
+  "simulate": "Drag the gold handle until the residual trend goes flat. Resample. A small empirical correlation remains even though the population residual is independent of X.",
+  "steps": [
+    "Expand E[(Y−bX)²] into Var(Y) − 2b Cov(X,Y) + b² Var(X).",
+    "Differentiate with respect to b. The minimum occurs at Cov(X,Y)/Var(X).",
+    "At that slope the covariance of X with Y−bX is zero. The residual and X are jointly Gaussian because they are linear combinations."
+  ],
+  "question": "At the population optimum, which property follows from joint Gaussianity?",
+  "choices": [
+    "The residual is independent of X",
+    "Every residual vanishes",
+    "The slope always equals ρ"
+  ],
+  "answer": 0,
+  "why": "The optimal residual is uncorrelated with X for any centered pair with finite variances and Var(X) > 0. Joint normality also gives independence."
+}

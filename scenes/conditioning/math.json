@@ -1,0 +1,10 @@
+[
+  [
+    "Conditional mean",
+    "\\mathbb E[Y\\mid X=x]=\\rho\\,\\frac{\\sigma_y}{\\sigma_x}x"
+  ],
+  [
+    "Conditional variance",
+    "\\operatorname{Var}(Y\\mid X)=\\sigma_y^2(1-\\rho^2)"
+  ]
+]

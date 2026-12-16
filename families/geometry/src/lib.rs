@@ -5,10 +5,7 @@ normal::export_math!();
 /// Three independent coordinates. The density height in the older
 /// bivariate plot cannot serve as an independent third coordinate.
 fn cloud(seed: u32, points: &mut [f32]) {
-    let mut rng = SplitMix64(seed.into());
-    for row in points.chunks_mut(2) {
-        row.copy_from_slice(&rng.next_point()[..row.len()]);
-    }
+    SplitMix64(seed.into()).fill_standard(points);
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn coordinates(seed: u32, count: u32) -> *const f32 {

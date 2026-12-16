@@ -1,0 +1,17 @@
+{
+  "id": "marginals",
+  "version": 1,
+  "title": "Marginal distributions",
+  "order": 36,
+  "family": "dependence",
+  "description": "Integrate out one coordinate of a Gaussian pair and count the dots left of a moving line.",
+  "tags": [
+    "Gaussian",
+    "marginal",
+    "integration",
+    "joint",
+    "CDF"
+  ],
+  "defaults": {},
+  "preview": "marginals"
+}

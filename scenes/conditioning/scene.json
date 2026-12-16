@@ -1,0 +1,19 @@
+{
+  "id": "conditioning",
+  "version": 1,
+  "title": "Conditioning on a coordinate",
+  "order": 37,
+  "family": "dependence",
+  "presentation": "conditional",
+  "description": "Drag a vertical slice across the cloud. Compare the normalized slice with the original distribution of Y.",
+  "tags": [
+    "Gaussian",
+    "conditioning",
+    "conditional",
+    "slice",
+    "Schur",
+    "complement"
+  ],
+  "defaults": {},
+  "preview": "conditioning"
+}

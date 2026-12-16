@@ -22,6 +22,14 @@ impl SplitMix64 {
         [(r * cos) as f32, (r * sin) as f32, height as f32]
     }
 
+    /// Fill a row-major array of independent standard normals. A point's
+    /// third component is its relative density, so only consume the pair.
+    pub fn fill_standard(&mut self, values: &mut [f32]) {
+        for row in values.chunks_mut(2) {
+            row.copy_from_slice(&self.next_point()[..row.len()]);
+        }
+    }
+
     /// Unit-time walk on a regular grid. The first coordinate is the
     /// Brownian prior used by the Gaussian process explorer for the same seed.
     pub fn walk_xyz(&mut self, path: &mut [[f32; 4]], symmetric: bool) {
