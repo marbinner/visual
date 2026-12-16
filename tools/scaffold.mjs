@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { slug } from '../runtime/schema.ts';
+import { preset } from './new-scene.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scenes = join(root, 'scenes'),
@@ -24,6 +25,7 @@ function family(id, title, create) {
     });
   }
   write(join(folder, 'Cargo.toml'), read(join(template, 'Cargo.toml.in')).replace('FAMILY_ID', id));
+  write(join(scenes, id, 'math.json'), read(join(template, 'math.json')));
   // Resolve only local dependencies and refresh the lock for the --locked build.
   execFileSync('cargo', ['check', '--offline', '--package', id], { cwd: root, stdio: 'inherit' });
   return {
@@ -31,7 +33,8 @@ function family(id, title, create) {
     version: 1,
     title,
     family: id,
-    description: 'Trace a wave in two dimensions and turn it into a helix in three.',
+    description:
+      'How does a wave become a helix? Move Turns and switch to 3D. Follow one full wave through a turn around the axis.',
     tags: ['curve'],
     defaults: {},
   };
@@ -40,7 +43,7 @@ function family(id, title, create) {
 function view(id, title, source, create) {
   source ??= read(join(root, 'web', 'index.html')).match(/data-default-scene="([^"]+)"/)?.[1];
   if (!slug(source)) throw new Error('Invalid source scene');
-  const scene = JSON.parse(read(join(scenes, source, 'scene.json')));
+  const scene = preset(scenes, source, id, title);
   if (!slug(scene.family) || (scene.presentation !== undefined && !slug(scene.presentation))) {
     throw new Error('Invalid source presentation');
   }
@@ -72,8 +75,9 @@ export const create: typeof base = (context) => {
 `,
   );
   write(join(folder, 'benchmark.ts'), `export { benchmark } from '${from}/benchmark.ts';\n`);
-  delete scene.order;
-  return { ...scene, id, title, presentation: id };
+  const css = join(folder, from, 'style.css');
+  if (existsSync(css)) write(join(folder, 'style.css'), read(css));
+  return { ...scene, presentation: id };
 }
 
 function scaffold() {

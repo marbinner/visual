@@ -119,6 +119,9 @@ test('adding a preset requires just one scene file and leaves the shell and fami
   assert.throws(() => exercise({ missing: 2 }), /invalid default for missing/);
   assert.throws(() => exercise({ sigma: -2 }), /invalid default for sigma/);
   assert.throws(() => exercise({ sigma: 1.25 }), /must change at least one/);
+  assert.throws(() => write({ ...preset, mathFrom: 'missing' }), /missing math.json in missing/);
+  assert.throws(() => write({ ...preset, mathFrom: id }), /Invalid scene/);
+  assert.throws(() => write({ ...preset, mathFrom: '../other' }), /Invalid scene/);
   assert.throws(() => write({ ...preset, family: 'unknown' }), /unknown family/);
   assert.throws(() => write({ ...preset, preview: 'missing' }), /missing preview/);
   assert.throws(

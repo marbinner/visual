@@ -69,6 +69,11 @@ test('a generated Rust family, view and preset build and run without a registry'
   assert.throws(() => scaffold('view', 'trace'), /EEXIST/);
   run(process.execPath, 'tools/new-scene.mjs', 'trace', 'wave', 'Wave');
   assert.equal(JSON.parse(readFileSync(local('scenes/wave/scene.json'))).presentation, 'trace');
+  for (const id of ['trace', 'wave']) {
+    const preset = JSON.parse(readFileSync(local('scenes/' + id + '/scene.json')));
+    assert.equal(preset.mathFrom, 'test-curve');
+    assert.ok(!existsSync(local('scenes/' + id + '/math.json')));
+  }
   assert.equal(readFileSync(local('Cargo.lock'), 'utf8'), lock);
   run('cargo', 'fmt', '--all', '--check');
   run('cargo', 'test', '--locked', '--package', 'test-curve', '--offline');
@@ -84,9 +89,19 @@ test('a generated Rust family, view and preset build and run without a registry'
   const canvas = url + '?renderer=canvas';
   await scene(page, canvas, 'test-curve', 'Helix');
   assert.ok(!requests.some((path) => path.includes('/views/')));
+  const equations = page.locator('.identities');
+  const initial = await equations.innerText();
+  assert.match(initial, /Wave/);
+  assert.match(await page.locator('.scene-intro').innerText(), /Move Turns/);
   const before = await canvasDigest(page);
   await scene(page, canvas, 'wave', 'Wave');
   assert.equal(await canvasDigest(page), before);
+  assert.equal(await equations.innerText(), initial);
+  assert.equal(await page.locator('.lesson-bar').isVisible(), false);
+  await page.locator('#viewport').press('f');
+  assert.match(await page.locator('.math-sheet').innerText(), /circle/);
+  await page.keyboard.press('Escape');
+  assert.ok(!requests.some((path) => path.includes('/scenes/trace/')));
   assert.equal(requests.filter((path) => path.endsWith('.wasm')).length, 1);
   assert.equal(requests.filter((path) => path.endsWith('/views/trace/index.js')).length, 1);
   await page.locator('[data-view="3d"]').click();

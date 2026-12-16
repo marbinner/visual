@@ -85,7 +85,7 @@ Choose the smallest change that fits the question. A **scene** is a JSON preset,
 | Plot an existing model in a new way | `npm run new-view -- endpoints "Walk endpoints" --from random-walk` |
 | Implement a simulation | `npm run new-family -- oscillator "Oscillator"` |
 
-Every command creates a scene in `scenes/<id>/scene.json`. Edit its description, tags and defaults. The build discovers new views, Rust packages and presets automatically. See the [authoring guide](CONTRIBUTING.md) for examples and the [typed browser API](runtime/api.ts) for the interfaces.
+Every command creates a scene in `scenes/<id>/scene.json`. Write a description that tells the learner what to try, then edit its tags and defaults. Presets reuse the source equations. New families include editable formulas and explanations. The build discovers new views, Rust packages and presets automatically. See the [authoring guide](CONTRIBUTING.md) for examples and the [typed browser API](runtime/api.ts) for the interfaces.
 
 - A direct link fetches one manifest and only the selected family. The catalog loads static pages of 24 entries, with a compact search index fetched on demand.
 - The [scale test](tests/catalog.test.mjs) uses the production packager, actual Rust/Wasm models and Chromium. It checks identical direct-link requests and bytes with 1, 1,000 and 10,000 scenes.

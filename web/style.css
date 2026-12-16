@@ -305,6 +305,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .lesson-bar { min-height: 40px; padding: 4px clamp(7px,1vw,18px); gap: 3px; font-size: 12px }
 .lesson-bar a { justify-content: center; color: #bbcce3; min-height: 30px; border-radius: 5px }
 .lesson-bar a:not(.lesson-index) { font-size: 21px; min-width: 28px; line-height: 1 }
+.scene-intro { padding: 11px var(--pad); font-size: 13px; line-height: 1.45; color: #c7d5e8; text-wrap: pretty; overflow-wrap: anywhere }
 .lesson-index { padding: 0 6px; font-weight: 550 }
 .lesson-bar a:hover { background: var(--control); color: var(--bright) }
 .lesson-name { padding-left: 8px; color: var(--low); text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
@@ -374,6 +375,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   .lesson-bar select { display: block }
   .lesson-tabs { display: none }
   .lesson-bar { font-size: 11px; gap: 0 }
+  .scene-intro { padding: 8px 12px; font-size: 12px }
   .lesson-index { padding: 0 3px }
   .lesson-body { font-size: 12px; padding-block: 8px }
   .lesson-body strong { font-size: 14px }

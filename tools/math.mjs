@@ -19,7 +19,7 @@ export function addMathAssets(shell) {
   }
 }
 
-export function typeset(id, expressions, config) {
+export function typeset(id, expressions, config, fragments = new Map()) {
   if (expressions === undefined) return;
   if (!Array.isArray(expressions) || expressions.length === 0)
     throw new Error(id + ': expected math expressions');
@@ -45,13 +45,17 @@ export function typeset(id, expressions, config) {
         throw new Error(id + ': invalid equation selector');
     }
     try {
-      const html = katex.renderToString(tex, {
-        trust: false,
-        strict: 'error',
-        throwOnError: true,
-        output: 'htmlAndMathml',
-        maxExpand: 500,
-      });
+      // Reuse markup across presets. Each view still validates its own controls and notes.
+      const html =
+        fragments.get(tex) ??
+        katex.renderToString(tex, {
+          trust: false,
+          strict: 'error',
+          throwOnError: true,
+          output: 'htmlAndMathml',
+          maxExpand: 500,
+        });
+      fragments.set(tex, html);
       if (reading) return [label, html, condition ?? null, reading];
       return condition ? [label, html, condition] : [label, html];
     } catch (error) {

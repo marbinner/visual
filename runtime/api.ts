@@ -53,6 +53,7 @@ export interface Scene {
   family: string;
   presentation?: string;
   preview?: string;
+  mathFrom?: string;
   order?: number;
 }
 export interface Manifest extends Scene {

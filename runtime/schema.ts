@@ -130,6 +130,7 @@ export function checkScene(scene: Scene, id: string, config: Config) {
     !Array.isArray(scene.tags) ||
     !scene.tags.every(text) ||
     (scene.presentation !== undefined && !slug(scene.presentation)) ||
+    (scene.mathFrom !== undefined && (!slug(scene.mathFrom) || scene.mathFrom === id)) ||
     (scene.preview !== undefined && !slug(scene.preview))
   ) {
     throw new Error('Invalid scene description for ' + id);

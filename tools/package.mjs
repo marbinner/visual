@@ -113,6 +113,10 @@ export function writeScenes(out, scenes, families, home) {
   const entries = [];
   const records = Array.from(scenes);
   const { outlines, links } = courses(records);
+  // Resolve shared equations at build time. Only a local math.json can
+  // supply another scene, so this stays one lookup even for long preset chains.
+  const formulas = new Map(records.map(({ id, math }) => [id, math]));
+  const fragments = new Map();
   for (const course of outlines) json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
   for (const { id, scene, lesson, math } of records) {
     if (ids.has(id)) throw new Error('Duplicate scene ' + id);
@@ -122,6 +126,9 @@ export function writeScenes(out, scenes, families, home) {
     const config = family.configs.get(scene.presentation ?? '');
     if (!config) throw new Error(id + ': unknown presentation ' + scene.presentation);
     checkScene(scene, id, config);
+    const expressions = math === undefined ? formulas.get(scene.mathFrom) : math;
+    if (scene.mathFrom && expressions === undefined)
+      throw new Error(id + ': missing math.json in ' + scene.mathFrom);
     if (lesson?.explore) {
       const defaults = stateFrom(config, scene);
       const set = lesson.explore.set;
@@ -141,7 +148,7 @@ export function writeScenes(out, scenes, families, home) {
           scene.presentation ? 'web/views/' + scene.presentation + '/style.css' : 'web/style.css',
         ) || undefined,
       lesson: lesson ? { ...lesson, ...links.get(id) } : undefined,
-      math: typeset(id, math, config),
+      math: typeset(id, expressions, config, fragments),
     });
     entries.push({
       id,

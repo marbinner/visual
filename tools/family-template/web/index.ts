@@ -14,7 +14,17 @@ export const create: Family<CurveState, CurveModel, Trails>['create'] = ({ model
   const draw = drawTrails();
   return {
     describe({ turns, step }) {
-      return { summary: 'A helix with ' + turns + ' turns, shown to step ' + step + '.' };
+      const time = step / last;
+      return {
+        formula:
+          'n = ' +
+          turns +
+          '   ·   t = ' +
+          time.toFixed(3) +
+          '   ·   Turns traced = ' +
+          (time * turns).toFixed(2),
+        summary: 'A helix with ' + turns + ' turns, shown to step ' + step + '.',
+      };
     },
     draw({ ctx, renderer, w, h, dpr, state, camera }) {
       const f = project(w, h, dpr, state.view, camera, Math.min(w / 5, h / 4));

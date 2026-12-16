@@ -1,10 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { slug } from '../runtime/schema.ts';
 
-export function createScene(dir, source, id, title) {
+export function preset(dir, source, id, title) {
   if (!slug(source) || !slug(id) || id === 'catalog' || !title?.trim()) {
     throw new Error('Usage: npm run new-scene -- gaussian independent "Independent Gaussians"');
   }
@@ -12,6 +12,12 @@ export function createScene(dir, source, id, title) {
   scene.id = id;
   scene.title = title.trim();
   delete scene.order;
+  if (existsSync(join(dir, source, 'math.json'))) scene.mathFrom = source;
+  return scene;
+}
+
+export function createScene(dir, source, id, title) {
+  const scene = preset(dir, source, id, title);
   const folder = join(dir, id);
   mkdirSync(folder); // An existing scene must never be overwritten.
   writeFileSync(join(folder, 'scene.json'), JSON.stringify(scene, null, 2) + '\n', { flag: 'wx' });

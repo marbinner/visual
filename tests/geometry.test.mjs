@@ -12,13 +12,23 @@ test('formula build rejects malformed TeX and invalid switching rules', () => {
   );
   assert.throws(() => typeset('bad', [['Name', 'x', '  ']]), /invalid formula explanation/);
   assert.throws(() => typeset('bad', [['Name', 'x', 'a', 'b']]), /invalid formula explanation/);
+  const fragments = new Map();
   const [[, , selector, reading]] = typeset(
     'moment',
     [['Name', 'x', ['kind', 'walk'], 'Read this point.']],
     { parameters: { kind: { options: ['walk'] } } },
+    fragments,
   );
   assert.deepEqual(selector, ['kind', 'walk']);
   assert.equal(reading, 'Read this point.');
+  const [[, reused, , note]] = typeset('another', [['Point', 'x', 'Move the slider.']], {}, fragments);
+  assert.equal(fragments.size, 1);
+  assert.equal(reused, fragments.get('x'));
+  assert.equal(note, 'Move the slider.');
+  assert.throws(
+    () => typeset('bad', [['Point', 'x', ['kind', 'walk']]], {}, fragments),
+    /invalid equation selector/,
+  );
   const [[, html]] = typeset('constant', [['Half', '\\frac{1}{2}']]);
   assert.match(html, /katex-html/);
   assert.match(html, /<math/);

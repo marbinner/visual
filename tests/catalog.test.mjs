@@ -10,8 +10,9 @@ import { packageSite, writeScenes } from '../tools/package.mjs';
 import { preview } from '../tools/serve.mjs';
 
 const gaussian = JSON.parse(readFileSync(new URL('../scenes/gaussian/scene.json', import.meta.url)));
+const math = JSON.parse(readFileSync(new URL('../scenes/gaussian/math.json', import.meta.url)));
 function* catalog(count) {
-  yield { id: 'gaussian', scene: gaussian };
+  yield { id: 'gaussian', scene: gaussian, math };
   for (let n = 2; n <= count; n++) {
     const id = 'example-' + n;
     const family = n % 2 === 0 ? 'walks' : 'probability';
@@ -21,6 +22,7 @@ function* catalog(count) {
         id,
         version: 1,
         family,
+        mathFrom: family === 'probability' ? 'gaussian' : undefined,
         title: 'Experiment ' + n,
         description: 'Catalog example ' + n,
         tags: ['example', family],
@@ -40,7 +42,10 @@ async function visit(browser, url, hash, expected) {
   });
   await page.goto(url + '?renderer=canvas#/' + hash);
   await page.waitForSelector(expected);
-  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  });
   return { page, requests };
 }
 
@@ -51,6 +56,7 @@ test('production direct links have identical requests and bytes at 1, 1000 and 1
   const source = join(root, 'scenes');
   mkdirSync(join(source, 'gaussian'), { recursive: true });
   writeFileSync(join(source, 'gaussian', 'scene.json'), JSON.stringify(gaussian));
+  writeFileSync(join(source, 'gaussian', 'math.json'), JSON.stringify(math));
   const { families, home } = await packageSite(out, source);
   const { url, server } = await preview(0, out);
   t.after(() => server.close());
@@ -63,6 +69,7 @@ test('production direct links have identical requests and bytes at 1, 1000 and 1
     if (count > 1) writeScenes(out, catalog(count), families, home);
     const direct = await visit(browser, url, 'gaussian?v=1&rho=0.32', isReady);
     assert.equal(await direct.page.locator('#rho').inputValue(), '0.32');
+    assert.equal(await direct.page.locator('.identities .katex').count(), math.length);
     assert.ok(direct.requests.every(([, size]) => size > 0));
     const names = direct.requests.map(([name]) => name);
     assert.equal(names.filter((n) => n.endsWith('scene.json')).length, 1);
@@ -117,7 +124,12 @@ test('production direct links have identical requests and bytes at 1, 1000 and 1
     }
     await gallery.page.close();
   }
+  const inherited = await visit(browser, url, 'example-9999', isReady);
+  assert.equal(await inherited.page.locator('.identities .katex').count(), math.length);
+  assert.equal(inherited.requests.filter(([name]) => name.endsWith('scene.json')).length, 1);
+  await inherited.page.close();
   const final = await visit(browser, url, 'example-10000', isReady);
+  assert.equal(await final.page.locator('.scene-intro').innerText(), 'Catalog example 10000');
   assert.equal(await final.page.locator('#scene-title').textContent(), 'Experiment 10000');
   assert.ok(final.requests.every(([name]) => !/(catalog|probability)/.test(name)));
   await final.page.close();

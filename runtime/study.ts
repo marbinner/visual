@@ -56,9 +56,11 @@ export function study(
   group.className = 'lesson-tabs';
   group.append(...tabs);
   bar.append(previous, index, next, title, group, chooser);
+  const intro = text('p', '');
+  intro.className = 'scene-intro';
   const math = equations(signal, pause);
   const demo = example(apply);
-  box.replaceChildren(bar, demo.region, math.region, body);
+  box.replaceChildren(bar, demo.region, intro, math.region, body);
   signal.addEventListener(
     'abort',
     () => {
@@ -187,7 +189,11 @@ export function study(
       const lesson = scene.lesson;
       demo.attach(lesson, defaults);
       math.attach(scene);
-      box.hidden = !lesson && math.region.hidden;
+      // A standalone experiment still needs a first action. Practice views
+      // supply their own exercise prompt next to the answer.
+      intro.hidden = !!lesson || $('explorer').dataset.layout === 'practice';
+      if (!intro.hidden) intro.textContent = scene.description;
+      box.hidden = intro.hidden && !lesson && math.region.hidden;
       bar.hidden = !lesson;
       body.hidden = true;
       current = 0;

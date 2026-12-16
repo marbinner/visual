@@ -10,7 +10,7 @@ From the repository root, run
 npm run new-scene -- gaussian independent "Independent Gaussians"
 ```
 
-This copies the source manifest to `scenes/independent/scene.json`. It refuses to overwrite a directory. Edit that file to ask a different question.
+This copies the source manifest to `scenes/independent/scene.json`. It refuses to overwrite a directory. Edit the description to ask a question, name a control and give the learner something to look for. A standalone scene shows this text above the plot. Practice views supply their own prompt by the answer.
 
 ```json
 {
@@ -18,6 +18,7 @@ This copies the source manifest to `scenes/independent/scene.json`. It refuses t
   "version": 1,
   "title": "Independent Gaussians",
   "family": "probability",
+  "mathFrom": "gaussian",
   "description": "Start with two independent normal coordinates. How does the cloud change when you introduce correlation?",
   "tags": ["Gaussian", "independence", "correlation"],
   "defaults": { "rho": 0, "sx": 1, "sy": 1, "count": 10000, "seed": 42 }
@@ -30,7 +31,7 @@ Run `npm run build` and `npm run preview`. Open [the new preset](http://127.0.0.
 - Copy the field names and types from the selected view’s `config.ts`. Omitted values use the view defaults. `view` accepts a supported view, `seed` is an unsigned 32-bit integer and `step` is an integer on the timeline. Only seeded families and timelines expose those last two fields.
 - Use `version: 1` for the current URL format. Valid link parameters override preset defaults. Unknown fields, invalid values and unsupported link versions fall back to the preset. Reset restores the preset.
 - The default illustration is `families/<family>/web/preview.svg`. Set `"preview": "bridge"` to reuse a family’s `bridge.svg`. Use a 2:1 aspect ratio and share small assets between related scenes.
-- The home scene comes first. Optional integer `order` sorts featured scenes before the alphabetical list. The search index uses names, IDs and tags.
+- The home scene comes first. Optional integer `order` sorts featured scenes before the alphabetical list. The search index uses names, IDs, tags and lesson questions.
 
 [Brownian bridge](scenes/brownian-bridge/scene.json) is a working example of a preset with its own preview, process, target and starting step.
 
@@ -52,7 +53,7 @@ A presentation has its own entry point. Within it, `view` in the shared URL sele
 npm run new-family -- example "Example"
 ```
 
-The [starter](tools/family-template/) draws a helix with a slider, playback and three renderers. The command creates the package and its first scene and runs `cargo check --offline` to update `Cargo.lock`. Commit the lockfile along with the new directories. Replace the sample curve, its numerical test and preview with your own model.
+The [starter](tools/family-template/) draws a helix with a slider, playback and three renderers. The command creates the package and its first scene and runs `cargo check --offline` to update `Cargo.lock`. Commit the lockfile along with the new directories. Replace the sample curve, its numerical test, its preview and the scene’s starter formulas with your own model and explanations.
 
 See [walks](families/walks/) for playback, [probability](families/probability/) for a point cloud and [Gaussian processes](families/gaussian-process/) for editable measurements and linked plots. The workspace discovers `families/*` and `crates/*` automatically. A family named `example` needs these files.
 
@@ -174,6 +175,8 @@ For a chart with a few curves and small point sets, [lab](runtime/lab.ts) create
 For either implementation, return a live equation as `formula` and a measured result as `evidence` from the description. Keep the authored text valid across the control range, including degenerate cases. Use `?mode=theory`, `?mode=simulate`, `?mode=derive` or `?mode=challenge` after the scene ID to share a mode directly.
 
 ### Visible math
+
+Generated presets and views reuse their source equations with `mathFrom`. This names a scene with a `math.json` file. The build typesets the formulas against the new controls and embeds them in the new manifest. Readers load only the selected scene. A local `math.json` takes precedence when the math changes. Remove `mathFrom` if the new scene has its own equations.
 
 Put the mathematical relationships in [math.json](scenes/normal/math.json) alongside the scene. Use `[label, tex, explanation]` for a formula that always applies. For a conditional formula use `[label, tex, [field, ...values], explanation]` as in [the walk](scenes/random-walk/math.json). Keep the explanation to a few sentences. Translate an unfamiliar symbol, then tie it to a control, a marked quantity or a calculation the learner can check. Clicking a formula or pressing `f` with the plot focused opens the explanations for the current selections. All current scenes have visible formulas, including scenes outside the course.
 

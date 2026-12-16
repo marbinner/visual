@@ -1,0 +1,12 @@
+[
+  [
+    "Wave",
+    "x=4t-2,\\quad y=\\sin(2\\pi nt)",
+    "Time t runs from 0 to 1. The number of turns n sets how many cycles of the sine wave fit along the horizontal axis. Move the slider and count the peaks."
+  ],
+  [
+    "Helix",
+    "z=\\cos(2\\pi nt),\\quad y^2+z^2=1",
+    "Looking along the x-axis, the other coordinates trace a circle of radius 1. Each time the wave completes a cycle in 2D, the helix makes one turn in 3D."
+  ]
+]
