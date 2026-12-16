@@ -408,7 +408,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   .calculation { text-align: center }
 }
 @media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
-  main:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(438px,1fr) auto }
+  main:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(416px,1fr) auto }
   main[data-layout=split]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(534px,1fr) auto }
   /* Let multi-line math and the current explanation determine the height.
      Keep both charts readable even when three equations wrap on a phone. */
