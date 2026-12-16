@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 7,
   "chapter": "Where Gaussians come from",
+  "explore": {
+    "goal": "Why do balls pile up in some bins?",
+    "action": "Press Play to follow a ball. Lower the chance of turning right and compare the landing bins with the mint dots.",
+    "label": "Try p = 0.2",
+    "set": {
+      "bias": 0.2,
+      "rows": 20,
+      "step": 100
+    },
+    "notice": "Each of 20 turns goes right with probability 0.2. Expect about four right turns, so the pile shifts left."
+  },
   "formula": "K ∼ Binomial(n, p)   ·   E[K] = np   ·   Var(K) = np(1 − p)",
   "theory": "At every row a ball turns right independently with probability p. Every route with k right turns ends at the same bin. The histogram includes all simulated landings. Mint dots give their exact probabilities. The dashed violet curve is a normal approximation at unit bin width.",
   "simulate": "Replay the fall with Space. Try p = 0.5, then p = 0.1. Increase the number of rows before increasing the trial count. Watch how those changes affect the curve fit and sampling noise separately.",

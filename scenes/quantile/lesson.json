@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 4,
   "chapter": "The bell curve",
+  "explore": {
+    "goal": "How do you read a percentile as a cutoff?",
+    "action": "Move Percentile toward 100. Follow the CDF to the cutoff and watch the area to its left.",
+    "label": "Try 97.5%",
+    "set": {
+      "prob": 97.5,
+      "mu": 0,
+      "sigma": 1
+    },
+    "notice": "The cutoff is about 1.96. The area on its left is 97.5%, leaving 2.5% in the right tail."
+  },
   "formula": "F(x) = Φ((x − μ)/σ)   ·   Q(p) = μ + σΦ⁻¹(p)",
   "theory": "The CDF maps a value to the probability at or below it. The quantile reverses this mapping for 0 < p < 1. The median is Q(0.5). In the tails a small change in p can move the cutoff a long way.",
   "simulate": "Try the 50th, 95th and 97.5th percentiles. At 128 draws, compare the blue empirical CDF with the smooth curve. Resample, then increase the count.",

@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 34,
   "chapter": "High dimensions",
+  "explore": {
+    "goal": "How tight is the bound on large deviations?",
+    "action": "Change Function and compare the exact mint curve with the violet bound. Which choice makes them coincide?",
+    "label": "Try a coordinate",
+    "set": {
+      "quantity": "coordinate",
+      "deviation": 1
+    },
+    "notice": "One coordinate is exactly standard normal. Its probability of deviating by more than 1 matches the bound, about 31.7%."
+  },
   "formula": "P(|f−m| ≥ t) ≤ 2Φ(−t/L), t > 0",
   "theory": "A function with Lipschitz constant L can change by at most L times the distance its input moves. Gaussian isoperimetry bounds deviations around its median m. Violet shows this bound, mint the exact tail and gold the simulation.",
   "simulate": "Set t to 1. Switch among a coordinate, a length and the distance between two points. The coordinate reaches the bound. For distance, compare the wider tails with the larger Lipschitz constant.",

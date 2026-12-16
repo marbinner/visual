@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 26,
   "chapter": "Dependence and conditioning",
+  "explore": {
+    "goal": "Does tilting a cloud change the distribution of X?",
+    "action": "Keep X and move Correlation from positive to negative. Watch the histogram while the cloud turns.",
+    "label": "Try ρ = −0.9",
+    "set": {
+      "axis": "x",
+      "rho": -0.9
+    },
+    "notice": "The histogram counts each X regardless of Y. With the same random draws, every X stays in the same bin."
+  },
   "formula": "f_X(x) = ∫ f(x,y) dy",
   "theory": "Keeping X means summing over every possible Y. Each vertical strip contributes a bar to the histogram. The covariance controls the tilt of the joint cloud, while the spread of X alone determines the marginal curve.",
   "simulate": "Keep X and move ρ from −0.9 to 0.9. The same X values remain in their bins. Switch to Y and compare the empirical bars with the fixed theoretical curve.",

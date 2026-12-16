@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 import { bindModel } from '../runtime/model.ts';
-import { checkConfig, checkScene, slug, pageSize } from '../runtime/schema.ts';
+import { checkConfig, checkScene, slug, pageSize, stateFrom } from '../runtime/schema.ts';
 import { courses } from './courses.mjs';
 import { addMathAssets, typeset } from './math.mjs';
 import { planReplays } from './replay.mjs';
@@ -122,6 +122,13 @@ export function writeScenes(out, scenes, families, home) {
     const config = family.configs.get(scene.presentation ?? '');
     if (!config) throw new Error(id + ': unknown presentation ' + scene.presentation);
     checkScene(scene, id, config);
+    if (lesson?.explore) {
+      const defaults = stateFrom(config, scene);
+      const set = lesson.explore.set;
+      checkScene({ ...scene, defaults: { ...defaults, ...set } }, id, config);
+      if (Object.keys(set).every((k) => set[k] === defaults[k]))
+        throw new Error(id + ': example must change at least one setting');
+    }
     const art = scene.preview ?? 'preview';
     if (!family.assets.has('web/' + art + '.svg')) throw new Error(id + ': missing preview ' + art);
     const { title, description, tags } = scene;

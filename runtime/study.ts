@@ -1,7 +1,8 @@
-import type { Formula, Manifest, State } from './api.ts';
+import type { Formula, Manifest, State, Value } from './api.ts';
 import { indexURL, link, numberLabel, record, solved } from './course.ts';
 import { $ } from './dom.ts';
 import { equations } from './equations.ts';
+import { example } from './example.ts';
 
 const modes = ['Explore', 'Theory', 'Simulate', 'Derive', 'Challenge'];
 
@@ -17,7 +18,11 @@ function text(tag: string, value: string) {
   return el;
 }
 
-export function study(signal: AbortSignal, pause: () => void) {
+export function study(
+  signal: AbortSignal,
+  pause: () => void,
+  apply: (values: Record<string, Value>) => void,
+) {
   const box = $('study');
   const bar = document.createElement('div');
   bar.className = 'lesson-bar';
@@ -43,7 +48,8 @@ export function study(signal: AbortSignal, pause: () => void) {
   group.append(...tabs);
   bar.append(previous, index, next, title, group, chooser);
   const math = equations(signal, pause);
-  box.replaceChildren(bar, math.region, body);
+  const demo = example(apply);
+  box.replaceChildren(bar, demo.region, math.region, body);
   signal.addEventListener(
     'abort',
     () => {
@@ -70,6 +76,7 @@ export function study(signal: AbortSignal, pause: () => void) {
     tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === mode)));
     body.replaceChildren();
     body.hidden = mode === 0;
+    demo.region.hidden = mode !== 0 || !lesson.explore;
     $('explorer').dataset.study = mode === 0 ? 'closed' : 'open';
     if (mode === 1) {
       if (!scene.math) body.append(text('strong', lesson.formula));
@@ -130,9 +137,10 @@ export function study(signal: AbortSignal, pause: () => void) {
     el.setAttribute('aria-label', label);
   }
   return {
-    attach(active: Manifest, params: URLSearchParams) {
+    attach(active: Manifest, params: URLSearchParams, defaults: State) {
       scene = active;
       const lesson = scene.lesson;
+      demo.attach(lesson, defaults);
       math.attach(scene);
       box.hidden = !lesson && math.region.hidden;
       bar.hidden = !lesson;
@@ -158,6 +166,7 @@ export function study(signal: AbortSignal, pause: () => void) {
       );
     },
     update(state: State, formula: Formula = '', evidence = '') {
+      demo.update(state);
       math.update(state, formula);
       observation = evidence;
       if (current === 2) update();
@@ -166,6 +175,11 @@ export function study(signal: AbortSignal, pause: () => void) {
       return current ? '&mode=' + modes[current].toLowerCase() : '';
     },
     commands: {
+      compare: () => {
+        if (!scene.lesson?.explore) return;
+        if (current !== 0) show(0);
+        demo.compare();
+      },
       cycle: () => {
         if (scene.lesson) show((current + 1) % modes.length);
       },

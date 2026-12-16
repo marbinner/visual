@@ -2,6 +2,19 @@
   "course": "gaussian",
   "number": 50,
   "chapter": "Identities and information",
+  "explore": {
+    "goal": "Can a good estimate lie between two likely answers?",
+    "action": "Drag the noisy value into the gap between peaks. Compare the violet estimate with the denoised posterior.",
+    "label": "Try the middle",
+    "set": {
+      "detail": "posterior",
+      "probe": 0,
+      "separation": 1.65,
+      "sigma": 0.45,
+      "noise": 0.7
+    },
+    "notice": "Both peaks are equally plausible at a noisy value of zero. Their average sits in the gap, far from either peak."
+  },
   "formula": "E[X|Y=y] = y + τ² ∂ᵧ log pY(y)",
   "theory": "A clean observation comes from two equally weighted Gaussians with centers ±a and spread σ. Add independent noise of spread τ. The score points uphill in log density. Gold locates the noisy value and violet its posterior mean. Play runs the unadjusted Langevin sampler, whose finite step introduces bias.",
   "simulate": "Push the noisy point toward the gap between peaks and inspect the denoised posterior. The mean can sit between modes. Set separation to zero and run particles at different relative steps. Watch how a large step inflates their variance.",

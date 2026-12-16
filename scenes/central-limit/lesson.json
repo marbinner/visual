@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 8,
   "chapter": "Where Gaussians come from",
+  "explore": {
+    "goal": "Can skewed draws add up to a bell?",
+    "action": "Choose Exponential and raise Terms. Compare the histogram with the bell and track the CDF gap below.",
+    "label": "Try 64 terms",
+    "set": {
+      "law": 1,
+      "terms": 64
+    },
+    "notice": "One exponential draw is skewed. Adding 64 independent draws and standardizing the sum makes it much more symmetric."
+  },
   "formula": "Sₙ = (X₁ + ⋯ + Xₙ) / √n   converges in distribution to N(0, 1)",
   "theory": "Each source here has mean zero and variance one. The terms are independent and identically distributed. The theorem describes convergence of the distribution of the standardized sum. Individual terms keep their shape. The CDF gap is the largest absolute difference between the empirical CDF and Φ.",
   "simulate": "Pick the shifted exponential and raise n from 1 to 64. Switch to fair signs. Their sum stays discrete, so compare CDFs even when individual lattice spikes remain visible. Increase trials to reduce sampling noise.",

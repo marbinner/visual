@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 56,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "How many Hermite terms capture a nonlinearity?",
+    "action": "Press Play to add degrees. Track the gold approximation and the energy captured by the bars below.",
+    "label": "Try a square",
+    "set": {
+      "activation": "square",
+      "step": 2
+    },
+    "notice": "A square needs only a constant and a quadratic term. By degree two, the polynomial captures all the energy."
+  },
   "formula": "f = ∑ aₖ hₖ,  aₖ = E[f(Z)hₖ(Z)]",
   "theory": "For Z standard normal, the normalized probabilists’ Hermite polynomials hₖ form an orthonormal basis under Gaussian weighting. Degree zero captures the mean of f(z) = φ(βz), degree one its linear projection. The squared coefficients partition the second moment, including the squared mean.",
   "simulate": "Play through degrees. The gold dashed polynomial approaches the mint activation. Each bar is one term’s share of energy and the mint line is cumulative. Compare square with sign. Tail events can make a finite sample underestimate the error.",

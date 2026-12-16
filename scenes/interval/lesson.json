@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 2,
   "chapter": "The bell curve",
+  "explore": {
+    "goal": "Can one point have a high density but zero probability?",
+    "action": "Drag the endpoints together. Match the shaded area above to the difference in cumulative probability below.",
+    "label": "Try one point",
+    "set": {
+      "left": 0,
+      "right": 0,
+      "mu": 0
+    },
+    "notice": "Both endpoints sit at the peak. Their cumulative probabilities are equal, so the interval has zero area."
+  },
   "formula": "P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx = F(b) − F(a)   for a ≤ b",
   "theory": "Height is density per unit of x. Probability is area. A narrow Gaussian can have density above one while every interval has probability at most one. The bottom plot measures the same mass vertically.",
   "simulate": "Set σ to 0.25. Narrow the interval around the peak, then set both endpoints to the mean. Check the shaded probability against the fraction of draws inside.",

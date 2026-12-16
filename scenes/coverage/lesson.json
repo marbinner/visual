@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 38,
   "chapter": "Learning from data",
+  "explore": {
+    "goal": "How often does a 95% interval miss?",
+    "action": "Count the rose intervals. Compare the mint coverage with the dashed target when you change the interval method.",
+    "label": "Try a z cutoff",
+    "set": {
+      "n": 5,
+      "confidence": 95,
+      "method": "plugin"
+    },
+    "notice": "At n = 5 this z interval covers the mean about 88% of the time. Try Student’s t to account for estimating the noise."
+  },
   "formula": "CI = X̄ ± t_{n−1,1−α/2} S/√n",
   "theory": "Each interval uses a new sample from N(0,1). Gold marks the true mean, and rose intervals miss it. Running coverage uses a logarithmic sample-count axis. Mint is exact coverage and the violet dash is the nominal level.",
   "simulate": "Use n = 5 and 95% confidence. Switch from known σ to a z cutoff with estimated σ. Then use Student’s t. Compare widths and misses across different seeds.",

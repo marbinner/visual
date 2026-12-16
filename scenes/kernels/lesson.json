@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 45,
   "chapter": "Walks and Gaussian processes",
+  "explore": {
+    "goal": "How many patterns does a random function need?",
+    "action": "Press Play to add one mode at a time. Watch the gold approximation approach the dashed full draw.",
+    "label": "Try linear",
+    "set": {
+      "kernel": "linear",
+      "output": "draws",
+      "step": 2
+    },
+    "notice": "A random intercept and slope need only two modes. At rank two the linear kernel’s full draw and approximation coincide."
+  },
   "formula": "fᵣ = Σⱼ≤ᵣ √λⱼ zⱼ qⱼ",
   "theory": "The 49 grid values form a Gaussian vector. Each kernel gives a different covariance matrix. Its eigenvectors are discrete modes. Independent standard normal weights scaled by the square roots of their eigenvalues generate sample paths. The bars are individual variance shares and the curve is their running sum.",
   "simulate": "Press Play to grow the gold approximation toward the dashed full draw. Compare a long RBF scale with an exponential kernel. In Scaled modes, gold shows the current component alongside the first five. Try the linear kernel at rank two.",

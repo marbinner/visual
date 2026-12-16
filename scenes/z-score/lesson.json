@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 3,
   "chapter": "The bell curve",
+  "explore": {
+    "goal": "Can different measurements have the same z-score?",
+    "action": "Set x = 3, mean 1 and spread 2. Compare with x = 1 on the standard curve. Look at the area to the left.",
+    "label": "Try x = 1",
+    "set": {
+      "mu": 0,
+      "sigma": 1,
+      "cutoff": 1
+    },
+    "notice": "Here x is one standard deviation above the mean. Both examples have z = 1, with about 84% of the area to the left."
+  },
   "formula": "Z = (X − μ) / σ   and   X = μ + σZ",
   "theory": "Subtracting μ removes location. Dividing by σ makes the variance one. The two shaded regions represent the same event in different units. For Gaussian X, the transformed variable has the standard normal law.",
   "simulate": "Set x to μ + σ. Move all three sliders so x is still one standard deviation above the mean. The same seeded draws fall to the left in both plots.",

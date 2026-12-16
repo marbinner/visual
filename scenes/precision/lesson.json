@@ -2,6 +2,18 @@
   "course": "gaussian",
   "number": 30,
   "chapter": "Dependence and conditioning",
+  "explore": {
+    "goal": "Does Z explain the link between X and Y?",
+    "action": "Compare the original scatterplot with Control for Z. Look for the X–Y edge in the graph before and after.",
+    "label": "Control for Z",
+    "set": {
+      "a": 0.8,
+      "b": 0.7,
+      "partial": 0,
+      "show": "residual"
+    },
+    "notice": "The two variables move together through Z. Removing its contribution leaves independent residuals, as the missing X–Y edge suggests."
+  },
   "formula": "K = Σ⁻¹, ρXY·Z = −K₁₂/√(K₁₁K₂₂)",
   "theory": "An edge between two nodes represents their partial correlation given the third. Mint is positive and violet is negative. With the matrix ordered X, Y, Z, a zero at K₁₂ means X and Y are conditionally independent given Z.",
   "simulate": "Set r to zero, with a and b positive. The original cloud still tilts. Select Control for Z to subtract each conditional mean and divide by its conditional spread. Then add a negative partial correlation.",

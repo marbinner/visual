@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 23,
   "chapter": "Geometry and transformations",
+  "explore": {
+    "goal": "Is there only one way to make a cloud round?",
+    "action": "Switch between PCA and ZCA at 100%. Compare the grid and the marked draw as well as the cloud.",
+    "label": "Try ZCA",
+    "set": {
+      "method": "zca",
+      "step": 100
+    },
+    "notice": "ZCA rescales along the original principal axes. Both methods give identity covariance and can move the marked point to different places."
+  },
   "formula": "Cov(WX) = WΣWᵀ = I",
   "theory": "Whitening a centered Gaussian produces independent standard normal coordinates. PCA first rotates into the eigenbasis. ZCA rotates back after rescaling. Inverting the Cholesky factor reverses triangular sampling. Their output distributions agree, though a given point can land in different places.",
   "simulate": "Set a strong correlation. Replay each method to 100%. Compare the cloud shapes, grid orientations and marked draw. Check how close the sample covariance is to zero after whitening.",

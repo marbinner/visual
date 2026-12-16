@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 57,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "What can a Gaussian approximation miss?",
+    "action": "Choose Square and raise Input correlation. Compare the covariance of the nonlinear features with the gold approximation.",
+    "label": "Try identical X",
+    "set": {
+      "activation": "square",
+      "correlation": 1,
+      "pair": "both"
+    },
+    "notice": "The true squares are identical. The approximation gives each feature separate noise, so it misses their shared variation."
+  },
   "formula": "g = a₀ + a₁Z + rε,   r² = Var(f(Z)) − a₁²",
   "theory": "Replace each feature’s nonlinear remainder by independent Gaussian noise. The surrogate matches each marginal mean and variance and its covariance with the input. For two correlated standard normals the missing covariance starts at degree two. This illustrates one ingredient of Gaussian equivalence. Full learning guarantees require further assumptions on the model and scaling.",
   "simulate": "Compare mint nonlinear features with gold surrogates. Try square and drag c toward either endpoint. Even at c = 1 the two surrogate features use separate residuals. Switch the sample display to see the different marginal laws.",

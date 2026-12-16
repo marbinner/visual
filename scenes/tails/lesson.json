@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 5,
   "chapter": "The bell curve",
+  "explore": {
+    "goal": "How rare is a five-sigma event?",
+    "action": "Raise Threshold. Compare the expected number of hits with the observed fraction, then resample.",
+    "label": "Try 5σ",
+    "set": {
+      "cutoff": 5
+    },
+    "notice": "Only about 1 in 3.5 million draws exceeds 5σ. An empty tail in a sample can still have positive probability."
+  },
   "formula": "P(Z ≥ z) = Φ(−z)   ·   P(|Z| ≥ z) = 2Φ(−z)   for z ≥ 0",
   "theory": "The lower axis counts powers of ten. The horizontal dashed line marks one expected exceedance. A sample with zero hits can still come from a distribution with positive tail probability. The calculation evaluates the small tail directly.",
   "simulate": "At 65,536 draws, move from z = 3 to z = 5 and resample. Compare the expected and actual counts. At z = 9, read the probability from the lower curve.",

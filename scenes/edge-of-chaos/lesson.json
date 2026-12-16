@@ -2,6 +2,19 @@
   "course": "gaussian",
   "number": 55,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "Do nearby inputs grow apart or become more alike?",
+    "action": "Move Bias variance share across the critical line. Compare the gain χ with 1 and watch the gap across layers.",
+    "label": "Try high bias",
+    "set": {
+      "activation": "erf",
+      "beta": 1.5,
+      "bias": 0.7,
+      "digits": 4,
+      "step": 12
+    },
+    "notice": "The local gain χ is about 0.45. Each layer shrinks the gap between nearly identical inputs by more than half."
+  },
   "formula": "χ = (1−b) E[φ′(Z)²]/E[φ(Z)²]",
   "theory": "The gain χ is the derivative of the correlation map at identical inputs. With unit preactivation variance, small gaps contract for χ below 1 and grow for χ above 1. This local stability criterion describes the specified random network at initialization.",
   "simulate": "Drag the bias share past the critical line. Play through depth and compare the mint recursion with its dashed linear approximation. Increase the initial gap and see when the two diverge. The graph floors gaps at 10⁻¹⁴.",

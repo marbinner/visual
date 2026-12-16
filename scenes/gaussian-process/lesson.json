@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 44,
   "chapter": "Walks and Gaussian processes",
+  "explore": {
+    "goal": "Where is a fitted function most certain?",
+    "action": "Drag a gold point up, then sideways. Watch the mean and the band width. Click the plot to add a point.",
+    "label": "Try no noise",
+    "set": {
+      "noise": 0,
+      "band": true,
+      "view": "2d"
+    },
+    "notice": "A noise-free observation pins the function at its input. The band closes there and can open again between observations."
+  },
   "formula": "m* = K*X(KXX + σ²I)⁻¹y",
   "theory": "Any finite set of function values has a joint Gaussian distribution. The kernel specifies its covariance. Gold observations condition the prior. The band describes the latent function at each input separately, while the covariance map shows how uncertainties move together.",
   "simulate": "Drag one observation vertically. The mean shifts while the covariance map stays fixed. Drag it sideways next. Clear observations for the prior, or condition a noise-free Brownian kernel at time 1 to recover a bridge.",

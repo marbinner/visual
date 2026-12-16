@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 20,
   "chapter": "Several dimensions",
+  "explore": {
+    "goal": "When does a cloud turn into a line?",
+    "action": "Nudge Correlation toward 1. Watch the narrow axis shrink, then resample at the endpoint.",
+    "label": "Try ρ = 1",
+    "set": {
+      "rho": 1,
+      "points": true
+    },
+    "notice": "At perfect correlation the second coordinate is fixed by the first. All draws lie on one line, even after resampling."
+  },
   "formula": "det Σ = σₓ²σᵧ²(1 − ρ²)   ·   |ρ| = 1 gives rank one",
   "theory": "A Gaussian law can exist even when the covariance has no inverse. At perfect correlation one coordinate is determined by the other. Every draw lies on a line. The coordinate perpendicular to that line becomes a point mass at zero.",
   "simulate": "Move ρ from 0.95 to 1 in small steps. Watch the minor standard deviation approach zero. Repeat near −1, then resample and inspect the support.",

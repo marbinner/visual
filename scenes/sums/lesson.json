@@ -2,6 +2,18 @@
   "course": "gaussian",
   "number": 12,
   "chapter": "Gaussian algebra",
+  "explore": {
+    "goal": "When can two noisy signals cancel?",
+    "action": "Change the weight of Y from +1 to −1. Increase Correlation and watch the spread of the difference.",
+    "label": "Try X − Y",
+    "set": {
+      "sx": 1,
+      "sy": 1,
+      "rho": 1,
+      "factor": -1
+    },
+    "notice": "Equal spreads and perfect positive correlation put all pairs on X = Y. Every difference is zero."
+  },
   "formula": "Var(X + cY) = σₓ² + c²σᵧ² + 2cρσₓσᵧ",
   "theory": "These centered variables are jointly Gaussian. Every weighted sum is Gaussian, possibly concentrated at one point. Parallel lines collect pairs with the same value of X + cY. The gold line marks zero. For any pair with finite variance the variance formula still holds.",
   "simulate": "Set both spreads to 1. Switch c between +1 and −1. Increase ρ to 1 and then decrease it to −1. Check which combination collapses and which has the greatest spread.",

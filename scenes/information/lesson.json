@@ -2,6 +2,19 @@
   "course": "gaussian",
   "number": 49,
   "chapter": "Identities and information",
+  "explore": {
+    "goal": "Why does swapping two distributions change KL?",
+    "action": "Make Q narrower than P. Compare the two KL values, then swap the spreads and see which direction costs more.",
+    "label": "Try narrow Q",
+    "set": {
+      "comparison": "kl",
+      "mu": 0,
+      "other": 0,
+      "sigma": 1.5,
+      "spread": 0.5
+    },
+    "notice": "P often generates values in the tails where Q assigns little density. Using Q to describe P costs more than going the other way."
+  },
   "formula": "D(P∥Q) = log(σQ/σP) + [σP² + (μP−μQ)²]/(2σQ²) − 1/2",
   "theory": "The mint density P generates data. Coding them with violet Q adds an average log loss measured in nats. Its contribution is negative wherever Q exceeds P, while the full KL divergence is nonnegative. Optimal transport instead measures squared displacement under the best coupling.",
   "simulate": "Make one Gaussian much narrower and exchange their spreads. Compare both KL directions. Switch to transport to pair equal quantiles. The dashed diagonal represents no movement, and the vertical segments show displacement.",

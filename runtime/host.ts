@@ -57,7 +57,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     );
   }
   const screen = display(experiment);
-  const guide = study(signal, pause);
+  const guide = study(signal, pause, applyExample);
   $('explorer').dataset.layout = config.layout ?? 'single';
   const view = $('viewport');
   const scrub = $('scrub');
@@ -137,6 +137,19 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
       describe();
     }
     request(motion);
+  }
+  // Like restoring a scene, apply the named values together. Keep the
+  // camera, seed and any unrelated slider choices intact.
+  function applyExample(patch: Record<string, Value>) {
+    pause();
+    for (const [name, value] of Object.entries(patch))
+      if (!Object.hasOwn(specs, name) || !valid(specs[name], value))
+        throw new RangeError('Invalid example value for ' + name);
+    Object.assign(state, patch);
+    boundFields(specs, state);
+    inputs.show(state);
+    describe();
+    request();
   }
   function playback(next: typeof playing) {
     playing = next;
@@ -225,7 +238,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     if (timeline) playback(null);
     moving = false;
     inputs.show(state);
-    guide.attach(next, params);
+    guide.attach(next, params, stateFrom(config, scene));
     describe();
     request();
   }

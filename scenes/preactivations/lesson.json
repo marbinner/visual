@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 52,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "Is a large fan-in enough for a Gaussian sum?",
+    "action": "Choose Fair signs and increase Fan-in. Then give one term most of the squared weight and look for two clusters.",
+    "label": "Try 80% share",
+    "set": {
+      "law": "sign",
+      "width": 512,
+      "dominance": 0.8
+    },
+    "notice": "One sign now determines most of the sum. Even with 512 inputs the two clusters reveal that sign’s influence."
+  },
   "formula": "κ₄(S) = κ₄(ξ) Σ aᵢ⁴",
   "theory": "The coefficients have total squared length one. The first gets squared weight δ + (1−δ)/m and each other coefficient gets (1−δ)/m. Gaussian inputs give an exactly Gaussian sum. For signs, use the CDF to compare a discrete law with a continuous limit.",
   "simulate": "With fair signs and δ = 0, increase fan-in. Repeat with sparse signs, which are zero seven times out of eight. Then set δ = 0.8. Compare the fourth cumulant and the empirical CDF gap at large fan-in.",

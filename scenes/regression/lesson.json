@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 28,
   "chapter": "Dependence and conditioning",
+  "explore": {
+    "goal": "Which line removes the trend in the errors?",
+    "action": "Drag the gold line toward the mint line. Watch the slope of the residual cloud as the predictions improve.",
+    "label": "Try the best fit",
+    "set": {
+      "offset": 0
+    },
+    "notice": "The lines coincide. Subtracting the conditional mean leaves an error independent of X, though a finite sample may still tilt slightly."
+  },
   "formula": "b* = Cov(X,Y)/Var(X)",
   "theory": "The mint line is the conditional mean. The gold line is your prediction. Violet segments show individual errors. For a jointly Gaussian pair the optimal residual has zero covariance with X and is independent of X.",
   "simulate": "Drag the gold handle until the residual trend goes flat. Resample. A small empirical correlation remains even though the population residual is independent of X.",

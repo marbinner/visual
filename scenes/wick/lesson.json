@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 46,
   "chapter": "Identities and information",
+  "explore": {
+    "goal": "How do pairs determine a fourth moment?",
+    "action": "Click the ring to cycle through pairings of X²Y². Count the gold pairs linking an X to a Y.",
+    "label": "Try ρ = 0",
+    "set": {
+      "a": 2,
+      "b": 2,
+      "rho": 0
+    },
+    "notice": "At zero correlation every gold pair contributes zero. Only the pairing that joins like factors survives, giving a moment of 1."
+  },
   "formula": "E[∏Zᵢ] = Σπ ∏(i,j)∈π Cov(Zᵢ,Zⱼ)",
   "theory": "X and Y are centered jointly Gaussian with unit variance. Each node is a separate occurrence of a factor. Mint and violet pairs contribute 1. A gold pair joins X to Y and contributes ρ. The bars count the matchings Nₖ with k gold pairs.",
   "simulate": "Click the ring to step through pairings. For X²Y² find one pairing with no cross pairs and two with two cross pairs. Increase the powers and resample. High-order moments are particularly sensitive to rare large observations.",

@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 53,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "How does a wider network approach a Gaussian process?",
+    "action": "Drag the reference angle and compare the gold covariance curve with the mint limit. Increase Hidden units.",
+    "label": "Try 2,048 units",
+    "set": {
+      "width": 2048,
+      "output": "finite"
+    },
+    "notice": "More hidden features average out fluctuations in the gold curve. The covariance can agree even when individual functions look different."
+  },
   "formula": "K(θ) = [sin θ + (π−θ) cos θ]/π",
   "theory": "Each input lies on the unit semicircle. The hidden weights and readout coefficients are independent standard Gaussians. Given the hidden features, the readout is Gaussian with a random covariance. Gold below shows one row of that covariance. Mint is the infinite-width kernel.",
   "simulate": "Keep the seed and grow the hidden layer. Drag the reference to compare kernel rows. Switch between finite readouts and independent GP draws. Compare distributions and covariances rather than expecting individual paths to coincide.",

@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 32,
   "chapter": "High dimensions",
+  "explore": {
+    "goal": "Why is the densest point so far from most draws?",
+    "action": "Move the gold radius inward. Compare the density at that radius with the probability inside the ball.",
+    "label": "Try half-radius",
+    "set": {
+      "d": 20,
+      "ratio": 0.5
+    },
+    "notice": "The density is high near the center. In 20 dimensions this small ball has so little volume that it holds just 0.03% of the mass."
+  },
   "formula": "f_R(r) ∝ r^{d−1} exp(−r²/2), r ≥ 0",
   "theory": "The density at a particular point peaks at the origin. The probability of a thin spherical layer also depends on its surface area. The gold area under the lower curve is the probability inside a ball.",
   "simulate": "Increase d. Move the gold radius to √d using a ratio of 1. Read the log density ratio above. Compare the number of draws inside the ball with the fraction at the half-radius setting.",

@@ -2,6 +2,19 @@
   "course": "gaussian",
   "number": 24,
   "chapter": "Geometry and transformations",
+  "explore": {
+    "goal": "Are equally distant points equally typical?",
+    "action": "Drag the point along the long axis, then across it. Compare the Euclidean and Mahalanobis distances.",
+    "label": "Try a thin axis",
+    "set": {
+      "sx": 1,
+      "sy": 1,
+      "rho": 0.9,
+      "x": 1,
+      "y": -1
+    },
+    "notice": "At (1, −1) the distances are 1.41 and 4.47. Move Y to 1. The first distance stays fixed while the second falls."
+  },
   "formula": "D² = (x−μ)ᵀΣ⁻¹(x−μ)   ·   D² ∼ χ²₂ in this model",
   "theory": "A step along a narrow direction is more unusual than an equally long step along a wide direction. Mahalanobis distance measures the Euclidean length after whitening. The gold ellipse encloses the same mass as the shaded area under the squared-distance density.",
   "simulate": "Place the point on the long axis. Move it to the short axis at roughly the same ordinary distance. Increase correlation. Compare the mass indicated by the curve with the fraction of samples inside the ellipse.",

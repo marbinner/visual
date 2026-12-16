@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 9,
   "chapter": "Where Gaussians come from",
+  "explore": {
+    "goal": "Does taking an average always reduce noise?",
+    "action": "Select Cauchy tails and increase Terms. Track the width of the middle half against the Gaussian benchmark.",
+    "label": "Try 96 terms",
+    "set": {
+      "law": 3,
+      "terms": 96
+    },
+    "notice": "A Cauchy average has the same distribution as one draw. The middle half of its distribution stays two units wide."
+  },
   "formula": "Cauchy averages keep their law   ·   Var(X̄) = ρ + (1 − ρ)/n for the shared-noise model",
   "theory": "The Cauchy distribution lacks a finite mean and variance. Its average remains Cauchy. Shared Gaussian noise keeps a random component in every observation. The mean is Gaussian at every n, but its variance need not approach zero. IQR measures the width of the middle half.",
   "simulate": "Increase n under Cauchy tails. Compare the mint density to the dashed Gaussian benchmark, whose peak can leave the frame. Switch to shared noise and vary ρ, including zero. See where the interquartile range levels off.",

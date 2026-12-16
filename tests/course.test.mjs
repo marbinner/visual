@@ -28,6 +28,10 @@ test('lesson content and links are validated at build time', () => {
     { steps: ['one'] },
     { course: '../bad' },
     { formula: '' },
+    { explore: undefined },
+    { explore: { ...bell.explore, action: '' } },
+    { explore: { ...bell.explore, notice: '' } },
+    { explore: { ...bell.explore, set: {} } },
   ]) {
     assert.throws(() => courses([{ ...entry, lesson: { ...bell, ...bad } }]), /invalid lesson/);
   }
@@ -132,9 +136,27 @@ test('every published lesson draws on narrow screens and exposes both live expla
       const el = (id) => document.getElementById(id);
       const live = () => el('study').querySelector('.lesson-body output')?.textContent;
       const theory = el('study').querySelector('.calculation')?.textContent;
+      const example = el('study').querySelector('.lesson-example');
+      const run = example.querySelector('button');
+      el('study').querySelector('.lesson-tabs button').click();
+      const instruction = example.querySelector('p[aria-hidden=false]').innerText;
+      const label = run.innerText;
+      const start = example.offsetHeight;
+      run.click();
+      const observed = example.querySelector('p[aria-hidden=false]').innerText;
+      const pressed = run.getAttribute('aria-pressed');
+      const delta = example.offsetHeight - start;
+      run.click();
+      const restored = el('study').querySelector('.calculation')?.textContent;
       el('study').querySelectorAll('.lesson-tabs button')[2].click();
       return {
         theory,
+        instruction,
+        label,
+        observed,
+        pressed,
+        restored,
+        delta,
         // Firefox rejects scripts and fractions with extra MathML children,
         // even when the visual HTML produced by the typesetter looks correct.
         invalid: Array.from(
@@ -157,6 +179,12 @@ test('every published lesson draws on narrow screens and exposes both live expla
         room: el('settings').getBoundingClientRect().top - el('viewport').getBoundingClientRect().bottom,
       };
     });
+    assert.equal(result.instruction, lesson.explore.action, id);
+    assert.equal(result.observed, lesson.explore.notice, id);
+    assert.equal(result.pressed, 'true', id);
+    assert.equal(result.label, lesson.explore.label, id);
+    assert.equal(result.restored, result.theory, id + ' must restore the original calculation');
+    assert.equal(result.delta, 0, id + ' should keep a stable comparison');
     assert.deepEqual(result.invalid, [], id + ' has malformed MathML');
     assert.ok(result.math >= 2, id + ' has missing formulas');
     assert.ok(result.theory && result.simulate, id + ' needs live values');
@@ -208,4 +236,37 @@ test('Gaussian algebra preserves singular limits and the distinction between pro
   assert.match(await summary.textContent(), /Fused SD 0.707.*SD\(XY\) 1/);
   await scene(page, url, 'mixtures?a=0&b=0&sx=1&sy=1&weight=0.3&value=3', 'Gaussian mixtures');
   assert.match(await summary.textContent(), /From X 30%/);
+});
+
+test('guided examples compare with a custom starting point and preserve independent edits', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'normal?mu=1.2&sigma=0.5&seed=123');
+  const example = page.locator('.lesson-example');
+  const plot = page.locator('#viewport');
+  const sigma = page.locator('#sigma');
+  const notice = example.locator('p[aria-hidden=false]');
+  assert.equal(await notice.innerText(), bell.explore.action);
+  const initial = await canvasDigest(page);
+  const frame = await plot.boundingBox();
+  await example.getByRole('button', { name: bell.explore.label }).click();
+  assert.equal(await sigma.inputValue(), '2');
+  assert.equal(await notice.innerText(), bell.explore.notice);
+  assert.notEqual(await canvasDigest(page), initial);
+  assert.deepEqual(await plot.boundingBox(), frame);
+  await plot.press('e');
+  assert.equal(await sigma.inputValue(), '0.5');
+  assert.equal(await canvasDigest(page), initial);
+  await plot.press('e');
+  await page.locator('#mu').press('ArrowRight');
+  await example.getByRole('button', { name: 'Restore' }).click();
+  assert.equal(await page.locator('#mu').inputValue(), '1.25');
+  assert.equal(await sigma.inputValue(), '0.5');
+  assert.equal((await page.locator('#seed').innerText()).trim(), 'Seed 123');
+  await scene(page, url, 'brownian-bridge?step=7', 'Brownian bridge');
+  await plot.press('Space');
+  await example.locator('button').click();
+  assert.equal(await page.locator('#play').getAttribute('aria-label'), 'Play');
+  assert.equal(await page.locator('#scrub').inputValue(), '256');
+  await scene(page, url, 'normal?sigma=2', 'The bell curve');
+  await example.getByRole('button', { name: 'See default' }).click();
+  assert.equal(await sigma.inputValue(), '1');
 });

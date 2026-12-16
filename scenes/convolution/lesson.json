@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 13,
   "chapter": "Gaussian algebra",
+  "explore": {
+    "goal": "How does overlap become a density?",
+    "action": "Drag the violet peak across the mint peak. Match the gold area above to the marked height below.",
+    "label": "Try sum 0",
+    "set": {
+      "a": -1,
+      "b": 1,
+      "total": 0
+    },
+    "notice": "The peaks line up at x = −1. The overlap is largest here, so the sum density peaks at −1 + 1 = 0."
+  },
   "formula": "fₓ₊ᵧ(s) = ∫ fₓ(x) fᵧ(s − x) dx   for independent X and Y",
   "theory": "To make a fixed total s, each possible value x needs a partner s − x. The gold area measures the product integrated over all such pairs. Sliding the reflected violet curve traces the density of the sum in the lower plot.",
   "simulate": "Drag the violet peak toward the mint peak. The overlap is largest when their centers meet. Compare the count of sums near the marker with the expected count as you move into either tail.",

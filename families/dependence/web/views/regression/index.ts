@@ -28,7 +28,7 @@ export const { config, contract, create } = lab({ ...settings, parameters }, rul
         ['Mean squared error', fmt(mse)],
         ['Minimum error', fmt(sd ** 2)],
       ],
-      formula: 'Corr(X, Y − bX) = ' + fmt(corr) + '   ·   R² at optimum = ' + fmt(s.rho ** 2),
+      formula: 'Corr(X, Y − bX) = ' + fmt(corr) + '   ·   Best R² = ' + fmt(s.rho ** 2),
       evidence:
         'Sample residual correlation ' + fmt(correlation(x, residual)) + ' · Expected ' + fmt(corr),
       hint: 'Drag the gold slope',

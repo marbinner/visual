@@ -10,7 +10,14 @@ export function courses(scenes) {
     if (!lesson) continue;
     const { course, chapter, number, formula, theory, simulate, steps, question, choices, answer, why } =
       lesson;
+    const example = lesson.explore;
     if (
+      !example ||
+      ![example.goal, example.action, example.label, example.notice].every(text) ||
+      !example.set ||
+      typeof example.set !== 'object' ||
+      Array.isArray(example.set) ||
+      !Object.keys(example.set).length ||
       !slug(course) ||
       !Number.isSafeInteger(number) ||
       number < 1 ||

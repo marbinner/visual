@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 43,
   "chapter": "Walks and Gaussian processes",
+  "explore": {
+    "goal": "Where do all the paths have to meet?",
+    "action": "Drag the time slider to the end. Resample there, then rewind to see where the paths can spread out.",
+    "label": "Try t = 1",
+    "set": {
+      "kind": "bridge",
+      "step": 256
+    },
+    "notice": "At the final time the variance is zero. The paths can take different routes, but all must hit the chosen target."
+  },
   "formula": "Bₜ = tx₁ + σ(Wₜ−tW₁)",
   "theory": "A Brownian bridge is a Gaussian path conditioned to reach a given endpoint. The first coordinate ends at the target and the other coordinates end at zero. Conditioning contracts uncertainty toward both ends.",
   "simulate": "Press Play, then move the target before the final step. Resample at the endpoint. Change the volatility while the time stays at 1. Every path still meets the same target.",

@@ -1,6 +1,6 @@
 # Visual · a browser lab for probability
 
-[The live catalog](https://marbinner.github.io/visual/#/catalog) includes a bivariate Gaussian, random walks, a Brownian bridge, a linked two-time distribution and Gaussian processes. Three Rust/Wasm families share controls, cameras, deterministic sampling, graphics selection and lifecycle. The [authoring guide](CONTRIBUTING.md) covers the current interfaces. This plan describes the mathematical connections and the next experiments.
+[The live catalog](https://marbinner.github.io/visual/#/catalog) includes a guided Gaussian course and tensor practice. Its Rust/Wasm families share controls, cameras, deterministic sampling, graphics selection and lifecycle. The [authoring guide](CONTRIBUTING.md) covers the current interfaces. This plan describes the mathematical connections and the next experiments.
 
 **Start with a question.** If you see a random path a quarter of the way through, how much do you know about where it ends?
 
@@ -12,7 +12,7 @@ The first collection brings together linked plots, 3D navigation, GPU rendering 
 
 ### 1. Shape a Gaussian
 
-Drag the mean, rotate the principal axes and resize them to change the spread. Show samples, equal-density contours and marginal distributions in 2D. In 3D the same density becomes a height field over the same two variables. Label height as density. A later three-variable Gaussian can use a true spatial point cloud and ellipsoids.
+Drag the mean, rotate the principal axes and resize them to change the spread. Show samples, equal-density contours and marginal distributions in 2D. In 3D the same density becomes a height field over the same two variables. Label height as density. The [three-variable Gaussian](https://marbinner.github.io/visual/#/ellipsoid) uses a spatial point cloud with a movable slice and an ellipsoid.
 
 - Start with a fixed set of independent standard-normal pairs `z`. Compute `x = μ + Lz` with `LLᵀ = Σ`. Reuse the pairs as parameters change so a visitor can follow individual samples. Give resampling its own command.
 - Parameterize covariance by positive scales and rotation. Show the implied covariance matrix and correlation. Distinguish a density level from the probability enclosed by a contour. See [Penn State's multivariate normal notes](https://online.stat.psu.edu/stat505/Lesson04).

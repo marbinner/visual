@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 18,
   "chapter": "Several dimensions",
+  "explore": {
+    "goal": "Which direction has the most variation?",
+    "action": "Rotate the gold direction across the ellipse. Compare the largest projected variance with the longest axis.",
+    "label": "Try a circle",
+    "set": {
+      "sx": 1,
+      "sy": 1,
+      "rho": 0
+    },
+    "notice": "The circle has unit variance in every direction. Rotate the line again and watch the variance stay fixed."
+  },
   "formula": "Σ = QΛQᵀ   ·   Var(uᵀX) = uᵀΣu",
   "theory": "The eigenvectors of a symmetric covariance matrix form an orthonormal coordinate system. The eigenvalues are the variances in these directions. The plotted ellipse has semi-axis lengths twice their square roots. Equal eigenvalues make every direction principal.",
   "simulate": "Turn the gold direction until the variance reaches its maximum. Compare its angle to the major axis. Then make the two spreads equal and set correlation to zero.",

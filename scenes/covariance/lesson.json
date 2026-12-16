@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 17,
   "chapter": "Several dimensions",
+  "explore": {
+    "goal": "Can any three numbers describe a covariance matrix?",
+    "action": "Set both variances to 1. Raise Covariance past 1 and look for a direction with negative variance.",
+    "label": "Try c = 1.5",
+    "set": {
+      "varx": 1,
+      "vary": 1,
+      "cross": 1.5
+    },
+    "notice": "This would give X − Y a variance of −1. No real data can do that, so there is no cloud to sample."
+  },
   "formula": "Σ = [[a, c], [c, b]]   ·   a, b ≥ 0 and c² ≤ ab",
   "theory": "A covariance matrix must give nonnegative variance in every direction. For fixed covariance c, the mint region contains the feasible pairs of variances. A dashed red line identifies a direction with negative implied variance when the proposed matrix is invalid.",
   "simulate": "Set both variances to 1. Raise c to 1 and past it. Move the variance pair back into the mint region. For each valid setting compare the sample covariance with c.",

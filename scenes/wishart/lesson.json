@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 35,
   "chapter": "High dimensions",
+  "explore": {
+    "goal": "Why can sample covariance have zero eigenvalues?",
+    "action": "Lower Observations below Dimensions. Count the zero eigenvalues, then raise the sample size again.",
+    "label": "Try 32 samples",
+    "set": {
+      "d": 128,
+      "n": 32
+    },
+    "notice": "Just 32 vectors span at most 32 directions. In 128 dimensions at least 96 directions have zero measured variance."
+  },
   "formula": "S = XXᵀ/n, γ = d/n, λ± = (1 ± √γ)²",
   "theory": "The n columns of X are independent standard Gaussian vectors with known zero mean. The population covariance is identity. Its sample estimate has a spread of eigenvalues. Mint shows the limiting spectrum at the same aspect ratio. Individual draws can cross its edges.",
   "simulate": "Fix the dimension at 128. Move the observation count from 32 through 128 to 1,024. Watch the exact zeros disappear, then see the positive eigenvalues concentrate near 1. Resample at each setting.",

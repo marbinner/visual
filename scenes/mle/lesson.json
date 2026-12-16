@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 36,
   "chapter": "Learning from data",
+  "explore": {
+    "goal": "Can a single point spoil a Gaussian fit?",
+    "action": "Drag the gold estimate toward the mint peak. Then use the Q–Q plot to check the fit in the upper tail.",
+    "label": "Try an outlier",
+    "set": {
+      "diagnostic": "qq",
+      "outlier": true,
+      "n": 48
+    },
+    "notice": "The largest observation sits far above the line. Turn off the replacement to see how much one extreme draw changed the fit."
+  },
   "formula": "μ̂ = x̄, σ̂² = Σ(xᵢ−x̄)²/n",
   "theory": "The mint point maximizes likelihood for the observed data. Each contour joins equally likely parameter pairs. Gold shows your candidate. The Q–Q plot compares sorted observations with standard normal quantiles, so a Gaussian sample should roughly follow a straight line.",
   "simulate": "Find the mint peak and compare the candidate and fitted curves. Switch to the Q–Q plot. Replace the first observation by 6 and look for a bend in the upper tail. Compare the two variance estimates as n grows.",

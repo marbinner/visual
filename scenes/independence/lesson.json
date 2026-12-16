@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 29,
   "chapter": "Dependence and conditioning",
+  "explore": {
+    "goal": "Can zero correlation hide a pattern?",
+    "action": "Look for crossing lines in the raw pairs and a diagonal after squaring. Lower Shared magnitude and compare both plots.",
+    "label": "Try independent",
+    "set": {
+      "coupled": 0
+    },
+    "notice": "The diagonal disappears when the draws are independent. Raise Shared magnitude to 1 and watch it return."
+  },
   "formula": "Corr(X,Y)=0, Corr(X²,Y²)=p",
   "theory": "Draw independent standard normals X and V. With probability p set Y to X times an independent fair sign. Otherwise use V. Both marginals are normal. Squaring removes the sign and reveals the shared magnitude.",
   "simulate": "Set p to zero and resample several times. Increase p to one. The left scatterplot has two crossing lines, and every point on the right lies exactly on the diagonal. Mint shows the mean of Y² given X².",

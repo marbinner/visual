@@ -4,7 +4,7 @@ import { showSettings } from './controls.ts';
 import { $ } from './dom.ts';
 type Run = () => void;
 interface Actions {
-  study: { cycle(): void; previous(): void; next(): void };
+  study: { compare(): void; cycle(): void; previous(): void; next(): void };
   hit?(at: Pointer): Hit | undefined;
   shortcuts?: Shortcut[];
   move(dx: number, dy: number): void;
@@ -150,12 +150,18 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
   const keys = new Map<string, { run: (count: number) => void; repeat: boolean }>();
   const list = $('bindings');
   list.replaceChildren();
-  function row(label: string, description: string, bindings: Shortcut['bindings'], repeat = false) {
+  function row(
+    label: string,
+    description: string,
+    bindings: Shortcut['bindings'],
+    repeat = false,
+    study = false,
+  ) {
     const term = document.createElement('dt');
     const value = document.createElement('dd');
     term.textContent = label;
     value.textContent = description;
-    if (label === 'm' || label === '{ }') {
+    if (study) {
       term.className = 'study-key';
       value.className = 'study-key';
     }
@@ -209,10 +215,16 @@ export function bind(config: Config, actions: Actions, signal: AbortSignal) {
 
   for (const { label, description, bindings, repeat } of actions.shortcuts ?? [])
     row(label, description, bindings, repeat);
-  if (!keys.has('m') && !keys.has('{') && !keys.has('}')) {
-    row('m', 'Cycle lesson modes', { m: actions.study.cycle });
-    row('{ }', 'Previous or next lesson', { '{': actions.study.previous, '}': actions.study.next });
+  function courseShortcut(label: string, description: string, bindings: Shortcut['bindings']) {
+    if (Object.keys(bindings).some((key) => keys.has(key))) return;
+    row(label, description, bindings, false, true);
   }
+  courseShortcut('e', 'Try or restore the lesson example', { e: actions.study.compare });
+  courseShortcut('m', 'Cycle lesson modes', { m: actions.study.cycle });
+  courseShortcut('{ }', 'Previous or next lesson', {
+    '{': actions.study.previous,
+    '}': actions.study.next,
+  });
   let prefix = '';
   function count(value = '') {
     if (prefix === value) return;

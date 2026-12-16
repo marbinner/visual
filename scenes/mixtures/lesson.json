@@ -2,6 +2,20 @@
   "course": "gaussian",
   "number": 15,
   "chapter": "Gaussian algebra",
+  "explore": {
+    "goal": "Which population produced a data point?",
+    "action": "Drag the observation across the two peaks. Watch how the probability of coming from X changes below.",
+    "label": "Try a tail",
+    "set": {
+      "a": 0,
+      "b": 0,
+      "sx": 0.5,
+      "sy": 1.5,
+      "value": 2,
+      "weight": 0.5
+    },
+    "notice": "Both populations have the same center. At 2, the wider Y population is far more likely to have produced the observation."
+  },
   "formula": "q(x) = w f(x) + (1 − w) g(x)   ·   P(A | x) = w f(x) / q(x)",
   "theory": "The model first chooses a population A or B and then samples its Gaussian. A mixture may have one peak or several. The gold curve is the sum of the weighted densities. Violet dots below show the observed fraction from A, the X component, in each bin.",
   "simulate": "Make the means coincide and choose different spreads. Drag the observation far from the shared mean. Check which component dominates in the tails. Increase the draw count to stabilize the visible estimates.",

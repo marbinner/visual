@@ -1,3 +1,4 @@
+import type { Value } from './api.ts';
 import { $ } from './dom.ts';
 import { slug } from './schema.ts';
 
@@ -8,6 +9,13 @@ export type Lesson = {
   number: number;
   previous?: string;
   next?: string;
+  explore: {
+    goal: string;
+    action: string;
+    label: string;
+    set: Record<string, Value>;
+    notice: string;
+  };
   formula: string;
   theory: string;
   simulate: string;

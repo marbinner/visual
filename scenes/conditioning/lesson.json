@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 27,
   "chapter": "Dependence and conditioning",
+  "explore": {
+    "goal": "How much does knowing X tell you about Y?",
+    "action": "Drag the vertical slice across the cloud. Compare the gold curve for Y at that X with the dashed curve for all Y.",
+    "label": "Try ρ = 0",
+    "set": {
+      "rho": 0
+    },
+    "notice": "The curves coincide at zero correlation. In this Gaussian pair, learning X leaves the whole distribution of Y unchanged."
+  },
   "formula": "Y | X=x ∼ N(ρσᵧx/σₓ, σᵧ²(1−ρ²))",
   "theory": "Conditioning at a point uses the joint density divided by the marginal density of X. The gold interval covers one conditional standard deviation on each side of the mean. The dashed density shows Y before learning X.",
   "simulate": "Drag the slice from the left tail to the right. The gold curve moves without changing shape. Increase |ρ| and watch it narrow. The blue histogram uses fresh conditional values generated from the same noise draws.",

@@ -2,6 +2,16 @@
   "course": "gaussian",
   "number": 16,
   "chapter": "Several dimensions",
+  "explore": {
+    "goal": "Which way does the cloud tilt?",
+    "action": "Move Correlation through zero. Follow the tilt of the ellipses and the two off-diagonal numbers in the matrix.",
+    "label": "Try ρ = −0.8",
+    "set": {
+      "rho": -0.8,
+      "contours": true
+    },
+    "notice": "Both off-diagonal numbers are negative. A larger x tends to come with a smaller y, so the ellipses slope down."
+  },
   "formula": "X ∼ N(0, Σ)   ·   det Σ = σₓ²σᵧ²(1 − ρ²)",
   "theory": "For a centered bivariate Gaussian, spread along each coordinate and correlation determine the entire distribution. The nested curves enclose 50%, 90% and 99% of the probability. In 3D the vertical coordinate shows density relative to the peak.",
   "simulate": "Move ρ through zero. Resample at 1,000 and 100,000 points. Check the fraction within the 90% contour while changing both spreads. Press v to compare the contours with the density surface.",

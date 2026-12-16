@@ -2,6 +2,19 @@
   "course": "gaussian",
   "number": 14,
   "chapter": "Gaussian algebra",
+  "explore": {
+    "goal": "What exactly are you multiplying?",
+    "action": "Narrow Spread X and move Mean X. Compare the gold product of densities with the histogram of products XY.",
+    "label": "Try a narrow X",
+    "set": {
+      "a": 1,
+      "sx": 0.25,
+      "b": 0,
+      "sy": 1,
+      "points": true
+    },
+    "notice": "The narrow density pulls the gold peak close to 1. Products of the actual draws still have mean zero because Y does."
+  },
   "formula": "f(x) = p(x) q(x) / ∫ pq   ·   τ = 1/σ²   ·   τ* = τ₁ + τ₂",
   "theory": "Multiplying two density values at the same x and normalizing gives a sharper Gaussian. Multiplying independent draws X and Y is a different experiment. The lower plot compares its blue histogram with the gold density from above. At zero means, the product piles up near zero and has heavier tails.",
   "simulate": "Use two standard normals. Compare the fused SD with SD(XY). Make one spread small and move its mean. Which input pulls the fused density more strongly?",

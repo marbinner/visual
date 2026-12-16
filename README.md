@@ -12,7 +12,7 @@ Start with [the bell curve](https://marbinner.github.io/visual/#/normal). Drag t
 
 Key equations stay above the plot. Click one to enlarge it, read the explanation or copy the TeX. On an animation this pauses playback at the displayed values. The build pre-renders the math with KaTeX and serves its fonts locally.
 
-**Explore** changes the model directly. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
+**Explore** opens with a question and a suggested change. Predict what will happen, use the example button or press `e`, then compare the graph with the explanation. Choose **Restore** to return to your previous values. **Theory** explains the formula at the current settings. **Simulate** gives a reproducible experiment. **Derive** breaks down the calculation. **Challenge** asks for a prediction and explains the answer. The course index remembers solved challenges in this browser when local storage is available. Share links preserve the current mode and omit progress.
 
 The 60 lessons are grouped into 11 chapters. Each link opens an experiment with a particular question to investigate.
 
@@ -60,6 +60,7 @@ Click the plot or focus it with Tab. Drag to pan or orbit. Scroll or pinch to zo
 | `h j k l` | Pan in 2D or orbit in 3D |
 | `+` `-` `0` | Zoom in, zoom out, fit |
 | `v` `p` | Switch view, toggle the parameter panel |
+| `e` | Try the guided experiment or restore the previous settings |
 | `m` `{` `}` | Cycle lesson modes, previous lesson, next lesson |
 | `Shift + r` | Resample with a new seed |
 | `Space` `,` `.` | Play or pause, step back, step forward |

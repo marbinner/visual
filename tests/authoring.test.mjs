@@ -106,6 +106,17 @@ test('adding a preset requires just one scene file and leaves the shell and fami
   assert.deepEqual(file.defaults, preset.defaults);
   assert.equal(file.revision, first.families.get('walks').rev);
   const write = (scene) => writeScenes(out, [{ id, scene }], families, id);
+  const lesson = read(new URL('../scenes/random-walk/lesson.json', import.meta.url));
+  const exercise = (set) =>
+    writeScenes(
+      out,
+      [{ id, scene: preset, lesson: { ...lesson, explore: { ...lesson.explore, set } } }],
+      families,
+      id,
+    );
+  assert.throws(() => exercise({ missing: 2 }), /invalid default for missing/);
+  assert.throws(() => exercise({ sigma: -2 }), /invalid default for sigma/);
+  assert.throws(() => exercise({ sigma: 1.25 }), /must change at least one/);
   assert.throws(() => write({ ...preset, family: 'unknown' }), /unknown family/);
   assert.throws(() => write({ ...preset, preview: 'missing' }), /missing preview/);
   assert.throws(

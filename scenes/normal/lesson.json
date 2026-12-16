@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 1,
   "chapter": "The bell curve",
+  "explore": {
+    "goal": "Why does a wider bell get shorter?",
+    "action": "Drag the purple dot to change the spread σ. Compare the peak height and the shaded probability.",
+    "label": "Try σ = 2",
+    "set": {
+      "sigma": 2
+    },
+    "notice": "At σ = 2 the peak falls to about 0.20. Doubling the width halves the height, keeping the total area at 1."
+  },
   "formula": "f(x) = exp(−(x − μ)² / (2σ²)) / (σ√(2π))",
   "theory": "The center μ is the mean, median and mode. The standard deviation σ is the distance from the peak to either inflection point. The shaded band holds about 68.27% of the mass for every σ > 0.",
   "simulate": "Start with 128 draws. Change σ from 1 to 2, then increase the draw count. Compare the blue histogram to the density and check which fraction stays the same.",

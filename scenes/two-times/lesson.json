@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 42,
   "chapter": "Walks and Gaussian processes",
+  "explore": {
+    "goal": "How strongly are two times linked?",
+    "action": "Drag the earlier time toward the later one. Watch the pairs of values gather around the diagonal.",
+    "label": "Try s = t",
+    "set": {
+      "kind": "gaussian",
+      "s": 192,
+      "step": 192
+    },
+    "notice": "At equal positive times each path supplies the same value twice. Every point lies on the diagonal, giving correlation 1."
+  },
   "formula": "Cov(Wₛ,Wₜ) = min(s,t)",
   "theory": "A point in the second panel pairs one path’s first coordinate at two times. Shared increments create covariance. For a standard Brownian path, moving the times closer increases the correlation until the points lie on the diagonal.",
   "simulate": "Choose Gaussian increments and set s = 0.25 and t = 1. Look for correlation 0.5. Move s toward t, then set s to zero. Select a dot to find its path.",

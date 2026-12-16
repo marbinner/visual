@@ -403,7 +403,7 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 }
 @container stage (width < 570px) {
   .equations { padding: 7px 12px; gap: 5px }
-  .identities { flex-basis: 100%; gap: 4px 15px; justify-content: space-around }
+  .identities { flex-basis: 100%; gap: 4px 9px; justify-content: space-around }
   .identities > button { gap: 2px; text-align: center }
   .identities > button > .formula-name { font-size: 10px }
   .expression { font-size: clamp(13px, 4.1cqw, 15px) }
@@ -414,8 +414,9 @@ header:has(#return:not([hidden])) #browse svg { display: none }
   main[data-layout=split]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(534px,1fr) auto }
   /* Let multi-line math and the current explanation determine the height.
      Keep both charts readable even when three equations wrap on a phone. */
-  main[data-study=open]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(min-content,1fr) auto }
-  main[data-study=open]:has(aside:not([hidden])) #stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(var(--min-plot,300px),1fr) auto }
+  main[data-study]:has(.equations:not([hidden])):has(aside:not([hidden])) { grid-template-rows: minmax(min-content,1fr) auto }
+  main[data-study] #stage:has(#study:not([hidden])) { grid-template-rows: auto minmax(var(--min-plot,232px),1fr) auto }
+  main[data-study=open] { --min-plot: 300px }
   main[data-layout=split] { --min-plot: 340px }
 }
 @media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
@@ -428,12 +429,9 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 }
 
 @media (max-width:679px) and (orientation:portrait), (max-width:600px) {
-  main[data-layout=single] aside section { padding-block: 9px }
-  main[data-layout=single] .sliders { margin-top: 9px; gap: 7px }
   main[data-layout=single] .sliders label:has(input[type=range]) { flex-wrap: nowrap; font-size: 12px }
   main[data-layout=single] .sliders output { order: 2; min-width: 5ch; font-size: 12px; text-align: right }
   main[data-layout=single] .sliders input[type=range] { width: auto; min-width: 62px; flex: 1 1 92px; margin-inline: 4px 1px }
-  main[data-layout=single] .layers { gap: 6px }
 }
 @media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
   main:has(.equations:not([hidden])) { min-height: 425px }
@@ -449,3 +447,50 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .math-sheet .calculation { margin: 16px 0; text-align: left }
 .math-sheet p { margin-bottom: 0; line-height: 1.6; color: #c0cee2 }
 .math-sheet code { user-select: all; overflow-wrap: anywhere; grid-column: 1 / -1 }
+
+/* One question, one action, one observation. Keep the graph in the same
+   place as the example changes so a comparison is easy to see. */
+.lesson-example {
+  display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto;
+  gap: 3px 20px; padding: 6px var(--pad) 13px;
+}
+.lesson-example h2 { font-size: 16px; font-weight: 550; letter-spacing: -.25px; line-height: 1.3 }
+.lesson-example > div { grid-column: 1; display: grid; color: #bccee3; font-size: 13px; line-height: 1.45 }
+.lesson-example p { grid-area: 1/1; text-wrap: pretty }
+.lesson-example p[aria-hidden=true] { visibility: hidden }
+.lesson-example button {
+  grid-row: 1 / 3; grid-column: 2; justify-self: end; min-width: 118px;
+  display: grid; gap: 0; white-space: nowrap;
+  background: var(--accent); color: #0b1b2d; font-weight: 600; height: 34px;
+  border: 1px solid transparent; padding: 0 13px; font-size: 13px;
+}
+.lesson-example button::after { content: attr(data-label); height: 0; visibility: hidden }
+.lesson-example button:hover { background: #8ff4e6 }
+.lesson-example button[aria-pressed=true] { color: var(--accent); background: #173344; border-color: #36676e }
+.lesson-example button[aria-pressed=true]:hover { background: #234959 }
+@container stage (width < 680px) {
+  .lesson-example { gap: 4px 10px; padding: 4px 12px 9px }
+  .lesson-example h2 { font-size: 14px; line-height: 1.25 }
+  .lesson-example > div { grid-column: 1 / -1; font-size: 12px; line-height: 1.4 }
+  .lesson-example button { grid-row: 1; min-width: 92px; font-size: 12px; padding: 0 9px; height: 31px }
+}
+@media (min-width:601px) and (orientation:landscape) and (max-height:510px) {
+  main:has(.lesson-example:not([hidden])) { min-height: 516px }
+}
+
+@media (max-width:679px) and (orientation:portrait), (max-width:600px) {
+  .lesson-bar { min-height: 34px; padding-block: 2px }
+  .lesson-example { padding-block: 2px 7px; row-gap: 2px }
+  .equations { padding-block: 5px; gap: 4px }
+  main[data-layout=single] aside section { padding-block: 7px }
+  main[data-layout=single] .sliders { margin-top: 6px; gap: 6px }
+  /* Put the renderer below the readout so the controls still fit beside it. */
+  main[data-layout=single] .layers { gap: 5px; grid-column: 2; grid-row: 2 / 4 }
+  main[data-layout=single] .layers h2 { line-height: 18px }
+  main[data-layout=single] .seed-row { flex-wrap: wrap; justify-content:space-between; gap:4px }
+  main[data-layout=single] #seed { position: static; font-size: 11px }
+  main[data-layout=single] #sample { min-width:0; padding-inline:6px }
+  main[data-layout=single] #sample svg { display:none }
+  main[data-layout=single] aside #readout { grid-column:1; grid-row:2 }
+  main[data-layout=single] footer { min-height: 29px; grid-column: 1; grid-row: 3; font-size:10px; padding-right: 6px; flex-wrap:wrap; }
+}

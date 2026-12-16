@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 60,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "Why does a maximum shrink as correlation grows?",
+    "action": "Raise Shared variance toward 1. Compare the histogram of maxima with the curve for a single standard normal.",
+    "label": "Try ρ = 1",
+    "set": {
+      "rho": 1
+    },
+    "notice": "All coordinates now have the same value. Taking their maximum is like keeping one standard normal draw, whose mean is zero."
+  },
   "formula": "Gᵢ = √ρ Z₀ + √(1−ρ) Zᵢ,  E max Gᵢ = √(1−ρ) M_d",
   "theory": "Each coordinate is standard normal. Increasing their shared variance ρ leaves each marginal unchanged while decreasing the expected maximum. This is an explicit example of Slepian’s comparison for centered Gaussian vectors with equal corresponding variances and ordered pairwise covariances.",
   "simulate": "Drag ρ from zero to one. The histogram moves from the mint independent maximum density toward the purple standard normal. Compare the gold sample mean with the mint prediction. At ρ = 1 all coordinates move together.",

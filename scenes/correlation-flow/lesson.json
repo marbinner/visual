@@ -2,6 +2,17 @@
   "course": "gaussian",
   "number": 54,
   "chapter": "Gaussians in deep learning",
+  "explore": {
+    "goal": "What happens to similarity as a network gets deeper?",
+    "action": "Press Play and follow the correlation from layer to layer. Compare ReLU with a linear activation and zero bias.",
+    "label": "Try linear",
+    "set": {
+      "activation": "linear",
+      "bias": 0,
+      "step": 12
+    },
+    "notice": "The linear map with zero bias follows the diagonal. Every starting correlation is a fixed point of the wide-network prediction."
+  },
   "formula": "cₗ₊₁ = b + (1−b)K(cₗ)",
   "theory": "K is the expected product of two activated, correlated standard normals divided by their common second moment. We normalize the features by their RMS and add a shared bias with variance fraction b. The dashed diagonal marks fixed points of the resulting map.",
   "simulate": "Drag the initial correlation below zero. Play the recursion for ReLU, sign and square. Compare the gold finite-width trace with the mint prediction. Switch to linear with b = 0 to see the identity map.",

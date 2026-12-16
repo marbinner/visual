@@ -2,6 +2,15 @@
   "course": "gaussian",
   "number": 40,
   "chapter": "Learning from data",
+  "explore": {
+    "goal": "Which lines can pass through one observation?",
+    "action": "Move the gold point and compare the possible slopes and intercepts with the band of fitted lines.",
+    "label": "Try one point",
+    "set": {
+      "n": 0
+    },
+    "notice": "One point constrains a combination of slope and intercept. Many lines fit near that point and diverge farther away."
+  },
   "formula": "C = (I/τ² + XᵀX/σ²)⁻¹, m = CXᵀy/σ²",
   "theory": "Each point in weight space is an intercept and a slope. The gold pair generates the gold line. Mint shows the posterior mean and a pointwise 95% band for the latent function. The prior on both weights is centered with variance τ².",
   "simulate": "Move the gold observation straight up. Check that the band width stays fixed at the violet prediction input. Move it sideways and check again. Reduce the number of other observations to zero and examine the remaining uncertainty.",

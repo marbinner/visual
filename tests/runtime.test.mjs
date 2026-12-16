@@ -144,12 +144,14 @@ test('touch controls and the walk timeline fit compact screens', async (t) => {
   const cdp = await page.context().newCDPSession(page);
   const finger = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
   const before = await canvasDigest(page);
-  await finger('touchStart', { x: 180, y: 200, id: 1 });
-  await finger('touchMove', { x: 215, y: 235, id: 1 });
+  const plot = await page.locator('#viewport').boundingBox();
+  const y = Math.round(plot.y + plot.height / 2);
+  await finger('touchStart', { x: 180, y, id: 1 });
+  await finger('touchMove', { x: 215, y: y + 35, id: 1 });
   await finger('touchEnd');
   assert.notEqual(await canvasDigest(page), before);
-  await finger('touchStart', { x: 140, y: 200, id: 1 }, { x: 230, y: 200, id: 2 });
-  await finger('touchMove', { x: 130, y: 200, id: 1 }, { x: 255, y: 215, id: 2 });
+  await finger('touchStart', { x: 140, y, id: 1 }, { x: 230, y, id: 2 });
+  await finger('touchMove', { x: 130, y, id: 1 }, { x: 255, y: y + 15, id: 2 });
   await finger('touchEnd');
   await nextFrame(page);
   assert.notEqual(await page.locator('#zoom').textContent(), '100%');
