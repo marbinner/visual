@@ -23,3 +23,7 @@ The first three experiments explore that question from different angles.
 - **Growth** · Give each experiment a stable link and a small description file. Load the code for an experiment only when a visitor opens it.
 
 Read the [project plan](PLAN.md) for the [keybindings](PLAN.md#one-interaction-language), [architecture](PLAN.md#architecture), [benchmark protocol](PLAN.md#performance-and-correctness) and [build order](PLAN.md#delivery-sequence).
+
+## First feasibility test
+
+The [catalog experiment](prototypes/catalog/) compiles a small Rust model to WebAssembly and opens it in Chromium. It checks that a direct link downloads the same four resources with identical payload sizes across synthetic catalogs of 1, 1,000 and 10,000 scenes. The gallery fetches at most 24 entries and no simulation code.
