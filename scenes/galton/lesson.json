@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 7,
+  "chapter": "Where Gaussians come from",
+  "formula": "K ∼ Binomial(n, p)   ·   E[K] = np   ·   Var(K) = np(1 − p)",
+  "theory": "At every row a ball turns right independently with probability p. Every route with k right turns ends at the same bin. The histogram includes all simulated landings. Mint dots give their exact probabilities. The dashed violet curve is a normal approximation at unit bin width.",
+  "simulate": "Replay the fall with Space. Try p = 0.5, then p = 0.1. Increase the number of rows before increasing the trial count. Watch how those changes affect the curve fit and sampling noise separately.",
+  "steps": [
+    "For one fixed route with k right turns, independence gives probability pᵏ(1 − p)ⁿ⁻ᵏ.",
+    "Choose which k of the n rows turn right. The number of routes is n! / (k!(n−k)!). Multiplying gives the exact bin probability.",
+    "Write K as a sum of n indicators. Add their means and variances. For large np and n(1−p), integrate a matching normal density from k−½ to k+½ to approximate a bin."
+  ],
+  "question": "With 20 rows and p = 0.25, what is the expected number of right turns?",
+  "choices": [
+    "5",
+    "10",
+    "15"
+  ],
+  "answer": 0,
+  "why": "Each row contributes 0.25 in expectation, giving 20 × 0.25 = 5."
+}

@@ -1,23 +1,13 @@
 import { contains, split } from './panels.ts';
-import type { Bounds, Point } from './projection.ts';
+import type { Bounds } from './projection.ts';
 import { drawTrails, type Trails } from './trails/index.ts';
 import type { Context2D } from './types.ts';
 const mint = '#67e5d5',
   violet = '#b4a8ff';
 export const gold = '#ffc66f';
-const border = '#102036';
 const mono = '11px ui-monospace, monospace';
 
-export function dot(ctx: Context2D, [x, y]: Point, r: number, fill: string, outline = border) {
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, 2 * Math.PI);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.strokeStyle = outline;
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-}
-
+export { dot } from './panels.ts';
 export function pathFrame(w: number, h: number, dpr: number, panel: Bounds, limit: number) {
   const small = panel.h < 270;
   const top = small ? 51 : 78;

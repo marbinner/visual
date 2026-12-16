@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 10,
+  "chapter": "Where Gaussians come from",
+  "formula": "h(q) ≤ ½ ln(2πeσ²)   ·   Gap = Dₖₗ(q ‖ p)",
+  "theory": "Among continuous densities with a fixed mean and variance, the Gaussian p has the greatest differential entropy. Every mixture q on this screen has the same mean and variance as p. The lower curve shows q ln(q/p) − q + p. Its nonnegative area equals the gap.",
+  "simulate": "Turn the alternative weight down to zero and watch the gap vanish. Change σ. The entropies shift together. Compare the numerical integral with the sample average of surprise, −ln q(X).",
+  "steps": [
+    "Write −ln p(x) = ln(σ√(2π)) + (x−μ)²/(2σ²). Its expectation under q depends only on the matched mean and variance.",
+    "Therefore −∫ q ln p = ½ ln(2πeσ²) = h(p). Subtract h(q) to obtain ∫ q ln(q/p).",
+    "Since u ln u − u + 1 ≥ 0 for u ≥ 0, set u = q/p and integrate against p. The extra terms cancel, proving the gap is nonnegative. Equality requires q = p almost everywhere."
+  ],
+  "question": "If every observation is multiplied by 2, how does differential entropy in nats change?",
+  "choices": [
+    "It doubles",
+    "It increases by ln 2",
+    "It is unchanged"
+  ],
+  "answer": 1,
+  "why": "The horizontal stretch halves the density at the corresponding points. Each negative log density increases by ln 2."
+}

@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 6,
+  "chapter": "Where Gaussians come from",
+  "formula": "I = ∫ exp(−x²/2) dx over ℝ   ·   I² = 2π",
+  "theory": "Squaring the one-dimensional integral produces a volume over the plane. In polar coordinates the height depends only on radius. The circumference of a ring supplies the missing factor of r. The surface height is scaled for display.",
+  "simulate": "Change R from 1 to 4. The gold marker gives the exact volume inside the disk. The violet marker uses the disk area times the average height at random points sampled uniformly by area. Increase the trial count and repeat.",
+  "steps": [
+    "Write I² as a double integral of exp(−(x²+y²)/2). The nonnegative integrand permits either order of integration.",
+    "Use x = r cos θ and y = r sin θ. The Jacobian is r, so integrating θ from 0 to 2π leaves 2π ∫₀ᴿ r exp(−r²/2) dr.",
+    "The antiderivative is −exp(−r²/2). The disk volume is 2π(1 − exp(−R²/2)). Send R to infinity and take the positive square root to obtain I = √(2π)."
+  ],
+  "question": "To sample uniformly by area in a unit disk, which radius should you use with a uniform U on (0,1) and an independent uniform angle?",
+  "choices": [
+    "U",
+    "√U",
+    "U²"
+  ],
+  "answer": 1,
+  "why": "The fraction of area inside radius r is r², so solving U = r² gives √U."
+}

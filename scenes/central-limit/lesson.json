@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 8,
+  "chapter": "Where Gaussians come from",
+  "formula": "Sₙ = (X₁ + ⋯ + Xₙ) / √n   converges in distribution to N(0, 1)",
+  "theory": "Each source here has mean zero and variance one. The terms are independent and identically distributed. The theorem describes convergence of the distribution of the standardized sum. Individual terms keep their shape. The CDF gap is the largest absolute difference between the empirical CDF and Φ.",
+  "simulate": "Pick the shifted exponential and raise n from 1 to 64. Switch to fair signs. Their sum stays discrete, so compare CDFs even when individual lattice spikes remain visible. Increase trials to reduce sampling noise.",
+  "steps": [
+    "Write the characteristic function ψ(t) = E[exp(itX)]. Centering and unit variance give ψ(t) = 1 − t²/2 + o(t²) as t approaches zero.",
+    "Independence turns the characteristic function of Sₙ into ψ(t/√n)ⁿ. For fixed t this is (1 − t²/(2n) + o(1/n))ⁿ.",
+    "The limit is exp(−t²/2), the characteristic function of a standard normal. The continuity theorem yields convergence in distribution."
+  ],
+  "question": "What happens to Var(Sₙ) as n increases in this experiment?",
+  "choices": [
+    "It shrinks like 1/n",
+    "It grows like n",
+    "It remains 1"
+  ],
+  "answer": 2,
+  "why": "The variance of the independent sum is n. Dividing by √n divides the variance by n."
+}

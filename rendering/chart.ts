@@ -1,6 +1,5 @@
-import { clip, contains, divider, heading, split } from './panels.ts';
+import { clip, contains, divider, heading, split, dot } from './panels.ts';
 import type { Bounds, Camera, Point } from './projection.ts';
-import { dot } from './series.ts';
 import type { Context2D } from './types.ts';
 
 export const mint = '#69e0d1',

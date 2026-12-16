@@ -1,0 +1,21 @@
+{
+  "course": "gaussian",
+  "number": 9,
+  "chapter": "Where Gaussians come from",
+  "formula": "Cauchy averages keep their law   ·   Var(X̄) = ρ + (1 − ρ)/n for the shared-noise model",
+  "theory": "The Cauchy distribution lacks a finite mean and variance. Its average remains Cauchy. Shared Gaussian noise keeps a random component in every observation. The mean is Gaussian at every n, but its variance need not approach zero. IQR measures the width of the middle half.",
+  "simulate": "Increase n under Cauchy tails. Compare the mint density to the dashed Gaussian benchmark, whose peak can leave the frame. Switch to shared noise and vary ρ, including zero. See where the interquartile range levels off.",
+  "steps": [
+    "A standard Cauchy has characteristic function exp(−|t|). For n independent terms the average has characteristic function exp(−|t|/n)ⁿ = exp(−|t|).",
+    "For the shared-noise example let Xᵢ = √ρ U + √(1−ρ) Zᵢ, with U and all Zᵢ independent standard Gaussians.",
+    "Averaging preserves √ρ U. The independent term has variance (1−ρ)/n, and the common term contributes ρ. The limiting standard deviation is √ρ."
+  ],
+  "question": "If ρ = 0.25 in the shared-noise model, what standard deviation does the sample mean approach?",
+  "choices": [
+    "0",
+    "0.25",
+    "0.5"
+  ],
+  "answer": 2,
+  "why": "The limiting variance is 0.25. Its square root is 0.5."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "max-entropy",
+  "version": 1,
+  "title": "Maximum entropy",
+  "order": 20,
+  "family": "origins",
+  "presentation": "entropy",
+  "description": "Mix a Gaussian with a uniform or Laplace density of equal variance and measure the entropy lost.",
+  "tags": [
+    "Gaussian",
+    "entropy",
+    "information",
+    "KL",
+    "divergence",
+    "Laplace",
+    "uniform"
+  ],
+  "defaults": {},
+  "preview": "max-entropy"
+}

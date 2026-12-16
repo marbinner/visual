@@ -111,3 +111,69 @@ test('Firefox handles small screens, quantiles, crossing endpoints and the 9σ t
   });
   assert.ok(ok);
 });
+
+test('every published lesson draws on narrow screens and exposes both live explanations', async (t) => {
+  const { rows } = read('dist/catalog/course-gaussian.json');
+  const { page, url } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    { viewport: { width: 340, height: 780 } },
+    rows[0].id,
+  );
+  for (const [index, row] of rows.entries()) {
+    const { id, title } = row;
+    const { lesson } = read('dist/scenes/' + id + '/scene.json');
+    assert.equal(lesson.previous, rows[index - 1]?.id, id);
+    assert.equal(lesson.next, rows[index + 1]?.id, id);
+    await scene(page, url, id + '?mode=theory', title);
+    const result = await page.evaluate(() => {
+      const el = (id) => document.getElementById(id);
+      const live = () => el('study').querySelector('.lesson-body output')?.textContent;
+      const theory = live();
+      el('study').querySelectorAll('.lesson-tabs button')[2].click();
+      return {
+        theory,
+        simulate: live(),
+        summary: el('summary').textContent,
+        width: document.documentElement.scrollWidth,
+        settings: el('settings').scrollWidth,
+        height: el('viewport').clientHeight,
+      };
+    });
+    assert.ok(result.theory && result.simulate, id + ' needs live values');
+    assert.doesNotMatch(result.theory + result.simulate + result.summary, /NaN|undefined|Infinity/, id);
+    assert.ok(
+      result.width <= 340 && result.settings <= 340 && result.height >= 225,
+      id + ' ' + JSON.stringify(result),
+    );
+  }
+});
+
+test('the polar integral, animated bins, CLT comparison and entropy recompute from controls', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', undefined, {}, 'normalization?radius=5');
+  const summary = page.locator('#summary');
+  assert.match(await summary.textContent(), /Volume 6.2832/);
+  const before = await canvasDigest(page);
+  await page.locator('#viewport').press('v');
+  assert.notEqual(await canvasDigest(page), before);
+  await scene(page, url, 'galton?rows=20&bias=0.25', 'Galton board');
+  assert.match(await summary.textContent(), /Mean 5,.*Variance 3.75/);
+  const landed = await canvasDigest(page);
+  await page.locator('#viewport').press('g');
+  assert.notEqual(await canvasDigest(page), landed);
+  await page.locator('#viewport').press('G');
+  await nextFrame(page);
+  assert.equal(await page.locator('#scrub').inputValue(), '100');
+  await page.waitForTimeout(260); // allow adaptive curve sampling to refine
+  assert.equal(await canvasDigest(page), landed);
+  await scene(page, url, 'central-limit?terms=32&law=0', 'Central limit theorem');
+  assert.match(await summary.textContent(), /Terms 32/);
+  await scene(page, url, 'clt-limits?terms=32', 'When averaging fails');
+  assert.equal(await page.locator('#corr').isDisabled(), true);
+  await page.locator('#law').selectOption('4');
+  assert.equal(await page.locator('#corr').isDisabled(), false);
+  assert.match(await summary.textContent(), /True IQR 0.969/);
+  await scene(page, url, 'max-entropy?fraction=0', 'Maximum entropy');
+  assert.match(await summary.textContent(), /Gap 0,/);
+});

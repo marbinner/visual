@@ -1,0 +1,21 @@
+{
+  "id": "central-limit",
+  "version": 1,
+  "title": "Central limit theorem",
+  "order": 18,
+  "family": "origins",
+  "presentation": "limit",
+  "description": "Build standardized sums from uniform, exponential or two-point variables and measure the CDF gap to a Gaussian.",
+  "tags": [
+    "Gaussian",
+    "CLT",
+    "iid",
+    "convergence",
+    "normal",
+    "approximation",
+    "standardized",
+    "sums"
+  ],
+  "defaults": {},
+  "preview": "central-limit"
+}

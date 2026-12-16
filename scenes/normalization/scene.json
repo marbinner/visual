@@ -1,0 +1,18 @@
+{
+  "id": "normalization",
+  "version": 1,
+  "title": "The Gaussian integral",
+  "order": 16,
+  "family": "origins",
+  "description": "Orbit the unnormalized bell in 3D and slice it into rings to find the normalizing constant.",
+  "tags": [
+    "Gaussian",
+    "normalization",
+    "polar",
+    "integral",
+    "Monte-Carlo",
+    "3D"
+  ],
+  "defaults": {},
+  "preview": "normalization"
+}

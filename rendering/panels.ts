@@ -61,3 +61,13 @@ export function divider(ctx: Context2D, second: Bounds, across: boolean) {
   if (across) ctx.fillRect(second.x, 0, 1, second.h);
   else ctx.fillRect(0, second.y, second.w, 1);
 }
+
+export function dot(ctx: Context2D, [x, y]: Point, r: number, fill: string, outline = '#102036') {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+}

@@ -1,0 +1,21 @@
+{
+  "id": "clt-limits",
+  "version": 1,
+  "title": "When averaging fails",
+  "order": 19,
+  "family": "origins",
+  "presentation": "breakdown",
+  "description": "Compare Cauchy tails and shared Gaussian noise to see why some sample means refuse to concentrate.",
+  "tags": [
+    "Gaussian",
+    "Cauchy",
+    "correlation",
+    "dependence",
+    "CLT",
+    "stable",
+    "IQR",
+    "heavy-tails"
+  ],
+  "defaults": {},
+  "preview": "clt-limits"
+}

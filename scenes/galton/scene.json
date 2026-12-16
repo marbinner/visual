@@ -1,0 +1,19 @@
+{
+  "id": "galton",
+  "version": 1,
+  "title": "Galton board",
+  "order": 17,
+  "family": "origins",
+  "presentation": "galton",
+  "description": "Trace a ball through a biased peg board and compare its landing bin with exact binomial probabilities.",
+  "tags": [
+    "Gaussian",
+    "binomial",
+    "Bernoulli",
+    "discrete",
+    "convergence",
+    "simulation"
+  ],
+  "defaults": {},
+  "preview": "galton"
+}

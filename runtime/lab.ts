@@ -75,6 +75,8 @@ export function lab<const C extends Config, T extends Contract>(
       if (node.textContent !== text) node.textContent = text;
     };
     return {
+      // Redraw at the final curve resolution after a gesture settles.
+      refine: () => true,
       describe(state) {
         scene = compute(state);
         const { metrics, hint, formula, evidence, disabled } = scene;
