@@ -115,6 +115,8 @@ The runtime calls `create({model, readout, legend, activity, signal, rename, set
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
 
+A view may provide a `style.css` beside its `index.ts`. The packager discovers the file and the browser waits for it alongside JS and Wasm before displaying the view. The stylesheet is removed on disposal.
+
 For a native form below the visualization, populate `activity` in `create`. The runtime mounts it only if populated and removes it on disposal. The `practice` layout moves the primary selectors into the header and starts with the settings panel closed so the answer can sit directly under the data. Use `showSettings(true)` when the learner opens a detailed editor and `showSettings(false)` to return to the problem. `refresh()` schedules the next description and frame for local changes like feedback. Keep typed answers out of shareable state and use `focusPlot()` when leaving a form by keyboard. A view can return `mathSelection` from `describe` to select a more general equation during a question. The [tensor trainer](families/tensors/web/index.ts) illustrates this pattern.
 
 The runtime owns the frame loop, controls, camera, resizing and disposal. It reuses the instance across direct preset changes of the same presentation and family revision. Cache samples by their actual inputs. Moving the camera should never resample. For a timeline, draw the requested `state.step` even when the user jumps backward or skips steps.

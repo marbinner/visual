@@ -323,3 +323,28 @@ test('fill the output traverses slices, keeps other answers hidden and remembers
   await page.getByText('Next exercise →').click();
   assert.match(await counter.innerText(), /^0 \//);
 });
+
+test('a slow practice stylesheet holds back the first frame and leaves no rules on navigation', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'normal');
+  const css = 'link[href*="/families/tensors/web/style.css"]';
+  let release;
+  const held = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/families/tensors/web/style.css*', async (route) => {
+    await held;
+    await route.continue();
+  });
+  const requested = page.waitForRequest('**/families/tensors/web/style.css*');
+  await page.goto(url + '#/tensors');
+  await requested;
+  await nextFrame(page);
+  assert.equal(await page.locator('#explorer').evaluate((el) => el.inert), true);
+  assert.equal(await page.locator('#tensor-answer').count(), 0);
+  release();
+  await page.locator('#tensor-answer').waitFor();
+  assert.equal(await page.locator(css).count(), 1);
+  assert.equal(await page.locator('.tensor-form label').innerText(), 'Find Y[1, 0, 0]');
+  await scene(page, url, 'normal', 'The bell curve');
+  assert.equal(await page.locator(css).count(), 0);
+});

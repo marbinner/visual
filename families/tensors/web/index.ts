@@ -29,15 +29,6 @@ type Context = CreateContext<ModelOf<typeof contract>, State>;
 
 export function create(context: Context): Experiment<State> {
   const { model, set, refresh, focusPlot, showSettings } = context;
-  // Family assets are only requested on a tensor route. Removing the
-  // activity on disposal releases the stylesheet and its scoped rules.
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  const url = new URL('practice.css', import.meta.url);
-  url.search = new URL(import.meta.url).search;
-  style.href = url.href;
-  context.activity.append(style);
-
   const paint = grids();
   let target: ((point: Pointer) => Target | undefined) | undefined;
   let c: Calculation;

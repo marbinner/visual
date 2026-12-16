@@ -129,6 +129,10 @@ export function writeScenes(out, scenes, families, home) {
     json(join(out, 'scenes', id, 'scene.json'), {
       ...scene,
       revision: family.rev,
+      stylesheet:
+        family.assets.has(
+          scene.presentation ? 'web/views/' + scene.presentation + '/style.css' : 'web/style.css',
+        ) || undefined,
       lesson: lesson ? { ...lesson, ...links.get(id) } : undefined,
       math: typeset(id, math, config),
     });

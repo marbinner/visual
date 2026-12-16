@@ -57,6 +57,7 @@ export interface Scene {
 }
 export interface Manifest extends Scene {
   revision: string;
+  stylesheet?: boolean;
   lesson?: import('./course.ts').Lesson;
   math?: [string, string, [string, ...Value[]]?][];
 }

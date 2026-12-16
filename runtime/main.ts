@@ -10,6 +10,7 @@ let active: ReturnType<typeof createHost> | null,
   navigation: AbortController | undefined,
   catalog: Session | null;
 let model: WebAssembly.Exports | undefined;
+let style: HTMLLinkElement | undefined;
 let returnTo = '#/' + home;
 
 function route(hash: string) {
@@ -20,7 +21,31 @@ function route(hash: string) {
   return { id, params: new URLSearchParams(query) };
 }
 
+// Load a view's optional stylesheet alongside its JS and Wasm. Starting
+// the first draw before layout is ready would move the controls on screen.
+function loadStyle(url: URL, signal: AbortSignal) {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = url.href;
+  style = link;
+  return new Promise<void>((resolve, reject) => {
+    const abort = () => {
+      link.remove();
+      reject(signal.reason);
+    };
+    signal.addEventListener('abort', abort, { once: true });
+    link.onload = () => {
+      signal.removeEventListener('abort', abort);
+      resolve();
+    };
+    link.onerror = () => reject(new Error('Could not load the experiment stylesheet.'));
+    document.head.append(link);
+  });
+}
+
 function closeScene() {
+  style?.remove();
+  style = undefined;
   active?.dispose();
   active = null;
   model = undefined;
@@ -106,6 +131,7 @@ async function open() {
             (result) => result.instance.exports,
           ),
         import('./host.ts'),
+        scene.stylesheet ? loadStyle(file(entry.replace('index.js', 'style.css')), signal) : undefined,
       ]);
       if (signal.aborted) return;
       checkScene(scene, id, family.config);
