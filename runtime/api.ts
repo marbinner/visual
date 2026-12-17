@@ -83,7 +83,7 @@ type NumericField<S> = { [K in keyof S]: S[K] extends number ? K : never }[keyof
 export type Benchmark<S> = {
   workload?: { [K in keyof S]: { field: K; values: readonly S[K][] } }[keyof S];
   sliders?: readonly { field: NumericField<S>; min: number; max: number }[];
-  motions?: readonly { name: string; keys: readonly [string, string] }[];
+  motions?: readonly { name: string; keys: readonly [string, string]; hold?: number }[];
 };
 
 // Argument names double as documentation and determine the callable signatures.

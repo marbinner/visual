@@ -7,13 +7,9 @@
     "p_{n:}=\\operatorname{softmax}(S_{n:})",
     "Exponentiate the two scores and divide by their sum for each case. The probabilities in a row sum to one."
   ],
-  {
-    "include": "loss"
-  },
   [
-    "One example",
-    "E_n=-\\log p_{n,y_n}",
-    ["read", "one"],
-    "This view backpropagates E for the selected row alone. All training updates use the mean L across the four rows."
+    "Losses",
+    "E_n=-\\log p_{n,y_n},\\quad L=\\tfrac14\\sum_n E_n",
+    "The correct class y selects one probability per row. One gradient sends a derivative only from E in the selected row. Mean gradient differentiates L, the average over four examples. Training always uses L."
   ]
 ]

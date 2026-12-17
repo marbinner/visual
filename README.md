@@ -20,9 +20,26 @@ Use the menu below the graph to carry your settings to [the transition matrix](h
 
 Try [traveling salesman](https://marbinner.github.io/visual/#/annealing-tsp), [N-queens](https://marbinner.github.io/visual/#/annealing-queens), [Max-Cut](https://marbinner.github.io/visual/#/annealing-maxcut), [number partitioning](https://marbinner.github.io/visual/#/annealing-partition) and [graph coloring](https://marbinner.github.io/visual/#/annealing-coloring). Press `a` to preview a proposal, `u` to find an accepted climb, `b` to see the best result and `w` to compare 64 runs. The [annealing guide](families/annealing/README.md) explains the model, experiments and checks.
 
+## [Tensors and autodiff](https://marbinner.github.io/visual/#/catalog?course=tensors-and-autodiff)
+
+[Start with one token](https://marbinner.github.io/visual/#/tensor-axes) and select its four features. Then [compare three products](https://marbinner.github.io/visual/#/tensor-products), [follow a contraction](https://marbinner.github.io/visual/#/tensor-contraction) and [run backpropagation one step at a time](https://marbinner.github.io/visual/#/tensor-backprop). Press `e` to try an example and again to restore your settings. Press `f` to read the equations. Each lesson includes a prediction, a derivation and a challenge.
+
+| Question | Try this |
+| --- | --- |
+| Why does a derivative need four indices? | [Inspect the Jacobian](https://marbinner.github.io/visual/#/tensor-jacobian). Pair one input coordinate with one output coordinate. |
+| Why does a transpose appear in backpropagation? | [Pull a measurement back](https://marbinner.github.io/visual/#/tensor-vjp), then [derive the weight gradient](https://marbinner.github.io/visual/#/tensor-linear). |
+| Where do these numbers appear in a real computation? | [Switch between neurons and tensors](https://marbinner.github.io/visual/#/tensor-network) with `t`. Press `b` to compare a single example’s gradient with the batch mean. |
+| How does a network learn? | [Train on XOR](https://marbinner.github.io/visual/#/tensor-training), then use the menu below the plot to [check a gradient](https://marbinner.github.io/visual/#/tensor-check) or [inspect curvature](https://marbinner.github.io/visual/#/tensor-curvature) at that step. |
+| What changes when one token influences another? | [Read an attention head](https://marbinner.github.io/visual/#/tensor-attention). Turn on the causal mask, then press `b` to follow a derivative backward. |
+| What does a tensor represent? | [Change basis](https://marbinner.github.io/visual/#/tensor-basis) and [compare two descriptions of one bilinear form](https://marbinner.github.io/visual/#/tensor-form). |
+
+The [study guide](families/autodiff/README.md) connects the 27 experiments and includes worked examples.
+
 ## [Tensor practice](https://marbinner.github.io/visual/#/tensors)
 
 Solve a contraction one entry at a time or [fill a whole output](https://marbinner.github.io/visual/#/tensors?task=fill). Step through its terms with `,` and `.`, try the next output with `]`, or press `i` to type an answer. Choose from 19 operations, including double contractions, attention scores and batched products. Practice output shapes, summed indices, term counts and explicit einsum notation. [Explore a double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) or [start mixed practice](https://marbinner.github.io/visual/#/tensors?task=mixed&shuffle=true). The [trainer guide](families/tensors/README.md) covers custom expressions and scoring.
+
+[Practice a weight gradient](https://marbinner.github.io/visual/#/tensors?operation=matmul&task=gradient&wrt=1). Pick an incoming gradient, work out one entry and check the highlighted products. Press `b` to cycle through the input gradients and the forward calculation. **Learn** opens a matching lesson.
 
 ## [Gaussian course](https://marbinner.github.io/visual/#/catalog?course=gaussian)
 

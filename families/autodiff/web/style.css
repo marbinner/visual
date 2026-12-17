@@ -40,3 +40,12 @@
 @media (max-width:600px){
  #explorer:has(.ad-net) #stage:has(#study:not([hidden])){ grid-template-rows: auto minmax(420px,1fr) auto auto }
 }
+
+@container stage (min-width:605px) and (max-width:760px) {
+  .ad-trace {padding-inline:8px;gap:6px}
+  .ad-trace button, .ad-trace select, .ad-trace a {font-size:11px;padding-inline:5px}
+  .ad-trace .ad-step button {font-size:18px; min-width:25px; padding:0}
+  .ad-trace .ad-range {flex-basis:149px;gap:4px}
+  .ad-trace .ad-range output {min-width:81px;font-size:11px}
+  .ad-trace .ad-step span {font-size:11px}
+}

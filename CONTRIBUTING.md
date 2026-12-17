@@ -158,7 +158,7 @@ export const benchmark = {
 } satisfies Benchmark<State>;
 ```
 
-For keyboard changes, add `motions: [{ name: 'target', keys: ['ArrowUp', 'ArrowDown'] }]`. Choose a pair of repeatable commands that will continue to cause visible edits. Compare a cheap interaction and a costly one separately, as in the [Gaussian process replay](families/gaussian-process/web/benchmark.ts).
+For keyboard changes, add `motions: [{ name: 'target', keys: ['ArrowUp', 'ArrowDown'] }]`. Choose two commands that keep making visible edits. Each key repeats for 12 frames by default. For controls with short ranges, set `hold` to a positive integer such as `2` on that motion to reverse direction before reaching a limit. Compare a cheap interaction and a costly one separately, as in the [Gaussian process replay](families/gaussian-process/web/benchmark.ts).
 
 Run `npm run benchmark -- --scene example --headed --full` after rebuilding. Compare the same browser, device, seed and workload. The [benchmark options](README.md#measure-interaction-speed) include a JSON export for raw frame intervals. Keep timing thresholds out of shared CI runners.
 

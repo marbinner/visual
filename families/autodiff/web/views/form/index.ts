@@ -92,7 +92,7 @@ export const create = lesson<typeof config>(({ model, set }, bar): StateLab<type
           ['∂L/∂u′', pairName(q.du)],
           ['∂L/∂v′', pairName(q.dv)],
         ],
-        formula: 'L = ' + small(p.value, 4) + ' in both bases',
+        formula: 'L = ' + small(p.value, 4),
         evidence: readings[s.form],
         summary: [p.base, q]
           .map(

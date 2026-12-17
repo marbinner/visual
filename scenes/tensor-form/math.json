@@ -11,17 +11,17 @@
   ],
   [
     "Pullback",
-    "\\partial_u L=Mv,\\quad\\partial_v L=M^\\top u",
+    "\\partial_u L=Mv,\\;\\partial_v L=M^\\top u",
     "The partial derivative in either slot is a linear measurement of displacements. The readout gives its components in the new basis."
   ],
   [
     "Dot product",
-    "M=I",
+    "M=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\\hphantom{-}",
     [
       "form",
       "dot"
     ],
-    "For perpendicular vectors this table gives zero in either basis when the coefficients are transformed as well."
+    "The identity matrix computes an ordinary dot product in perpendicular unit axes. In the changed coordinates, use the pairwise dot products of the new arrows."
   ],
   [
     "Signed area",
@@ -34,16 +34,16 @@
   ],
   [
     "Tensor product",
-    "M=\\alpha\\beta^\\top",
+    "M=\\begin{pmatrix}1&-1\\\\1&-1\\end{pmatrix}",
     [
       "form",
       "product"
     ],
-    "Apply α = (1,1) to u and β = (1,−1) to v, then multiply the results. This is the tensor product of the two covectors."
+    "The tensor product αβᵀ applies α = (1,1) to u and β = (1,−1) to v, then multiplies the two results."
   ],
   [
-    "Second derivative",
-    "M=\\nabla^2 F",
+    "Hessian",
+    "M=\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}",
     [
       "form",
       "hessian"

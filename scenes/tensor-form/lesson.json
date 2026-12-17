@@ -8,8 +8,8 @@
     "tensor-curvature"
   ],
   "explore": {
-    "goal": "Do perpendicular arrows stay perpendicular on a skewed grid?",
-    "action": "Pink gives the row factors, gold the column factors. Click a coefficient to see one product. Choose Terms and add the four entries on each side. Both totals start at zero.",
+    "goal": "What happens to a dot product on a skewed grid?",
+    "action": "Pink gives row factors, gold column factors. Pick a cell to see a product. Choose Terms. Each table starts with a sum of zero.",
     "label": "Measure signed area",
     "set": {
       "form": "area",
@@ -23,7 +23,7 @@
       "tile": 1,
       "point": "v"
     },
-    "notice": "The parallelogram has signed area 2.5 in both grids. Swap the arrows. The area changes sign. Unlike the dot product, this tensor cares about the order."
+    "notice": "Both grids give a signed area of 2.5. Swap the arrows and watch its sign flip. Does a dot product behave the same way?"
   },
   "formula": "L = M(u,v) = Σᵢⱼ uᵢ Mᵢⱼ vⱼ,   M′ = BᵀMB",
   "theory": "A bilinear form takes two vectors and gives a scalar. Hold one vector fixed and it becomes a linear measurement of the other. Its matrix records its values on every pair of basis vectors. That table is one coordinate description of the tensor. Here the two grids describe the very same form on the same arrows.",

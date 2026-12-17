@@ -19,6 +19,16 @@ Use **i** on the plot to focus the answer, Enter to check and Escape to return. 
 
 The first-try score counts one attempt per answered prompt. An incorrect answer or showing the solution breaks a streak. Using a hint makes the attempt assisted. Malformed input can be corrected without penalty. Scores stay in local browser storage when available. Share includes the problem, seed and selection. It omits scores, typed answers and solution visibility.
 
+## Gradient practice
+
+Choose **Find a gradient** in any preset or custom contraction. [Start with a matrix product](https://marbinner.github.io/visual/#/tensors?operation=matmul&task=gradient&wrt=1). The first formula shows the original operation. The second formula gives the chain rule for one input number. The grids show the factors for the reverse sum. Press `b` with the plot focused to cycle through the inputs and back to the forward question. **Learn** opens a related lesson.
+
+For $Y=AB$ and incoming gradient $G=\partial L/\partial Y$, fixing $B_{kj}$ leaves $\sum_i A_{ik}G_{ij}$. Choose **∇B**. The two columns in the grids give exactly those pairs. At the default seed 42, the highlighted cell ∇B[1,1] is $4\cdot2+3\cdot4+3\cdot3=29$. No value of B is needed because each forward product is linear in that factor.
+
+Use **G · all ones** to differentiate the sum of all outputs, or **G · first only** for just the first output. **G · sampled** draws entries from the selected value range and corresponds to the loss $\sum_q G_qY_q$ for a fixed G. Keeping the same seed keeps the same forward inputs. The [autodiff guide](../autodiff/README.md) explains the shape of a gradient and how to get it with a reverse pass.
+
+Try [a diagonal](https://marbinner.github.io/visual/#/tensors?operation=trace&task=gradient&incoming=ones&cell=1). Which input entries can possibly change the trace? Next, take [a three-factor product](https://marbinner.github.io/visual/#/tensors?operation=bilinear&task=gradient&wrt=1&incoming=ones) and look for the outer product of the two remaining vectors.
+
 ## Custom expressions
 
 Select **Customize expression** to start with the current shapes. Use **Apply** to send the new expression to the grids, then **Edit expression** to adjust it again.
@@ -30,5 +40,7 @@ The camera shows a two-axis slice of higher-rank arrays. It prioritizes axes in 
 ## Implementation
 
 The Rust model computes every output and emits an ordered list of exact input offsets for the selected entry. The grid, worked calculation and highlighting all use these offsets. A validated assignment has at most 4⁶ combinations and three factors of magnitude at most 4. All partial products and sums are integers of magnitude at most 262,144, exactly representable in the shared f32 buffer.
+
+For an input gradient, Rust draws the forward operands in their original order, replaces the chosen operand with G and swaps their layouts. Each forward assignment now scatters its contribution to the original input address. A repeat within one operand can leave cells off the diagonal untouched. The sum over no contributions is zero. This computation never divides by an input value, so binary inputs work even at zero.
 
 [The tests](../../tests/tensors.test.mjs) evaluate the expressions independently by binding free indices first, then the reduced indices. They compare every result and the provenance of every term in the selected cell. A selection change costs a single bounded evaluation. Camera movement reuses the result, and the page renders only on demand.

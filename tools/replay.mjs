@@ -34,16 +34,18 @@ export function planReplays(config, benchmark) {
       }
       motions.push({ view, motion: view.toUpperCase() + ' ' + field, field, min, max });
     }
-    for (const { name, keys } of benchmark.motions ?? []) {
+    for (const { name, keys, hold = 12 } of benchmark.motions ?? []) {
       if (
         typeof name !== 'string' ||
         !name.trim() ||
         !Array.isArray(keys) ||
         keys.length !== 2 ||
-        !keys.every((key) => typeof key === 'string' && key.length)
+        !keys.every((key) => typeof key === 'string' && key.length) ||
+        !Number.isSafeInteger(hold) ||
+        hold < 1
       )
         throw new Error('Invalid benchmark keys');
-      motions.push({ view, motion: view.toUpperCase() + ' ' + name, keys });
+      motions.push({ view, motion: view.toUpperCase() + ' ' + name, keys, hold });
     }
     motions.push({ view, motion: view === '3d' ? 'orbit' : 'pan' });
   }
@@ -118,7 +120,8 @@ export async function replay({ scenario, frames, warmup }) {
         slider.dispatchEvent(new Event('input'));
       } else {
         const key =
-          scenario.keys?.[i % 24 < 12 ? 0 : 1] ?? (motion === 'orbit' || i % 24 < 12 ? 'h' : 'l');
+          scenario.keys?.[Math.floor(i / (scenario.hold ?? 12)) % 2] ??
+          (motion === 'orbit' || i % 24 < 12 ? 'h' : 'l');
         viewport.dispatchEvent(new KeyboardEvent('keydown', { key }));
       }
       await next();

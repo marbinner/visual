@@ -76,6 +76,7 @@ export function laboratory(ops: Operation[]) {
   const create = lesson<typeof config>(({ model, set }, bar): StateLab<typeof config> => {
     let graph: ReturnType<typeof algebra>, run: Run, t: Trace, s: Readonly<State>;
     let active: Operation;
+    bar.classList.add('ad-trace');
     const choose = (cell: number) => {
       set('edit', -1);
       set('part', 0);
