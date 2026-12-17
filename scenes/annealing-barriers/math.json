@@ -10,8 +10,48 @@
     "Measure the peak relative to the start. A low pass can still take a long time to find. The number of possible routes, the direction of the steps and the time spent at each temperature also matter."
   ],
   [
-    "Single climb",
-    "a(\\Delta E=B)=e^{-B/T}",
-    "For a single upward proposal of height B, symmetric Metropolis accepts with this probability. Reaching a whole region along a path with that barrier is a different event. The hit figure tracks that event across all paths."
+    "Metropolis · equal q",
+    "a(B)=e^{-B/T}",
+    [
+      "rule",
+      "metropolis"
+    ],
+    "Imagine a single proposed rise of B at the current temperature, with equal proposal probabilities in both directions. Metropolis accepts a tie and rejects a positive rise at T = 0. Hit by t counts visits along all actual paths."
+  ],
+  [
+    "Barker · equal q",
+    "a(B)=(1+e^{B/T})^{-1}",
+    [
+      "rule",
+      "barker"
+    ],
+    "Imagine a single proposed rise of B at the current temperature, with equal proposal probabilities in both directions. Barker accepts a tie half the time and rejects a positive rise at T = 0. Hit by t counts visits along all actual paths."
+  ],
+  [
+    "Lazy Metropolis · equal q",
+    "a(B)=\\tfrac12 e^{-B/T}",
+    [
+      "rule",
+      "lazy"
+    ],
+    "Imagine a single proposed rise of B at the current temperature, with equal proposal probabilities in both directions. The extra coin halves the Metropolis chance. At zero temperature only a tie can pass among such proposals. Hit by t counts visits along all actual paths."
+  ],
+  [
+    "Threshold · equal q",
+    "a(B)=\\mathbf1\\{B\\le T\\}",
+    [
+      "rule",
+      "threshold"
+    ],
+    "Imagine a single proposed rise of B at the current temperature, with equal proposal probabilities in both directions. A sequence of several accepted rises can clear a barrier higher than the threshold on any one move. Hit by t counts visits along all actual paths."
+  ],
+  [
+    "Greedy · equal q",
+    "a(B)=\\mathbf1\\{B=0\\}",
+    [
+      "rule",
+      "greedy"
+    ],
+    "Imagine a single proposed rise of B at the current temperature, with equal proposal probabilities in both directions. The rise B is nonnegative. A zero rise is a tie and passes. A route with zero barrier can still include uphill moves after an initial descent. Hit by t counts visits along all actual paths."
   ]
 ]

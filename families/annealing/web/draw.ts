@@ -1,10 +1,21 @@
-import { dim, white, night, type Surface } from '../../../rendering/chart.ts';
+import { dim, white, night, limit, type Surface, type Extent } from '../../../rendering/chart.ts';
 import { divider } from '../../../rendering/panels.ts';
 import type { Bounds, Point } from '../../../rendering/projection.ts';
 import type { Context2D } from '../../../runtime/api.ts';
 
 export const ink = '#314761';
 export const panel = '#132339';
+
+// Keep the full span visible near either end of a run. The available
+// spans are all multiples of four, so ticks land on whole steps.
+export function timeWindow(step: number, last: number, span = last) {
+  const from = limit(step - Math.floor(span / 2), 0, last - span);
+  const to = from + span;
+  const x: Extent = [from, to];
+  const xTicks = [0, 1, 2, 3, 4].map((i) => from + (i * span) / 4);
+  return { from, to, axis: { x, xTicks } };
+}
+
 export function split({ w, h, ctx }: Surface, ratio = 0.55) {
   const side = w >= 665 || (w >= 536 && h < 384);
   const n = Math.round(side ? w * ratio : h * 0.48);

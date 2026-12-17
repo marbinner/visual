@@ -4,8 +4,10 @@ import test from 'node:test';
 
 import { firefox } from 'playwright';
 
+import { timeWindow } from '../families/annealing/web/draw.ts';
 import { lowPass } from '../families/annealing/web/graph/barriers.ts';
 import { observe } from '../families/annealing/web/graph/ensemble.ts';
+import { referenceDrift } from '../families/annealing/web/graph/equilibrium.ts';
 import { forecastTable } from '../families/annealing/web/graph/forecast.ts';
 import { histories } from '../families/annealing/web/graph/memory.ts';
 import {
@@ -229,6 +231,7 @@ test('frozen law, degree correction and periodicity stay distinct', async () => 
   for (const proposal of proposals) {
     const tr = run({ proposal });
     const k = tr.frame(last);
+    close(referenceDrift(k), 0);
     for (const i of nodes) {
       close(k.reference(i), proposal === 'raw' ? (i === 0 ? 1 / 2 : 1 / 14) : 1 / 8);
       close(k.mass(i), k.reference(i));
@@ -239,6 +242,13 @@ test('frozen law, degree correction and periodicity stay distinct', async () => 
   close(even.at(512, 'mass'), 1);
   close(even.at(511, 'mass'), 0);
   close(even.at(512, 'tv'), 0.5);
+  close(referenceDrift(even.frame(512)), 0);
+  for (const rule of ['greedy', 'threshold']) {
+    // Flat star, uniform reference. With neighbor proposals the hub
+    // receives the full mass from the seven leaves, going from 1/8 to 7/8.
+    close(referenceDrift(run({ proposal: 'raw', rule }).frame(20)), 0.75);
+    close(referenceDrift(run({ proposal: 'symmetric', rule }).frame(20)), 0);
+  }
   close(run({ network: 'flat', rule: 'lazy' }).at(512, 'tv'), 0);
 });
 
@@ -270,6 +280,31 @@ test('schedule comparison, acceptance probe and graph views respond on a narrow 
     const id = 'annealing-' + suffix;
     await scene(page, url, id, JSON.parse(read('scenes/' + id + '/scene.json')).title);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+    if (suffix === 'barriers') {
+      for (const [i, expected] of ['13.53%', '11.92%', '6.77%', '0%', '0%'].entries()) {
+        await page.locator('#rule').selectOption(rules[i]);
+        await nextFrame(page);
+        assert.ok(
+          (await page.locator('#summary').innerText()).includes('One climb · equal q ' + expected),
+        );
+        const name = await page
+          .locator('.identities button:not([hidden]) .formula-name')
+          .last()
+          .innerText();
+        assert.ok(name.startsWith(['Metropolis', 'Barker', 'Lazy', 'Threshold', 'Greedy'][i]));
+      }
+      await page.locator('#temperature').fill('4');
+      await page.locator('#rule').selectOption('threshold');
+      await nextFrame(page);
+      assert.match(await page.locator('#summary').innerText(), /One climb · equal q 100%/);
+    }
+    if (suffix === 'equilibrium') {
+      assert.match(await page.locator('#summary').innerText(), /One-step drift 0%/);
+      await page.locator('#rule').selectOption('greedy');
+      await nextFrame(page);
+      assert.match(await formula.innerText(), /Drift = 0\.75/);
+      assert.match(await page.locator('#summary').innerText(), /One-step drift 75%/);
+    }
     if (suffix === 'acceptance') {
       await page.getByRole('button', { name: 'Try a tie' }).click();
       await nextFrame(page);
@@ -705,4 +740,58 @@ test('subnormal region mass still gives a valid conditional exit probability', a
     assert.ok(pooled.share[510] > 0 && pooled.share[510] < 1e-320);
     close(pooled.exit[510], 6 / 7);
   }
+});
+
+test('time windows keep both endpoints and whole ticks for every graph and solver step', () => {
+  for (const [end, spans] of [
+    [last, [16, 32, 64, 128, last]],
+    [4096, [32, 128, 512, 4096]],
+  ]) {
+    for (const span of spans)
+      for (let step = 0; step <= end; step++) {
+        const { from, to, axis } = timeWindow(step, end, span);
+        assert.ok(from >= 0 && from <= step && step <= to && to <= end);
+        assert.equal(to - from, span);
+        assert.ok(axis.xTicks.every(Number.isInteger));
+        assert.equal(axis.xTicks[0], from);
+        assert.equal(axis.xTicks.at(-1), to);
+      }
+  }
+});
+
+test('zooming a periodic chain keeps its law, seeks within the window and follows the full timeline', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    {},
+    'annealing-region?network=flat&start=0&region=85&step=124',
+  );
+  const chart = page.locator('#viewport');
+  const position = page.locator('#scrub');
+  const summary = page.locator('#summary');
+  await nextFrame(page);
+  const full = await canvasDigest(page);
+  const law = await summary.innerText();
+  assert.match(law, /In region 100%/);
+  await page.locator('#span').selectOption('16');
+  assert.notEqual(await canvasDigest(page), full);
+  assert.equal(await summary.innerText(), law);
+  const { width, height } = await chart.boundingBox();
+  await chart.click({ position: { x: width * 0.9, y: height * 0.5 } });
+  await nextFrame(page);
+  const value = Number(await position.inputValue());
+  assert.ok(value > 124 && value <= 132);
+  await position.fill('511');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /In region 0%/);
+  await chart.press('.');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /In region 100%/);
+  await page.locator('.sa-bar > select').selectOption('annealing-memory');
+  await page.getByText('When a region has memory', { exact: true }).waitFor();
+  await nextFrame(page);
+  assert.equal(await page.locator('#span').inputValue(), '16');
+  assert.equal(await position.inputValue(), '512');
+  assert.match(await summary.innerText(), /All just entered/);
 });

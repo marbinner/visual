@@ -1,5 +1,5 @@
 import { chart, blue, gold, mint, purple } from '../../../../rendering/chart.ts';
-import { box, key } from '../draw.ts';
+import { box, key, timeWindow } from '../draw.ts';
 import { percent, thermal } from '../rules.ts';
 import type { Setup } from './lab.ts';
 import { last, type Channel } from './model.ts';
@@ -46,6 +46,7 @@ export const region: Setup =
           ? { cursor: 'ew-resize', tap: () => move(at.x), drag: (p) => move(p.x) }
           : undefined,
       draw(frame, b) {
+        const { from, to, axis } = timeWindow(k.t, last, s.span);
         const { ctx } = frame,
           { small, x, width } = box(b);
         const footer = small ? 23 : 31;
@@ -56,12 +57,11 @@ export const region: Setup =
             title: 'Region ' + selected,
             info: 'T = ' + trace.at(k.t, 'temperature').toFixed(2),
             color: gold,
-            x: [0, last],
+            ...axis,
             y: [-0.02, 1.02],
             fixed: true,
             yTicks: [0, 0.25, 0.5, 0.75, 1],
             yLabel: (v) => Math.round(v * 100) + '%',
-            xTicks: [0, 128, 256, 384, 512],
           },
         );
         const series = [
@@ -71,8 +71,8 @@ export const region: Setup =
         ] as const;
         for (const [id, color] of series)
           time.run(
-            last + 1,
-            (t) => [t, trace.at(t, id)],
+            to - from + 1,
+            (j) => [from + j, trace.at(from + j, id)],
             color,
             id === 'mass' ? 2.8 : 2,
             id === 'reference',

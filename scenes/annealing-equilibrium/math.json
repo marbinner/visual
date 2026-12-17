@@ -5,16 +5,32 @@
   [
     "Detailed balance",
     "\\pi_i P_{ij}=\\pi_j P_{ji}",
-    "At a fixed temperature, balanced forward and reverse probability flows make π stationary. With uniform neighbor proposals the reverse-to-forward proposal ratio is degree(i) / degree(j). Neighbors + MH uses this factor for the three thermal rules."
+    [
+      "rule",
+      "metropolis",
+      "barker",
+      "lazy"
+    ],
+    "With temperature held fixed, balanced flows in both directions preserve the reference π. One-step drift compares πP with π in total variation. Zero drift means π is stationary, even when the actual walk has yet to mix."
+  ],
+  [
+    "One-step drift",
+    "d_{\\rm TV}(\\pi P_t,\\pi)",
+    [
+      "rule",
+      "greedy",
+      "threshold"
+    ],
+    "For this rule the purple Gibbs distribution is a reference. Start at that distribution and apply the current matrix once. A positive drift proves that the reference is not stationary. The TV distance in the chart compares the actual walk with the reference."
   ],
   [
     "Distance",
     "d_\\mathrm{TV}=\\tfrac12\\sum_i|\\mu_t(i)-\\pi_i|",
-    "This is also the largest probability difference for a region. Add the excesses where the blue bar exceeds the purple one. The percentage over a pair of bars gives the purple reference probability."
+    "This is also the largest probability difference for a region. Add the excesses where the blue bar exceeds the purple one. The purple percentages below the bars give the reference probabilities."
   ],
   [
     "Entropy",
     "H(\\pi)=-\\sum_i\\pi_i\\log_2\\pi_i",
-    "For eight equally probable states entropy reaches 3 bits. Concentrating all the mass at one state gives 0 bits. The sidebar uses the current law, while the live formula uses the frozen target."
+    "For eight equally probable states entropy reaches 3 bits. Concentrating all the mass at one state gives 0 bits. To measure the entropy of the current walk, replace π by μₜ as in the sidebar."
   ]
 ]

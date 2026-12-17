@@ -25,6 +25,7 @@
     "network": "star",
     "start": 0,
     "step": 30,
+    "span": 64,
     "proposal": "raw",
     "rule": "barker"
   }

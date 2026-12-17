@@ -55,7 +55,11 @@ Start a probability row vector $\mu_0$ at the chosen node. Propagate it with $\m
 | Which nodes are promising **from here**? | [Forecast the finish](https://marbinner.github.io/visual/#/annealing-forecast) starts with $V_{512}(i)=\mathbf1\{i\in S\}$ and works backward via $V_t=P_tV_{t+1}$. Each ring is a separate forecast. The weighted average $\mu_t V_t$ is the same at every step. |
 | What can I infer from a few paths? | [Many walks](https://marbinner.github.io/visual/#/annealing-ensemble) compares 1–512 seeded walks with the exact probability $p_t$. The band is one pointwise standard error $\sqrt{p_t(1-p_t)/n}$. |
 
-Even a stationary distribution need not describe a particular run after many moves. Try [the flat ring](https://marbinner.github.io/visual/#/annealing-region?network=flat&start=0&region=85&step=12&rule=metropolis). Every move changes parity, so the probability of being in A, C, E or G alternates between zero and one. Switch to Lazy Metropolis. For more on reversibility, periodicity and total variation see [Levin and Peres, Markov Chains and Mixing Times](https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf).
+In the four **Following probability** lessons, **Time window** zooms the chart around the selected step. The bottom timeline still spans all 512 moves.
+
+Even a stationary distribution need not describe a particular run after many moves. Try [the flat ring](https://marbinner.github.io/visual/#/annealing-region?network=flat&start=0&region=85&step=12&span=32&rule=metropolis). Every move changes parity, so the probability of being in A, C, E or G alternates between zero and one. Switch to Lazy Metropolis. For more on reversibility, periodicity and total variation see [Levin and Peres, Markov Chains and Mixing Times](https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf).
+
+The [equilibrium experiment](https://marbinner.github.io/visual/#/annealing-equilibrium) separates two distances. The plot compares the current distribution with the reference. **One-step drift** measures $d_{\mathrm{TV}}(\pi P_t,\pi)$, the change from applying this step’s transition matrix to the reference itself. With **Flat star** and **Neighbors only**, switch from Barker to Greedy. The reference becomes uniform. All seven leaves send their mass to the hub, which goes from 1/8 to 7/8 in one move. That gives 75% drift.
 
 ### Can one region act like a single state?
 

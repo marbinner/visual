@@ -45,7 +45,19 @@ export const config = {
   seeded: true,
   timeline: { start: 0, last, rate: 4, label: 'Markov step', format: (t: number) => 't = ' + t },
 } as const satisfies Config;
-export type State = StateOf<typeof config> & { walkers?: number; reverse?: number };
+export const timePlots = {
+  ...config,
+  display: {
+    span: choice('Time window', [last, 128, 64, 32, 16], last, [
+      'Full run',
+      '128 steps',
+      '64 steps',
+      '32 steps',
+      '16 steps',
+    ]),
+  },
+} as const satisfies Config;
+export type State = StateOf<typeof config> & { walkers?: number; reverse?: number; span?: number };
 export const contract = {
   version: 1,
   functions: {

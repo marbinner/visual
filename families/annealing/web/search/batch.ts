@@ -13,7 +13,7 @@ import {
 import type { Bounds } from '../../../../rendering/projection.ts';
 import type { CreateContext } from '../../../../runtime/api.ts';
 import { background } from '../background.ts';
-import { box, key, label } from '../draw.ts';
+import { box, key, label, timeWindow } from '../draw.ts';
 import { percent } from '../rules.ts';
 import { button, element, text } from '../ui.ts';
 import { argumentsFor, last, trials, type Model, type State, type Run } from './model.ts';
@@ -136,8 +136,7 @@ export function comparison(host: CreateContext<Model, State>, tools: HTMLElement
       draw(frame: Surface, b: Bounds) {
         const { ctx } = frame;
         const { x, width, small, bottom } = box(b);
-        const from = limit(t - Math.floor(s.span / 2), 0, last - s.span),
-          to = from + s.span;
+        const { from, to, axis } = timeWindow(t, last, s.span);
         const footer = small ? 63 : 98;
         const d = chart(
           frame,
@@ -147,8 +146,7 @@ export function comparison(host: CreateContext<Model, State>, tools: HTMLElement
             info: '64 seeds',
             color: gold,
             fixed: true,
-            x: [from, to],
-            xTicks: [0, 1, 2, 3, 4].map((i) => from + (i * s.span) / 4),
+            ...axis,
             y: [-2, trials + 2],
             yTicks: [0, 16, 32, 48, 64],
             yLabel: (v) => percent(v / trials, 0),

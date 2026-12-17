@@ -1,5 +1,5 @@
 import { chart, dim, gold, mint, rose, white } from '../../../../rendering/chart.ts';
-import { box, key, label, rect } from '../draw.ts';
+import { box, key, label, rect, timeWindow } from '../draw.ts';
 import { percent, signed } from '../rules.ts';
 import type { Setup } from './lab.ts';
 import { last } from './model.ts';
@@ -52,6 +52,7 @@ export const flow: Setup =
           ? { cursor: 'ew-resize', tap: () => seek(at.x), drag: (p) => seek(p.x) }
           : undefined,
       draw(frame, b) {
+        const { from, to, axis } = timeWindow(k.t, last, s.span);
         const { ctx } = frame,
           { x, width, small, end, bottom } = box(b);
         const reserve = small ? 64 : 92;
@@ -62,19 +63,24 @@ export const flow: Setup =
             title: 'Boundary flow',
             info: '√ scale',
             color: dim,
-            x: [0, last],
+            ...axis,
             y: [0, scale],
             fixed: true,
             yTicks: [0, scale * 0.25, scale * 0.5, scale * 0.75, scale],
             yLabel: (v) => percent(v * v, 2),
-            xTicks: [0, 128, 256, 384, 512],
           },
         );
         for (const [id, color] of [
           ['inflow', mint],
           ['outflow', rose],
         ] as const) {
-          time.run(last + 1, (t) => [t, Math.sqrt(trace.at(t, id))], color, 2.1, id === 'outflow');
+          time.run(
+            to - from + 1,
+            (j) => [from + j, Math.sqrt(trace.at(from + j, id))],
+            color,
+            2.1,
+            id === 'outflow',
+          );
           time.marker(k.t, Math.sqrt(trace.at(k.t, id)), color, 4.5);
         }
         time.line(k.t, 0, k.t, scale, gold, 1.3, true);

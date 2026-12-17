@@ -1,6 +1,6 @@
 import { chart, dim, gold, mint, rose } from '../../../../rendering/chart.ts';
 import { box, label } from '../draw.ts';
-import { number, percent } from '../rules.ts';
+import { number, percent, ruleIndex, ruleNames } from '../rules.ts';
 import type { Setup } from './lab.ts';
 import { names, nodes, type World } from './world.ts';
 
@@ -29,14 +29,17 @@ export function lowPass(g: World, start: number, region: number) {
   return;
 }
 export const barriers: Setup =
-  () =>
+  (model) =>
   ({ state: s, graph: g, step: k, trace }) => {
     const pass = lowPass(g, s.start, s.region);
     const message = s.region ? 'No connecting path' : 'Select a target';
     const { path = [], ceiling = 0, rise = 0 } = pass ?? {};
     const route = path.map((i) => names[i]).join(' → ');
     const reached = trace.at(k.t, 'hit');
-    const factor = !rise ? 1 : k.temperature === 0 ? 0 : Math.exp(-rise / k.temperature);
+    // Contrast the probability of one hypothetical proposal with the
+    // first-hit probability over every allowed route, including detours.
+    const rule = ruleIndex(s.rule);
+    const factor = model.acceptance(rule, rise, k.temperature, 0);
     return {
       title: 'Lowest barrier',
       map: 'region',
@@ -45,6 +48,7 @@ export const barriers: Setup =
         ['Start', names[s.start] + ' · ' + g.energy[s.start]],
         ['Peak energy', pass ? number(ceiling) : '—'],
         ['Rise', pass ? number(rise) : '—'],
+        ['One climb · equal q', pass ? percent(factor, 2) : '—'],
         ['Hit by t', percent(reached, 2)],
       ],
       formula: pass
@@ -61,11 +65,13 @@ export const barriers: Setup =
         ? route +
           ' reaches the selected set without going above ' +
           ceiling +
-          '. A single direct climb of ' +
+          '. For a single proposed rise of ' +
           rise +
-          ' with a symmetric Metropolis proposal passes with probability ' +
-          percent(factor) +
-          '. A route can require several moves.'
+          ' with equal proposal probabilities in each direction, ' +
+          ruleNames[rule] +
+          ' accepts with probability ' +
+          percent(factor, 2) +
+          ' at the current temperature. A route can require several moves.'
         : message + '. Change the selected nodes or add an edge in Edit graph.',
       hint: 'Select target nodes · Edit the graph',
       draw(frame, b) {

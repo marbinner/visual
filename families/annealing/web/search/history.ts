@@ -1,6 +1,5 @@
 import {
   chart,
-  limit,
   mint,
   blue,
   dim,
@@ -11,7 +10,7 @@ import {
   type Surface,
 } from '../../../../rendering/chart.ts';
 import type { Bounds } from '../../../../rendering/projection.ts';
-import { box, key, label, rect } from '../draw.ts';
+import { box, key, label, rect, timeWindow } from '../draw.ts';
 import { number, percent, signed } from '../rules.ts';
 import type { Puzzle } from './board.ts';
 import { last, type Run, type Step, type State } from './model.ts';
@@ -26,8 +25,7 @@ export function history() {
     const { ctx } = frame,
       { small, x, width, end, bottom } = box(b);
     const { t } = k;
-    const from = limit(t - Math.floor(s.span / 2), 0, last - s.span);
-    const to = from + s.span;
+    const { from, to, axis } = timeWindow(t, last, s.span);
     const high = run.high,
       base = run.reference;
     let peak = high;
@@ -44,8 +42,7 @@ export function history() {
         title: 'Energy by step',
         info: 'T = ' + number(k.temperature, 3),
         color: gold,
-        x: [from, to],
-        xTicks: [0, 1, 2, 3, 4].map((i) => from + (i * s.span) / 4),
+        ...axis,
         y: [base - range * 0.06, base + range * 1.04],
         fixed: true,
       },

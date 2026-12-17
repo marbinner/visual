@@ -10,7 +10,7 @@ import {
   type Chart,
 } from '../../../../rendering/chart.ts';
 import { heading } from '../../../../rendering/panels.ts';
-import { box, key, label, rect } from '../draw.ts';
+import { box, key, label, rect, timeWindow } from '../draw.ts';
 import { percent, signed } from '../rules.ts';
 import type { Setup } from './lab.ts';
 import { last, type Trace } from './model.ts';
@@ -161,6 +161,7 @@ export const memory: Setup = () => {
           ? { cursor: 'ew-resize', tap: () => move(at.x), drag: (p) => move(p.x) }
           : undefined,
       draw(frame, area) {
+        const { from, to, axis } = timeWindow(k.t, last, s.span);
         const { ctx } = frame,
           { x, end, width, small } = box(area);
         const h = Math.min(area.h * 0.46, 188);
@@ -200,10 +201,10 @@ export const memory: Setup = () => {
           title: 'Chance of leaving',
           info: status || 'Gap ' + gap,
           color: gold,
-          x: [0, last],
+          ...axis,
           y: [-0.05 * ceiling, 1.05 * ceiling],
           fixed: true,
-          xTicks: [0, 128, 256, 384, 512],
+
           yTicks: chartArea.h < 118 ? [0, ceiling] : [0, ceiling / 2, ceiling],
           yLabel: (v) => percent(v, 1),
         });
@@ -213,15 +214,24 @@ export const memory: Setup = () => {
         // steps. Isolated data points still need a mark.
         for (const g of [pooled, entered, stayed]) {
           const color = g === pooled ? blue : g === entered ? mint : purple;
-          d.run(last + 1, (j) => [j, g.exit[j]], color, g === entered ? 2.7 : 2, g === stayed);
+          d.run(
+            to - from + 1,
+            (j) => [from + j, g.exit[from + j]],
+            color,
+            g === entered ? 2.7 : 2,
+            g === stayed,
+          );
           ctx.fillStyle = color;
-          for (let j = 0; j <= last; j++)
+          for (let j = from; j <= to; j++) {
             if (
               Number.isFinite(g.exit[j]) &&
-              !Number.isFinite(g.exit[j - 1]) &&
-              !Number.isFinite(g.exit[j + 1])
-            )
-              ctx.fillRect(d.px(j) - 0.8, d.py(g.exit[j]) - 1.15, 1.6, 2.3);
+              (j === from || !Number.isFinite(g.exit[j - 1])) &&
+              (j === to || !Number.isFinite(g.exit[j + 1]))
+            ) {
+              if (to - from <= 128) d.marker(j, g.exit[j], color, 2.8);
+              else ctx.fillRect(d.px(j) - 0.8, d.py(g.exit[j]) - 1.15, 1.6, 2.3);
+            }
+          }
           if (Number.isFinite(g.exit[t])) d.marker(t, g.exit[t], color, g === entered ? 5 : 3.5);
         }
         d.end();

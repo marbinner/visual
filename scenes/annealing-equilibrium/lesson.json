@@ -14,6 +14,7 @@
       "network": "star",
       "start": 0,
       "step": 30,
+      "span": 64,
       "proposal": "hastings",
       "rule": "barker",
       "schedule": "fixed",
@@ -22,8 +23,8 @@
     "notice": "The correction offsets A’s seven possible neighbors. All eight states now get 12.5%. Resample to see individual paths under the same distribution."
   },
   "formula": "πᵢ Pᵢⱼ = πⱼ Pⱼᵢ",
-  "theory": "A stationary law stays fixed under one transition. Mixing describes how the actual distribution approaches it. A connected chain can oscillate instead. Cooling moves the target itself. The frozen law need not be unique on disconnected graphs or at zero temperature.",
-  "simulate": "Use Flat ring, fixed T and Metropolis with Equal edge. Every step changes parity. Compare even and odd steps and the TV distance. Switch to Lazy Metropolis. The extra chance of staying breaks the oscillation.",
+  "theory": "One-step drift measures how much a transition changes the purple reference. Zero drift means it is stationary. Mixing asks whether the blue distribution approaches it. A connected walk may oscillate. Cooling can change the reference, and at zero temperature several stationary laws can coexist.",
+  "simulate": "On Flat star with Neighbors only, switch from Barker to Greedy. Why does drift rise to 75%? Next try Flat ring, Fixed and Metropolis with Equal edge. Drift is zero, yet every move changes parity. Switch to Lazy Metropolis and watch the TV distance fall.",
   "steps": [
     "The Gibbs target gives weight exp(−Eᵢ/T) to node i. Equal energies give equal weights.",
     "A uniform neighbor proposal has chance 1/dᵢ per edge. Without a correction the reversible weights are dᵢ exp(−Eᵢ/T). On this star the hub contributes 7 of 14 degree units.",
