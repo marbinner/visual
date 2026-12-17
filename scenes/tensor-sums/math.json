@@ -1,0 +1,53 @@
+[
+  [
+    "Diagonal",
+    "Y_i=A_{ii}",
+    [
+      "operation",
+      "diagonal"
+    ],
+    "Only equal row and column indices are read. Keep their common label."
+  ],
+  [
+    "Trace",
+    "Y=\\sum_i A_{ii}",
+    [
+      "operation",
+      "trace"
+    ],
+    "Read the diagonal, then add it. The gradient with respect to A is the incoming scalar times the identity matrix."
+  ],
+  [
+    "Sum",
+    "Y_j=\\sum_i A_{ij}",
+    [
+      "operation",
+      "sum"
+    ],
+    "Keep column j. Add over the rows."
+  ],
+  [
+    "Mean",
+    "Y_j=\\tfrac13\\sum_i A_{ij}",
+    [
+      "operation",
+      "mean"
+    ],
+    "Each column has three entries. Both values and incoming derivatives are scaled by one third."
+  ],
+  [
+    "Diagonal sum",
+    "\\operatorname{tr}(A)=\\mathbf{1}^\\top\\operatorname{diag}(A)",
+    ["operation", "diagonal", "trace"],
+    "The diagonal returned as a vector can be dotted with a vector of ones. The result is the trace."
+  ],
+  [
+    "Compare",
+    "\\operatorname{sum}_i A_{ij}=3\\,\\operatorname{mean}_i A_{ij}",
+    ["operation", "sum", "mean"],
+    "Three rows contribute to each column. Taking a mean divides both the sum and its derivatives by three."
+  ],
+  {
+    "include": "pull"
+  }
+]

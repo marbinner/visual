@@ -1,0 +1,23 @@
+{
+  "id": "tensor-products",
+  "version": 1,
+  "title": "Three vector products",
+  "order": 108,
+  "family": "autodiff",
+  "presentation": "products",
+  "preview": "products",
+  "description": "Compare every pair, matching entries and a single summed result. Turn the same computation around to see a gradient.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "outer product",
+    "dot product",
+    "tensor product",
+    "Hadamard",
+    "vector",
+    "einsum"
+  ],
+  "defaults": {
+    "cell": 4
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 2,
+  "chapter": "Coordinates and products",
+  "review": [
+    "tensor-axes"
+  ],
+  "explore": {
+    "goal": "Can matrices with the same shape mean different things?",
+    "action": "Click Y[1,0]. Compare Reshape with Transpose in Operation. Look for the blue input that supplies the green entry.",
+    "label": "Swap axes",
+    "set": {
+      "operation": "transpose",
+      "cell": 2,
+      "part": 0,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "Y[1,0] now reads A[0,1] = 1. Reshape reads A[0,2] = 2. Both results have three rows and two columns."
+  },
+  "formula": "Reshape preserves the chosen linear order. Transpose swaps the axis roles.",
+  "theory": "A row might be one example and a column one feature. Transpose lets you read a feature across examples. Reshaping the same six numbers groups adjacent entries into new rows, which may mix examples. The grids show logical values. Whether a library has to copy data depends on its storage layout.",
+  "simulate": "Try the middle row of each result. Then press ∇A and choose G · first cell. Change a G entry using the gold slider. The same coordinate correspondence now tells you where to return the gradient.",
+  "steps": [
+    "For a contiguous 2 × 3 matrix, offset p = 3i + j. To read the entry at coordinate (r,s) of a 3 × 2 reshape, use p = 2r + s.",
+    "For a transpose, set i = s and j = r. Its offset in A is 3s + r.",
+    "Both transformations are permutations of six entries. The gradient goes through the inverse permutation. A transposition is its own inverse."
+  ],
+  "question": "A has rows [a,b,c] and [d,e,f]. Which entry goes to Y[0,1] after transposing?",
+  "hint": "Column 1 of the result comes from row 1 of A.",
+  "choices": [
+    "b",
+    "d",
+    "e"
+  ],
+  "answer": 1,
+  "why": "Y[0,1] reads A[1,0], the first item of the second row. A row-major reshape would give b."
+}

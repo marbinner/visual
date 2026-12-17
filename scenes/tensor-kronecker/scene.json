@@ -1,0 +1,24 @@
+{
+  "id": "tensor-kronecker",
+  "version": 1,
+  "title": "Tensor and Kronecker products",
+  "order": 109,
+  "family": "autodiff",
+  "presentation": "kronecker",
+  "preview": "blocks",
+  "description": "Explore how four independent indices can appear as a grid of scaled copies of a matrix.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "Kronecker",
+    "tensor product",
+    "outer",
+    "basis",
+    "blocks",
+    "rank four",
+    "multi-index"
+  ],
+  "defaults": {
+    "cell": 6
+  }
+}

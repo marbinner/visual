@@ -1,0 +1,15 @@
+[
+  [
+    "Reshape offset",
+    "p=2r+s",
+    "Follow a row-major scan through A. The new row length is two. The offset in that scan determines the value."
+  ],
+  [
+    "Transpose offset",
+    "p=3s+r",
+    "At output (r,s), transpose reads (s,r) in A. The original row length is three."
+  ],
+  {
+    "include": "pull"
+  }
+]

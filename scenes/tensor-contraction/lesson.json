@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 7,
+  "chapter": "Summing over indices",
+  "review": [
+    "tensor-matmul",
+    "tensor-sums"
+  ],
+  "explore": {
+    "goal": "When is a shared index kept instead of summed?",
+    "action": "Start with one W for both examples. Try Batched product. The horizontal lines separate the two batches. Follow b and then k.",
+    "label": "Contract twice",
+    "set": {
+      "operation": "double",
+      "cell": 0,
+      "part": 2,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "Both j and k disappear. Each has length two, so A and B contribute four pairs to one entry. The sum for Y[0,0] is −2."
+  },
+  "formula": "bik, bkj → bij matches b and sums k. ijk, jkl → il sums both j and k.",
+  "theory": "If an axis appears in both inputs, use the same coordinate in both. If it also appears in the output, it stays free. In the batched product the batch index b matches two examples without mixing them. In the shared product W has no b, so the same weights apply to every example.",
+  "simulate": "Select ∇W. Compare One contraction and Batched product. Count the terms that feed W[0,0] in the shared case and W[0,0,0] in the other. Return to Value and try Double contraction. Locate each of the four pairs.",
+  "steps": [
+    "In the shared product choose b, i and j. March k along one input row and down a weight column.",
+    "Give W a batch axis too. Select the same b for both factors. Each result still sums three features. Each weight now gets contributions only from its own example.",
+    "In the double contraction, fixing i and l leaves a 2 × 2 grid of (j,k) pairs. The final label k moves fastest. Flatten the two contracted axes in the same order to see a length-four dot product."
+  ],
+  "question": "For bij,bjk → bik with axis lengths b=5, i=2, j=3, k=4, how many products feed a single entry?",
+  "hint": "Hold one (b,i,k) fixed. Which label can still vary?",
+  "choices": [
+    "15",
+    "3",
+    "5"
+  ],
+  "answer": 1,
+  "why": "Only j varies. The two appearances of b are matched and b survives, so the five examples stay independent."
+}

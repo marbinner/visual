@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 6,
+  "chapter": "Summing over indices",
+  "review": [
+    "tensor-products",
+    "tensor-sums"
+  ],
+  "explore": {
+    "goal": "Which six numbers determine one output?",
+    "action": "Click a green result. The outlined row and column make three pairs. Click each term below to move k through them.",
+    "label": "Change column",
+    "set": {
+      "operation": "matmul",
+      "cell": 1,
+      "part": 1,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "Keep the first row of A. Switching to column 1 of B changes the result to −1 + 6 − 2 = 3. Each pair still has one shared k."
+  },
+  "formula": "Y[i,j] = Σₖ A[i,k] B[k,j]",
+  "theory": "Each output address fixes two coordinates. One chooses a row in the first matrix and one chooses a column in the second. The shared inner dimension is the length of the dot product. Its label disappears from the result.",
+  "simulate": "Change A[0,1] with the slider. Compare the two entries of row 0 in Y with row 1. Change B[1,0] and predict which column responds. Then try Matrix × vector, where B has just one column of values.",
+  "steps": [
+    "Let A have shape m × k and B have shape k × n. Choose an output coordinate (i,j) among m × n possibilities.",
+    "A[i,:] and B[:,j] each supply k numbers. Multiply corresponding entries and sum them.",
+    "If A[i,k] increases by one, every Y[i,j] changes by B[k,j]. All other rows are unaffected. This observation will become a local derivative."
+  ],
+  "question": "How many scalar multiplications does the direct product (4 × 7)(7 × 2) use?",
+  "hint": "Count output entries first, then multiply by the length of each dot product.",
+  "choices": [
+    "8",
+    "28",
+    "56"
+  ],
+  "answer": 2,
+  "why": "There are 4 × 2 outputs and seven products per output. The shared axis contributes work even though it disappears from the shape."
+}

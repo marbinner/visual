@@ -1,0 +1,37 @@
+[
+  [
+    "Shared weights",
+    "Y_{bij}=\\sum_k X_{bik}W_{kj}",
+    [
+      "operation",
+      "single"
+    ],
+    "Every example reads the same W. Reverse the computation and a weight collects contributions from all b and i."
+  ],
+  [
+    "Batched weights",
+    "Y_{bij}=\\sum_k X_{bik}W_{bkj}",
+    [
+      "operation",
+      "batch"
+    ],
+    "Choose the same b in both tensors and retain it in Y. A weight receives gradients only from that batch."
+  ],
+  [
+    "Two labels",
+    "Y_{il}=\\sum_{j,k}A_{ijk}B_{jkl}",
+    [
+      "operation",
+      "double"
+    ],
+    "With i and l fixed there are four choices of the pair (j,k). Every pair contributes one product."
+  ],
+  [
+    "Products per cell",
+    "N=\\prod_{r\\,\\mathrm{summed}} n_r",
+    "Multiply the lengths of the summed labels. A matched label in the output does not enter this product."
+  ],
+  {
+    "include": "pull"
+  }
+]

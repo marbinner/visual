@@ -1,0 +1,20 @@
+[
+  [
+    "All pairs",
+    "(a\\otimes b)_{ij}=a_i b_j",
+    "The two indices vary independently. Fix i to see a scaled copy of b in one row."
+  ],
+  [
+    "Match",
+    "(a\\odot b)_i=a_i b_i",
+    "Only equal coordinates meet. This is the diagonal of the outer product when the lengths match."
+  ],
+  [
+    "Sum",
+    "a^\\top b=\\sum_i a_i b_i",
+    "The single index is summed away. With incoming gradient 1, differentiating with respect to a leaves b."
+  ],
+  {
+    "include": "pull"
+  }
+]

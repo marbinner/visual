@@ -1,0 +1,40 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 3,
+  "chapter": "Coordinates and products",
+  "review": [
+    "tensor-axes"
+  ],
+  "explore": {
+    "goal": "What happens to the nine possible pairs?",
+    "action": "Start with Outer product. Try Elementwise, then Dot product. Click the gold terms under the grids to see which pair each uses.",
+    "label": "Sum the pairs",
+    "set": {
+      "operation": "dot",
+      "cell": 0,
+      "part": 1,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "The dot product keeps the three matching pairs and adds 2 − 4 − 6. The result is one number, −8."
+  },
+  "formula": "a ⊗ b keeps every pair. a ⊙ b keeps matching pairs. a · b sums the matches.",
+  "theory": "Independent labels i and j let each coordinate of a meet every coordinate of b. Giving both factors the same label forces their positions to agree. Keeping that label gives a vector. Removing it from the result gives a scalar. The explicit arrow above the grids describes this choice.",
+  "simulate": "In Outer product, change a[1] with the gold slider. Which output row changes? Switch to Elementwise and try again. For Dot product, press ∇a. With an incoming 1, the result is exactly b.",
+  "steps": [
+    "Two length-three vectors form a grid of nine pairs. Entry (i,j) is aᵢ times bⱼ. This is a tensor product in coordinates.",
+    "Take the diagonal by setting i = j. Each surviving entry is aᵢbᵢ. The vectors must now have matching lengths.",
+    "Sum that diagonal to obtain the dot product. A single result has no free label, so the shape is scalar."
+  ],
+  "question": "For vectors with lengths 3 and 5, which product is defined without adding or removing entries?",
+  "hint": "Think about whether the position labels must match.",
+  "choices": [
+    "Dot product",
+    "Elementwise product",
+    "Outer product"
+  ],
+  "answer": 2,
+  "why": "The outer product keeps two independent indices and gives shape 3 × 5. Both matching operations require equal lengths."
+}

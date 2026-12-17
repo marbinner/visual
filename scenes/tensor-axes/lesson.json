@@ -1,0 +1,36 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 1,
+  "chapter": "Coordinates and products",
+  "review": [],
+  "explore": {
+    "goal": "How many numbers describe one token?",
+    "action": "Click a number in X. Try Token, Feature and Batch below the grids. A colon keeps an entire axis. The numbers here are memory positions, starting at zero.",
+    "label": "Keep a sequence",
+    "set": {
+      "slice": "sequence",
+      "batch": 1,
+      "token": 1,
+      "feature": 2,
+      "view": "2d"
+    },
+    "notice": "Fixing b = 1 selects “we write code”. Three token positions remain, each with four features. The slice contains 12 entries."
+  },
+  "formula": "X[b, t, d] selects a number. X[b, t, :] selects a vector.",
+  "theory": "In a neural network, a tensor holds numbers indexed along named axes. Here one axis selects a sentence, one selects a position in it, and one selects a feature of that token. The order is the number of axes. The shape gives each axis length. An actual network would store learned features where this example shows addresses.",
+  "simulate": "Select Token and move Feature. The gold cell moves within the same vector. Next change Token and watch all four highlighted addresses change together. Switch to 3D to rotate the three examples.",
+  "steps": [
+    "One token needs four numbers. One example has three tokens, so it needs 3 × 4 = 12 numbers.",
+    "Three examples need 3 × 12 = 36 numbers. In row-major order, moving to the next example adds 12 to the address. Moving to the next token adds 4.",
+    "In X[1,1,2], skip one example, one token and two features. The offset is 12 + 4 + 2 = 18. To select a vector, leave the feature coordinate free."
+  ],
+  "question": "For shape (8, 10, 64), what shape does X[:, 3, :] have?",
+  "hint": "Which two axes still have colons?",
+  "choices": [
+    "10 × 64",
+    "8 × 64",
+    "8 × 10 × 64"
+  ],
+  "answer": 1,
+  "why": "Fixing a token position removes only the middle axis. Each of the eight examples contributes a 64-dimensional vector."
+}

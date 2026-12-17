@@ -1,0 +1,23 @@
+{
+  "id": "tensor-axes",
+  "version": 1,
+  "title": "Inside a tensor",
+  "order": 6,
+  "family": "autodiff",
+  "description": "Pick a word in a batch. See which axes describe the example, the token and its features.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "shape",
+    "axes",
+    "index",
+    "slice",
+    "3D",
+    "batch",
+    "features",
+    "tokens",
+    "dimension",
+    "deep learning"
+  ],
+  "defaults": {}
+}

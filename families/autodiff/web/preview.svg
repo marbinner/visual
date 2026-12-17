@@ -1,0 +1,7 @@
+<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="160" fill="#0d1a2f"/>
+<defs><g id="plane" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".21" d="M0 0H150V84H0Z"/><path fill="none" d="M37.5 0v84M75 0v84M112.5 0v84M0 28h150M0 56h150"/></g></defs>
+<g transform="matrix(1 .23 -.63 .46 111 78)" color="#69e0d1"><use href="#plane"/></g>
+<g transform="matrix(1 .23 -.63 .46 111 45)" color="#b4a3ff"><path d="M0 28H150V56H0Z" fill="#ae91ff" fill-opacity=".5"/><path d="M75 28h37.5v28H75Z" fill="#ffc477"/><use href="#plane"/></g>
+<g transform="matrix(1 .23 -.63 .46 111 12)" color="#7eafff"><use href="#plane"/></g>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 4,
+  "chapter": "Coordinates and products",
+  "review": [
+    "tensor-layout",
+    "tensor-products"
+  ],
+  "explore": {
+    "goal": "Why does the same little matrix appear in every block?",
+    "action": "Click a value of A. Use the gold slider to set it to zero. Find the block that disappears. Switch Operation to see all four indices.",
+    "label": "Unpack four axes",
+    "set": {
+      "operation": "tensor",
+      "cell": 9,
+      "part": 0,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "Y[1,0,0,1] = (−2) × (−1) = 2. Its block is (1,0), its position inside that block is (0,1). The packed address is (2,1)."
+  },
+  "formula": "Y[i,j,k,l] = A[i,j] B[k,l]. Pack (i,k) as a row and (j,l) as a column.",
+  "theory": "Multiplying two matrices as tensors keeps all four coordinates independent. Here A supplies a block address and B supplies a location inside that block. The two views use the same block layout so you can compare the four-axis tensor with the matrix of the tensor product of two linear maps.",
+  "simulate": "Change one entry of B. It appears at the same relative position in each block. Press ∇B to collect all those uses. Compare the four terms with ∇A, where a whole block sends its gradient to one multiplier.",
+  "steps": [
+    "Choose i and j. The four values in that block are A[i,j] times the entries of B.",
+    "Let k and l locate a value within B. Write r = 2i + k and s = 2j + l. Each of r and s runs from 0 to 3.",
+    "In memory ordered i,j,k,l, first permute to i,k,j,l, then merge adjacent axes. Simply reshaping the original four-axis tensor would pair the wrong coordinates."
+  ],
+  "question": "If A is 2 × 3 and B is 4 × 5, what shape is the Kronecker matrix?",
+  "hint": "Count the rows in two block rows and the columns in three block columns.",
+  "choices": [
+    "8 × 15",
+    "6 × 20",
+    "2 × 5"
+  ],
+  "answer": 0,
+  "why": "There are two blocks of four rows and three blocks of five columns. All 120 products survive."
+}

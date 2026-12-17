@@ -1,0 +1,15 @@
+[
+  [
+    "Four labels",
+    "T_{ijkl}=A_{ij}B_{kl}",
+    "Pick a block, then pick an entry within it. No label is summed."
+  ],
+  [
+    "Pack as a matrix",
+    "(A\\otimes B)_{2i+k,2j+l}=T_{ijkl}",
+    "The multipliers of two are the row and column counts of B. Each pair of input coordinates has a unique matrix address."
+  ],
+  {
+    "include": "pull"
+  }
+]

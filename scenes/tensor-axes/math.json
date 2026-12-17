@@ -1,0 +1,17 @@
+[
+  [
+    "Shape",
+    "X\\in\\mathbb R^{B\\times T\\times D}",
+    "An entry has three coordinates. The capital letters are axis lengths. Here B = 3 examples, T = 3 tokens and D = 4 features. Indexing starts at zero."
+  ],
+  [
+    "One token",
+    "X_{bt:}\\in\\mathbb R^D",
+    "The colon stands for all possible feature positions. Holding b and t fixed gives a vector. Holding only b fixed gives a matrix."
+  ],
+  [
+    "Row-major offset",
+    "p=(bT+t)D+d",
+    "The last coordinate changes fastest in this contiguous layout. A tensor can have the same shape and values in other memory layouts."
+  ]
+]

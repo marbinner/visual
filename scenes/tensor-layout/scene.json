@@ -1,0 +1,23 @@
+{
+  "id": "tensor-layout",
+  "version": 1,
+  "title": "Reshape or transpose?",
+  "order": 107,
+  "family": "autodiff",
+  "presentation": "layout",
+  "preview": "layout",
+  "description": "Compare two ways of making a 3 × 2 matrix from the same six numbers. Trace a coordinate in either direction.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "reshape",
+    "stride",
+    "transpose",
+    "permutation",
+    "axis",
+    "memory"
+  ],
+  "defaults": {
+    "cell": 2
+  }
+}

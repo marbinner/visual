@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 5,
+  "chapter": "Summing over indices",
+  "review": [
+    "tensor-products",
+    "tensor-axes"
+  ],
+  "explore": {
+    "goal": "Is a repeated label always summed?",
+    "action": "Compare Diagonal and Trace. Both read only the diagonal. The arrow above the grid tells you whether the label survives.",
+    "label": "Take the trace",
+    "set": {
+      "operation": "trace",
+      "cell": 0,
+      "part": 0,
+      "direction": "value",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "The output no longer lists i, so the three diagonal entries add up to 1 + 0 − 2 = −1. Off-diagonal entries never contribute."
+  },
+  "formula": "ii → i keeps the diagonal. ii → scalar sums it.",
+  "theory": "In explicit einsum notation, repeated labels inside an operand impose equality. The output list separately tells you what to keep. Sum over every input label missing from that list. This makes a diagonal selection and a trace different operations.",
+  "simulate": "Take the trace and press ∇A. Select an off-diagonal cell to see why its gradient is zero. Then compare Sum rows and Mean of rows. Each value is used once, but averaging gives it only a third of the weight.",
+  "steps": [
+    "A square matrix has two coordinates. Calling both i restricts the legal addresses to (0,0), (1,1) and (2,2).",
+    "Keeping i lists all three values. Dropping i adds them to produce a scalar.",
+    "Differentiating the trace sends the incoming scalar to each diagonal position. Unused cells get zero. A sum over rows sends one copy of a column’s gradient to every row."
+  ],
+  "question": "What shape does the explicit operation ijk → ik give on a tensor of shape (2,3,5)?",
+  "hint": "Only the labels to the right of the arrow survive.",
+  "choices": [
+    "2 × 5",
+    "2 × 3",
+    "3 × 5"
+  ],
+  "answer": 0,
+  "why": "The result has two choices for i and five for k. Each entry adds three choices of j."
+}

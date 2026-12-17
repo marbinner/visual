@@ -1,0 +1,24 @@
+{
+  "id": "tensor-sums",
+  "version": 1,
+  "title": "Which indices disappear?",
+  "order": 110,
+  "family": "autodiff",
+  "presentation": "sums",
+  "preview": "reduce",
+  "description": "Experiment with diagonal selection, trace, sums and means. Reverse the operation to see where the gradient goes.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "sum",
+    "reduction",
+    "trace",
+    "diagonal",
+    "scatter",
+    "einsum",
+    "mean"
+  ],
+  "defaults": {
+    "cell": 1
+  }
+}

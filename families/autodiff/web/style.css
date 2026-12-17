@@ -1,0 +1,37 @@
+#explorer:has(.ad-bar) #stage:has(#study:not([hidden])) {
+  grid-template-rows: auto minmax(288px,1fr) auto auto;
+}
+.ad-bar, .ad-choices, .ad-step, .ad-range, .ad-tools { display:flex; align-items:center; gap:6px; min-width:0 }
+.ad-bar { border-top:1px solid var(--edge); min-height:43px; padding:6px var(--pad); gap:12px; flex-wrap:wrap }
+.ad-bar button, .ad-bar select, .ad-practice {
+  padding:0 9px; font-size:12px; height:28px; white-space:nowrap; border-radius:6px
+}
+.ad-bar button, .ad-bar select { color:#ccdbf1; background:var(--control) }
+.ad-bar button:not(:disabled):hover, .ad-bar select:hover, .ad-practice:hover { background:#30425b; color:var(--bright) }
+.ad-bar button:disabled { opacity:.45; cursor:default }
+.ad-bar button[aria-pressed=true],.ad-bar button.ad-primary { color:var(--accent); background:#1b404b; box-shadow:inset 0 0 0 1px #32616b }
+.ad-choices { gap:3px }
+.ad-step { gap:3px }
+.ad-step button { font-size:20px; line-height:1; min-width:28px; padding:0 }
+.ad-step span, .ad-range output { text-align:center; padding:0 3px; color:#cfdef1; font:12px var(--mono); white-space:nowrap }
+.ad-practice {color:var(--accent); display:inline-flex; align-items:center; margin-left:auto; padding-right:3px}
+.ad-note { font-size:12px; color:#afc2db; margin-top:13px; line-height:1.55; text-wrap:pretty }
+.ad-tools { margin-left:auto }
+@media (width < 710px) or (max-height:650px) {
+  .ad-bar {padding:5px 10px; gap:6px; min-height:39px}
+  .ad-bar button, .ad-bar select, .ad-practice {font-size:11px; padding:0 6px}
+  .ad-step button {font-size:20px}
+  .ad-step span {font-size:11px}
+}
+@media (max-width:620px) {
+  #explorer:has(.ad-bar) #stage:has(#study:not([hidden])) {grid-template-rows: auto minmax(370px,1fr) auto auto}
+}
+.ad-range { flex-wrap:nowrap; gap:7px; flex:1 0 172px; max-width:300px }
+.ad-range input[type=range] {flex:1; min-width:56px; width:auto; margin:0; background:linear-gradient(to right,#ffc477 var(--fill),#34465e var(--fill)) center/100% 3px no-repeat}
+.ad-range input[type=range]::-moz-range-thumb {background:#ffc477}
+.ad-range input[type=range]::-webkit-slider-thumb {background:#ffc477}
+.ad-range output {color:#ffc477; min-width:88px}
+@media(max-width:620px){
+ .ad-range {max-width:100%}
+ .ad-bar:has(.ad-range) .ad-practice {order:4}
+}

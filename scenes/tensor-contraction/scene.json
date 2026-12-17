@@ -1,0 +1,24 @@
+{
+  "id": "tensor-contraction",
+  "version": 1,
+  "title": "Batching and contraction",
+  "order": 112,
+  "family": "autodiff",
+  "presentation": "contraction",
+  "preview": "contract",
+  "description": "Distinguish matching a batch, sharing a matrix and summing two labels. Read the work performed by each output.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "batch",
+    "batch matrix multiplication",
+    "einsum",
+    "double contraction",
+    "index notation",
+    "sharing",
+    "matrix"
+  ],
+  "defaults": {
+    "cell": 4
+  }
+}

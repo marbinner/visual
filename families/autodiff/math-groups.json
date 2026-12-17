@@ -1,0 +1,24 @@
+{
+  "pull": [
+    [
+      "Incoming gradient",
+      "G=\\nabla_Y L",
+      [
+        "direction",
+        "left",
+        "right"
+      ],
+      "Read ∇X as the gradient of the loss with respect to X. G has the same shape as Y. In this lab the loss is the sum of G times Y, entry by entry. G stays fixed while you differentiate."
+    ],
+    [
+      "One input",
+      "\\frac{\\partial L}{\\partial x}=\\sum_q G_q\\frac{\\partial Y_q}{\\partial x}",
+      [
+        "direction",
+        "left",
+        "right"
+      ],
+      "Fix a single input entry x. For each output that reads x, multiply the incoming gradient by that output’s local derivative. Add all such contributions. An input with no uses receives zero."
+    ]
+  ]
+}

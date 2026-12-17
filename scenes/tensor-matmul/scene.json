@@ -1,0 +1,23 @@
+{
+  "id": "tensor-matmul",
+  "version": 1,
+  "title": "Matrix multiplication",
+  "order": 111,
+  "family": "autodiff",
+  "presentation": "multiply",
+  "preview": "matmul",
+  "description": "Build a matrix one dot product at a time, following the index contracted by both operands.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "dot product",
+    "matmul",
+    "contraction",
+    "linear algebra",
+    "einsum",
+    "matrix multiplication"
+  ],
+  "defaults": {
+    "cell": 0
+  }
+}

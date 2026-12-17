@@ -1,0 +1,41 @@
+[
+  [
+    "Matrix product",
+    "Y_{ij}=\\sum_k A_{ik}B_{kj}",
+    [
+      "operation",
+      "matmul"
+    ],
+    "Fix i and j. The three possible k values select the three terms under the grids."
+  ],
+  [
+    "Matrix × vector",
+    "Y_i=\\sum_j A_{ij}x_j",
+    [
+      "operation",
+      "matvec"
+    ],
+    "A vector supplies only one axis. Each row of A now gives one number."
+  ],
+  [
+    "Response",
+    "\\partial Y_{ij}/\\partial A_{ik}=B_{kj}",
+    [
+      "operation",
+      "matmul"
+    ],
+    "A unit edit at A[i,k] adds B[k,j] to the highlighted output in row i. It changes the rest of that row according to row k of B."
+  ],
+  [
+    "Response",
+    "\\partial Y_i/\\partial x_j=A_{ij}",
+    [
+      "operation",
+      "matvec"
+    ],
+    "Changing x[j] by one adds column j of A to Y."
+  ],
+  {
+    "include": "pull"
+  }
+]

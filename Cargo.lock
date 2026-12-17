@@ -18,6 +18,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "autodiff"
+version = "0.1.0"
+
+[[package]]
 name = "dependence"
 version = "0.1.0"
 dependencies = [
