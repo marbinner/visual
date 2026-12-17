@@ -1,0 +1,25 @@
+{
+  "id": "tensor-check",
+  "version": 1,
+  "title": "Check a gradient",
+  "order": 125,
+  "family": "autodiff",
+  "presentation": "check",
+  "preview": "check",
+  "description": "Compare a real neural-network gradient with finite differences. See how step size, precision and ReLU switches affect the estimate.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "gradient checking",
+    "finite differences",
+    "autodiff",
+    "numerical accuracy",
+    "derivative",
+    "slope",
+    "machine precision",
+    "neural network"
+  ],
+  "defaults": {
+    "power": 0
+  }
+}

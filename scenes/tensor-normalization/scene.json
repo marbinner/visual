@@ -1,0 +1,26 @@
+{
+  "id": "tensor-normalization",
+  "version": 1,
+  "title": "What LayerNorm removes",
+  "order": 127,
+  "family": "autodiff",
+  "presentation": "norm",
+  "preview": "norm",
+  "description": "Center and rescale the three features of one token. See how a shared mean and variance couple their gradients.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "normalization",
+    "layer norm",
+    "layernorm",
+    "rescaling",
+    "Jacobian",
+    "transformer",
+    "invariance",
+    "feature",
+    "epsilon"
+  ],
+  "defaults": {
+    "target": 0
+  }
+}

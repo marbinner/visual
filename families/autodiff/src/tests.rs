@@ -111,3 +111,23 @@ fn relu_returns_zero_at_its_kink() {
     near(t.values[0].bar.x, 0.);
     near(t.values[1].y.dx, 0.);
 }
+
+#[test]
+fn masked_training_steps_are_simultaneous() {
+    // L = w v + x w. Inputs w and v train. x is held fixed.
+    let mut t = Tape::decode(4, &[0., 0., 0., 0., 0., 0., 1., 2., 0., 1., 1., 2., 0., 1.]).unwrap();
+    for (s, x) in t.seeds.iter_mut().zip([2., 3., -1.]) {
+        s.input = Dual { x, dx: 0. };
+    }
+    t.seeds[0].train = 1.;
+    t.seeds[1].train = 1.;
+    t.seeds[3].bar = 1.;
+    t.run();
+    near(t.values[2].bar.x, 2.);
+    t.advance(0.25);
+    near(t.values[0].y.x, 1.5);
+    near(t.values[1].y.x, 2.5);
+    near(t.values[2].y.x, -1.);
+    near(t.values[3].y.x, 2.25);
+    near(t.values[2].bar.x, 1.5);
+}

@@ -20,5 +20,31 @@
       ],
       "Fix a single input entry x. For each output that reads x, multiply the incoming gradient by that output’s local derivative. Add all such contributions. An input with no uses receives zero."
     ]
+  ],
+  "layers": [
+    [
+      "Hidden",
+      "Z=XW+b,\\quad H=f(Z)",
+      "X has four examples and two coordinates per example. W is 2 × 3 and b has three entries. Adding b broadcasts over the four examples. f acts entry by entry."
+    ],
+    [
+      "Scores",
+      "S=HV+c",
+      "The three hidden features are multiplied by the 3 × 2 matrix V. Adding the output bias c gives two scores per example. The higher score predicts the class. Ties go to class 0."
+    ]
+  ],
+  "loss": [
+    [
+      "Cross-entropy",
+      "L=-\\tfrac14\\sum_n\\log p_{n,y_n}",
+      "For each case the true class y selects one entry of the softmax probabilities. Average the four negative log probabilities. The program evaluates an equivalent log-sum-exp expression for stability."
+    ]
+  ],
+  "update": [
+    [
+      "Update",
+      "\\theta^+=\\theta-\\eta\\nabla_\\theta L",
+      "All 17 parameter values move simultaneously using gradients at the old point. The learning rate η sets the step size. The controls let you replay any one of the 256 updates."
+    ]
   ]
 }

@@ -3,7 +3,14 @@ import { doubles } from '../../../runtime/model.ts';
 
 export const contract = {
   version: 1,
-  functions: { plan: ['cells', 'products'], compile: [], evaluate: [], slopes: [] },
+  functions: {
+    plan: ['cells', 'products'],
+    compile: [],
+    evaluate: [],
+    initialize: ['seed', 'scale'],
+    advance: ['rate'],
+    slopes: [],
+  },
 } as const;
 export type Model = ModelOf<typeof contract>;
 
@@ -150,6 +157,15 @@ export class Program {
     const partials = m ? doubles(model, model.slopes(), 2 * m) : new Float64Array(0);
     return {
       reset,
+      train: (c: Cell, include = true) => {
+        seeds[c.id * 4 + 3] = Number(include);
+      },
+      initialize: (seed: number, scale: number) => {
+        model.initialize(seed, scale);
+      },
+      advance: (rate: number) => {
+        model.advance(rate);
+      },
       run: () => {
         model.evaluate();
       },

@@ -1,0 +1,45 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 21,
+  "chapter": "Learning from gradients",
+  "review": [
+    "tensor-check",
+    "tensor-jacobian"
+  ],
+  "explore": {
+    "goal": "Which other gradients change when one weight moves?",
+    "action": "Click a square in the Hessian. Its column chooses the parameter to move. Its row chooses the gradient to watch. Drag δ and compare the dashed predictions.",
+    "label": "Cross layers",
+    "set": {
+      "dataset": "xor",
+      "activation": "tanh",
+      "seed": 42,
+      "initial": 1,
+      "rate": 0.5,
+      "weight": 0,
+      "example": 0,
+      "offset": 0,
+      "step": 0,
+      "response": 9
+    },
+    "notice": "The W[0,0] column and V[0,0] row give about 0.130. A small positive move in this input weight increases the derivative of an output weight."
+  },
+  "formula": "H[i,j] = ∂g[i]/∂θ[j],   g = ∇L",
+  "theory": "Stack the 17 parameter entries in the order W, b, V, c. The gradient is a vector-valued function of this vector. Its derivative is another Jacobian, called the Hessian. One selected column predicts the changes of all 17 gradients when that parameter moves.",
+  "simulate": "At step zero, compare W[0,0] with itself, then with V[0,0]. Look across the diagonal for the symmetric entry at the same point. Click a parameter column to reset δ before comparing. Follow training and look for changes in the selected curvature.",
+  "steps": [
+    "Seed the input tangent of parameter j with one and all others with zero. Propagate those tangents while evaluating the loss.",
+    "Carry the tangents through the reverse calculation as well. The derivative of each reverse gradient gives a component of H times the seed direction. This is forward over reverse autodiff.",
+    "Repeat for the 17 basis vectors only to draw this small grid. A single Hessian–vector product needs no dense Hessian.",
+    "The diagonal H[j,j] enters the purple quadratic approximation for motion along j. An off-diagonal entry describes how another derivative changes. With ReLU at a kink, a classical second derivative may not exist."
+  ],
+  "question": "How many components come out of one Hessian–vector product for this 17-parameter network?",
+  "hint": "Think of the gradient as a function with 17 outputs.",
+  "choices": [
+    "1",
+    "17",
+    "289"
+  ],
+  "answer": 1,
+  "why": "H is 17 × 17. Applying it to one direction returns a 17-vector giving the directional change of every gradient component."
+}

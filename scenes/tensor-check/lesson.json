@@ -1,0 +1,45 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 20,
+  "chapter": "Learning from gradients",
+  "review": [
+    "tensor-jvp",
+    "tensor-training"
+  ],
+  "explore": {
+    "goal": "Can a smaller step make a gradient check worse?",
+    "action": "Click the error chart from left to right to shrink h. Compare the slopes. On the loss plot, drag the gold point to change one parameter by δ.",
+    "label": "Try h = 10⁻⁵",
+    "set": {
+      "dataset": "xor",
+      "activation": "tanh",
+      "seed": 42,
+      "initial": 1,
+      "rate": 0.5,
+      "weight": 0,
+      "example": 0,
+      "offset": 0,
+      "step": 0,
+      "power": 5
+    },
+    "notice": "The centered difference and backprop agree to six displayed decimals here. Go farther right. Eventually rounding dominates the subtraction."
+  },
+  "formula": "g = ∂L/∂θ,   Dₕ = (L(θ + h) − L(θ − h))/(2h)",
+  "theory": "Freeze training and vary one parameter. The horizontal coordinate δ is its displacement from the stored weight. The blue tangent uses the derivative from backpropagation. A numerical estimate instead compares losses a small distance h away. Replaying training moves the reference point without changing the stored trajectory.",
+  "simulate": "Compare the forward and centered errors while shrinking h. With ReLU, slide the gold point toward a change of slope. Try a different weight with the square bracket keys. Use the menu under the plots to see that weight in Network.",
+  "steps": [
+    "Write the loss near the chosen parameter as L(θ+h) = L(θ) + hg + h²c/2 + higher terms. Subtract and divide by h. In a smooth region the forward estimate generally has error of order h.",
+    "Compute the change at −h as well. The quadratic terms cancel in a centered difference, usually leaving error of order h².",
+    "Both methods eventually subtract nearly equal floating-point numbers. Dividing by a tiny h magnifies rounding. The curve can be irregular or hit zero by chance.",
+    "A ReLU gate can change branch between samples. A numerical secant across the kink need not agree with either one-sided derivative."
+  ],
+  "question": "A check agrees at h = 10⁻⁵ but becomes noisy at 10⁻¹⁵. Which explanation should you check first?",
+  "hint": "Consider how many digits of the two sampled losses coincide.",
+  "choices": [
+    "Subtraction has lost precision.",
+    "The parameter count changed.",
+    "The optimizer took a step."
+  ],
+  "answer": 0,
+  "why": "The two losses are evaluated at nearby points. Their tiny difference can lose most of its significant digits before division by h."
+}

@@ -1,0 +1,44 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 19,
+  "chapter": "Inside a neural network",
+  "review": [
+    "tensor-network",
+    "tensor-rank"
+  ],
+  "explore": {
+    "goal": "What keeps changing after every prediction is correct?",
+    "action": "Press First 4/4 and inspect the colors around the four labels. Compare End. Drag the loss chart to replay a weight update. The background shows class probabilities.",
+    "label": "Remove the bend",
+    "set": {
+      "dataset": "xor",
+      "activation": "linear",
+      "seed": 42,
+      "initial": 1,
+      "rate": 0.5,
+      "weight": 0,
+      "example": 0,
+      "offset": 0,
+      "step": 256
+    },
+    "notice": "With a linear hidden activation, the two layers collapse to a single affine map. One straight boundary cannot separate the two diagonals of XOR."
+  },
+  "formula": "Every step evaluates four losses, averages their gradients and moves all parameters.",
+  "theory": "The markers give the correct classes. For XOR, opposite signs have label 1. A pink region favors class 1 and a blue region favors class 0. Dark gray is near even odds. White traces equal probability. The loss measures how much probability the model assigns to the true label. It continues to reward confidence on these training cases.",
+  "simulate": "With Tanh and seed 42, start at step 0. Press Space to train. Find the first perfect step and click a case. Move to End. Has its probability changed? Try Linear on Split by x₁, then on XOR. Change Initial scale to zero and explain why learning may stall.",
+  "steps": [
+    "Initialize each parameter from the same reproducible stream, scaled by a. The network maps each pair of numbers to two probabilities.",
+    "At a fixed parameter vector θ differentiate the mean cross-entropy through both layers. A weight gradient is the sum of its four per-case contributions, each scaled by ¼.",
+    "Compute every new value from the same old θ. The bottom equation shows one such update. The other values change at the same time.",
+    "Classification only checks which score is higher. Cross-entropy still distinguishes assigning the correct class 51% from assigning it 99%. These four training points alone do not determine predictions between them."
+  ],
+  "question": "A weight is 0.4, its mean gradient is −0.3, and the learning rate is 0.2. What is its next value?",
+  "hint": "Subtract the product of the rate and the signed gradient.",
+  "choices": [
+    "0.34",
+    "0.4",
+    "0.46"
+  ],
+  "answer": 2,
+  "why": "The update subtracts 0.2 × (−0.3). A negative derivative makes this weight increase by 0.06."
+}

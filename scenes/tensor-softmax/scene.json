@@ -1,0 +1,26 @@
+{
+  "id": "tensor-softmax",
+  "version": 1,
+  "title": "Softmax and cross-entropy",
+  "order": 122,
+  "family": "autodiff",
+  "presentation": "softmax",
+  "preview": "probs",
+  "description": "Move a class score, watch probabilities compete, and see the exact gradient that starts backpropagation.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "softmax",
+    "loss",
+    "cross entropy",
+    "classification",
+    "logits",
+    "logsumexp",
+    "Jacobian",
+    "one hot",
+    "stability"
+  ],
+  "defaults": {
+    "target": 0
+  }
+}

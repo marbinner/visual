@@ -1,0 +1,42 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 17,
+  "chapter": "Inside a neural network",
+  "review": [
+    "tensor-jacobian",
+    "tensor-vjp",
+    "tensor-backprop"
+  ],
+  "explore": {
+    "goal": "Why does changing one score affect every class?",
+    "action": "Drag the second blue bar right. Watch class 0 lose probability. Click a probability to make it the target. Compare its gradient with the other two.",
+    "label": "Make scores equal",
+    "set": {
+      "first": 1,
+      "second": 1,
+      "third": 1,
+      "target": 0,
+      "score": 1,
+      "out": 0,
+      "shift": 0
+    },
+    "notice": "Each class gets ⅓. The target gradient is −⅔. The others are +⅓ each. Add 1000 to every score. Which quantities change?"
+  },
+  "formula": "p = softmax(z),   L = −log pₜ,   ∇z L = p − onehot(t)",
+  "theory": "The three logits z are unrestricted scores for one example. Softmax turns each score into a positive weight and divides by a shared total. The higher the probability assigned to the true class t, the smaller the loss. Training subtracts the loss gradient. If the scores themselves were adjustable, this step would raise the true score and lower the others.",
+  "simulate": "Select the second column of the Jacobian. The diagonal is positive and the other entries are negative. Increase score 1 until its probability is nearly one. Compare the gradient when class 1 is correct and when it is wrong. Add 1000 to all scores to test the numerical calculation.",
+  "steps": [
+    "Write Z = Σⱼ exp(zⱼ). For numerical stability subtract the largest logit from each score before exponentiating. The common factor cancels when dividing.",
+    "Differentiate pᵢ = exp(zᵢ)/Z. The numerator gives pᵢ for i = j. Differentiating the shared denominator adds −pᵢ pⱼ for every pair. A column sums to zero because the probabilities sum to one.",
+    "For the target t, rewrite −log pₜ as log Z − zₜ. The derivative of log Z is the probability vector. Subtract one in the target slot. This gradient still sums to zero."
+  ],
+  "question": "The model gives the true class probability 0.03. What is the loss derivative with respect to its logit?",
+  "hint": "The target slot is the only one with a subtraction.",
+  "choices": [
+    "+0.03",
+    "−0.97",
+    "+0.97"
+  ],
+  "answer": 1,
+  "why": "The target entry is 0.03 − 1 = −0.97. Subtracting this derivative moves that score up."
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "include": "layers"
+  },
+  [
+    "Probabilities",
+    "p_{n:}=\\operatorname{softmax}(S_{n:})",
+    "Exponentiate the two scores and divide by their sum for each case. The probabilities in a row sum to one."
+  ],
+  {
+    "include": "loss"
+  },
+  [
+    "One example",
+    "E_n=-\\log p_{n,y_n}",
+    ["read", "one"],
+    "This view backpropagates E for the selected row alone. All training updates use the mean L across the four rows."
+  ]
+]

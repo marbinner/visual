@@ -42,6 +42,7 @@ export function tint(color: string, amount: number) {
 // All hit tests use the same view transform as the drawing. An explicit
 // list of targets avoids geometric searches or readbacks on pointer move.
 export class Board {
+  readonly frame: Surface;
   readonly ctx: Surface['ctx'];
   readonly w: number;
   readonly h: number;
@@ -54,6 +55,7 @@ export class Board {
   constructor(frame: Surface, spatial = false) {
     const { ctx, w, h, camera } = frame;
     this.ctx = ctx;
+    this.frame = frame;
     this.w = w;
     this.h = h;
     this.small = w < 640 || h < 295;

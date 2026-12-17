@@ -1,0 +1,44 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 22,
+  "chapter": "Inside a transformer",
+  "review": [
+    "tensor-broadcast",
+    "tensor-jacobian",
+    "tensor-softmax"
+  ],
+  "explore": {
+    "goal": "Can a feature affect a different normalized feature?",
+    "action": "Drag the second blue bar. Watch the first normalized value. Click a normalized entry to use it as the loss. Its Jacobian row becomes the gradient.",
+    "label": "Collapse the variance",
+    "set": {
+      "first": 1,
+      "second": 1,
+      "third": 1,
+      "target": 0,
+      "score": 1,
+      "out": 0,
+      "shift": 0,
+      "exponent": 4
+    },
+    "notice": "The outputs vanish, but the gradients are large. With ε = 10⁻⁴ the denominator is 0.01. Increase ε by sliding left and watch the gradients shrink."
+  },
+  "formula": "yᵢ = (xᵢ − μ)/√(v + ε),   L = yₜ",
+  "theory": "This is the normalization part of LayerNorm, before any learned gain or bias. Each token uses its own mean and variance over features. Subtracting the mean removes a common offset. Dividing by the root mean square of the centered entries almost removes positive changes of scale. The small constant ε matters most near zero variance.",
+  "simulate": "Add 1000 to every input. The mean follows, while the normalized entries stay put. Undo the shift. Halve all three inputs and inspect Scale response, the derivative for a common multiplicative change. Repeat near zero variance. Halve rounds inputs to tenths.",
+  "steps": [
+    "Average x to get μ. Set d = x − μ. A change to one feature shifts the mean, so the derivative of dᵢ with respect to xⱼ is δᵢⱼ − ⅓.",
+    "The variance v averages the three squared deviations. The deviations sum to zero, leaving ∂v/∂xⱼ = 2dⱼ/3.",
+    "Write r = 1/√(v + ε). Differentiate yᵢ = dᵢ r using the product rule. The extra term from r is −r yᵢ yⱼ/3.",
+    "Sum any row of J to get zero. Multiplying that row by x gives ε yᵢ/(v + ε), the response to scaling."
+  ],
+  "question": "At three identical inputs, why can a gradient still be large?",
+  "hint": "Perturb one feature. The mean will absorb only one third of that change.",
+  "choices": [
+    "The zero output forces every derivative to zero.",
+    "The shared shift survives normalization.",
+    "The centered change is divided by √ε."
+  ],
+  "answer": 2,
+  "why": "At equal inputs J = (I − 11ᵀ/3)/√ε. The all-ones direction vanishes, but differences are amplified when ε is small."
+}

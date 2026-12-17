@@ -1,0 +1,22 @@
+[
+  [
+    "Backprop",
+    "g=\\partial_\\theta L",
+    "θ is one scalar entry of W, b, V or c at the chosen update, plus the displacement δ. All other parameters stay fixed."
+  ],
+  [
+    "Forward difference",
+    "D_+=\\frac{L(\\theta+h)-L(\\theta)}{h}",
+    "Two forward evaluations give a one-sided slope estimate. This is different from forward-mode autodiff, which propagates a tangent."
+  ],
+  [
+    "Centered",
+    "D_0=\\frac{L(\\theta+h)-L(\\theta-h)}{2h}",
+    "The centered estimate samples on both sides of the gold point. The purple segment connects the samples when they are far enough apart to see."
+  ],
+  [
+    "Error",
+    "|D-g|",
+    "The right chart shows the magnitude of the discrepancy on a logarithmic scale. Values below 10⁻¹⁶ are drawn at the lower limit."
+  ]
+]

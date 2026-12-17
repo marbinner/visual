@@ -1,0 +1,17 @@
+[
+  [
+    "Gradient changes",
+    "Hv=\\mathrm D(\\nabla L)[v]",
+    "Each chosen column is the response to a unit direction in one parameter. Compute it by differentiating the gradient."
+  ],
+  [
+    "Mixed partial",
+    "H_{ij}=\\partial_j\\partial_i L",
+    "The row i selects the component of the gradient. The column j selects which coordinate to move. The Hessian is symmetric where the second partials are continuous."
+  ],
+  [
+    "Along j",
+    "L(\\theta+he_j)\\approx L+h g_j+\\tfrac12h^2 H_{jj}",
+    "The gold point includes the current δ. The dashed curves use the distance h from that gold point. Negative curvature bends the purple curve downward."
+  ]
+]

@@ -1,0 +1,25 @@
+{
+  "id": "tensor-training",
+  "version": 1,
+  "title": "Train a network on XOR",
+  "order": 124,
+  "family": "autodiff",
+  "presentation": "training",
+  "preview": "train",
+  "description": "Play 256 gradient updates. Watch a nonlinear decision boundary form, compare with a linear model and inspect the first correct step.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "SGD",
+    "full batch",
+    "loss",
+    "gradient descent",
+    "optimization",
+    "neural network",
+    "classification",
+    "XOR",
+    "training",
+    "decision boundary"
+  ],
+  "defaults": {}
+}

@@ -1,0 +1,22 @@
+[
+  [
+    "Probability",
+    "p_i=\\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+    "z is a vector of logits. Raising any score changes the denominator for every class."
+  ],
+  [
+    "Jacobian",
+    "J_{ij}=p_i(\\delta_{ij}-p_j)",
+    "δ is one if i and j agree, zero otherwise. A column shows the effect of raising one score. Each probability vector sums to one, so each column sums to zero."
+  ],
+  [
+    "Loss",
+    "L=-\\log p_t",
+    "t is the correct class. The logarithm is natural. Moving the probability of the target closer to one drives this loss toward zero."
+  ],
+  [
+    "Backprop",
+    "\\nabla_z L=p-e_t",
+    "The target vector eₜ has a single one at t. This difference is the exact seed for backpropagating from cross-entropy into the network’s scores."
+  ]
+]

@@ -1,0 +1,47 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 18,
+  "chapter": "Inside a neural network",
+  "review": [
+    "tensor-linear",
+    "tensor-broadcast",
+    "tensor-softmax"
+  ],
+  "explore": {
+    "goal": "Where does one weight appear in a network?",
+    "action": "Click an entry of W below. Gold marks its connection. Switch to Tensors to see four cases at once. Choose One gradient, then Mean gradient.",
+    "label": "See the batch",
+    "set": {
+      "dataset": "xor",
+      "activation": "tanh",
+      "seed": 42,
+      "initial": 1,
+      "rate": 0.5,
+      "weight": 0,
+      "example": 0,
+      "offset": 0,
+      "step": 0,
+      "read": "one",
+      "diagram": "tensors"
+    },
+    "notice": "Only case 0 sends a derivative. The other rows receive zeros. Choose Mean gradient to include all four cases with weight ¼ each."
+  },
+  "formula": "X → Z → H → S → loss, then one reverse pass to all parameters",
+  "theory": "The four possible pairs of −1 and +1 are the examples. For XOR, opposite signs mean class 1. A neuron view shows one case. Tensor view stacks all four cases. Each link uses the same weight for every case. W and b feed the hidden layer. V and c feed the two class scores. E lists the individual losses.",
+  "simulate": "Use n to change the case. Press b to cycle through values, the selected case’s gradient and the mean gradient. In Tensors, compare the gradient of the preactivation Z with the score gradient. Switch to Neurons with t. The colored connections still show the weights used in the forward pass.",
+  "steps": [
+    "A hidden preactivation is Z[n,h] = Σᵢ X[n,i] W[i,h] + b[h]. The activation produces H. From H the second affine layer produces S.",
+    "For one example the incoming score gradient is the probability vector minus its one-hot label. For a full-batch mean divide each row by four. The mean is the objective for every training update.",
+    "Send the score gradient through Vᵀ. Multiply entrywise by the activation slope to get the preactivation gradient. The reverse view shows ∇Z in place of H.",
+    "Multiply Xᵀ by ∇Z to obtain ∇W. For b, sum ∇Z over examples. The same two rules at the output give ∇V and ∇c."
+  ],
+  "question": "The diagram has 2 inputs, 3 hidden units and 2 scores. Including both bias vectors, how many trainable numbers are shared across cases?",
+  "hint": "Count the entries of W, b, V and c once.",
+  "choices": [
+    "12",
+    "17",
+    "68"
+  ],
+  "answer": 1,
+  "why": "W has six entries, b has three, V has six and c has two. The four cases use the same 17 parameters."
+}

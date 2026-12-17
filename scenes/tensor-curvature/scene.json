@@ -1,0 +1,27 @@
+{
+  "id": "tensor-curvature",
+  "version": 1,
+  "title": "The gradient is a tensor too",
+  "order": 126,
+  "family": "autodiff",
+  "presentation": "curvature",
+  "preview": "curve",
+  "description": "Differentiate a network gradient. Select a Hessian column and compare tangent and quadratic predictions of the loss.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "Hessian",
+    "second derivative",
+    "higher order autodiff",
+    "HVP",
+    "mixed partials",
+    "Taylor expansion",
+    "curvature",
+    "neural network"
+  ],
+  "defaults": {
+    "weight": 0,
+    "response": 0,
+    "step": 0
+  }
+}

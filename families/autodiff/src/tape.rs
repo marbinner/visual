@@ -131,6 +131,16 @@ impl Tape {
         })
     }
 
+    // Compute every update from the same backward pass.
+    pub fn advance(&mut self, rate: f64) {
+        for (seed, value) in self.seeds.iter_mut().zip(self.values.iter()) {
+            if seed.train != 0. {
+                seed.input.x -= rate * value.bar.x;
+            }
+        }
+        self.run();
+    }
+
     // Each cell is visited once in each direction. No Jacobian is stored.
     pub fn run(&mut self) {
         let n = self.cells.len();

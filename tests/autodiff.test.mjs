@@ -1,25 +1,16 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { firefox } from 'playwright';
 
 import { transport } from '../families/autodiff/web/geometry.ts';
 import { jacobian, directions, activations } from '../families/autodiff/web/jacobian.ts';
-import { contract } from '../families/autodiff/web/model.ts';
 import { operations, algebra } from '../families/autodiff/web/operations.ts';
 import { contributions, pairs } from '../families/autodiff/web/outer.ts';
 import { branches, scalar } from '../families/autodiff/web/scalar.ts';
 import { trace, upstream, viewCell } from '../families/autodiff/web/trace.ts';
-import { bindModel } from '../runtime/model.ts';
+import { model, close } from './autodiff-model.mjs';
 import { openSite, nextFrame, canvasDigest } from './browser.mjs';
-
-async function model() {
-  const { instance } = await WebAssembly.instantiate(readFileSync('dist/families/autodiff/model.wasm'));
-  return bindModel(contract, instance.exports);
-}
-const close = (x, y, tol = 1e-9) =>
-  assert.ok(Math.abs(x - y) <= tol * (1 + Math.abs(y)), x + ' versus ' + y);
 
 test('every product and pullback trace sums to the displayed result and matches a direct perturbation', async () => {
   const wasm = await model();

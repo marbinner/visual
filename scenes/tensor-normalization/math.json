@@ -1,0 +1,22 @@
+[
+  [
+    "Center",
+    "d_i=x_i-\\mu",
+    "μ is the arithmetic mean across the three features of this token. No other token participates."
+  ],
+  [
+    "Scale",
+    "r=(\\tfrac13\\sum_i d_i^2+\\varepsilon)^{-1/2}",
+    "The term inside the parentheses is the variance plus ε. ε keeps r finite when all features agree."
+  ],
+  [
+    "Output",
+    "y_i=r d_i",
+    "The selected output yₜ is used as the scalar loss for this demonstration. The gradient is row t of J."
+  ],
+  [
+    "Jacobian",
+    "J_{ij}=r(\\delta_{ij}-\\tfrac{1+y_i y_j}{3})",
+    "The first correction comes from the mean, the second from the variance. δᵢⱼ is one if i equals j and zero otherwise."
+  ]
+]

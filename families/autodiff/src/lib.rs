@@ -63,5 +63,24 @@ pub extern "C" fn slopes() -> *const f64 {
     LAB.with_borrow(|lab| lab.graph.slopes.as_ptr().cast())
 }
 
+// A nonzero mask marks any trainable leaf. Zero leaves can still have
+// derivatives (the input gradient is useful for explaining the network).
+#[unsafe(no_mangle)]
+pub extern "C" fn initialize(seed: u32, scale: f64) {
+    LAB.with_borrow_mut(|lab| {
+        let mut rng = sampling::SplitMix64(seed as u64);
+        for s in &mut lab.graph.seeds {
+            if s.train != 0. {
+                s.input.x = scale * (2. * rng.open_unit() - 1.);
+            }
+        }
+    });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn advance(rate: f64) {
+    LAB.with_borrow_mut(|lab| lab.graph.advance(rate));
+}
+
 #[cfg(test)]
 mod tests;

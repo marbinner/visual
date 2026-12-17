@@ -1,0 +1,28 @@
+{
+  "id": "tensor-network",
+  "version": 1,
+  "title": "From neurons to tensors",
+  "order": 123,
+  "family": "autodiff",
+  "presentation": "network",
+  "preview": "net",
+  "description": "Inspect a two-layer classifier as individual neurons or as a batch of tensors. Follow a parameter through the forward and reverse passes.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "perceptron",
+    "MLP",
+    "neural network",
+    "feedforward",
+    "adjoint",
+    "hidden layer",
+    "activation",
+    "gradient",
+    "batch",
+    "XOR",
+    "backpropagation"
+  ],
+  "defaults": {
+    "step": 0
+  }
+}
