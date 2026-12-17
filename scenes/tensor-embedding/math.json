@@ -1,0 +1,17 @@
+[
+  [
+    "Lookup",
+    "Y_{td}=E_{h_t d}",
+    "h is the sequence of integer row IDs. The position t and the vocabulary index hₜ play different roles."
+  ],
+  [
+    "Scatter and add",
+    "\\partial_{E_{vd}} L=\\sum_{t:h_t=v}G_{td}",
+    "Return each token’s gradient to the table. An empty sum gives zero. This computes derivatives with respect to the table values, holding IDs fixed."
+  ],
+  [
+    "One-hot form",
+    "Y=PE,\\quad \\nabla_E L=P^\\top G",
+    "P has one row per token position. Entry P[t,v] is 1 for v = hₜ and zero otherwise. A repeated ID puts several ones in a column."
+  ]
+]

@@ -1,0 +1,25 @@
+{
+  "id": "tensor-convolution",
+  "version": 1,
+  "title": "Sliding kernels",
+  "order": 121,
+  "family": "autodiff",
+  "presentation": "window",
+  "preview": "window",
+  "description": "Slide a shared filter. Follow reverse contributions from overlapping windows into inputs and kernel weights.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "convolution",
+    "CNN",
+    "window",
+    "kernel",
+    "stride",
+    "cross correlation",
+    "parameter sharing",
+    "overlap"
+  ],
+  "defaults": {
+    "cell": 2
+  }
+}

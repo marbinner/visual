@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="160" fill="#0d1a2f"/>
+<rect x="36" y="44" width="22" height="22" rx="4" fill="#7eafff"/><rect x="61" y="44" width="22" height="22" rx="4" fill="#7eafff"/>
+<rect x="36" y="69" width="22" height="22" rx="4" fill="#7eafff"/><rect x="61" y="69" width="22" height="22" rx="4" fill="#7eafff"/>
+<rect x="36" y="94" width="22" height="22" rx="4" fill="#7eafff"/><rect x="61" y="94" width="22" height="22" rx="4" fill="#7eafff"/><rect x="18" y="44" width="22" height="22" rx="4" fill="#b4a3ff"/>
+<rect x="18" y="69" width="22" height="22" rx="4" fill="#203952"/>
+<rect x="18" y="94" width="22" height="22" rx="4" fill="#b4a3ff"/><rect x="36" y="21" width="20" height="20" rx="4" fill="#ffc477"/><rect x="59" y="21" width="20" height="20" rx="4" fill="#ffc477"/><rect x="141" y="44" width="22" height="22" rx="4" fill="#b4a3ff"/><rect x="166" y="44" width="22" height="22" rx="4" fill="#b4a3ff"/>
+<rect x="141" y="69" width="22" height="22" rx="4" fill="#b4a3ff"/><rect x="166" y="69" width="22" height="22" rx="4" fill="#b4a3ff"/>
+<rect x="141" y="94" width="22" height="22" rx="4" fill="#b4a3ff"/><rect x="166" y="94" width="22" height="22" rx="4" fill="#b4a3ff"/><rect x="116" y="44" width="22" height="22" rx="4" fill="#7eafff"/>
+<rect x="116" y="69" width="22" height="22" rx="4" fill="#7eafff"/>
+<rect x="116" y="94" width="22" height="22" rx="4" fill="#7eafff"/><rect x="141" y="21" width="20" height="20" rx="4" fill="#ffc477"/><rect x="164" y="21" width="20" height="20" rx="4" fill="#ffc477"/><rect x="240" y="44" width="22" height="22" rx="4" fill="#69e0d1"/><rect x="265" y="44" width="22" height="22" rx="4" fill="#69e0d1"/>
+<rect x="240" y="69" width="22" height="22" rx="4" fill="#69e0d1"/><rect x="265" y="69" width="22" height="22" rx="4" fill="#69e0d1"/>
+<rect x="240" y="94" width="22" height="22" rx="4" fill="#69e0d1"/><rect x="265" y="94" width="22" height="22" rx="4" fill="#69e0d1"/><path fill="none" d="M93 81h14m-7-7v14M206 76h19m-19 9h19" stroke="#ffc477" stroke-linecap="round" stroke-width="2"/>
+</svg>

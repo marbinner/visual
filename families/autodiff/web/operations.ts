@@ -93,20 +93,26 @@ export const operations = {
     'reduce',
   ],
   linear: [
-    'Linear layer',
+    'Two examples',
     'bi, ij → bj',
     'A batch row is one example. Every row uses the same weight matrix.',
     'matmul',
   ],
+  example: [
+    'One example',
+    'bi, ij → bj',
+    'There is one row of features. Each weight gets one contribution.',
+    'matmul',
+  ],
   bias: [
     'Add bias',
-    'Y[b,j] = X[b,j] + b[j]',
+    'Y[n,j] = X[n,j] + b[j]',
     'One bias entry is reused across the batch. It contributes to one column of Y.',
     'scale',
   ],
   scale: [
     'Scale features',
-    'bj, j → bj',
+    'nj, j → nj',
     'Each column has a shared multiplier. The same feature index appears in both inputs and in Y.',
     'scale',
   ],
@@ -189,9 +195,11 @@ export function algebra(op: Operation): Algebra {
       return { g, a, b, y };
     }
     case 'matmul':
+    case 'example':
     case 'linear': {
-      const net = op === 'linear';
-      const a = input(net ? 'X' : 'A', net ? 'bi' : 'ik', [2, 3], A),
+      const net = op !== 'matmul';
+      const rows = op === 'example' ? 1 : 2;
+      const a = input(net ? 'X' : 'A', net ? 'bi' : 'ik', [rows, 3], A.slice(0, rows * 3)),
         b = input(net ? 'W' : 'B', net ? 'ij' : 'kj', [3, 2], B);
       return { g, a, b, y: g.matmul('Y', a, b) };
     }
@@ -236,12 +244,12 @@ export function algebra(op: Operation): Algebra {
     }
     case 'bias':
     case 'scale': {
-      const a = input('X', 'bj', [3, 3], [1, 2, 3, -1, 0, 1, 2, 1, -2]),
+      const a = input('X', 'nj', [3, 3], [1, 2, 3, -1, 0, 1, 2, 1, -2]),
         b = input(op === 'bias' ? 'b' : 's', 'j', [3], [2, -1, 3]);
       const y =
         op === 'bias'
           ? g.bias('Y', a, b)
-          : tensor('Y', 'bj', [3, 3], (i) => [[a.cells[i], b.cells[i % 3]]]);
+          : tensor('Y', 'nj', [3, 3], (i) => [[a.cells[i], b.cells[i % 3]]]);
       return { g, a, b, y };
     }
     case 'conv':

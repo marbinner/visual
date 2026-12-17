@@ -1,0 +1,24 @@
+{
+  "id": "tensor-embedding",
+  "version": 1,
+  "title": "Embedding lookup",
+  "order": 120,
+  "family": "autodiff",
+  "presentation": "lookup",
+  "preview": "lookup",
+  "description": "Follow three word IDs into an embedding table. Scatter gradients back into rows, including repeated and unused tokens.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "embedding",
+    "gather",
+    "scatter add",
+    "sparse",
+    "token",
+    "language model",
+    "indexed gradients"
+  ],
+  "defaults": {
+    "cell": 0
+  }
+}

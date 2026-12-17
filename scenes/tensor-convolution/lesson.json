@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 16,
+  "chapter": "Backpropagation in a layer",
+  "review": [
+    "tensor-linear",
+    "tensor-broadcast"
+  ],
+  "explore": {
+    "goal": "How does a local filter learn from the whole signal?",
+    "action": "Click adjacent results and follow the window of three inputs. Choose ∇W and select the first kernel weight. Each window sends a term back.",
+    "label": "Double the stride",
+    "set": {
+      "operation": "stride",
+      "cell": 0,
+      "part": 1,
+      "direction": "right",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "ones"
+    },
+    "notice": "The first weight now sees inputs 0, 2 and 4. With all incoming gradients equal to 1, it receives 2 + 3 + 0 = 5."
+  },
+  "formula": "Y[t] = Σₖ X[st+k] W[k]",
+  "theory": "A one-dimensional neural filter reuses a short weight vector at many locations. This example uses cross-correlation, the convention with no kernel reversal in the forward pass. Stride s is the distance between starts. No padding is added.",
+  "simulate": "With Stride 1 and ∇X, compare X[0] and X[3]. Count the windows that touch them. Change G from all ones to mixed. The center entry can receive several contributions even when their sum vanishes.",
+  "steps": [
+    "A length-seven input and length-three kernel admit starts 0 through 4. With stride two only 0, 2 and 4 remain.",
+    "Hold k fixed. Each start uses W[k] once and multiplies it by X[st+k]. The gradient for W[k] sums incoming gradients times those inputs.",
+    "Hold an input position i fixed. Sum G[t] W[k] over every window satisfying st+k = i. This reverses the connections, including overlaps."
+  ],
+  "question": "With stride 1, length 7 and a length-3 filter, how many windows contain input position 3?",
+  "hint": "List valid starts t with t ≤ 3 ≤ t+2.",
+  "choices": [
+    "1",
+    "3",
+    "5"
+  ],
+  "answer": 1,
+  "why": "Starts 1, 2 and 3 contain that position. Three gradient contributions return there, including any that happen to be zero."
+}

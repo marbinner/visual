@@ -1,0 +1,22 @@
+{
+  "id": "tensor-rank",
+  "version": 1,
+  "title": "A batch of outer products",
+  "order": 118,
+  "family": "autodiff",
+  "presentation": "outer",
+  "preview": "rank",
+  "description": "Split a shared weight gradient into one matrix per example. Make signals align, disagree or cancel.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "rank one",
+    "outer product",
+    "SGD",
+    "gradient interference",
+    "batch",
+    "low rank",
+    "parameter update"
+  ],
+  "defaults": {}
+}

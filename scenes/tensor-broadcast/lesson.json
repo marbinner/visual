@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 14,
+  "chapter": "Backpropagation in a layer",
+  "review": [
+    "tensor-sums",
+    "tensor-linear"
+  ],
+  "explore": {
+    "goal": "How can a single bias receive three contributions?",
+    "action": "In Value, edit b[1] and watch the whole column. Press ∇b. Edit an incoming gradient G in that column and see where it goes.",
+    "label": "Cancel a column",
+    "set": {
+      "operation": "bias",
+      "cell": 1,
+      "part": 0,
+      "direction": "right",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "cancel"
+    },
+    "notice": "The three incoming values for feature 1 are 1, −1 and 0. The same bias affected all three outputs, yet these contributions sum to zero."
+  },
+  "formula": "Y[n,j] = X[n,j] + b[j],   ∂L/∂b[j] = Σₙ G[n,j]",
+  "theory": "Broadcasting reuses one number in several positions. A bias of shape (3,) supplies a value for each column of a 3 × 3 batch. The reverse pass must return a vector of shape (3,). It adds the contributions over the axis where the value was reused.",
+  "simulate": "Switch to Scale features. A scale value is also shared down a column. Predict how one entry of X now changes the gradient with respect to the scale. Try G · all ones and compare with column sums.",
+  "steps": [
+    "A perturbation δb[j] is copied into every row. Every matching output has local derivative 1.",
+    "To measure the loss change, multiply each copy by G[n,j]. Collect the common factor δb[j] to get a sum over examples.",
+    "For Y = X times s, each scale use has local derivative X[n,j]. Multiply before adding. The shape of the gradient still matches the shared parameter."
+  ],
+  "question": "A bias of shape (5,) is added to a tensor shaped (2,7,5). The incoming gradient is all ones. What is each bias gradient?",
+  "hint": "Count how many output addresses reuse a specific feature.",
+  "choices": [
+    "5",
+    "7",
+    "14"
+  ],
+  "answer": 2,
+  "why": "Each bias is shared across 2 examples and 7 positions. Fourteen copies of 1 sum to 14. Any loss averaging is already reflected in the incoming gradient."
+}

@@ -22,7 +22,7 @@ export function laboratory(ops: Operation[]) {
     views: { '2d': 'Trace entries' },
     parameters: {
       operation: choice(
-        'Operation',
+        ops[0] === 'linear' ? 'Batch size' : ops[0] === 'embedding' ? 'Token IDs' : 'Operation',
         ops,
         ops[0],
         ops.map((k) => operations[k][0]),
@@ -190,7 +190,7 @@ export function laboratory(ops: Operation[]) {
         slider.value = String(val);
         slider.style.setProperty('--fill', ((val + 9) / 18) * 100 + '%');
         const evidence = t.back
-          ? explanation(active, t) + ' G weights the outputs in L = Σ G·Y.'
+          ? explanation(active, t) + ' G gives the weights in L = Σ G·Y.'
           : operations[active][2];
         return {
           title: t.back ? 'Backward pass' : operations[active][0],
@@ -215,7 +215,12 @@ export function laboratory(ops: Operation[]) {
         };
       },
       draw(d) {
-        traceDraw(d, t, active, { target: choose, edit: pick, part: term });
+        traceDraw(d, t, active, {
+          target: choose,
+          edit: pick,
+          part: term,
+          pin: (c) => set('edit', c.id),
+        });
       },
     };
   });

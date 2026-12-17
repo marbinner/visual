@@ -1,0 +1,22 @@
+[
+  [
+    "One example",
+    "D_b=x_b^\\top g_b",
+    "A row of X becomes a column. The incoming row g supplies one scalar per output feature. The outer product fills a 3 × 2 matrix."
+  ],
+  [
+    "Shared weights",
+    "\\nabla_W L=D_0+D_1",
+    "The second multiplier is already included in the displayed incoming vector of example 1. Add the highlighted cells."
+  ],
+  [
+    "Rank bound",
+    "\\mathrm{rank}(\\nabla_W L)\\le B",
+    "A batch of B rows contributes B outer products. The weight gradient is for this layer alone, with no additional regularizer or other uses of W."
+  ],
+  [
+    "Agreement",
+    "\\langle D_0,D_1\\rangle_F",
+    "Sum the entrywise products of the two gradient matrices. Exact opposites have negative inner product and equal norms."
+  ]
+]

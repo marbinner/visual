@@ -1,0 +1,26 @@
+{
+  "id": "tensor-broadcast",
+  "version": 1,
+  "title": "Broadcast forward, sum backward",
+  "order": 119,
+  "family": "autodiff",
+  "presentation": "sharing",
+  "preview": "sharing",
+  "description": "Apply an operation to every batch row. Find the gradient of a bias or scale shared across all examples.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "broadcast",
+    "bias",
+    "shared parameters",
+    "scale",
+    "reduction",
+    "backward",
+    "gradients"
+  ],
+  "defaults": {
+    "direction": "right",
+    "cell": 1,
+    "upstream": "ones"
+  }
+}

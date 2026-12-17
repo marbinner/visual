@@ -1,0 +1,41 @@
+[
+  [
+    "Bias",
+    "Y_{nj}=X_{nj}+b_j",
+    [
+      "operation",
+      "bias"
+    ],
+    "Each entry of b is reused once per example. With ∇X the incoming gradients pass through unchanged."
+  ],
+  [
+    "Bias gradient",
+    "\\partial_{b_j}L=\\sum_n G_{nj}",
+    [
+      "operation",
+      "bias"
+    ],
+    "Follow the incoming gradients in a single column. Reverse the broadcast by summing."
+  ],
+  [
+    "Scale",
+    "Y_{nj}=X_{nj}s_j",
+    [
+      "operation",
+      "scale"
+    ],
+    "The same feature multiplier acts on every row."
+  ],
+  [
+    "Scale gradient",
+    "\\partial_{s_j}L=\\sum_n G_{nj}X_{nj}",
+    [
+      "operation",
+      "scale"
+    ],
+    "Each copy of s[j] has its own local multiplier. The gradient with respect to X[n,j] is G[n,j]s[j]."
+  ],
+  {
+    "include": "pull"
+  }
+]

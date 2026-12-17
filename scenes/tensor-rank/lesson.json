@@ -1,0 +1,38 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 13,
+  "chapter": "Backpropagation in a layer",
+  "review": [
+    "tensor-linear",
+    "tensor-products"
+  ],
+  "explore": {
+    "goal": "Does a batch of two always give a rank-two gradient?",
+    "action": "In each example the left column is x and the top row is its incoming gradient. Select a weight. Compare First only with Add. Try Parallel scores.",
+    "label": "Cancel everything",
+    "set": {
+      "pair": "opposite",
+      "strength": 1,
+      "entry": 0
+    },
+    "notice": "Both examples have the same input. Their incoming gradients are opposite. Every entry cancels and the rank drops to zero."
+  },
+  "formula": "∇W = x₀ᵀg₀ + x₁ᵀg₁",
+  "theory": "Each example contributes an outer product of its input row and its incoming gradient row. Every column of one contribution is a multiple of the same input vector. That gives rank at most one. Adding examples can introduce new directions or cancel old ones. Matrix rank counts independent columns. Tensor order counts axes.",
+  "simulate": "Try Independent, then Identical and Opposed. Compare each example with their sum. Set the second multiplier to zero. The inner product adds products at matching positions across the two matrices. A negative result means the two gradients point partly against each other.",
+  "steps": [
+    "Write the shared weight gradient as ∇W[i,j] = Σᵦ X[b,i]G[b,j]. The example index b is summed.",
+    "Freeze b before summing. The i and j axes vary independently. This is the outer product xᵦᵀgᵦ. Each column is the transpose of xᵦ scaled by a single g entry.",
+    "Every column in the sum lies in the span of the two input vectors. The rank is at most two and may be smaller. For this 3 × 2 example, a nonzero two-row determinant certifies rank two.",
+    "Doubling an incoming vector doubles its contribution. To differentiate a mean instead of a sum, include its averaging factor in the incoming gradients."
+  ],
+  "question": "A shared 100 × 100 weight matrix sees three examples, each as one input row. What is the largest possible rank of their summed weight gradient?",
+  "hint": "Each example supplies at most one new column direction.",
+  "choices": [
+    "3",
+    "100",
+    "1"
+  ],
+  "answer": 0,
+  "why": "The gradient is a sum of three outer products. Its columns belong to a space of dimension at most three. Independent input and incoming directions can attain the bound."
+}

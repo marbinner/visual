@@ -1,0 +1,27 @@
+{
+  "id": "tensor-linear",
+  "version": 1,
+  "title": "Differentiate a linear layer",
+  "order": 117,
+  "family": "autodiff",
+  "presentation": "linear",
+  "preview": "linear",
+  "description": "Switch from XW to each input gradient. Trace the transpose back to the indices that remain after contraction.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "linear layer",
+    "dense",
+    "XW",
+    "chain rule",
+    "weight gradient",
+    "batch gradient",
+    "transpose",
+    "backpropagation"
+  ],
+  "defaults": {
+    "direction": "right",
+    "upstream": "pattern",
+    "cell": 0
+  }
+}

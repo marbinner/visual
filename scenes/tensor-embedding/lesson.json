@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 15,
+  "chapter": "Backpropagation in a layer",
+  "review": [
+    "tensor-backprop",
+    "tensor-linear"
+  ],
+  "explore": {
+    "goal": "What if the same word appears twice?",
+    "action": "The token IDs are [0, 2, 0]. Click E[0,0] and change it with the slider. Then press ∇E. Compare rows 0 and 1.",
+    "label": "Return gradients",
+    "set": {
+      "operation": "embedding",
+      "cell": 0,
+      "part": 1,
+      "direction": "left",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "pattern"
+    },
+    "notice": "Tokens 0 and 2 borrowed the same row. Their contributions 2 and −1 add to 1 at E[0,0]. No token used row 1, so its gradient is zero."
+  },
+  "formula": "Y[t,d] = E[id[t],d]",
+  "theory": "An embedding table has a row for each possible token and one column per feature. A lookup copies a row for each position. Repeated IDs create several uses of the same parameters. During backpropagation those uses contribute to a common row.",
+  "simulate": "Choose G · all ones. With ∇E selected, compare Repeated word and Distinct words. The gradients count occurrences. Choose G · mixed to see why counting alone no longer predicts the update.",
+  "steps": [
+    "Treat the discrete token IDs as fixed. A table entry E[v,d] contributes only when id[t] = v and the feature matches.",
+    "Send each output gradient to its source row. Add the contributions when several positions choose that row. This is scatter-add.",
+    "Equivalently form a matrix with one 1 per position in its chosen column. If this matrix is P, lookup is PE and its pullback is PᵀG. The implementation can gather and scatter without building P."
+  ],
+  "question": "IDs are [2,2,1] and the incoming gradients of one feature are [3,−1,4]. What is the gradient for row 2?",
+  "hint": "Select just the positions whose ID is 2.",
+  "choices": [
+    "2",
+    "4",
+    "6"
+  ],
+  "answer": 0,
+  "why": "Positions 0 and 1 chose row 2, so add 3 and −1. The last contribution goes to row 1."
+}

@@ -1,0 +1,22 @@
+[
+  [
+    "Forward",
+    "Y=XW",
+    "X is a batch of row vectors. Each row shares W."
+  ],
+  [
+    "Incoming",
+    "G=\\nabla_Y L",
+    "G gives the effect on L of changing each Y entry. This lab uses the weighted sum L = Σ G[b,j] Y[b,j] to let you edit G."
+  ],
+  [
+    "Input gradient",
+    "\\nabla_X L=GW^\\top",
+    "Keep b and i. A particular input can affect both output units, so add the contributions over j."
+  ],
+  [
+    "Weight gradient",
+    "\\nabla_W L=X^\\top G",
+    "Keep the input feature i and output unit j. Sum over b. This gives one gradient for each shared weight."
+  ]
+]

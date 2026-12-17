@@ -15,15 +15,21 @@ import {
 import { shape, type Cell, type Tensor } from './model.ts';
 import { operations, type Operation } from './operations.ts';
 import { viewCell, type Trace } from './trace.ts';
+import { windows } from './windows.ts';
 
-type Select = { target: (i: number) => void; edit: (c: Cell) => void; part: (n: number) => void };
+export type Select = {
+  pin: (c: Cell) => void;
+  target: (i: number) => void;
+  edit: (c: Cell) => void;
+  part: (n: number) => void;
+};
 function group(d: Board, t: Trace, op: Operation, m: Tensor, b: Bounds, select: Select) {
   const isTarget = m === t.goal;
   const multi = m.shape.length >= 3;
-  const stride = (op === 'stride' || op === 'conv') && m === t.a;
+  const stride = op === 'stride' || op === 'conv';
   const vec = m.shape.length === 1;
   const rows =
-    vec && m.shape[0] <= 5 && !d.small
+    vec && !stride && m.shape[0] <= 5 && !d.small
       ? m.shape[0]
       : m.shape.length === 4
         ? 4
@@ -102,17 +108,27 @@ export function traceDraw(d: Board, t: Trace, op: Operation, select: Select) {
   const { w, h } = d;
   const count = t.fields.length;
   const tensors = [...t.fields, t.goal];
-  const narrow = (w < 545 && count === 2) || ((op === 'conv' || op === 'stride') && w < 810);
+  const narrow =
+    (w < 545 && count === 2) || ((op === 'conv' || op === 'stride') && w < 740 && count === 2);
   const pad = w < 540 ? 5 : 14;
   const header = w < 540 ? 30 : 38;
   const split = h - (h < 320 ? 73 : w < 540 ? 87 : Math.min(135, h * 0.29));
   const symbol = t.symbol;
   d.title(
-    t.back ? 'G = ∂L/∂Y   ·   ' + (t.back === t.b ? 'right' : 'left') + ' input' : operations[op][1],
+    op === 'conv' || op === 'stride'
+      ? t.back === t.b
+        ? 'Input windows × G'
+        : t.back
+          ? 'W in each window ← G'
+          : 'X with sliding W'
+      : t.back
+        ? 'G = ∂L/∂Y   ·   ' + (t.back === t.b ? 'right' : 'left') + ' input'
+        : operations[op][1],
     t.resultText,
     mint,
   );
-  if (narrow) {
+  if (op === 'conv' || op === 'stride') windows(d, t, op === 'conv' ? 1 : 2, header, split, select);
+  else if (narrow) {
     const top = (split - header) * 0.49;
     for (let i = 0; i < count; i++) {
       const region = rect(pad + (i * w) / count, header, w / count - 2 * pad, top);

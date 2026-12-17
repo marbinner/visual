@@ -8,6 +8,7 @@ import { transport } from '../families/autodiff/web/geometry.ts';
 import { jacobian, directions, activations } from '../families/autodiff/web/jacobian.ts';
 import { contract } from '../families/autodiff/web/model.ts';
 import { operations, algebra } from '../families/autodiff/web/operations.ts';
+import { contributions, pairs } from '../families/autodiff/web/outer.ts';
 import { branches, scalar } from '../families/autodiff/web/scalar.ts';
 import { trace, upstream, viewCell } from '../families/autodiff/web/trace.ts';
 import { bindModel } from '../runtime/model.ts';
@@ -274,4 +275,64 @@ test('reverse timeline, Jacobian products and draggable tangent diagrams work to
   await plot.press('e');
   await nextFrame(page);
   assert.match(await summary.innerText(), /Pull Jᵀu \(0, 0\)/);
+});
+
+test('linear weight gradients split into rank-one examples which can cancel exactly', async () => {
+  const calc = contributions(await model());
+  for (const pair of pairs)
+    for (let k = -2; k <= 2; k++) {
+      const { x, u, parts, ranks } = calc(pair, k);
+      for (let i = 0; i < 3; i++)
+        for (let j = 0; j < 2; j++) {
+          const idx = i * 2 + j;
+          for (const b of [0, 1]) close(parts[b][idx], x[b][i] * u[b][j]);
+          close(parts[2][idx], parts[0][idx] + parts[1][idx]);
+        }
+      const cancel = (pair === 'same' && k === -1) || (pair === 'opposite' && k === 1);
+      assert.deepEqual(ranks, [1, k ? 1 : 0, cancel ? 0 : k && pair === 'independent' ? 2 : 1]);
+    }
+  assert.deepEqual(calc('independent', 1).parts[2], [4, 5, 3, -5, 1, 10]);
+});
+test('broadcast, lookup and window adjoints accumulate exactly the relevant uses', async () => {
+  const wasm = await model();
+  const back = (op, direction, upstream = 'ones') => {
+    const g = algebra(op),
+      run = g.g.compile(wasm);
+    const view = trace(g, run, { cell: 0, part: 0, direction, upstream, edit: -1, edits: 'none' });
+    return view.goal.cells.map(view.value);
+  };
+  assert.deepEqual(back('bias', 'right'), [3, 3, 3]);
+  assert.deepEqual(back('bias', 'right', 'cancel'), [0, 0, 0]);
+  assert.deepEqual(back('scale', 'right'), [2, 3, 2]);
+  assert.deepEqual(back('embedding', 'left'), [2, 2, 2, 0, 0, 0, 1, 1, 1]);
+  assert.deepEqual(back('unique', 'left'), Array(9).fill(1));
+  assert.deepEqual(back('stride', 'right'), [5, 1, 5]);
+  assert.deepEqual(back('conv', 'right'), [5, 4, 5]);
+  assert.deepEqual(back('conv', 'left'), [1, 1, 0, 0, 0, -1, -1]);
+});
+test('touch-sized sliding windows keep the selected use when a repeated factor is edited', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    { viewport: { width: 375, height: 780 } },
+    'tensor-convolution',
+  );
+  const plot = page.locator('#viewport');
+  await nextFrame(page);
+  const { width, height } = await plot.boundingBox();
+  // Tap the final weight in the last visible window.
+  await plot.click({ position: { x: width * 0.73, y: height * 0.66 } });
+  await nextFrame(page);
+  const summary = page.locator('#summary');
+  assert.match(await summary.innerText(), /X\[6\] × W\[2\]/);
+  await page.locator('.ad-range input').fill('1');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Y entries 5, 0, 3, 0, 2/);
+  await page.getByRole('button', { name: '∇W', exact: true }).click();
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /∇W entries 5, 4, 5/);
+  await plot.press('e');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /∇W entries 5, 1, 5/);
 });

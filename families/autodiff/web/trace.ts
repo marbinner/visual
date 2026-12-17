@@ -160,6 +160,7 @@ export function explanation(op: Operation, t: Trace) {
       return t.back === t.b
         ? 'A kernel weight contributes wherever the window visits. Pair each incoming gradient with the input it saw.'
         : 'All windows containing this input send a contribution. Count the overlaps by comparing edge and central entries.';
+    case 'example':
     case 'linear':
     case 'matmul':
       return t.back === t.b

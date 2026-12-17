@@ -1,0 +1,42 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 12,
+  "chapter": "Backpropagation in a layer",
+  "review": [
+    "tensor-matmul",
+    "tensor-jacobian",
+    "tensor-vjp"
+  ],
+  "explore": {
+    "goal": "Why does the weight gradient contain Xᵀ?",
+    "action": "Select ∇W[0,0]. The two terms come from different examples. Switch to Value and ∇X. Watch which axis the sum runs over.",
+    "label": "Keep one example",
+    "set": {
+      "operation": "example",
+      "cell": 0,
+      "part": 0,
+      "direction": "right",
+      "edit": -1,
+      "edits": "none",
+      "upstream": "pattern"
+    },
+    "notice": "Only example 0 contributes to this weight. Its input 1 multiplies the incoming 2. Restoring example 1 adds 2 × 1 to the gradient."
+  },
+  "formula": "Y = XW,   ∇X = GWᵀ,   ∇W = XᵀG",
+  "theory": "Write one example per row and one output unit per column. An incoming gradient G has one entry per Y. The weight W[i,j] is used by every example. To find its effect on a scalar loss, match the i-th feature of each example with the j-th incoming gradient for that example.",
+  "simulate": "Select G · first cell with ∇W active. Which output column of W has a gradient? Try ∇X with the same G. Which example is affected? Finally choose G · mixed and select One example.",
+  "steps": [
+    "Expand a small change as δY = δX W + X δW, ignoring the product of the two changes at first order.",
+    "The loss change is the sum of G[b,j] δY[b,j]. Collect the coefficient of δW[i,j]. It is Σ over b of X[b,i]G[b,j].",
+    "The remaining axes are i and j. Arrange them as a matrix and the contraction reads XᵀG. Collecting the coefficient of δX[b,i] instead gives GWᵀ."
+  ],
+  "question": "X is 32 × 64 and W is 64 × 8. Which product gives the gradient with respect to W?",
+  "hint": "G has 32 rows and 8 columns. The example index has to disappear.",
+  "choices": [
+    "XGᵀ",
+    "XᵀG",
+    "GWᵀ"
+  ],
+  "answer": 1,
+  "why": "Xᵀ has shape 64 × 32. Multiplying by G sums across examples and gives 64 × 8, exactly the shape of W."
+}

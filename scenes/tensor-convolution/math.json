@@ -1,0 +1,17 @@
+[
+  [
+    "Window",
+    "Y_t=\\sum_k X_{st+k}W_k",
+    "Stride s moves the start position. Only complete windows are included."
+  ],
+  [
+    "Shared weight",
+    "\\partial_{W_k} L=\\sum_t G_t X_{st+k}",
+    "Keep one kernel offset k fixed and sum over the output positions t."
+  ],
+  [
+    "Overlap",
+    "\\partial_{X_i} L=\\sum_{st+k=i}G_t W_k",
+    "Every output window containing i can contribute. Incoming gradients are evaluated at the output positions."
+  ]
+]
