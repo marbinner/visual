@@ -355,3 +355,84 @@ test('empirical counts track the selected event and resampling preserves the exa
   await nextFrame(page);
   assert.match(await value.innerText(), /Sample (0|100)%/);
 });
+
+test('temperature grid agrees with the exact chain across time and selects the right optimizer', async () => {
+  const { calculate } = await import('../families/annealing/web/calculations.ts');
+  const { gridJob, gridSlice } = await import('../families/annealing/web/graph/temperature.ts');
+  const wasm = await model(),
+    sim = simulator(wasm);
+  const settings = stateFrom(config, { defaults: { start: 0, region: 64 } });
+  const task = calculate(wasm, gridJob(settings, sim(settings).g));
+  let result = task.next();
+  while (!result.done) result = task.next();
+  const grid = result.value;
+  const cols = ['mass', 'mean', 'optimum', 'hit'].map((key) => [key, gridSlice(grid, key)]);
+  for (const temp of [0, 0.05, 0.95, 1.2, 3.2, 12]) {
+    const tr = sim({ ...settings, temperature: temp });
+    for (const [field, { part }] of cols)
+      for (let t = 0; t <= last; t += 4)
+        close(tr.at(t, field), part[Math.round(temp * 20) * (last + 1) + t]);
+  }
+  for (const [metric, { column, part }] of cols) {
+    assert.ok(column(0).flat);
+    for (const t of [10, 40, 80, 256, 512]) {
+      const values = Array.from({ length: 241 }, (_, i) => part[i * (last + 1) + t]);
+      close(column(t).value, (metric === 'mean' ? Math.min : Math.max)(...values));
+    }
+  }
+  assert.equal(cols[0][1].column(40).temperature, 3.2);
+  assert.equal(cols[0][1].column(512).temperature, 1.2);
+});
+
+test('temperature sweeps discard superseded work, keep the marker live and release the worker', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'annealing-temperature');
+  const message = page.locator('#summary');
+  await page.waitForFunction(() =>
+    document.getElementById('summary').textContent.includes('Best T₀ on grid 3.2'),
+  );
+  assert.ok(page.workers().some((w) => w.url().includes('/web/worker.js?v=')));
+  await page.locator('#viewport').press('e');
+  await nextFrame(page);
+  assert.match(await message.innerText(), /Best T₀ on grid 1\.2.*50\.12%/);
+  const plot = page.locator('#viewport');
+  const { width, height } = await plot.boundingBox();
+  await plot.click({ position: { x: width * 0.79, y: height * 0.49 } });
+  await nextFrame(page);
+  const step = Number(await page.locator('#scrub').inputValue());
+  const temp = Number(await page.locator('#temperature').inputValue());
+  assert.ok(step > 120 && step < 390);
+  assert.ok(temp > 3 && temp < 9);
+  for (const rule of ['threshold', 'greedy', 'barker', 'metropolis'])
+    await page.locator('#rule').selectOption(rule);
+  await page.getByLabel('Event to count').selectOption('mean');
+  await page.locator('#schedule').selectOption('geometric');
+  await plot.press('G');
+  await page.waitForFunction(
+    () =>
+      document.getElementById('summary').textContent.includes('At step 512.') &&
+      !document.getElementById('summary').textContent.includes('Computing'),
+  );
+  await nextFrame(page);
+  const s = await message.innerText();
+  assert.match(s, /At step 512.*Mean energy/);
+  await page.locator('#rule').selectOption('greedy');
+  await page.waitForFunction(() => document.getElementById('summary').textContent.includes('All tied'));
+  await page.locator('#rule').selectOption('metropolis');
+  await page.waitForFunction(
+    () => !document.getElementById('summary').textContent.includes('Computing'),
+  );
+  assert.equal(await message.innerText(), s);
+  await scene(page, url, 'annealing-region', 'Probability in a region');
+  assert.equal(page.workers().length, 0);
+});
+
+test('temperature sweeps also run when Workers are unavailable', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', undefined, {}, 'annealing');
+  await page.evaluate(() => Object.defineProperty(window, 'Worker', { value: undefined }));
+  await scene(page, url, 'annealing-temperature', 'Temperature and time');
+  await page.waitForFunction(() =>
+    document.getElementById('summary').textContent.includes('Best T₀ on grid 3.2'),
+  );
+  assert.equal(page.workers().length, 0);
+  assert.match(await page.locator('#summary').innerText(), /18\.71%/);
+});

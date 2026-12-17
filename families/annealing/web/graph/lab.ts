@@ -1,6 +1,6 @@
 import type { Surface } from '../../../../rendering/chart.ts';
 import type { Bounds } from '../../../../rendering/projection.ts';
-import type { Hit, Pointer } from '../../../../runtime/api.ts';
+import type { CreateContext, Hit, Pointer } from '../../../../runtime/api.ts';
 import type { Model, State, Step, Trace } from './model.ts';
 export const subjects = {
   annealing: 'Next move',
@@ -13,6 +13,7 @@ export const subjects = {
   'annealing-schedules': 'Schedules',
   'annealing-cut-space': 'Cut cube',
   'annealing-ensemble': 'Many walks',
+  'annealing-temperature': 'Time × heat',
 } as const;
 export type Subject = keyof typeof subjects;
 export type Context = {
@@ -39,4 +40,4 @@ export type Detail = {
   draw: (frame: Surface, area: Bounds) => void;
 };
 export type Analysis = (c: Context) => Detail;
-export type Setup = (model: Model) => Analysis;
+export type Setup = (model: Model, host: CreateContext<Model, State>) => Analysis;

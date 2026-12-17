@@ -36,7 +36,7 @@ export const config = {
     start: choice('Start', nodes, 2, [...names]),
   },
   storage: {
-    score: { value: 'mass', accept: (v: string) => Object.hasOwn(scores, v) },
+    score: { value: 'mass', options: Object.keys(scores) },
     custom: { value: base, accept: validWorld },
     region: { min: 0, max: 255, value: 240, step: 1 },
     gap: { min: -16, max: 15, step: 0.05, value: -16 },

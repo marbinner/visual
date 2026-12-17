@@ -10,7 +10,13 @@ import { study } from './study.ts';
 
 // A host owns the controls, graphics and input for one presentation.
 // Direct preset changes reuse it without replacing its graphics device.
-export function createHost(key: string, family: Family, model: Model, fail: (error: unknown) => void) {
+export function createHost(
+  key: string,
+  family: Family,
+  model: Model,
+  fail: (error: unknown) => void,
+  spawn: () => Worker | undefined,
+) {
   const { config, renderers } = family;
   const { timeline } = config;
   const lifetime = new AbortController();
@@ -27,6 +33,12 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
     readout,
     activity,
     pause,
+    worker() {
+      if (signal.aborted) return;
+      const worker = spawn();
+      if (worker) signal.addEventListener('abort', () => worker.terminate(), { once: true });
+      return worker;
+    },
     setSpeed(factor) {
       if (!Number.isFinite(factor) || factor <= 0) throw new RangeError('Invalid playback speed');
       if (playing) playing = { step: Number(state.step), start: performance.now() };

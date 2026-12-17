@@ -1,0 +1,44 @@
+{
+  "course": "simulated-annealing",
+  "number": 9,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing-region",
+    "annealing-barriers",
+    "annealing-schedules"
+  ],
+  "explore": {
+    "goal": "How does the best temperature depend on your deadline?",
+    "action": "Drag across the map to change the step and up to increase T₀. Gold marks a best temperature in each column. Click nodes to change the region.",
+    "label": "Allow 512 steps",
+    "set": {
+      "network": "bridge",
+      "start": 0,
+      "step": 512,
+      "region": 64,
+      "temperature": 1.2,
+      "schedule": "fixed",
+      "rule": "metropolis",
+      "proposal": "symmetric",
+      "score": "mass"
+    },
+    "notice": "To occupy G at step 40, T = 3.2 gives the highest chance on this grid. At step 512 a cooler T = 1.2 wins with 50.12%. Change Inside now to Ever visited."
+  },
+  "formula": "For fixed T, μₜ = μ₀P(T)ᵗ. During cooling, multiply the different transition matrices in time order.",
+  "theory": "Every row is a separate experiment with the same start. A hot chain can cross early but keeps leaving good states. A cold chain can stay in a basin for a long time. The brightest cell in a column depends on the deadline, the region and the event you measure.",
+  "simulate": "Begin with the single minimum G selected. Compare Inside now with Ever visited under Fixed. Move from short to long deadlines. Repeat under Geometric. In a cooling experiment the vertical axis selects the initial temperature. The graph header gives the temperature at the current time.",
+  "steps": [
+    "Choose a row. Start at the selected node with probability one and compute the transition matrix at that row’s initial temperature.",
+    "Apply each transition matrix to propagate the distribution one step. Sum the appropriate entries at each time. For first visits, track the mass still avoiding the set.",
+    "Fix a deadline and compare all 241 values vertically. The exact calculation covers each tested row. Temperatures between grid points and different schedules may do better."
+  ],
+  "question": "Under geometric cooling you move vertically to another row at step 100. What changes?",
+  "hint": "Each row is a fresh experiment with its own T₀.",
+  "choices": [
+    "Only the temperature of move 100.",
+    "Only the initial node.",
+    "The temperature history up to step 100."
+  ],
+  "answer": 2,
+  "why": "Scaling the initial temperature rescales the earlier temperatures too. The chain generally arrives at step 100 with a different distribution."
+}

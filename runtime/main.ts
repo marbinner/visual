@@ -9,7 +9,7 @@ const home = required(document.body.dataset.defaultScene, 'Missing home scene');
 let active: ReturnType<typeof createHost> | null,
   navigation: AbortController | undefined,
   catalog: Session | null;
-let model: WebAssembly.Exports | undefined;
+let model: WebAssembly.WebAssemblyInstantiatedSource | undefined;
 let style: HTMLLinkElement | undefined;
 let returnTo = '#/' + home;
 
@@ -128,10 +128,7 @@ async function open() {
       const file = (path: string) => new URL(path + '?v=' + scene.revision, base);
       const [family, wasm, host] = await Promise.all([
         import(file(entry).href) as Promise<Family>,
-        cached ??
-          WebAssembly.instantiateStreaming(fetch(file('model.wasm'), { signal })).then(
-            (result) => result.instance.exports,
-          ),
+        cached ?? WebAssembly.instantiateStreaming(fetch(file('model.wasm'), { signal })),
         import('./host.ts'),
         scene.stylesheet
           ? loadStyle(
@@ -145,7 +142,25 @@ async function open() {
       if (signal.aborted) return;
       checkScene(scene, id, family.config);
       model = wasm;
-      active = host.createHost(key, family, bindModel(family.contract, wasm), fail);
+      active = host.createHost(
+        key,
+        family,
+        bindModel(family.contract, wasm.instance.exports),
+        fail,
+        () => {
+          if (typeof Worker === 'undefined') return;
+          let background: Worker | undefined;
+          try {
+            background = new Worker(file('web/worker.js'), { type: 'module' });
+            // Share compiled code. Every worker owns a separate instance and memory.
+            background.postMessage(wasm.module);
+            return background;
+          } catch {
+            background?.terminate();
+            return;
+          }
+        },
+      );
     }
     $('tools').hidden = false;
     active.restore(scene, params, focus);

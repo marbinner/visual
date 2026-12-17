@@ -1,0 +1,30 @@
+{
+  "id": "annealing-temperature",
+  "version": 1,
+  "title": "Temperature and time",
+  "order": 10,
+  "family": "annealing",
+  "presentation": "temperature",
+  "preview": "temperature",
+  "description": "Drag through a heatmap of 241 initial temperatures and 513 time points. See which temperature puts the most probability inside your chosen set at a deadline.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "heatmap",
+    "temperature",
+    "subgraph",
+    "occupancy",
+    "Markov chain",
+    "cooling",
+    "deadline",
+    "first passage",
+    "probability",
+    "energy"
+  ],
+  "defaults": {
+    "start": 0,
+    "step": 40,
+    "temperature": 3.2,
+    "region": 64
+  }
+}

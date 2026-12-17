@@ -33,7 +33,7 @@ export interface Config {
   views: Partial<Record<View, string>>;
   parameters?: Record<string, Field>;
   display?: Record<string, Field>;
-  storage?: Record<string, Stored | Range>;
+  storage?: Record<string, Stored | Range | Choice>;
   seeded?: boolean;
   timeline?: {
     last: number;
@@ -137,6 +137,10 @@ export type CreateContext<M, S = State> = {
   activity: HTMLElement;
   /** Repaint after a local change that doesn't belong in a shared URL. */
   refresh(): void;
+  /** Start this family's optional web/worker.ts in a dedicated worker.
+   * Its first message is the compiled Wasm module. The host terminates it
+   * when the scene closes. Support an in-page fallback if unavailable. */
+  worker(): Worker | undefined;
   /** Pause for a diagram edit or change playback speed without a time jump. */
   pause(): void;
   setSpeed(factor: number): void;

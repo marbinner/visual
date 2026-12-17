@@ -46,7 +46,7 @@ export function checkConfig(config: Config, domIds: string[] = []) {
   const names = new Set([...reserved, ...domIds]);
   for (const group of [config.parameters, config.display, config.storage]) {
     if (group !== undefined && !object(group)) throw new Error('Invalid control group');
-    for (const [id, field] of Object.entries<Field | Range | Stored>(group ?? {})) {
+    for (const [id, field] of Object.entries<Field | Range | Stored | Choice>(group ?? {})) {
       if (
         !slug(id) ||
         names.has(id) ||

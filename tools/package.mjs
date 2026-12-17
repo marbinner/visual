@@ -199,6 +199,8 @@ export async function packageSite(out, scenesDir = join(root, 'scenes')) {
     const viewRoot = join(path, 'views');
     const views = existsSync(viewRoot) ? directories(viewRoot) : [];
     const entries = ['', ...views].map((name) => join(name ? join(viewRoot, name) : path, 'index.ts'));
+    const worker = join(path, 'worker.ts');
+    if (existsSync(worker)) entries.push(worker);
     const files = assets(path, 'web/');
     await modules(files, entries, path, 'web/');
     const target = process.env.CARGO_TARGET_DIR || join(root, 'target');

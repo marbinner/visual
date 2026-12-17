@@ -8,7 +8,7 @@ export const config = {
   parameters: { walkers: choice('Walks', [1, 8, 32, 128, 512], 32), ...base.parameters },
   storage: {
     ...base.storage,
-    score: { value: 'mass', accept: (v: string) => v === 'mass' || v === 'hit' },
+    score: { value: 'mass', options: ['mass', 'hit'] },
   },
 } as const;
 export const create = experiment('annealing-ensemble', ensemble);

@@ -40,7 +40,10 @@ export function typeset(id, expressions, config, fragments = new Map()) {
       throw new Error(id + ': invalid formula explanation');
     if (condition) {
       const [field, ...values] = condition;
-      const options = config?.parameters?.[field]?.options ?? config?.display?.[field]?.options;
+      const options =
+        config?.parameters?.[field]?.options ??
+        config?.display?.[field]?.options ??
+        config?.storage?.[field]?.options;
       if (!options || !values.length || !values.every((v) => options.includes(v)))
         throw new Error(id + ': invalid equation selector');
     }

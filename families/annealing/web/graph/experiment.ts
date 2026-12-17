@@ -16,7 +16,7 @@ export function experiment(subject: Subject, setup: Setup) {
     const { model, readout, set, pause } = host;
     host.legend.hidden = true;
     const run = simulator(model);
-    const inspect = setup(model);
+    const inspect = setup(model, host);
     const update = metrics(readout);
     let c: Context, d: Detail, area: Bounds, hit: ReturnType<typeof stateGraph>;
     const seek = (offset: number) => set('step', Math.max(0, Math.min(last, c.state.step + offset)));
@@ -44,8 +44,11 @@ export function experiment(subject: Subject, setup: Setup) {
     bar.tools.append(clear, status);
     const score = element('select');
     const ensemble = subject === 'annealing-ensemble';
-    score.setAttribute('aria-label', ensemble ? 'Event to count' : 'Schedule objective');
-    if (subject === 'annealing-schedules' || ensemble) {
+    score.setAttribute(
+      'aria-label',
+      ensemble || subject === 'annealing-temperature' ? 'Event to count' : 'Schedule objective',
+    );
+    if (subject === 'annealing-schedules' || subject === 'annealing-temperature' || ensemble) {
       const options = ensemble ? { mass: scores.mass, hit: scores.hit } : scores;
       for (const [id, label] of Object.entries(options)) score.add(new Option(label, id));
       score.onchange = () => set('score', score.value);

@@ -1,0 +1,68 @@
+[
+  [
+    "One row",
+    "T_j=T_0 f(j/h)",
+    "Pick one initial temperature T₀ for a horizontal row. With Fixed, every move uses that same temperature. With cooling, the temperature changes as you move to the right."
+  ],
+  [
+    "One cell",
+    "\\mu_t=\\mu_0 P_0\\cdots P_{t-1}",
+    "Start with all probability at the selected start. Multiply by the first t transition matrices using this row’s temperatures. Each cell gives the selected score at that time."
+  ],
+  [
+    "Inside now",
+    "\\Pr(X_t\\in S)=\\sum_{i\\in S}\\mu_t(i)",
+    [
+      "score",
+      "mass"
+    ],
+    "This is the score for Inside now. Ever visited counts paths that entered at least once. At a minimum uses the set of all global minimizers. Mean energy weights the states by their energies."
+  ],
+  [
+    "Ever visited",
+    "p_t=\\Pr(\\tau_S\\le t)",
+    [
+      "score",
+      "hit"
+    ],
+    "Count all paths that have reached your set before or at step t, including paths that later left it. Each row is nondecreasing from left to right."
+  ],
+  [
+    "At a minimum",
+    "p_t=\\Pr(E(X_t)=E_{\\mathrm{min}})",
+    [
+      "score",
+      "optimum"
+    ],
+    "Count the mass at every global minimum at step t. The set here follows the energies, independent of the selected region."
+  ],
+  [
+    "Mean energy",
+    "\\bar E_t=\\sum_i E_i\\mu_t(i)",
+    [
+      "score",
+      "mean"
+    ],
+    "Weight each state’s energy by its probability. Cooler colors mean higher energy. The lightest cells have the lowest energy."
+  ],
+  [
+    "Deadline",
+    "T_0^*\\in\\arg\\min_{T_0}\\bar E_t",
+    [
+      "score",
+      "mean"
+    ],
+    "Choose the lowest mean among the 241 tested starting temperatures. An initial temperature can give a low expected energy while rarely reaching a particular node."
+  ],
+  [
+    "Deadline",
+    "T_0^*\\in\\arg\\max_{T_0} p_t",
+    [
+      "score",
+      "mass",
+      "hit",
+      "optimum"
+    ],
+    "For a probability, find a brightest cell in the selected column. For the energy score, minimize the mean instead. Test T₀ from 0 through 12 in steps of 0.05. The ring highlights one best setting among those tested."
+  ]
+]

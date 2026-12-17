@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 12,
+  "number": 13,
   "chapter": "Combinatorial search",
   "review": [
     "annealing-acceptance",
