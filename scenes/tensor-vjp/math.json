@@ -1,0 +1,22 @@
+[
+  [
+    "Local map",
+    "J=\\begin{pmatrix}s&0\\\\2ka&1\\end{pmatrix}",
+    "Column 1 gives the response to a change in the first coordinate at x = a. Column 2 gives the response to the second. All vectors use the usual Euclidean coordinates."
+  ],
+  [
+    "Push",
+    "v\\mapsto Jv",
+    "The blue vector on the right is the linear image of the blue vector on the left. Both panels show tangent spaces here."
+  ],
+  [
+    "Pull",
+    "u\\mapsto J^\\top u",
+    "The purple arrow on the left measures the same score before applying the local map. No inverse is required."
+  ],
+  [
+    "Same score",
+    "u^\\top Jv=(J^\\top u)^\\top v",
+    "Each family of purple lines has equal score spacing. The line through the origin scores zero. A zero score vector gives the value zero everywhere."
+  ]
+]

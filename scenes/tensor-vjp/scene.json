@@ -1,0 +1,27 @@
+{
+  "id": "tensor-vjp",
+  "version": 1,
+  "title": "Pull a score backward",
+  "order": 116,
+  "family": "autodiff",
+  "presentation": "vjp",
+  "preview": "pull",
+  "description": "Choose an output score and see its level lines pull back through a layer. Compare the two ways to compute a loss derivative.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "VJP",
+    "reverse mode",
+    "transpose",
+    "cotangent",
+    "covector",
+    "level sets",
+    "duality",
+    "chain rule",
+    "adjoint"
+  ],
+  "defaults": {
+    "ux": -0.5,
+    "uy": 1
+  }
+}

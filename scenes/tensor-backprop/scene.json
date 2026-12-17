@@ -1,0 +1,27 @@
+{
+  "id": "tensor-backprop",
+  "version": 1,
+  "title": "Backpropagation step by step",
+  "order": 113,
+  "family": "autodiff",
+  "presentation": "chain",
+  "preview": "chain",
+  "description": "Play a computation forward and backward. See two paths carry derivatives to the same input.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "reverse mode",
+    "autodiff",
+    "chain rule",
+    "adjoint",
+    "residual",
+    "gradient accumulation",
+    "backpropagation",
+    "computational graph",
+    "ReLU",
+    "skip connection"
+  ],
+  "defaults": {
+    "step": 4
+  }
+}

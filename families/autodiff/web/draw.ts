@@ -75,13 +75,16 @@ export class Board {
       hit: typeof action === 'function' ? { cursor: 'pointer', tap: action } : action,
     });
   }
+  world(at: Pointer): Point {
+    return [(at.x - this.dx) / this.scale, (at.y - this.dy) / this.scale];
+  }
   hit(at: Pointer): Hit | undefined {
     const x = (at.x - this.dx) / this.scale,
       y = (at.y - this.dy) / this.scale;
     for (let i = this.targets.length - 1; i >= 0; i--) {
       const { b, hit, within } = this.targets[i];
       if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h && (!within || within(x, y)))
-        return hit;
+        return hit.drag && !hit.tap ? { ...hit, tap: () => hit.drag!(at) } : hit;
     }
     return;
   }

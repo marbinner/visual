@@ -35,3 +35,4 @@
  .ad-range {max-width:100%}
  .ad-bar:has(.ad-range) .ad-practice {order:4}
 }
+.ad-status { margin-left:auto; font:12px var(--mono); color:#b4c8e2 }

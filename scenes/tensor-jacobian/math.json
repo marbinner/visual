@@ -1,0 +1,35 @@
+[
+  [
+    "Layer",
+    "Z=XW,\\quad Y=f(Z)",
+    "The activation acts on each entry separately. Linear means the identity function."
+  ],
+  [
+    "Input derivative",
+    "J_{bjci}=\\delta_{bc}f'(Z_{bj})W_{ij}",
+    [
+      "variable",
+      "input"
+    ],
+    "δ is one when b = c and zero otherwise. Each example depends only on its own input. Row q of J stands for (b,j) and column p for (c,i)."
+  ],
+  [
+    "Weight derivative",
+    "J_{bjik}=\\delta_{jk}f'(Z_{bj})X_{bi}",
+    [
+      "variable",
+      "weight"
+    ],
+    "The same weight matrix serves both examples. Weight W[i,k] only feeds output column k. The delta enforces that match."
+  ],
+  [
+    "Push",
+    "\\dot Y=Jv",
+    "A Jacobian–vector product (JVP) adds columns weighted by the input direction v. The answer has the shape of Y."
+  ],
+  [
+    "Pull",
+    "\\nabla L=J^\\top u",
+    "For L = uᵀY after flattening, the vector–Jacobian product (VJP) is uᵀJ. Written as a column it is Jᵀu, with the shape of the chosen input."
+  ]
+]

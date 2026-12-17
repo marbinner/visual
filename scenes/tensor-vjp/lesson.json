@@ -1,0 +1,43 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 11,
+  "chapter": "How derivatives move",
+  "review": [
+    "tensor-jvp",
+    "tensor-backprop"
+  ],
+  "explore": {
+    "goal": "Why does backpropagation use a transpose?",
+    "action": "Drag on the right to choose a purple score arrow u. Drag on the left to change the blue direction v. Compare the two dot products.",
+    "label": "Collapse an axis",
+    "set": {
+      "origin": 0,
+      "stretch": 0,
+      "bend": 1,
+      "vx": 1,
+      "vy": 0.5,
+      "ux": 1,
+      "uy": 0,
+      "mesh": "lines"
+    },
+    "notice": "The local map has no inverse. It erases changes in the first coordinate. A score measuring only that coordinate pulls back to zero."
+  },
+  "formula": "uᵀ(Jv) = (Jᵀu)ᵀv",
+  "theory": "A direction tells you how to move. A covector tells you how to score a move. An output score u assigns the number uᵀδy to an output change. Its pullback assigns exactly that number to the corresponding input change. In ordinary orthonormal coordinates we draw the score as a purple arrow perpendicular to its equal-score lines.",
+  "simulate": "Try Zero score. Each blue tip lies on the line of zero score, even though the arrows have nonzero length. Change just the input direction. Then make Stretch negative and watch how the input measurement turns.",
+  "steps": [
+    "The blue output direction is δy = Jv. Its score is the sum of uᵢ Jᵢⱼ vⱼ over i and j.",
+    "Regroup by the input coordinate j. The multiplier of vⱼ is the sum over i of Jᵢⱼ uᵢ. Those multipliers form Jᵀu.",
+    "The two dot products therefore agree for every v. This is why transposition appears even if a map is rectangular or loses information.",
+    "If u is the derivative of a scalar loss with respect to the output, its pullback is the derivative with respect to the input. Each layer can do this locally."
+  ],
+  "question": "A layer maps 100 inputs to 3 outputs. How many entries does the pullback of an output score have?",
+  "hint": "The pulled-back score must act on any input direction.",
+  "choices": [
+    "3",
+    "300",
+    "100"
+  ],
+  "answer": 2,
+  "why": "The 3 × 100 Jacobian is transposed and applied to a 3-vector. The result has one coefficient for each input."
+}

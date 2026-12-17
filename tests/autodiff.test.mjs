@@ -4,8 +4,11 @@ import test from 'node:test';
 
 import { firefox } from 'playwright';
 
+import { transport } from '../families/autodiff/web/geometry.ts';
+import { jacobian, directions, activations } from '../families/autodiff/web/jacobian.ts';
 import { contract } from '../families/autodiff/web/model.ts';
 import { operations, algebra } from '../families/autodiff/web/operations.ts';
+import { branches, scalar } from '../families/autodiff/web/scalar.ts';
 import { trace, upstream, viewCell } from '../families/autodiff/web/trace.ts';
 import { bindModel } from '../runtime/model.ts';
 import { openSite, nextFrame, canvasDigest } from './browser.mjs';
@@ -159,4 +162,116 @@ test('edited vectors survive a change of product, pullback seeds round trip and 
   await page.locator('#task').waitFor({ state: 'attached' });
   assert.equal(await page.locator('#operation').inputValue(), 'dot');
   assert.equal(await page.locator('#task').inputValue(), 'entry');
+});
+
+test('a reverse step sees only contributions already sent and the full gradient agrees with forward mode', async () => {
+  const wasm = await model();
+  for (const kind of branches) {
+    const run = scalar(wasm, kind);
+    for (const x of [-2, -0.5, 0, 0.3, 1, 2]) {
+      const f = kind === 'relu' ? Math.max(0, x) : kind === 'square' ? x * x : Math.tanh(x);
+      const slope = kind === 'relu' ? Number(x > 0) : kind === 'square' ? 2 * x : 1 - f * f;
+      const r = x + f - 0.75;
+      for (const step of [0, 4, 5, 9, 8, 7, 9]) {
+        const p = run(x, 0.75, step);
+        close(p.gradient, r * (1 + slope));
+        close(p.tangents[4], p.gradient);
+        if (step < 8) assert.equal(p.received[0], undefined);
+        else close(p.received[0], step === 8 ? r : p.gradient);
+      }
+    }
+  }
+});
+
+test('the four-index derivative agrees with the layer rule and both products contract its intended axes', async () => {
+  const wasm = await model();
+  for (const kind of activations)
+    for (const weights of [true, false]) {
+      const calc = jacobian(wasm, kind, weights);
+      for (let q = 0; q < 4; q++)
+        for (let p = 0; p < 6; p++)
+          for (const d of directions) {
+            const j = calc(q, p, d);
+            const i = Math.floor(q / 2),
+              k = q % 2;
+            const dx = Math.floor(p / 3) === i ? [2, -1, 1, 3, -2, 2][2 * (p % 3) + k] : 0;
+            const dw = p % 2 === k ? [1, 2, -1, 2, -1, 3][i * 3 + Math.floor(p / 2)] : 0;
+            const z = [6, 3, -3, 1][q];
+            const slope =
+              kind === 'linear' ? 1 : kind === 'tanh' ? 1 - Math.tanh(z) ** 2 : Number(z > 0);
+            close(j.entry, slope * (weights ? dw : dx));
+            for (let row = 0; row < 4; row++)
+              close(
+                j.jv[row],
+                j.v.reduce((s, v, c) => s + v * j.matrix[6 * row + c], 0),
+              );
+            for (let c = 0; c < 6; c++)
+              close(
+                j.jtu[c],
+                j.u.reduce((s, u, r) => s + u * j.matrix[6 * r + c], 0),
+              );
+            close(j.right, j.left);
+          }
+    }
+});
+
+test('the pullback preserves the pairing at singular maps and the JVP misses exactly the quadratic term', async () => {
+  const run = transport(await model());
+  for (const stretch of [-1, 0, 1.5])
+    for (const bend of [-1, 0, 0.8])
+      for (const origin of [-1, 0, 0.5])
+        for (const amount of [0.05, 0.5, 1]) {
+          const v = run({
+            origin,
+            bend,
+            stretch,
+            amount,
+            vx: 1.2,
+            vy: -0.7,
+            ux: 1.4,
+            uy: 0.25,
+            mesh: 'lines',
+          });
+          close(v.left, v.right);
+          close(v.error, Math.abs(bend) * (amount * 1.2) ** 2);
+          close(v.grad[0], stretch * 1.4 + 0.25 * 2 * bend * origin);
+          close(v.grad[1], 0.25);
+          for (const [i, n] of v.warp(v.hv).entries()) close(n, v.change[i]);
+        }
+});
+
+test('reverse timeline, Jacobian products and draggable tangent diagrams work together on Firefox', async (t) => {
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'tensor-backprop');
+  const plot = page.locator('#viewport'),
+    summary = page.locator('#summary');
+  await plot.press('e');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Total ∂L\/∂x 0/);
+  await plot.press(',');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Direct path −1\. Via q —/);
+  await plot.press('}');
+  await page.locator('#col').waitFor();
+  await page.getByRole('button', { name: 'Pull Jᵀu' }).click();
+  await plot.press('e');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Jᵀu −1, 3, 2, 0, 0, 0/);
+  await page.goto(url + '#/tensor-jvp');
+  await page.locator('#amount').waitFor();
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Error 0.8/);
+  await page.getByText('Reduce h', { exact: true }).click();
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Error 0.2/);
+  await plot.press('}');
+  await page.locator('#uy').waitFor();
+  const { width, height } = await plot.boundingBox();
+  await nextFrame(page);
+  await plot.click({ position: { x: width * 0.75, y: (height - 78) / 2 } });
+  await nextFrame(page);
+  assert.equal(await page.locator('#ux').inputValue(), '0');
+  assert.equal(await page.locator('#uy').inputValue(), '0');
+  await plot.press('e');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Pull Jᵀu \(0, 0\)/);
 });

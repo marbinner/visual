@@ -1,0 +1,22 @@
+{
+  "id": "tensor-jvp",
+  "version": 1,
+  "title": "Push a direction forward",
+  "order": 115,
+  "family": "autodiff",
+  "presentation": "jvp",
+  "preview": "push",
+  "description": "Move along an input direction. Compare the true image of a step with the tangent prediction and measure the error.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "JVP",
+    "forward mode",
+    "Jacobian vector product",
+    "tangent",
+    "linearization",
+    "Taylor",
+    "directional derivative"
+  ],
+  "defaults": {}
+}

@@ -1,0 +1,39 @@
+[
+  [
+    "Branch",
+    "q=x^2,\\; q'=2x",
+    [
+      "branch",
+      "square"
+    ],
+    "The same x appears in both factors. Each use contributes x to the slope."
+  ],
+  [
+    "Branch",
+    "q=\\tanh x,\\;q'=1-q^2",
+    [
+      "branch",
+      "tanh"
+    ],
+    "Tanh flattens out at large absolute inputs. The direct path remains."
+  ],
+  [
+    "Branch",
+    "q=\\max(0,x)",
+    [
+      "branch",
+      "relu"
+    ],
+    "The local slope is one for positive x and zero for negative x. At zero we choose zero for backpropagation."
+  ],
+  [
+    "Loss",
+    "L=\\tfrac12(q+x-t)^2",
+    "The residual r is q + x − t. Squaring it and multiplying by one half makes the derivative with respect to r equal r."
+  ],
+  [
+    "Add the paths",
+    "\\partial_x L=r+r\\,q'",
+    "The two occurrences of the derivative of the loss with respect to y come from the two inputs to the addition. One branch has slope one and the other has slope q′."
+  ]
+]

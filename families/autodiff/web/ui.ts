@@ -98,7 +98,7 @@ export function lesson<C extends Config>(build: (ctx: Environment<C>, bar: HTMLE
         const summary = [
           info.title,
           ...info.rows.map(([k, v]) => k + ' ' + v),
-          info.evidence,
+          info.evidence.replace(/\.$/, ''),
           info.summary,
         ]
           .filter(Boolean)

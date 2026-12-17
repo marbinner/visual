@@ -1,0 +1,22 @@
+[
+  [
+    "Bend",
+    "F(x,y)=(sx,y+kx^2)",
+    "The base point is (a,0). Stretch s changes the first coordinate. Bend k curves horizontal lines by adding a quadratic term to the second coordinate."
+  ],
+  [
+    "Local map",
+    "J=\\begin{pmatrix}s&0\\\\2ka&1\\end{pmatrix}",
+    "Column 1 gives the response to a change in the first coordinate at x = a. Column 2 gives the response to the second. All vectors use the usual Euclidean coordinates."
+  ],
+  [
+    "Prediction",
+    "\\Delta F\\approx hJv",
+    "Forward mode seeds the two input derivatives with the entries of v. The result Jv is computed without writing down the full Jacobian."
+  ],
+  [
+    "Remainder",
+    "\\|\\Delta F-hJv\\|=|k|h^2v_1^2",
+    "Only the second coordinate has a nonlinear term. Subtract the linear contribution to see the pure square."
+  ]
+]

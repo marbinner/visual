@@ -1,0 +1,40 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 10,
+  "chapter": "How derivatives move",
+  "review": [
+    "tensor-jacobian"
+  ],
+  "explore": {
+    "goal": "When does the derivative predict an entire step?",
+    "action": "Drag in the input plot. Blue predicts the output step and gold follows the actual curve. Reduce h and watch the gap. Try Along y.",
+    "label": "Halve the step",
+    "set": {
+      "origin": 0.5,
+      "stretch": 1.5,
+      "bend": 0.8,
+      "vx": 1,
+      "vy": 0.5,
+      "amount": 0.5,
+      "mesh": "lines"
+    },
+    "notice": "Halving h halves the blue arrow. The vertical gap shrinks from 0.8 to 0.2 because the missing term is quadratic in h."
+  },
+  "formula": "F(x + hv) = F(x) + h Jv + a remainder",
+  "theory": "The derivative at a point is a linear map that predicts small changes. A direction v is a change per unit step. The Jacobian–vector product Jv tells us the corresponding change per unit step at the output. The sketch places both origins at the unperturbed points. The two panels may use different scales.",
+  "simulate": "Choose Along y and vary h. Both arrows end at the same place. Now choose Along x. Set Bend to zero and bring it back. Move the base a and compare how the slope and the size of the error respond.",
+  "steps": [
+    "Perturb (a,0) to (a + h v₁, h v₂). The first output changes by s h v₁.",
+    "The second changes by h v₂ + 2ka h v₁ + k h² v₁². The coefficient of h is the second component of Jv.",
+    "Discarding the last term gives the blue prediction. It is exact along the second axis or when k = 0. Dividing the change by h and taking h toward zero recovers Jv."
+  ],
+  "question": "Bend and the first component of v are both nonzero. What happens to the error in the predicted displacement if h is divided by three?",
+  "hint": "The error contains h twice.",
+  "choices": [
+    "It drops to one third.",
+    "It drops to one ninth.",
+    "It stays fixed."
+  ],
+  "answer": 1,
+  "why": "For this map the error is |k|h²v₁². The factor 1/3 is squared."
+}

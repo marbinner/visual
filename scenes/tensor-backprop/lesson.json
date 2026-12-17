@@ -1,0 +1,39 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 8,
+  "chapter": "How derivatives move",
+  "review": [
+    "tensor-products",
+    "tensor-sums"
+  ],
+  "explore": {
+    "goal": "Why does x receive two gradients?",
+    "action": "Press the right chevron below the graph to seed the loss. Keep stepping until the sum sends one contribution directly to x. The square still has another contribution to send.",
+    "label": "Cancel the paths",
+    "set": {
+      "x": -0.5,
+      "target": 0.75,
+      "branch": "square",
+      "step": 9
+    },
+    "notice": "The loss is 0.5, yet the derivative is zero. The direct path sends −1 and the square sends +1. Step back to see the partial gradient."
+  },
+  "formula": "q = f(x),  y = q + x,  r = y − t,  L = r²/2",
+  "theory": "A computational graph records which operations used each value. The forward pass saves numbers needed later. The backward pass starts at the scalar loss and visits operations in reverse order. Each arrow carries the incoming derivative times a local slope. Contributions meeting at a node must add.",
+  "simulate": "Choose Start. Press Space to play, or use the two arrows under the graph. At Both paths, move x through −0.5 with Square selected. Try ReLU and compare the derivative below and above zero. What would happen without the skip connection?",
+  "steps": [
+    "Compute q, y, r and L. The target t is fixed. The derivative of L with respect to itself is 1.",
+    "Differentiate the square and subtraction. The loss sends r to y. The sum sends a copy to q and another copy straight to x.",
+    "The branch contributes r f′(x). Since x also fed the sum directly, its final derivative is r + r f′(x). The terms can reinforce or cancel.",
+    "For f(x) = x² the derivative 2x itself comes from two uses of x in x times x. With ReLU at zero the derivative is undefined. The implementation chooses the common backward slope 0 there."
+  ],
+  "question": "If f(x) = x², x = 2 and t = 5, what is ∂L/∂x?",
+  "hint": "Compute r first. One path multiplies r by 2x and the other has slope one.",
+  "choices": [
+    "4",
+    "5",
+    "1"
+  ],
+  "answer": 1,
+  "why": "The prediction is 6, so r = 1. The direct path contributes 1. The square contributes 4. Adding gives 5."
+}

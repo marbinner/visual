@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 9,
+  "chapter": "How derivatives move",
+  "review": [
+    "tensor-matmul",
+    "tensor-backprop"
+  ],
+  "explore": {
+    "goal": "Why does the derivative of a matrix have four indices?",
+    "action": "Select one input and one output. Find their intersection in J. Try Push Jv to read a column and Pull Jᵀu to read a row.",
+    "label": "Pull one output",
+    "set": {
+      "variable": "input",
+      "activation": "linear",
+      "row": 1,
+      "col": 2,
+      "pass": "pull",
+      "direction": "unit"
+    },
+    "notice": "Selecting Y[0,1] sends [−1, 3, 2] back to example 0. The other example receives zeros. One row of J has become a 2 × 3 gradient."
+  },
+  "formula": "J[b,j,c,i] = ∂Y[b,j]/∂X[c,i].  Group (b,j) into q and (c,i) into p.",
+  "theory": "Y = f(XW) has four entries and X has six. Each output has a derivative with respect to each input. A pair of matrix coordinates on each side makes four indices. The center grid flattens the output pair down the rows and the input pair across the columns. Real networks usually apply this map implicitly.",
+  "simulate": "Click a zero between examples. Switch With respect to from Input X to Weights W. Which zeros disappear? Try Mixed signs and compare the two numbers under the grid. A forward product pushes a direction into the output. A reverse product pulls a weighted score back to the input.",
+  "steps": [
+    "For Z = XW, changing X[c,i] only affects row c. Its effect in column j is W[i,j]. Applying f multiplies that effect by f′(Z[b,j]).",
+    "If we vary W[i,k] instead, only output column k is affected. Each batch row b supplies a factor X[b,i].",
+    "With a unit input direction v, Jv selects one column. With a unit output weight u, Jᵀu selects one row written as a column. Reshape each product back to its destination.",
+    "For general u and v, both dot products sum the same terms u[q] J[q,p] v[p]. The program constructs J here for inspection. The products themselves come from differentiating the underlying graph."
+  ],
+  "question": "For X shaped 8 × 16 and Y shaped 8 × 5, what shape is the gradient of one scalar loss with respect to X?",
+  "hint": "The output indices of the Jacobian are summed against the incoming gradient. Which indices remain?",
+  "choices": [
+    "8 × 5 × 8 × 16",
+    "8 × 5",
+    "8 × 16"
+  ],
+  "answer": 2,
+  "why": "The full derivative has four axes. Contracting its output pair against ∇Y leaves one derivative per input entry."
+}

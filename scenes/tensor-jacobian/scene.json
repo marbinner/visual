@@ -1,0 +1,25 @@
+{
+  "id": "tensor-jacobian",
+  "version": 1,
+  "title": "The derivative has a shape",
+  "order": 114,
+  "family": "autodiff",
+  "presentation": "jacobian",
+  "preview": "jacobian",
+  "description": "Open the four indices of a layer Jacobian. Trace basis directions, forward products and reverse products.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "gradient",
+    "Jacobian",
+    "tensor derivative",
+    "JVP",
+    "VJP",
+    "reverse mode",
+    "matrix calculus",
+    "neural network",
+    "adjoint",
+    "linear layer"
+  ],
+  "defaults": {}
+}
