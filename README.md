@@ -6,7 +6,18 @@
 
 [Start at a single node](https://marbinner.github.io/visual/#/annealing). Watch the gold proposal, compare the uniform draw with its acceptance probability and press **Step**. The arrows show the chance of actually moving. **Edit graph** changes energies and edges. Press `v` to lift the nodes to their energy heights.
 
-The selector below the plot carries your settings to [the transition matrix](https://marbinner.github.io/visual/#/annealing-matrix) or [region probabilities](https://marbinner.github.io/visual/#/annealing-region). Select any subset of nodes to compare current occupancy, first visits and the distribution favored by the current temperature. The chart tracks all possible walks exactly. Resampling changes the single walk.
+Use the menu below the graph to carry your settings to [the transition matrix](https://marbinner.github.io/visual/#/annealing-matrix) or [region probabilities](https://marbinner.github.io/visual/#/annealing-region). Select any subset of nodes. Compare being there now with having visited at least once. Both probabilities come from the full eight-state Markov chain. Resampling changes the single walk.
+
+| Question | Experiment |
+| --- | --- |
+| How do the acceptance function and cooling rate change the search? | [Probe five rules](https://marbinner.github.io/visual/#/annealing-acceptance) and [race six schedules](https://marbinner.github.io/visual/#/annealing-schedules). |
+| Which temperature makes the target most likely by my deadline? | [Drag across the heatmap](https://marbinner.github.io/visual/#/annealing-temperature) and switch **Inside now** to **Ever visited**. |
+| Can two chains at the same temperature remember different histories? | [Reverse the first 128 moves](https://marbinner.github.io/visual/#/annealing-order), then select **Max gap**. |
+| Can an uphill move improve the chance of a good finish? | [Follow a forecast](https://marbinner.github.io/visual/#/annealing-forecast) from C to E. |
+| What does a node represent in a real problem? | [Flip a vertex](https://marbinner.github.io/visual/#/annealing-cut-space) and locate the resulting cut in the state graph. |
+| How much can a single run tell me? | [Compare 64 pairs of searches](https://marbinner.github.io/visual/#/annealing-success) under different time and cost limits. |
+
+Try [traveling salesman](https://marbinner.github.io/visual/#/annealing-tsp), [N-queens](https://marbinner.github.io/visual/#/annealing-queens), [Max-Cut](https://marbinner.github.io/visual/#/annealing-maxcut), [number partitioning](https://marbinner.github.io/visual/#/annealing-partition) and [graph coloring](https://marbinner.github.io/visual/#/annealing-coloring). Press `a` to preview a proposal, `u` to find an accepted climb, `b` to see the best result and `w` to compare 64 runs. The [annealing guide](families/annealing/README.md) explains the model, experiments and checks.
 
 ## [Tensor practice](https://marbinner.github.io/visual/#/tensors)
 

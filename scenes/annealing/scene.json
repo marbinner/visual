@@ -13,7 +13,6 @@
     "neighbors",
     "neighbourhood",
     "Metropolis",
-    "simulated annealing",
     "Markov chain"
   ],
   "defaults": {}

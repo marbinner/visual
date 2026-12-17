@@ -1,6 +1,6 @@
 # Visual · a browser lab for probability
 
-[The live catalog](https://marbinner.github.io/visual/#/catalog) includes a guided Gaussian course and tensor practice. Its Rust/Wasm families share controls, cameras, deterministic sampling, graphics selection and lifecycle. The [authoring guide](CONTRIBUTING.md) covers the current interfaces. This plan describes the mathematical connections and the next experiments.
+[The live catalog](https://marbinner.github.io/visual/#/catalog) includes courses on Gaussians and simulated annealing, along with tensor practice. Its Rust/Wasm families share controls, cameras, deterministic sampling, graphics selection and lifecycle. The [authoring guide](CONTRIBUTING.md) covers the current interfaces. This plan describes the mathematical connections and the next experiments.
 
 **Start with a question.** If you see a random path a quarter of the way through, how much do you know about where it ends?
 
@@ -122,6 +122,7 @@ The primary metric is the **largest workload that stays responsive at fixed qual
 | Area | Available now | Next measurement or extension |
 | --- | --- | --- |
 | Browser foundation | On-demand views, typed Wasm bindings, input, GPU fallback, CI, Pages and authoring commands | Track transferred bytes and memory while switching between larger families. |
+| [Simulated annealing](families/annealing/README.md) | Editable state graphs, exact forward and backward probabilities, schedules, acceptance rules and five combinatorial solvers | Measure response to parameter changes with the largest ensembles and repeated searches on an integrated-GPU laptop. |
 | Tensor practice | Interactive contractions, trace, axis order, einsum editing, generated questions, local scores and worked arithmetic | Check practice with larger collections of exercises. |
 | Gaussian course | 60 linked lessons in 11 chapters, key equations, live calculations, derivations, simulations and locally scored predictions | Verify course navigation and rendering as new subjects are added. |
 | Gaussian explorer | Linked 2D and 3D views, share links and frame meter | Profile a physical integrated-GPU laptop. Add direct manipulation of the covariance ellipse. |

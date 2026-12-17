@@ -1,5 +1,10 @@
 [
   [
+    "Frozen weights",
+    "\\pi_T(i)\\propto w_i e^{-E_i/T}",
+    "Use wᵢ = 1 for Equal edge or Neighbors + MH. With Neighbors only, the thermal rules use wᵢ equal to the node’s degree, or one at an isolated node. For greedy and threshold this is a Gibbs reference with wᵢ = 1. At zero temperature take the cold limit."
+  ],
+  [
     "Detailed balance",
     "\\pi_i P_{ij}=\\pi_j P_{ji}",
     "At a fixed temperature, balanced forward and reverse probability flows make π stationary. With uniform neighbor proposals the reverse-to-forward proposal ratio is degree(i) / degree(j). Neighbors + MH uses this factor for the three thermal rules."
@@ -7,7 +12,7 @@
   [
     "Distance",
     "d_\\mathrm{TV}=\\tfrac12\\sum_i|\\mu_t(i)-\\pi_i|",
-    "This is also the largest possible error in the probability of a region. Select all nodes where the blue bar exceeds the purple bar to obtain such a region. The number above a bar pair is the purple reference probability."
+    "This is also the largest probability difference for a region. Add the excesses where the blue bar exceeds the purple one. The percentage over a pair of bars gives the purple reference probability."
   ],
   [
     "Entropy",

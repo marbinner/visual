@@ -8,8 +8,8 @@
     "annealing-schedules"
   ],
   "explore": {
-    "goal": "Do the same temperatures in a different order lead to the same states?",
-    "action": "Drag across step 128, where the schedules rejoin. Watch the inner and outer rings at G. Then try Max gap to find the most revealing set of nodes.",
+    "goal": "Does reversing the temperatures change where you end up?",
+    "action": "Compare the rings at G. Drag past step 128, where the schedules rejoin. Try Max gap to find the set where they differ most.",
     "label": "Skip to step 512",
     "set": {
       "step": 512,
@@ -23,7 +23,7 @@
       "proposal": "symmetric",
       "rule": "metropolis"
     },
-    "notice": "At step 128 the chances of being at G were 60.17% and 22.32%. Now the gap is still 6.55 percentage points. At zero temperature neither A nor G can be left."
+    "notice": "At step 128 the chances at G were 60.17% and 22.32%. The gap is still 6.55 points. The cold chain can’t leave A or G."
   },
   "formula": "The order can matter because two transition matrices need not commute. The two chains share every matrix from step m onward.",
   "theory": "A Markov chain uses only its current state and time to choose its next move. How likely each state is still depends on earlier moves. The violet chain uses the first m temperatures in reverse, then follows the original schedule. The largest probability gap across all regions is the total variation distance.",

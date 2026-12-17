@@ -114,3 +114,14 @@
   .sa-target input[type=range] { width:65px }
   .sa-tools:has(.sa-compare) button { padding-inline:4px }
 }
+
+/* Keep room for the live result when a solver adds a fifth equation. */
+@container stage (min-width: 850px) {
+  #stage:has(.sa-bar) .identities {
+    flex-wrap:wrap; max-width:calc(100% - 156px); gap:6px clamp(14px,2cqw,32px)
+  }
+  #stage:has(.sa-bar) .calculation { min-width:140px }
+}
+@container stage (min-width: 850px) and (max-width: 1060px) {
+  #stage:has(.sa-bar) .identities .expression { font-size:15px }
+}

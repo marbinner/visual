@@ -272,7 +272,7 @@ test('64-trial counts match individual seeds, including wraparound, previous vis
 });
 
 test('paired runs share the single trajectory, respond to the goal and update after changing rules', async (t) => {
-  const { page } = await openSite(t, 'Canvas', firefox, {}, 'annealing-success');
+  const { page, url } = await openSite(t, 'Canvas', firefox, {}, 'annealing-success');
   const done = () =>
     page.waitForFunction(() =>
       document.getElementById('summary').textContent.includes('of 64 searches'),
@@ -297,4 +297,29 @@ test('paired runs share the single trajectory, respond to the goal and update af
   await page.locator('#rule').selectOption('greedy');
   await done();
   assert.match(await summary.innerText(), /29 of 64 searches.*29 inside/);
+  // A five-equation solver view must leave room for the live result at
+  // laptop widths, even for a long acceptance function and schedule.
+  await scene(
+    page,
+    url,
+    'annealing-maxcut?comparison=batch&rule=lazy&schedule=linear',
+    'Weighted Max-Cut',
+  );
+  await page.setViewportSize({ width: 1140, height: 680 });
+  await done();
+  await nextFrame(page);
+  const bar = page.locator('.equations');
+  assert.equal(await bar.locator('.identities button:visible').count(), 5);
+  assert.ok(
+    await bar.evaluate((e) => {
+      const rect = e.getBoundingClientRect(),
+        result = e.querySelector('.calculation').getBoundingClientRect();
+      return (
+        e.scrollWidth <= e.clientWidth + 1 &&
+        result.width > 115 &&
+        result.right <= rect.right &&
+        result.height < 78
+      );
+    }),
+  );
 });

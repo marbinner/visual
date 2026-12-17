@@ -10,8 +10,8 @@
     "τ is the first time the chain enters S, including time zero. Once a path enters, it counts as a hit forever. The calculation moves all unvisited probability forward and counts only first arrivals."
   ],
   [
-    "Frozen Gibbs",
-    "\\pi_T(i)\\propto e^{-E_i/T}",
-    "For Equal edge or Neighbors + MH with a thermal rule, hold the current T fixed to obtain this stationary law. Neighbors only adds a degree factor. For greedy and threshold, purple is just the Gibbs reference. At T = 0 the curve uses the cold limit."
+    "Frozen weights",
+    "\\pi_T(i)\\propto w_i e^{-E_i/T}",
+    "Use wᵢ = 1 for Equal edge or Neighbors + MH. With Neighbors only, the thermal rules use wᵢ equal to the node’s degree, or one at an isolated node. For greedy and threshold this is a Gibbs reference with wᵢ = 1. At zero temperature take the cold limit."
   ]
 ]

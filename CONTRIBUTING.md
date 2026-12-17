@@ -72,7 +72,7 @@ See [walks](families/walks/) for playback, [probability](families/probability/) 
 
 Each family builds to its own `model.wasm`. The [typed contract](runtime/api.ts) lists the version and numeric arguments of each export. `ModelOf<typeof contract>` gives the view a typed model. The [binding code](runtime/model.ts) checks the exported memory, `abi_version()`, names and argument counts both during packaging and in the browser. Bump the version on incompatible ABI changes. Use stable identifiers when translating a menu to a Rust enum. Reordering options must preserve their meanings.
 
-Return bulk data as offsets into exported memory. Use `floats(model, address, length)` for a bounds-checked view. Reacquire typed arrays after any call that can grow memory or move an allocation. Keep hot loops in Rust or shaders. Cache data by the actual simulation inputs and treat a fresh array as the signal to upload again.
+Return bulk data as offsets into exported memory. Use `floats(model, address, length)` or `doubles(model, address, length)` for a bounds-checked 32-bit or 64-bit view. Reacquire typed arrays after any call that can grow memory or move an allocation. Keep hot loops in Rust or shaders. Cache data by the actual simulation inputs and treat a fresh array as the signal to upload again.
 
 ### Configuration
 
@@ -96,11 +96,11 @@ export const config = {
 export type State = StateOf<typeof config>;
 ```
 
-Use `storage` for additional model state that belongs in reset and share links and has custom controls. A stored field can be a numeric range or a string with a default `value` and an `accept(text)` validator. Bound its size and range, and make encoding deterministic. The Gaussian process [observation codec](families/gaussian-process/web/observations.ts) uses sorted grid indices and integer hundredths. The packager rejects malformed scene defaults. Invalid URL values fall back to the preset.
+Use `storage` for additional model state that belongs in reset and share links and has custom controls. A stored field can be a numeric range, a choice with `options` and a default `value`, or a string with a default `value` and an `accept(text)` validator. Choices in `parameters`, `display` and `storage` can select the equations that appear alongside the plot. Bound its size and range, and make encoding deterministic. The Gaussian process [observation codec](families/gaussian-process/web/observations.ts) uses sorted grid indices and integer hundredths. The packager rejects malformed scene defaults. Invalid URL values fall back to the preset.
 
 ### Lifecycle
 
-The runtime calls `create({model, readout, legend, activity, signal, rename, set, refresh, focusPlot, showSettings})` once when opening a presentation. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
+The runtime calls `create(context)` once when opening a presentation. The [context type](runtime/api.ts) lists the model, controls, containers, abort signal and navigation helpers. Use `Family<State, Model, Driver>['create']` as its type. Keep caches and mutable state inside the returned instance. Populate the readout and legend once, then update their contents in place. Attach any custom listeners using the supplied abort signal. The instance provides these methods.
 
 | Method | Use |
 | --- | --- |
@@ -116,7 +116,11 @@ The runtime calls `create({model, readout, legend, activity, signal, rename, set
 | `motionLimit(state, width)` | Return an additional pixel ratio ceiling for slower Canvas devices. |
 | `dispose()` | Release family resources such as workers and observers. |
 
-A view may provide a `style.css` beside its `index.ts`. The packager discovers the file and the browser waits for it alongside JS and Wasm before displaying the view. The stylesheet is removed on disposal.
+A view may provide a `style.css` beside its `index.ts`. Otherwise it inherits the family’s `web/style.css` when present. The browser loads the chosen stylesheet alongside JS and Wasm before displaying the view and removes it on disposal.
+
+Call `pause()` before opening an editor. A custom playback control can call `setSpeed(factor)` with a positive multiplier. For a group of related views, `openWithSettings(id)` saves the current step in browser history and opens the new scene with compatible settings. The [annealing toolbar](families/annealing/web/ui.ts) demonstrates these controls.
+
+For heavier calculations, add a family entry point at `web/worker.ts` and call `worker()` when needed. The first message contains the compiled Wasm module. Instantiate it in the worker so its memory is independent. The host terminates the worker on disposal. Handle unavailable workers and startup errors, ignore superseded results and call `refresh()` when current results arrive. The [temperature map](families/annealing/web/graph/temperature.ts) and [repeated searches](families/annealing/web/search/batch.ts) share a [queue](families/annealing/web/background.ts) with a time-sliced fallback.
 
 For a native form below the visualization, populate `activity` in `create`. The runtime mounts it only if populated and removes it on disposal. The `practice` layout moves the primary selectors into the header and starts with the settings panel closed so the answer can sit directly under the data. Use `showSettings(true)` when the learner opens a detailed editor and `showSettings(false)` to return to the problem. `refresh()` schedules the next description and frame for local changes like feedback. Keep typed answers out of shareable state and use `focusPlot()` when leaving a form by keyboard. A view can return `mathSelection` from `describe` to select a more general equation during a question. The [tensor trainer](families/tensors/web/index.ts) illustrates this pattern.
 

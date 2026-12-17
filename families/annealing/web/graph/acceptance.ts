@@ -78,8 +78,14 @@ export const acceptance: Setup =
             plot.line(-span, high, cut, high, color, weight, id !== active);
             plot.line(cut, 0, span, 0, color, weight, id !== active);
             plot.line(cut, 0, cut, high, color, 1, true);
+            // At T=0 a tie can sit strictly between both one-sided limits.
+            plot.marker(cut, accept(id, cut), color, id === active ? 4.2 : 3);
           } else {
-            plot.curve((d) => accept(id, d), color, weight, -span, span, id !== active);
+            // Always sample the bend at r=1, even at very low temperatures.
+            const bend = limit(k.temperature * log, -span, span);
+            const curve = (d: number) => accept(id, d);
+            plot.curve(curve, color, weight, -span, bend, id !== active);
+            plot.curve(curve, color, weight, bend, span, id !== active);
           }
         }
         plot.line(gap, -0.045, gap, 1.045, gold, 1.7, true);
