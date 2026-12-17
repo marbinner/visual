@@ -13,16 +13,16 @@ import type { Bounds } from '../../../../rendering/projection.ts';
 import { box, key } from '../draw.ts';
 import { number, percent, scheduleNames, schedules as clocks, scheduleIndex } from '../rules.ts';
 import type { Setup } from './lab.ts';
-import { last, scores, simulator } from './model.ts';
+import { last, scores, projection } from './model.ts';
 import { groupName } from './world.ts';
 
 const colors = [blue, mint, rose, purple, gold, '#c2d7ed'];
 export const schedules: Setup = (model) => {
   // Keep a single exact trajectory per clock. Scrubbing and changing the
   // objective only look up values in the six arrays.
-  const runs = clocks.map(() => simulator(model));
-  return ({ state: s, set, graph: g }) => {
-    const traces = runs.map((run, i) => run({ ...s, schedule: clocks[i] }));
+  const runs = clocks.map((_, i) => projection(model, i));
+  return ({ state: s, set, graph: g, trace }) => {
+    const traces = runs.map((run, i) => (clocks[i] === s.schedule ? trace : run(s, g)));
     const metric = s.score as keyof typeof scores;
     const selected = scheduleIndex(s.schedule),
       active = traces[selected];

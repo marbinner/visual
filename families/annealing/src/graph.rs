@@ -234,8 +234,47 @@ thread_local! {
     static TRACE: RefCell<Vec<f64>> = const {RefCell::new(Vec::new())};
 }
 
-#[unsafe(no_mangle)]
+mod curve;
+mod walks;
+
 #[allow(clippy::too_many_arguments)]
+fn prepare(
+    links: u32,
+    energies: u32,
+    proposal: usize,
+    schedule: usize,
+    initial: f64,
+    half: usize,
+    rule: usize,
+    start: usize,
+    region: u32,
+    seed: u32,
+) -> Option<(Graph, Settings)> {
+    if links >= 1 << 28
+        || start >= N
+        || region >= 1 << N
+        || !(1..=LAST).contains(&half)
+        || !(0. ..=100.).contains(&initial)
+    {
+        return None;
+    }
+    let proposal = *[Proposal::Symmetric, Proposal::Hastings, Proposal::Raw].get(proposal)?;
+    let schedule = *Schedule::ALL.get(schedule)?;
+    let rule = *Rule::ALL.get(rule)?;
+    Some((
+        Graph::new(links, energies, proposal),
+        Settings {
+            schedule,
+            initial,
+            half,
+            rule,
+            start,
+            region,
+            seed,
+        },
+    ))
+}
+#[unsafe(no_mangle)]
 pub extern "C" fn graph_trace(
     links: u32,
     energies: u32,
@@ -248,39 +287,14 @@ pub extern "C" fn graph_trace(
     region: u32,
     seed: u32,
 ) -> *const f64 {
-    if links >= 1 << 28
-        || start >= N
-        || region >= 1 << N
-        || !(1..=LAST).contains(&half)
-        || !(0. ..=100.).contains(&initial)
-    {
-        return std::ptr::null();
-    }
-    let Some(&proposal) = [Proposal::Symmetric, Proposal::Hastings, Proposal::Raw].get(proposal)
-    else {
+    let Some((g, s)) = prepare(
+        links, energies, proposal, schedule, initial, half, rule, start, region, seed,
+    ) else {
         return std::ptr::null();
     };
-    let Some(&schedule) = Schedule::ALL.get(schedule) else {
-        return std::ptr::null();
-    };
-    let Some(&rule) = Rule::ALL.get(rule) else {
-        return std::ptr::null();
-    };
-    let g = Graph::new(links, energies, proposal);
     TRACE.with_borrow_mut(|output| {
         output.resize(LENGTH, 0.);
-        g.run(
-            &Settings {
-                schedule,
-                initial,
-                half,
-                rule,
-                start,
-                region,
-                seed,
-            },
-            output,
-        );
+        g.run(&s, output);
         output.as_ptr()
     })
 }

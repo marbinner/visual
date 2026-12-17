@@ -5,7 +5,15 @@ import test from 'node:test';
 import { firefox } from 'playwright';
 
 import { lowPass } from '../families/annealing/web/graph/barriers.ts';
-import { config, contract, simulator, proposals, last } from '../families/annealing/web/graph/model.ts';
+import { observe } from '../families/annealing/web/graph/ensemble.ts';
+import {
+  config,
+  contract,
+  projection,
+  simulator,
+  proposals,
+  last,
+} from '../families/annealing/web/graph/model.ts';
 import { nodes, world } from '../families/annealing/web/graph/world.ts';
 import { schedules, rules } from '../families/annealing/web/rules.ts';
 import { bindModel, doubles } from '../runtime/model.ts';
@@ -271,4 +279,79 @@ test('schedule comparison, acceptance probe and graph views respond on a narrow 
       assert.match(await formula.innerText(), /\+0\.25/);
     }
   }
+});
+
+test('schedule curves and nested samples agree with the full transition history', async () => {
+  const wasm = await model(),
+    sim = simulator(wasm);
+  const settings = stateFrom(config, { defaults: { start: 0 } });
+  assert.equal(wasm.graph_walks(0, 42), 0);
+  assert.equal(wasm.graph_walks(8, 42), 0);
+  const few = sim({ ...settings, walkers: 32 });
+  const many = sim({ ...settings, walkers: 512 });
+  const another = sim({ ...settings, walkers: 512, seed: 234 });
+  const count = (tr, hit = false) => observe(tr.paths, 240, hit).counts;
+  assert.equal(count(few)[80], 14);
+  assert.equal(count(many)[80], 255);
+  const now = count(many),
+    ever = count(many, true);
+  const countOther = count(another);
+  assert.ok(now.some((v, i) => v !== countOther[i]));
+  function verify(tr) {
+    for (let t = 0; t <= last; t++) {
+      assert.equal(tr.paths[t * 512], tr.frame(t).current);
+      if (t === last) continue;
+      const k = tr.frame(t);
+      for (let i = 0; i < 512; i++)
+        assert.ok(k.p(tr.paths[t * 512 + i], tr.paths[(t + 1) * 512 + i]) > 0);
+    }
+  }
+  verify(many);
+  for (let t = 0; t <= last; t++) {
+    assert.deepEqual(
+      few.paths.subarray(t * 32, (t + 1) * 32),
+      many.paths.subarray(t * 512, t * 512 + 32),
+    );
+    assert.ok(ever[t] >= now[t] && (t === 0 || ever[t] >= ever[t - 1]));
+    close(few.at(t, 'mass'), many.at(t, 'mass'));
+    close(few.at(t, 'hit'), another.at(t, 'hit'));
+  }
+  assert.deepEqual(sim({ ...settings, walkers: 32 }).paths, few.paths);
+  for (const [id, schedule] of schedules.entries()) {
+    const curve = projection(wasm, id);
+    for (const [i, rule] of rules.entries()) {
+      const s = {
+        ...settings,
+        schedule,
+        rule,
+        proposal: proposals[i % 3],
+        network: 'bypass',
+        region: 70,
+      };
+      const tr = sim(s),
+        proj = curve(s, tr.g);
+      for (let t = 0; t <= last; t += 4)
+        for (const name of ['mass', 'hit', 'mean', 'optimum', 'temperature'])
+          close(tr.at(t, name), proj.at(t, name));
+    }
+  }
+});
+
+test('empirical counts track the selected event and resampling preserves the exact result', async (t) => {
+  const { page } = await openSite(t, 'Canvas', firefox, {}, 'annealing-ensemble');
+  const value = page.locator('.calculation');
+  await nextFrame(page);
+  assert.match(await value.innerText(), /51\.37%.*43\.75%/);
+  await page.getByRole('button', { name: 'Run 512 walks' }).click();
+  await nextFrame(page);
+  assert.match(await value.innerText(), /51\.37%.*49\.8%/);
+  await page.getByLabel('Event to count').selectOption('hit');
+  await nextFrame(page);
+  assert.match(await value.innerText(), /73\.3%.*70\.7%/);
+  await page.locator('#sample').click();
+  await nextFrame(page);
+  assert.match(await value.innerText(), /73\.3%/);
+  await page.locator('#walkers').selectOption('1');
+  await nextFrame(page);
+  assert.match(await value.innerText(), /Sample (0|100)%/);
 });

@@ -1,0 +1,22 @@
+[
+  [
+    "Inside now",
+    "p_t=\\Pr(X_t\\in S)",
+    "One row is one walk, and time runs from left to right. Mint marks the times that walk is in your set. The first row corresponds to the gold dot on the graph. The rings show the exact law."
+  ],
+  [
+    "Ever visited",
+    "p_t^{\\rm hit}=\\Pr(\\tau_S\\le t)",
+    "The first hit τ is the earliest time the walk entered the set. After it arrives the row stays mint even if the walk leaves. The rings on the graph always show current probabilities."
+  ],
+  [
+    "Estimate",
+    "\\hat p_t=\\frac1M\\sum_{m=1}^M I_{mt}",
+    "For each of M walks, I is one if the event has occurred at time t and zero otherwise. Average vertically at the time marker. A horizontal row contains dependent observations from one chain."
+  ],
+  [
+    "Standard error",
+    "\\operatorname{SE}=\\sqrt{p_t(1-p_t)/M}",
+    "The band shows one standard deviation of the sample fraction across repeated experiments, clipped to [0,1]. It uses the known exact p. This measures typical error at one time. A sample curve can leave the band."
+  ]
+]

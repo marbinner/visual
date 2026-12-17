@@ -1,0 +1,46 @@
+{
+  "course": "simulated-annealing",
+  "number": 9,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing-region",
+    "annealing-matrix",
+    "annealing-schedules"
+  ],
+  "explore": {
+    "goal": "What can one random walk tell you about a probability?",
+    "action": "Read down the white line. Each mint row counts a walk in the region. Increase Walks to smooth the estimate, then switch to Ever visited.",
+    "label": "Run 512 walks",
+    "set": {
+      "walkers": 512,
+      "start": 0,
+      "step": 80,
+      "region": 240,
+      "network": "bridge",
+      "rule": "metropolis",
+      "proposal": "symmetric",
+      "schedule": "fixed",
+      "score": "mass",
+      "temperature": 2,
+      "seed": 42
+    },
+    "notice": "At step 80 the exact chance is 51.37%. With seed 42, 255 of 512 walks are inside. The top shows 64 rows. All 512 count in the gold curve."
+  },
+  "formula": "For independent walks, the fraction in a fixed set has mean p and variance p(1−p)/M at a given time.",
+  "theory": "The first path is the same realization as in Next move. The other rows sample from the transition matrix at each step. Walks have independent random streams, the same initial state and the same schedule. Repeated times in one walk can be strongly dependent. The estimate is a count across walks at a single time.",
+  "simulate": "Set Walks to 1 and compare the gold line with the smooth mint curve. Resample several times. Increase to 32 and then 512. Toggle Inside now and Ever visited. The latter holds each row on after its first arrival. Change temperature to see the runs form longer or shorter streaks.",
+  "steps": [
+    "At fixed t the event is binary for each walk. Its indicator I satisfies I² = I, so its variance is p − p².",
+    "Add the independent indicators across M walks. Variances add, giving M p(1−p). Dividing the count by M divides the variance by M².",
+    "Take the square root to obtain the standard error. Sixteen times as many walks shrink the standard error by a factor of four. A particular realization may still move further from the exact value."
+  ],
+  "question": "Which experiment directly estimates the chance of being inside S at step 80 from a particular start?",
+  "hint": "Hold time and the starting point fixed. Change only the random choices.",
+  "choices": [
+    "Follow one path for 512 steps and average all its times.",
+    "Start 512 walks there and count how many are inside at step 80.",
+    "Count the paths that ever entered S before step 80."
+  ],
+  "answer": 1,
+  "why": "The first method mixes different times. The third counts paths that may already have exited. Independent restarts with a common deadline estimate the required probability."
+}

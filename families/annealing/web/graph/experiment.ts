@@ -43,9 +43,11 @@ export function experiment(subject: Subject, setup: Setup) {
     status.className = 'sa-status';
     bar.tools.append(clear, status);
     const score = element('select');
-    score.setAttribute('aria-label', 'Schedule objective');
-    if (subject === 'annealing-schedules') {
-      for (const [id, label] of Object.entries(scores)) score.add(new Option(label, id));
+    const ensemble = subject === 'annealing-ensemble';
+    score.setAttribute('aria-label', ensemble ? 'Event to count' : 'Schedule objective');
+    if (subject === 'annealing-schedules' || ensemble) {
+      const options = ensemble ? { mass: scores.mass, hit: scores.hit } : scores;
+      for (const [id, label] of Object.entries(options)) score.add(new Option(label, id));
       score.onchange = () => set('score', score.value);
       bar.tools.prepend(score);
     }

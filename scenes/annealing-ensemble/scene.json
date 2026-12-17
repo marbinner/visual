@@ -1,0 +1,28 @@
+{
+  "id": "annealing-ensemble",
+  "version": 1,
+  "title": "Many random walks",
+  "order": 91,
+  "family": "annealing",
+  "presentation": "ensemble",
+  "preview": "ensemble",
+  "description": "Watch many copies of the chain enter a selected region. Compare a noisy fraction with the exact law and track first visits separately.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "sample paths",
+    "Monte Carlo",
+    "law of large numbers",
+    "Markov chain",
+    "ensemble",
+    "walkers",
+    "probability",
+    "empirical frequency",
+    "standard error"
+  ],
+  "defaults": {
+    "start": 0,
+    "walkers": 32,
+    "step": 80
+  }
+}

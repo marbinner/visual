@@ -54,29 +54,33 @@ impl Rule {
         Self::Greedy,
     ];
 
-    /// log_hastings is log(q(y,x)/q(x,y)). Only the first three rules
-    /// use this correction. The last two are optimization heuristics.
     pub fn accept(self, delta: f64, t: f64, log_hastings: f64) -> f64 {
-        match self {
-            Self::Greedy => return f64::from(delta <= 0.),
-            Self::Threshold => return f64::from(delta <= t),
-            _ => {}
+        self.directions(delta, t, log_hastings)[0]
+    }
+
+    /// A move and its reverse have opposite log odds. Compute both with
+    /// one nonpositive exponential, including at T = 0 and on ties.
+    pub fn directions(self, delta: f64, t: f64, log_hastings: f64) -> [f64; 2] {
+        if matches!(self, Self::Greedy | Self::Threshold) {
+            let limit = if self == Self::Greedy { 0. } else { t };
+            return [f64::from(delta <= limit), f64::from(-delta <= limit)];
         }
-        // At zero temperature take the T -> 0+ limit, including ties.
         let score = if delta == 0. {
             log_hastings
         } else {
             log_hastings - delta / t.abs()
         };
-        match self {
-            Self::Metropolis => score.min(0.).exp(),
-            Self::Lazy => 0.5 * score.min(0.).exp(),
-            Self::Barker if score >= 0. => (1. + (-score).exp()).recip(),
-            Self::Barker => {
-                let r = score.exp();
-                r / (1. + r)
-            }
+        let r = (-score.abs()).exp();
+        let high = match self {
+            Self::Metropolis => 1.,
+            Self::Lazy => 0.5,
+            Self::Barker => (1. + r).recip(),
             _ => unreachable!(),
+        };
+        if score >= 0. {
+            [high, high * r]
+        } else {
+            [high * r, high]
         }
     }
 }

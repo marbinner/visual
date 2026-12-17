@@ -45,11 +45,23 @@ export const config = {
   seeded: true,
   timeline: { start: 0, last, rate: 4, label: 'Markov step', format: (t: number) => 't = ' + t },
 } as const satisfies Config;
-export type State = StateOf<typeof config>;
+export type State = StateOf<typeof config> & { walkers?: number };
 export const contract = {
   version: 1,
   functions: {
     graph_last: [],
+    graph_walks: ['count', 'seed'],
+    graph_curve: [
+      'links',
+      'energies',
+      'proposal',
+      'schedule',
+      'initial',
+      'half',
+      'rule',
+      'start',
+      'region',
+    ],
     graph_trace: [
       'links',
       'energies',
@@ -88,7 +100,7 @@ export const channel = {
   next: 15,
 } as const;
 export type Channel = keyof typeof channel;
-export function trajectory(data: Float64Array, g: World) {
+export function trajectory(data: Float64Array, g: World, paths?: Uint8Array) {
   const at = (t: number, key: Channel) => data[prefix + t * stride + channel[key]];
   const q = (i: number, j: number) => data[i * 8 + j];
   function frame(t: number) {
@@ -121,7 +133,7 @@ export function trajectory(data: Float64Array, g: World) {
       best: at(t, 'best'),
     };
   }
-  return { g, at, frame };
+  return { g, at, frame, paths };
 }
 export type Trace = ReturnType<typeof trajectory>;
 export type Step = ReturnType<Trace['frame']>;
@@ -140,6 +152,7 @@ export function simulator(model: Model) {
       start: number,
       region: number,
       seed: number,
+      walkers: number,
     ) => {
       const g = make(network, custom);
       const address = model.graph_trace(
@@ -154,8 +167,16 @@ export function simulator(model: Model) {
         region,
         seed,
       );
-      // A schedule comparison can reuse the Wasm output buffer immediately.
-      return trajectory(doubles(model, address, prefix + (last + 1) * stride).slice(), g);
+      // Read the sample paths from this exact chain before another
+      // computation can overwrite the Wasm instance's transition history.
+      let paths: Uint8Array | undefined;
+      if (walkers) {
+        const pointer = model.graph_walks(walkers, seed);
+        if (!pointer) throw new RangeError('Invalid number of paths');
+        paths = new Uint8Array(model.memory.buffer, pointer, (last + 1) * walkers).slice();
+      }
+      // Keep a snapshot when a Wasm buffer is reused or its memory grows.
+      return trajectory(doubles(model, address, prefix + (last + 1) * stride).slice(), g, paths);
     },
   );
   return (s: Readonly<State>) =>
@@ -170,5 +191,47 @@ export function simulator(model: Model) {
       s.start,
       s.region,
       s.seed,
+      s.walkers ?? 0,
+    );
+}
+
+const projected = { temperature: 0, mass: 1, hit: 2, optimum: 3, mean: 4 };
+export function projection(model: Model, schedule: number) {
+  const compute = memo(
+    (
+      links: number,
+      energies: number,
+      proposal: number,
+      initial: number,
+      half: number,
+      rule: number,
+      start: number,
+      region: number,
+    ) => {
+      const address = model.graph_curve(
+        links,
+        energies,
+        proposal,
+        schedule,
+        initial,
+        half,
+        rule,
+        start,
+        region,
+      );
+      const data = doubles(model, address, (last + 1) * 5).slice();
+      return { at: (t: number, key: keyof typeof projected) => data[t * 5 + projected[key]] };
+    },
+  );
+  return (s: Readonly<State>, g: World) =>
+    compute(
+      g.links,
+      g.packed,
+      proposals.indexOf(s.proposal),
+      s.temperature,
+      s.half,
+      ruleIndex(s.rule),
+      s.start,
+      s.region,
     );
 }
