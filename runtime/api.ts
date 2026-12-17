@@ -58,7 +58,7 @@ export interface Scene {
 }
 export interface Manifest extends Scene {
   revision: string;
-  stylesheet?: boolean;
+  stylesheet?: boolean | 'family';
   lesson?: import('./course.ts').Lesson;
   math?: [label: string, html: string, condition?: [string, ...Value[]] | null, reading?: string][];
 }
@@ -137,6 +137,11 @@ export type CreateContext<M, S = State> = {
   activity: HTMLElement;
   /** Repaint after a local change that doesn't belong in a shared URL. */
   refresh(): void;
+  /** Pause for a diagram edit or change playback speed without a time jump. */
+  pause(): void;
+  setSpeed(factor: number): void;
+  /** Inspect the same state in a related scene. Back returns to this step. */
+  openWithSettings(id: string): void;
   focusPlot(): void;
   showSettings(open: boolean): void;
   legend: HTMLElement;

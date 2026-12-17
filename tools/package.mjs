@@ -146,7 +146,7 @@ export function writeScenes(out, scenes, families, home) {
       stylesheet:
         family.assets.has(
           scene.presentation ? 'web/views/' + scene.presentation + '/style.css' : 'web/style.css',
-        ) || undefined,
+        ) || (scene.presentation && family.assets.has('web/style.css') ? 'family' : undefined),
       lesson: lesson ? { ...lesson, ...links.get(id) } : undefined,
       math: typeset(id, expressions, config, fragments),
     });

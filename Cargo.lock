@@ -11,6 +11,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "annealing"
+version = "0.1.0"
+dependencies = [
+ "sampling",
+]
+
+[[package]]
 name = "dependence"
 version = "0.1.0"
 dependencies = [

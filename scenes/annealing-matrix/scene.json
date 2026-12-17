@@ -1,0 +1,24 @@
+{
+  "id": "annealing-matrix",
+  "version": 1,
+  "title": "The transition matrix",
+  "order": 81,
+  "family": "annealing",
+  "presentation": "matrix",
+  "preview": "matrix",
+  "description": "Inspect the transition matrix of a Markov chain. Follow probability from one row to the next distribution.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "transition matrix",
+    "Markov chain",
+    "time inhomogeneous",
+    "kernel",
+    "balance",
+    "probability"
+  ],
+  "defaults": {
+    "temperature": 2,
+    "probe": 18
+  }
+}

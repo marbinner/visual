@@ -44,6 +44,7 @@ export function heading(ctx: Context2D, panel: Bounds, title: string, info: stri
   const y = panel.y + (compact ? 14 : 24);
   ctx.save();
   ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
   ctx.fillStyle = '#edf4ff';
   ctx.font = '600 ' + (compact ? 12 : 14) + 'px system-ui, sans-serif';
   ctx.fillText(title, panel.x + pad, y);

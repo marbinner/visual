@@ -30,6 +30,21 @@ export function floats(model: Model, address: number, length: number): Float32Ar
   return new Float32Array(model.memory.buffer, address, length);
 }
 
+/** Double precision keeps rare-event probabilities and nearly equal flows
+ * distinguishable after crossing the Wasm boundary. */
+export function doubles(model: Model, address: number, length: number): Float64Array<ArrayBuffer> {
+  if (
+    !Number.isSafeInteger(address) ||
+    address <= 0 ||
+    address % 8 !== 0 ||
+    !Number.isSafeInteger(length) ||
+    length < 0 ||
+    address + 8 * length > model.memory.buffer.byteLength
+  )
+    throw new RangeError('Invalid Wasm array');
+  return new Float64Array(model.memory.buffer, address, length);
+}
+
 /** One entry per mounted computation. Keep drag-only controls out of the
  * arguments so they reuse the same draws and precomputed summaries. */
 export function memo<A extends (number | string | boolean)[], T>(compute: (...args: A) => T) {

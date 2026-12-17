@@ -1,0 +1,76 @@
+[
+  [
+    "Energy change",
+    "\\Delta E=E(y)-E(x)",
+    "Each vertex is one possible solution. An edge means you can get there with one edit. Subtract the current energy from the proposed energy. A positive change is an uphill move."
+  ],
+  [
+    "Energy ratio",
+    "r=e^{-\\Delta E/T}",
+    [
+      "proposal",
+      "symmetric",
+      "raw"
+    ],
+    "For thermal rules this ratio sets the odds. At T = 2 a climb of 2 gives exp(−1) ≈ 0.368. Neighbors only uses the same ratio even if the reverse proposal has a different probability. Threshold and greedy compare costs directly."
+  ],
+  [
+    "Corrected ratio",
+    "r=e^{-\\Delta E/T}\\frac{q_{yx}}{q_{xy}}",
+    [
+      "proposal",
+      "hastings"
+    ],
+    "If y has many neighbors, proposing the reverse move can be harder. Hastings multiplies the thermal ratio by the reverse proposal divided by the forward one. Threshold and greedy ignore this correction."
+  ],
+  [
+    "Metropolis",
+    "a=\\min(1,r)",
+    [
+      "rule",
+      "metropolis"
+    ],
+    "With equal proposals in both directions every non-increasing move passes. At T = 0 only those moves pass. Neighbors + MH multiplies the exponential by the reverse-to-forward proposal ratio before taking the minimum."
+  ],
+  [
+    "Barker",
+    "a=r/(1+r)",
+    [
+      "rule",
+      "barker"
+    ],
+    "The odds r equal exp(−ΔE/T), times the proposal correction under Neighbors + MH. Even downhill moves can fail. Equal energies with symmetric proposals give a coin toss."
+  ],
+  [
+    "Lazy Metropolis",
+    "a=\\tfrac12\\min(1,r)",
+    [
+      "rule",
+      "lazy"
+    ],
+    "Flip a fair coin before the usual Metropolis test. One outcome forces a hold. The odds r include the proposal correction when Neighbors + MH is selected."
+  ],
+  [
+    "Threshold",
+    "a=\\mathbf1\\{\\Delta E\\le T\\}",
+    [
+      "rule",
+      "threshold"
+    ],
+    "T now sets a hard budget for a single climb. The proposal is still random but acceptance has no coin toss. This rule need not produce a Gibbs distribution."
+  ],
+  [
+    "Greedy",
+    "a=\\mathbf1\\{\\Delta E\\le0\\}",
+    [
+      "rule",
+      "greedy"
+    ],
+    "Take every downhill or level move. A strict local minimum is absorbing. Temperature is ignored."
+  ],
+  [
+    "Move to a neighbor",
+    "P_{xy}=q_{xy}a_{xy}",
+    "First draw a proposal y from q, then accept with probability a. For x ≠ y multiply those chances. Any probability left over stays at x. The white tick is the next uniform draw u. It must fall inside the mint part of the bar."
+  ]
+]

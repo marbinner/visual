@@ -1,0 +1,41 @@
+{
+  "course": "simulated-annealing",
+  "number": 2,
+  "chapter": "One move at a time",
+  "review": [
+    "annealing"
+  ],
+  "explore": {
+    "goal": "Where do rejected moves go?",
+    "action": "Rows are starting nodes. Click row C, column C. Cool the graph and compare the diagonal with the two uphill entries in that row.",
+    "label": "Freeze at C",
+    "set": {
+      "start": 2,
+      "temperature": 0,
+      "schedule": "fixed",
+      "network": "bridge",
+      "proposal": "symmetric",
+      "rule": "metropolis",
+      "probe": 18,
+      "step": 0
+    },
+    "notice": "C can still move to B. Attempts to reach D or E fail, so the diagonal collects two thirds of the row. Zero temperature can still allow motion."
+  },
+  "formula": "μₜ₊₁ = μₜ Pₜ",
+  "theory": "A row gives every possible next state given the current one. No earlier history enters the decision once you know the node and the current temperature. With a fixed schedule the same matrix repeats. Cooling produces a time-dependent Markov chain.",
+  "simulate": "Click a cell to pin it. Drag time under a fixed temperature. The row stays put while its contribution to the next distribution changes. Switch to Geometric to see the matrix itself change. Follow walk returns to the sampled proposal.",
+  "steps": [
+    "Write an initial row vector with 1 at the starting node and 0 elsewhere. After one step it equals that node’s row of P₀.",
+    "After two steps, entry j is the sum over intermediate nodes i of P₀(start,i) times P₁(i,j). Each term is the probability of one two-step route.",
+    "Continue in chronological order to get μₜ = μ₀P₀P₁⋯Pₜ₋₁. Only if the matrices are constant can you simply take a power of one matrix."
+  ],
+  "question": "A row gives probabilities 0.15 and 0.35 for its only two moves to other nodes. What is the probability of staying?",
+  "hint": "All destinations in a row, including the current node, must account for one full unit of probability.",
+  "choices": [
+    "0.15",
+    "0.50",
+    "0.85"
+  ],
+  "answer": 1,
+  "why": "The two moves use 0.50 in total. The remaining 0.50 stays at the current vertex."
+}

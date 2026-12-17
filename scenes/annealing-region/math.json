@@ -1,0 +1,17 @@
+[
+  [
+    "Inside now",
+    "\\mu_t(S)=\\sum_{i\\in S}\\mu_t(i)",
+    "A ring shows the current probability of each node. Add the probabilities of the mint nodes. The result is the fraction inside S at that time across infinitely many runs from the given start."
+  ],
+  [
+    "Ever visited",
+    "\\Pr(\\tau_S\\le t)=1-\\Pr(\\tau_S>t)",
+    "τ is the first time the chain enters S, including time zero. Once a path enters, it counts as a hit forever. The calculation moves all unvisited probability forward and counts only first arrivals."
+  ],
+  [
+    "Frozen Gibbs",
+    "\\pi_T(i)\\propto e^{-E_i/T}",
+    "For Equal edge or Neighbors + MH with a thermal rule, hold the current T fixed to obtain this stationary law. Neighbors only adds a degree factor. For greedy and threshold, purple is just the Gibbs reference. At T = 0 the curve uses the cold limit."
+  ]
+]

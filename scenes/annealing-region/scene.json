@@ -1,0 +1,26 @@
+{
+  "id": "annealing-region",
+  "version": 1,
+  "title": "Probability in a region",
+  "order": 7,
+  "family": "annealing",
+  "presentation": "region",
+  "preview": "region",
+  "description": "Select any subgraph. Compare the probability of being there now with ever reaching it and with equilibrium at the current temperature.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "subgraph",
+    "hitting time",
+    "Markov chain",
+    "probability mass",
+    "first passage",
+    "basins",
+    "equilibrium"
+  ],
+  "defaults": {
+    "start": 0,
+    "temperature": 4,
+    "step": 80
+  }
+}

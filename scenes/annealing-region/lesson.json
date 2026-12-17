@@ -1,0 +1,42 @@
+{
+  "course": "simulated-annealing",
+  "number": 3,
+  "chapter": "Following probability",
+  "review": [
+    "annealing-matrix"
+  ],
+  "explore": {
+    "goal": "How many paths reach the region and then leave?",
+    "action": "Click nodes to define the mint region S. Drag the time marker. The gap between blue and mint counts paths that visited S but are now outside.",
+    "label": "Cool quickly",
+    "set": {
+      "network": "bridge",
+      "rule": "metropolis",
+      "proposal": "symmetric",
+      "temperature": 4,
+      "schedule": "linear",
+      "half": 8,
+      "region": 240,
+      "start": 0,
+      "step": 40
+    },
+    "notice": "Only about 13% of runs are on the right at step 40. Cooling to zero after 16 steps trapped most paths on the left, far from the frozen target."
+  },
+  "formula": "μₜ(S) = Σᵢ∈S μₜ(i)",
+  "theory": "A single walk is either inside S or outside it. The mint line counts the total probability inside now across all possible walks. The blue line accumulates first visits. The dashed curve asks what the current temperature favors if you stop cooling. The lines are computed exactly by matrix updates.",
+  "simulate": "Start at A with fixed T = 4 and select E–H. Compare the blue and mint curves at step 40. Resample several times. The single walk changes while the exact curves stay fixed. Select just G, then invert the region.",
+  "steps": [
+    "Choose a set of vertices S. Give the start a probability of 1 and advance the whole vector by the current transition matrix. Sum entries in S for occupancy.",
+    "Keep a second vector for paths that have never entered S. Begin with zero mass on S. If the starting vertex lies in S, record a hit immediately.",
+    "At each step add the incoming mass of this second vector to the hit count, then clear its entries in S. The same path can never earn a second hit."
+  ],
+  "question": "70% of runs have visited S and 45% are in S now. What fraction visited and are now outside?",
+  "hint": "Every path inside now must already have visited. Split the paths that have visited into two groups.",
+  "choices": [
+    "25%",
+    "45%",
+    "55%"
+  ],
+  "answer": 0,
+  "why": "Subtract current occupancy from the cumulative probability of visiting. The gap is 70% − 45% = 25%."
+}

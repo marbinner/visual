@@ -1,0 +1,79 @@
+/* The same lower bar and edit controls serve all annealing views. */
+#explorer:has(.sa-bar) #stage:has(#study:not([hidden])) {
+  grid-template-rows: auto minmax(266px,1fr) auto auto;
+}
+.sa-bar,.sa-tools,.sa-steps,.sa-bits,.sa-presets,.sa-editor-actions { display:flex; align-items:center; gap:6px }
+.sa-bar { min-width:0; border-top:1px solid #23344e; padding:6px var(--pad); gap:12px }
+.sa-bar button,.sa-edit button,.sa-presets button,.sa-bits button {
+  background:var(--control); font-size:12px; color:#d2e0f2; height:28px; white-space:nowrap
+}
+.sa-bar button:enabled:hover,.sa-edit button:enabled:hover,.sa-bits button:hover,.sa-presets button:hover { background:#2c445e }
+.sa-bar button:disabled { opacity:.42; cursor:default }
+.sa-bar select { height:29px; padding-inline:6px; color:var(--accent); font-weight:550; min-width:0 }
+.sa-bar > select { width:132px }
+.sa-steps { margin-left:auto; gap:4px }
+.sa-steps select { width:57px; color:var(--text) }
+.sa-steps button:first-child { font-size:20px }
+.sa-steps button:nth-child(2) { background:#19414a; color:var(--accent) }
+.sa-status { margin-left:10px; color:#a9bfdc; font:12px var(--mono); white-space:pre }
+.sa-caption { font-size:12px; margin-top:8px; color:#aabfd9; line-height:1.45; text-wrap:pretty }
+.sa-caption + .sa-caption { color:#7ddfd4 }
+.sa-region { margin-top:14px }
+.sa-region h2 { font-size:12px }
+.sa-bits { margin:5px 0; gap:3px }
+.sa-presets { margin:7px 0; gap:3px }
+.sa-presets button,.sa-bits button { height:26px; min-width:0; flex:1; font-size:11px; padding-inline:4px }
+.sa-bits button[aria-pressed=true],.sa-edges button[aria-pressed=true] { background:#205158; color:var(--accent); box-shadow:inset 0 0 0 1px #408885 }
+.sa-edit { width:min(500px,95vw); max-height:91dvh; padding:16px clamp(12px,4vw,24px) }
+.sa-edit h2 { font-size:13px }
+.sa-edit .panel-title h2 { font-size:17px }
+.sa-edit p { font-size:13px; color:#bacee5; margin-bottom:16px }
+.sa-edges,.sa-values { margin:8px 0 15px; display:grid; gap:5px; grid-template-columns:repeat(7,minmax(0,1fr)) }
+.sa-values { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.sa-values input { font:13px var(--mono); background:#0c192b; border:1px solid #3b506f; width:52px; min-width:0; padding:6px; border-radius:5px; color:var(--bright); cursor:text }
+.sa-edges button { height:35px; padding:0; min-width:0 }
+.sa-connectivity { color:#9eb4d2; font-size:12px; margin-bottom:16px }
+.sa-editor-actions button:last-child { margin-left:auto; background:var(--accent); color:#062832; font-weight:600 }
+.sa-editor-actions button:last-child:hover { background:#9bf3ea }
+#explorer:has(.sa-bar) .sliders { margin-top:10px; gap:9px }
+#explorer:has(.sa-bar) aside section { padding-block:13px }
+#explorer:has(.sa-bar) .metrics { margin-top:8px; gap:6px; font-size:12px }
+#explorer:has(.sa-bar) .metrics dd { font-size:12px }
+#explorer:has(.sa-bar) .select-row select { max-width:65%; padding-inline:4px; height:28px }
+#explorer:has(.sa-bar) .layers:has(#display-controls:empty) h2 { display:none }
+#explorer:has(.sa-bar) .sliders label { row-gap:1px }
+@container stage (max-width: 715px) {
+  .sa-status { display:none }
+  .sa-bar { gap:6px; padding-inline:10px }
+}
+@container stage (max-width: 664px) {
+  #stage:has(.sa-bar) #viewport { min-height:468px }
+}
+@container stage (max-width: 407px) {
+  .sa-bar { gap:4px; padding:6px }
+  .sa-bar button { font-size:11px; padding-inline:5px; min-width:22px }
+  .sa-steps { gap:2px }
+  .sa-steps select { width:48px; padding-inline:2px }
+  .sa-tools { gap:3px }
+  .sa-bar > select { flex:1; width:90px; font-size:11px; padding-inline:2px }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:600px) {
+  #explorer:has(.sa-bar) { height:auto; min-height:calc(100svh - var(--bar)) }
+  #explorer:has(.sa-bar) #stage:has(#study:not([hidden])) { grid-template-rows:auto minmax(480px,1fr) auto auto }
+  #explorer:has(.sa-bar) aside { display:grid; grid-template-columns:1fr }
+  #explorer:has(.sa-bar) aside section { grid-column:1; padding-block:10px; margin-inline:var(--pad) }
+  #explorer:has(.sa-bar) .sliders { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 15px }
+  #explorer:has(.sa-bar) .select-row { grid-column:auto; min-width:0; gap:3px }
+  #explorer:has(.sa-bar) .select-row select { flex:1 1 90px; min-width:0; max-width:100%; font-size:11px }
+  #explorer:has(.sa-bar) .sliders label { font-size:12px; min-width:0 }
+  #explorer:has(.sa-bar) #seed { position:static }
+  #explorer:has(.sa-bar) .seed-row { justify-content:space-between }
+  #explorer:has(.sa-bar) #step-out { min-width:7ch }
+}
+@media (min-width:601px) and (max-width:935px) and (orientation:landscape) {
+  #explorer:has(.sa-bar) { min-height:750px }
+  #explorer:has(.sa-bar) #stage:has(#study:not([hidden])) { grid-template-rows:auto minmax(468px,1fr) auto auto }
+}
+@media (max-height:630px) and (min-width:936px) {
+  #explorer:has(.sa-bar) { min-height:570px }
+}

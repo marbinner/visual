@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+<rect width="480" height="240" fill="#0d1a2f"/>
+<path d="M38 120 111 44 184 120 111 196Z M184 120H296L369 44 442 120 369 196 296 120" fill="none" stroke="#436180" stroke-width="4"/>
+<path d="M184 120 111 44 M184 120 111 196" stroke="#69e0d1" stroke-width="5"/><path d="M184 120H261 M250 112L264 120 250 128" fill="none" stroke="#ffc477" stroke-width="5"/>
+<circle cx="38" cy="120" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="38" y="129" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">2</text>
+<circle cx="111" cy="44" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="111" y="53" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">3</text>
+<circle cx="184" cy="120" r="27" fill="#ffc477" stroke="#fff1ce" stroke-width="3"/><text x="184" y="129" text-anchor="middle" font-size="25" font-family="monospace" fill="#112031">4</text>
+<circle cx="111" cy="196" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="111" y="205" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">5</text>
+<circle cx="296" cy="120" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="296" y="129" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">6</text>
+<circle cx="369" cy="44" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="369" y="53" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">3</text>
+<circle cx="442" cy="120" r="27" fill="#322f5a" stroke="#b4a3ff" stroke-width="3"/><text x="442" y="129" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">0</text>
+<circle cx="369" cy="196" r="27" fill="#143449" stroke="#69e0d1" stroke-width="3"/><text x="369" y="205" text-anchor="middle" font-size="25" font-family="monospace" fill="#eaf4ff">1</text>
+</svg>

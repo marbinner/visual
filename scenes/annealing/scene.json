@@ -1,0 +1,20 @@
+{
+  "id": "annealing",
+  "version": 1,
+  "title": "Simulated annealing",
+  "order": 6,
+  "family": "annealing",
+  "description": "Visit an eight-state graph. Set the temperature and see exactly why a move to a higher energy is sometimes worth taking.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "state space",
+    "graph",
+    "neighbors",
+    "neighbourhood",
+    "Metropolis",
+    "simulated annealing",
+    "Markov chain"
+  ],
+  "defaults": {}
+}

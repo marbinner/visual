@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+<rect width="480" height="240" fill="#0d1a2f"/>
+<g fill="none" stroke-width="5"><path d="M34 31H445M34 90H445M34 147H445M34 206H445" stroke="#263651" stroke-width="2"/><path d="M34 206C150 206 132 32 446 32" stroke="#7eafff"/><path d="M34 88H446" stroke="#b4a3ff" stroke-dasharray="9 6"/><path d="M34 206C150 206 121 92 446 90" stroke="#69e0d1"/><path d="M221 19V217" stroke="#ffc477" stroke-width="3"/></g>
+</svg>

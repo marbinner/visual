@@ -133,7 +133,14 @@ async function open() {
             (result) => result.instance.exports,
           ),
         import('./host.ts'),
-        scene.stylesheet ? loadStyle(file(entry.replace('index.js', 'style.css')), signal) : undefined,
+        scene.stylesheet
+          ? loadStyle(
+              file(
+                scene.stylesheet === 'family' ? 'web/style.css' : entry.replace('index.js', 'style.css'),
+              ),
+              signal,
+            )
+          : undefined,
       ]);
       if (signal.aborted) return;
       checkScene(scene, id, family.config);

@@ -1,0 +1,12 @@
+[
+  [
+    "Stay",
+    "P_{ii}=1-\\sum_{j\\ne i}P_{ij}",
+    "Each row must add up to 1. The diagonal is the chance of proposing the current vertex plus the chance of rejecting a different proposal. Blank entries are zero."
+  ],
+  [
+    "Advance the distribution",
+    "\\mu_{t+1}(j)=\\sum_i\\mu_t(i)P_t(i,j)",
+    "μₜ(i) is the probability of starting this step at i. To obtain the next probability at j, weight each entry in column j by the mass in its row, then add. The footer shows the result for the selected column."
+  ]
+]

@@ -5,7 +5,7 @@ import { controls, fill, rename, showSettings } from './controls.ts';
 import { display } from './display.ts';
 import { $ } from './dom.ts';
 import { connect } from './graphics.ts';
-import { stateFrom, checkScene, fields, valid, boundFields } from './schema.ts';
+import { stateFrom, checkScene, fields, valid, boundFields, slug } from './schema.ts';
 import { study } from './study.ts';
 
 // A host owns the controls, graphics and input for one presentation.
@@ -21,10 +21,23 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
   const inputs = controls(config, change, signal);
   const activity = document.createElement('div');
   activity.className = 'activity';
+  let speed = 1;
   const experiment = family.create({
     model,
     readout,
     activity,
+    pause,
+    setSpeed(factor) {
+      if (!Number.isFinite(factor) || factor <= 0) throw new RangeError('Invalid playback speed');
+      if (playing) playing = { step: Number(state.step), start: performance.now() };
+      speed = factor;
+    },
+    openWithSettings(id) {
+      if (!slug(id) || id === scene.id) return;
+      pause();
+      history.replaceState(null, '', link());
+      location.hash = snapshot({ ...scene, id }, state, camera());
+    },
     showSettings,
     legend,
     signal,
@@ -187,7 +200,7 @@ export function createHost(key: string, family: Family, model: Model, fail: (err
         const elapsed = Math.max(0, time - playing.start);
         const step = Math.min(
           timeline.last,
-          playing.step + Math.floor((elapsed * timeline.rate) / 1000),
+          playing.step + Math.floor((elapsed * timeline.rate * speed) / 1000),
         );
         dirty ||= state.step !== step;
         state.step = step;

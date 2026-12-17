@@ -2,6 +2,12 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Simulated annealing](https://marbinner.github.io/visual/#/catalog?course=simulated-annealing)
+
+[Start at a single node](https://marbinner.github.io/visual/#/annealing). Watch the gold proposal, compare the uniform draw with its acceptance probability and press **Step**. The arrows show the chance of actually moving. **Edit graph** changes energies and edges. Press `v` to lift the nodes to their energy heights.
+
+The selector below the plot carries your settings to [the transition matrix](https://marbinner.github.io/visual/#/annealing-matrix) or [region probabilities](https://marbinner.github.io/visual/#/annealing-region). Select any subset of nodes to compare current occupancy, first visits and the distribution favored by the current temperature. The chart tracks all possible walks exactly. Resampling changes the single walk.
+
 ## [Tensor practice](https://marbinner.github.io/visual/#/tensors)
 
 Solve a contraction one entry at a time or [fill a whole output](https://marbinner.github.io/visual/#/tensors?task=fill). Step through its terms with `,` and `.`, try the next output with `]`, or press `i` to type an answer. Choose from 19 operations, including double contractions, attention scores and batched products. Practice output shapes, summed indices, term counts and explicit einsum notation. [Explore a double contraction](https://marbinner.github.io/visual/#/tensors?operation=double&task=explore) or [start mixed practice](https://marbinner.github.io/visual/#/tensors?task=mixed&shuffle=true). The [trainer guide](families/tensors/README.md) covers custom expressions and scoring.
