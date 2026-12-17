@@ -60,6 +60,10 @@ export async function openSite(t, renderer = 'Canvas', engine = chromium, option
   const response = await page.goto(initial ? url + '#/' + initial : url);
   assert.equal(response.status(), 200);
   assert.match((await model).headers()['content-type'], /^application\/wasm/);
+  await page.waitForFunction(
+    () => !document.getElementById('explorer').inert || !document.getElementById('problem').hidden,
+  );
+  assert.equal(await page.locator('#reason').textContent(), '', 'Failed to load the experiment');
   await page.locator('#loading').waitFor({ state: 'hidden' });
   assert.match((await page.locator('#renderer').innerText()).trim(), new RegExp('^' + renderer));
   return { page, url };

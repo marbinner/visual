@@ -1,0 +1,22 @@
+[
+  [
+    "Finish at H",
+    "V_H(i)=\\mathbf1\\{i\\in S\\}",
+    "The deadline H is step 512. We count being in S at that step. V is one for each target state and zero for the others. Your target can include any number of nodes."
+  ],
+  [
+    "Forecast",
+    "V_t=P_t V_{t+1}",
+    "Use a column of eight probabilities. For each current node i, multiply each possible next node’s forecast by its transition probability from i. Adding that row’s products gives the chance of finishing in S if you start at i now."
+  ],
+  [
+    "All walks",
+    "\\mu_t V_t=\\mu_H(S)",
+    "A row of probabilities moves forward, and a column of forecasts moves backward. Multiply them at any step t. The result is always the same total chance of finishing in the target."
+  ],
+  [
+    "One walk",
+    "M_t=V_t(X_t)",
+    "A particular path moves to a new forecast after every step. Its expected next forecast equals its present one. This property is called a martingale. The faint line shows later values for this seed."
+  ]
+]

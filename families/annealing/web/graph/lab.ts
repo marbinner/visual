@@ -13,6 +13,7 @@ export const subjects = {
   'annealing-schedules': 'Schedules',
   'annealing-temperature': 'Time × heat',
   'annealing-order': 'Order matters',
+  'annealing-forecast': 'Forecast',
   'annealing-ensemble': 'Many walks',
   'annealing-cut-space': 'Cut cube',
 } as const;
@@ -32,6 +33,7 @@ export type Detail = {
   evidence: string;
   hint: string;
   active?: number;
+  forecast?: (i: number) => number;
   comparison?: { mass: (i: number) => number; maxGap: number };
   edge?: number;
   path?: number[];

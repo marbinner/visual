@@ -133,17 +133,21 @@ export function trajectory(data: Float64Array, g: World, paths?: Uint8Array) {
       best: at(t, 'best'),
     };
   }
-  // Apply an existing transition to a distribution without building an
-  // entire Step. Useful for comparing two orders of the very same matrices.
-  function advance(t: number, from: Float64Array, to: Float64Array) {
+  // A distribution advances as a row vector. A forecast propagates in
+  // the other direction as a column, using exactly the same stored matrix.
+  function apply(t: number, from: Float64Array, to: Float64Array, direction: 'forward' | 'backward') {
     const offset = prefix + t * stride + 32;
     to.fill(0);
     for (let i = 0; i < 8; i++) {
-      if (!from[i]) continue;
-      for (let j = 0; j < 8; j++) to[j] += from[i] * data[offset + i * 8 + j];
+      const start = offset + i * 8;
+      if (direction === 'forward') {
+        for (let j = 0; j < 8; j++) to[j] += from[i] * data[start + j];
+      } else {
+        for (let j = 0; j < 8; j++) to[i] += data[start + j] * from[j];
+      }
     }
   }
-  return { g, at, frame, paths, advance };
+  return { g, at, frame, paths, apply };
 }
 export type Trace = ReturnType<typeof trajectory>;
 export type Step = ReturnType<Trace['frame']>;

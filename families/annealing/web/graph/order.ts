@@ -19,7 +19,7 @@ export function reversed(trace: Trace, m: number, region: number) {
     for (let i = 0; i < 8; i++) if (region & (1 << i)) mass[t] += row[i];
     if (t === last) break;
     const next = law.subarray((t + 1) * 8, (t + 2) * 8);
-    trace.advance(index(t), row, next);
+    trace.apply(index(t), row, next, 'forward');
     row = next;
   }
   return {

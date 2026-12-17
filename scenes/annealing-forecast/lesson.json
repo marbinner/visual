@@ -1,0 +1,45 @@
+{
+  "course": "simulated-annealing",
+  "number": 11,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing",
+    "annealing-matrix",
+    "annealing-region"
+  ],
+  "explore": {
+    "goal": "Which move gives you the best chance of finishing at G?",
+    "action": "Compare B and E in the table. Moving to E costs more energy, yet it opens a path to G. Follow the gold proposal and watch the forecast change.",
+    "label": "Take the first step",
+    "set": {
+      "step": 1,
+      "seed": 42,
+      "network": "bridge",
+      "start": 2,
+      "region": 64,
+      "temperature": 2,
+      "half": 64,
+      "schedule": "geometric",
+      "proposal": "symmetric",
+      "rule": "metropolis"
+    },
+    "notice": "The climb to E raises this walk’s forecast from 43.48% to 73.61%. Staying at C would have left it at 42.91%. Across all walks the average stays at 43.48%."
+  },
+  "formula": "Vₜ(i) is the probability of finishing in S at step 512 if the walk is at i at time t.",
+  "theory": "Each ring answers a separate question. If you were at this node now, how likely would a good finish be? These eight probabilities can sum to more than one. The curve follows the forecasts for one walk. Its next value is uncertain, but its average over the possible moves is exactly its current value.",
+  "simulate": "Select G and scrub to step 512. Every ring is either empty or full. Go back one step. Only G and its neighbors can still finish there. Keep going backward, then use Fixed to see when the choice of starting node begins to matter. Resample to change the path while keeping the purple average.",
+  "steps": [
+    "At time H write 1 on each target node and 0 on every other node. This is the forecast when there are no moves left.",
+    "For t = H − 1 back to 0, compute the forecasts one step earlier. From C, the chance to move to E is 12.26%. Its 73.61% forecast contributes about 9.03 percentage points. Include staying at C when adding the products.",
+    "To average across all possible current nodes, weight each forecast by its current probability. Since μₜPₜ = μₜ₊₁, this average equals μₜ₊₁Vₜ₊₁ at the next step. Repeat to reach μ_H(S)."
+  ],
+  "question": "The forecast at C is 40%. After a particular move it becomes 75%. What must still equal 40%?",
+  "hint": "Include both moves to neighbors and the chance of staying at C.",
+  "choices": [
+    "The chance of accepting the next proposal.",
+    "The average of all next forecasts weighted by their transition probabilities from C.",
+    "The fraction of nodes in the target."
+  ],
+  "answer": 1,
+  "why": "Before observing the move, sum the products in the table. That sum is the current forecast. A particular move can give a different forecast once you see where you landed."
+}

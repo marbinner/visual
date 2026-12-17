@@ -118,13 +118,16 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
   const spatial = s.view === '3d',
     mass = region || d.map === 'mass';
   const { small, x, width } = box(b);
+  const probability = d.forecast ?? k.mass;
   const title = spatial
     ? 'Energy heights'
-    : d.comparison
-      ? 'The two distributions'
-      : mass
-        ? 'State probabilities'
-        : 'State graph';
+    : d.forecast
+      ? 'Chance to finish in target'
+      : d.comparison
+        ? 'The two distributions'
+        : mass
+          ? 'State probabilities'
+          : 'State graph';
   const info = mass
     ? 't = ' + s.step + '   ·   T = ' + number(k.temperature)
     : names[source] + '   ·   E = ' + g.energy[source];
@@ -200,7 +203,7 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
     const p = points[i],
       active = i === source,
       selected = !!(s.region & (1 << i));
-    const chance = k.mass(i),
+    const chance = probability(i),
       adjacent = g.adjacent[source].includes(i);
     const color = mass
       ? region && selected
@@ -292,7 +295,7 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
       rect(ctx, p[0] - 22, p[1] - 8, 44, 16, night);
       label(
         ctx,
-        percent(k.mass(i)),
+        percent(probability(i)),
         p[0],
         p[1],
         region && s.region & (1 << i) ? mint : blue,
@@ -305,17 +308,19 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
   ctx.restore();
   if (foot === 50) history(frame, b, c);
   else {
-    const legend = d.comparison
-      ? 'Inner = forward   ·   Outer = reversed   ·   Gold = forward walk'
-      : d.map === 'flow'
-        ? 'Boundary flow   ·   Mint in   ·   Pink out'
-        : d.path
-          ? 'Gold path · numbers are energies'
-          : region
-            ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
-            : mass
-              ? 'Ring = probability   ·   Gold = walk'
-              : 'Gold = current or proposed   ·   Number = energy';
+    const legend = d.forecast
+      ? 'Mint = target   ·   Ring = chance from here   ·   Gold = walk'
+      : d.comparison
+        ? 'Inner = forward   ·   Outer = reversed   ·   Gold = forward walk'
+        : d.map === 'flow'
+          ? 'Boundary flow   ·   Mint in   ·   Pink out'
+          : d.path
+            ? 'Gold path · numbers are energies'
+            : region
+              ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
+              : mass
+                ? 'Ring = probability   ·   Gold = walk'
+                : 'Gold = current or proposed   ·   Number = energy';
     label(ctx, legend, x + width * 0.5, b.y + b.h - 14, dim, small ? 10 : 12, 'center', width);
   }
   return (p: { x: number; y: number }) => nearest(points, p, radius + 6);

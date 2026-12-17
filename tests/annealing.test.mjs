@@ -6,6 +6,7 @@ import { firefox } from 'playwright';
 
 import { lowPass } from '../families/annealing/web/graph/barriers.ts';
 import { observe } from '../families/annealing/web/graph/ensemble.ts';
+import { forecastTable } from '../families/annealing/web/graph/forecast.ts';
 import {
   config,
   contract,
@@ -506,4 +507,62 @@ test('Max gap selects the subset attaining the TV distance at this step', async 
         document.querySelector('#stage').getBoundingClientRect().right,
     ),
   );
+});
+
+test('node forecasts work backward, and their forward average agrees at every time', async () => {
+  const simulate = simulator(await model());
+  for (const schedule of schedules)
+    for (const [index, rule] of rules.entries()) {
+      const region = [64, 165, 0, 255, 6][index];
+      const network = ['bridge', 'bypass', 'cube', 'flat', 'custom'][index];
+      const trace = simulate(
+        stateFrom(config, {
+          defaults: {
+            schedule,
+            rule,
+            region,
+            network,
+            custom: '12345678:0000001',
+            proposal: proposals[index % 3],
+            temperature: 2,
+            half: 64,
+          },
+        }),
+      );
+      const h = forecastTable(trace, region);
+      for (let t = 0; t <= last; t++) {
+        const k = trace.frame(t);
+        let average = 0;
+        for (const i of nodes) {
+          const expected =
+            t === last ? (region >> i) & 1 : nodes.reduce((sum, j) => sum + k.p(i, j) * h(t + 1, j), 0);
+          close(h(t, i), expected);
+          average += k.mass(i) * h(t, i);
+        }
+        close(average, trace.at(last, 'mass'));
+      }
+    }
+});
+
+test('forecasts distinguish a conditional next state from the chance over all paths', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 375, height: 812 } },
+    'annealing-forecast',
+  );
+  const formula = page.locator('.calculation');
+  assert.match(await formula.innerText(), /From C.*43\.48%.*If next at E.*73\.61%/);
+  await page.getByRole('button', { name: 'Take the first step' }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /From E.*73\.61%/);
+  assert.match(await page.locator('#summary').innerText(), /All walks 43\.48%/);
+  await page.locator('#viewport').press('G');
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /Outside the target.*0%/);
+  await page.getByRole('button', { name: 'Invert', exact: true }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /Inside the target.*100%/);
+  assert.match(await page.locator('#summary').innerText(), /All walks 56\.52%/);
 });

@@ -1,0 +1,32 @@
+{
+  "id": "annealing-forecast",
+  "version": 1,
+  "title": "Forecast the finish",
+  "order": 94,
+  "family": "annealing",
+  "presentation": "forecast",
+  "preview": "forecast",
+  "description": "Give every state a chance of reaching a good finish. Work backward from the target, compare possible moves and watch the forecast change along a single walk.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "backward equation",
+    "martingale",
+    "conditional probability",
+    "Markov chain",
+    "dynamic programming",
+    "value function",
+    "cost",
+    "subgraph",
+    "search",
+    "temperature"
+  ],
+  "defaults": {
+    "temperature": 2,
+    "schedule": "geometric",
+    "half": 64,
+    "start": 2,
+    "step": 0,
+    "region": 64
+  }
+}
