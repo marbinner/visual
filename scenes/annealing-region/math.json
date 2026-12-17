@@ -9,9 +9,7 @@
     "\\Pr(\\tau_S\\le t)=1-\\Pr(\\tau_S>t)",
     "τ is the first time the chain enters S, including time zero. Once a path enters, it counts as a hit forever. The calculation moves all unvisited probability forward and counts only first arrivals."
   ],
-  [
-    "Frozen weights",
-    "\\pi_T(i)\\propto w_i e^{-E_i/T}",
-    "Use wᵢ = 1 for Equal edge or Neighbors + MH. With Neighbors only, the thermal rules use wᵢ equal to the node’s degree, or one at an isolated node. For greedy and threshold this is a Gibbs reference with wᵢ = 1. At zero temperature take the cold limit."
-  ]
+  {
+    "include": "frozen"
+  }
 ]

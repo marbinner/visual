@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import katex from 'katex';
 
+import { slug } from '../runtime/schema.ts';
+
 // The TeX compiler is a build dependency only. Keep local font files behind
 // the stylesheet so a direct link downloads just the faces its formulas use.
 export function addMathAssets(shell) {
@@ -17,6 +19,22 @@ export function addMathAssets(shell) {
   for (const file of readdirSync(join(dir, 'fonts'))) {
     if (file.endsWith('.woff2')) shell.set('math/fonts/' + file, readFileSync(join(dir, 'fonts', file)));
   }
+}
+
+// Expand a family's shared equations once, before resolving mathFrom.
+// Keep includes one level deep so the number of formulas is explicit.
+export function expandMath(id, expressions, groups) {
+  if (!Array.isArray(expressions)) return expressions;
+  return expressions.flatMap((item) => {
+    if (Array.isArray(item)) return [item];
+    const name = item?.include;
+    if (!slug(name) || Object.keys(item).length !== 1 || !groups || !Object.hasOwn(groups, name))
+      throw new Error(id + ': unknown formula group ' + String(name));
+    const group = groups[name];
+    if (!Array.isArray(group) || !group.length || !group.every(Array.isArray))
+      throw new Error(id + ': invalid formula group ' + name);
+    return group;
+  });
 }
 
 export function typeset(id, expressions, config, fragments = new Map()) {

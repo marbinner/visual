@@ -18,7 +18,7 @@ import { build } from 'esbuild';
 import { bindModel } from '../runtime/model.ts';
 import { checkConfig, checkScene, slug, pageSize, stateFrom } from '../runtime/schema.ts';
 import { courses } from './courses.mjs';
-import { addMathAssets, typeset } from './math.mjs';
+import { addMathAssets, expandMath, typeset } from './math.mjs';
 import { planReplays } from './replay.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -115,10 +115,15 @@ export function writeScenes(out, scenes, families, home) {
   const { outlines, links } = courses(records);
   // Resolve shared equations at build time. Only a local math.json can
   // supply another scene, so this stays one lookup even for long preset chains.
-  const formulas = new Map(records.map(({ id, math }) => [id, math]));
+  const formulas = new Map(
+    records.map(({ id, scene, math }) => [
+      id,
+      expandMath(id, math, families.get(scene?.family)?.groups),
+    ]),
+  );
   const fragments = new Map();
   for (const course of outlines) json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
-  for (const { id, scene, lesson, math } of records) {
+  for (const { id, scene, lesson } of records) {
     if (ids.has(id)) throw new Error('Duplicate scene ' + id);
     ids.add(id);
     const family = families.get(scene?.family);
@@ -126,7 +131,8 @@ export function writeScenes(out, scenes, families, home) {
     const config = family.configs.get(scene.presentation ?? '');
     if (!config) throw new Error(id + ': unknown presentation ' + scene.presentation);
     checkScene(scene, id, config);
-    const expressions = math === undefined ? formulas.get(scene.mathFrom) : math;
+    const local = formulas.get(id);
+    const expressions = local === undefined ? formulas.get(scene.mathFrom) : local;
     if (scene.mathFrom && expressions === undefined)
       throw new Error(id + ': missing math.json in ' + scene.mathFrom);
     if (lesson?.explore) {
@@ -219,7 +225,9 @@ export async function packageSite(out, scenesDir = join(root, 'scenes')) {
     }
     files.set('model.wasm', bytes);
     const rev = bundle(join(out, 'families', id), files);
-    families.set(id, { configs, rev, assets: new Set(files.keys()) });
+    const pathToGroups = join(root, 'families', id, 'math-groups.json');
+    const groups = existsSync(pathToGroups) ? JSON.parse(readFileSync(pathToGroups, 'utf8')) : undefined;
+    families.set(id, { configs, rev, assets: new Set(files.keys()), groups });
   }
   const scenes = directories(scenesDir).map((id) => ({
     id,

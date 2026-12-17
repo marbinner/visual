@@ -138,3 +138,42 @@ test('adding a preset requires just one scene file and leaves the shell and fami
     /Duplicate/,
   );
 });
+
+test('family formulas expand in place before preset reuse and still validate selectors', (t) => {
+  const out = mkdtempSync(join(tmpdir(), 'visual-equations-'));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  const id = 'walk-copy';
+  const groups = { common: [['Conditional', 'y', ['kind', 'gaussian'], 'Use when Gaussian.']] };
+  const family = {
+    rev: '123456789abc',
+    configs: new Map([['', config]]),
+    assets: new Set(['web/preview.svg']),
+    groups,
+  };
+  const families = new Map([[walk.family, family]]);
+  const write = (name = 'common') =>
+    writeScenes(
+      out,
+      [
+        { id, scene: { ...walk, id, mathFrom: walk.id } },
+        { id: walk.id, scene: walk, math: [['Start', 'x'], { include: name }, ['End', 'z']] },
+      ],
+      families,
+      walk.id,
+    );
+  write();
+  const math = read(join(out, 'scenes', id, 'scene.json')).math;
+  assert.deepEqual(math, read(join(out, 'scenes', walk.id, 'scene.json')).math);
+  assert.deepEqual(
+    math.map(([label]) => label),
+    ['Start', 'Conditional', 'End'],
+  );
+  assert.deepEqual(math[1].slice(2), groups.common[0].slice(2));
+  assert.throws(() => write('absent'), /unknown formula group/);
+  for (const common of [[], [{ include: 'common' }]]) {
+    groups.common = common;
+    assert.throws(() => write(), /invalid formula group/);
+  }
+  groups.common = [['Conditional', 'y', ['kind', 'missing']]];
+  assert.throws(() => write(), /invalid equation selector/);
+});
