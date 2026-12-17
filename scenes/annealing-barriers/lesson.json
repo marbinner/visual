@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 7,
+  "number": 8,
   "chapter": "Temperature and search",
   "review": [
     "annealing-flow",

@@ -59,7 +59,13 @@ export const order: Setup = () => {
     return {
       title: 'Region ' + group,
       map: 'region',
-      comparison: { mass, maxGap },
+      rings: {
+        title: 'The two distributions',
+        legend: 'Inner = forward   ·   Outer = reversed   ·   Gold = forward walk',
+        inner: k.mass,
+        outer: mass,
+      },
+      maxGap,
       metrics: [
         ['Forward', percent(forward, 2)],
         ['Reversed', percent(backward, 2)],

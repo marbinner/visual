@@ -7,6 +7,7 @@ export const subjects = {
   'annealing-matrix': 'Matrix',
   'annealing-region': 'Region mass',
   'annealing-flow': 'Boundary flow',
+  'annealing-memory': 'Region memory',
   'annealing-equilibrium': 'Equilibrium',
   'annealing-acceptance': 'Acceptance',
   'annealing-barriers': 'Barriers',
@@ -33,8 +34,14 @@ export type Detail = {
   evidence: string;
   hint: string;
   active?: number;
-  forecast?: (i: number) => number;
-  comparison?: { mass: (i: number) => number; maxGap: number };
+  rings?: {
+    title: string;
+    legend: string;
+    inner: (i: number) => number;
+    outer?: (i: number) => number;
+    caption?: (i: number) => string;
+  };
+  maxGap?: number;
   edge?: number;
   path?: number[];
   map?: 'region' | 'flow' | 'mass' | 'energy';

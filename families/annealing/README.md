@@ -57,6 +57,22 @@ Start a probability row vector $\mu_0$ at the chosen node. Propagate it with $\m
 
 Even a stationary distribution need not describe a particular run after many moves. Try [the flat ring](https://marbinner.github.io/visual/#/annealing-region?network=flat&start=0&region=85&step=12&rule=metropolis). Every move changes parity, so the probability of being in A, C, E or G alternates between zero and one. Switch to Lazy Metropolis. For more on reversibility, periodicity and total variation see [Levin and Peres, Markov Chains and Mixing Times](https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf).
 
+### Can one region act like a single state?
+
+[When a region has memory](https://marbinner.github.io/visual/#/annealing-memory) tracks only whether a walk is inside the selected region. Call this label $Y_t$. At step 40, starting from A at fixed temperature 2, consider the walks inside E–H.
+
+| What you know | Share of all walks | Chance of leaving next |
+| --- | ---: | ---: |
+| Just entered from A–D | 1.26% | 33.33% |
+| Already inside at step 39 | 31.76% | 0.63% |
+| Inside now, earlier side hidden | 33.02% | 1.87% |
+
+Every arrival must be at E, the only exit. Most of the other walks are farther from that exit. Knowing $Y_{39}$ changes the prediction for $Y_{41}$ even after fixing $Y_{40}=1$. The sequence of labels therefore fails the Markov property. The original node walk remains Markov.
+
+For a node $j$ in $S$, add its exit probabilities $e_j=\sum_{k\notin S} P_t(j,k)$. Each row of the table averages these values with its own distribution over $j$. For the pooled row this gives $F_{\rm out}/\mu_t(S)$. The calculation normalizes the node probabilities before averaging, which keeps the prediction stable even for tiny groups. A dash marks a group with zero computed probability. Extremely small masses can round to zero in double precision.
+
+Try **a flat ring** with A, B, E and F selected. Every node has one neighbor on each side. No matter how you arrived, either side gives a 50% chance of switching. More generally, at a fixed temperature the [lumpability criterion of Kemeny and Snell, Theorem 6.3.2](https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell_Chapter6.3-4.pdf#page=2) checks that the chance of crossing is constant within each side. The two constants can differ. During cooling, satisfying this condition at each step gives a two-state chain with time-dependent transition probabilities.
+
 ### When should you cool?
 
 [Compare six schedules](https://marbinner.github.io/visual/#/annealing-schedules). Write $u=t/h$ where $h$ gives the first halving time for each cooling curve. The table gives the multiplier of $T_0$.

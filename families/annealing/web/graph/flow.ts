@@ -10,8 +10,10 @@ export const flow: Setup =
   ({ state: s, step: k, graph: g, trace, set }) => {
     const into = trace.at(k.t, 'inflow'),
       out = trace.at(k.t, 'outflow');
-    const value = trace.at(k.t, 'mass'),
-      next = value + into - out;
+    const value = trace.at(k.t, 'mass');
+    // A subtraction can erase a tiny incoming flow if nearly everyone
+    // leaves. Read the propagated mass directly where available.
+    const next = k.t < last ? trace.at(k.t + 1, 'mass') : Math.max(0, value - out) + into;
     const boundary = g.edges.filter(([i, j]) => !!(s.region & (1 << i)) !== !!(s.region & (1 << j)));
     let high = 0;
     for (let t = 0; t <= last; t++) high = Math.max(high, trace.at(t, 'inflow'), trace.at(t, 'outflow'));

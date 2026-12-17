@@ -1,0 +1,44 @@
+{
+  "course": "simulated-annealing",
+  "number": 5,
+  "chapter": "Following probability",
+  "review": [
+    "annealing-matrix",
+    "annealing-region",
+    "annealing-flow"
+  ],
+  "explore": {
+    "goal": "Is “inside the region” enough to predict the next move?",
+    "action": "Compare new arrivals with walks already inside. The inner rings show where arrivals land. How close are they to an exit?",
+    "label": "Try a flat ring",
+    "set": {
+      "network": "flat",
+      "temperature": 2,
+      "rule": "metropolis",
+      "proposal": "symmetric",
+      "start": 0,
+      "region": 51,
+      "schedule": "fixed",
+      "step": 40
+    },
+    "notice": "Each node has one neighbor on each side. The chance of switching sides is 50% from every node, so knowing the side one step ago adds no information."
+  },
+  "formula": "For each group, multiply its conditional node probabilities by their exit chances and add.",
+  "theory": "A Markov chain needs just the present node and time to predict the next move. Hiding the node can change that. For E–H every arrival is at E, the only way out. Walks already inside may be far from E. Learning which side a walk was on one step ago changes the prediction.",
+  "simulate": "Start with E–H. The inner rings show where new arrivals landed. The outer rings show where the others went. Compare the exit labels in 2D. Switch to Shortcut to give arriving walks another way in. Then select only G and ask why the two exit chances now agree.",
+  "steps": [
+    "Write Yₜ = 1 when the walk is inside the selected set and 0 outside. Separate the paths with Yₜ = 1 according to whether Yₜ₋₁ was 0 or 1. Returning after an earlier visit counts as an arrival.",
+    "For each node j inside, add μₜ₋₁(i)Pₜ₋₁(i,j) over the previous nodes i in that group. Divide by the total for that group to get its distribution over j. A dash means the conditioning group is absent.",
+    "From each j sum Pₜ(j,k) over k outside. Average these exit chances under each distribution. Unequal answers disprove the Markov property for the two sides. Equality at one time alone cannot prove it.",
+    "If all nodes on the same side have the same chance of switching sides, any mixture on that side gives the same answer. Check both sides at each time. This condition is called lumpability."
+  ],
+  "question": "Which observation rules out a Markov model for the inside and outside labels alone?",
+  "hint": "Hold the current label and time fixed. Does knowing a previous label help predict the next one?",
+  "choices": [
+    "The walk sometimes returns to the region.",
+    "At one time, new arrivals and those already inside have different chances of leaving next.",
+    "Occupancy changes when the temperature changes."
+  ],
+  "answer": 1,
+  "why": "Both groups share the same time and present label. A difference in exit chances means that the earlier label still tells us something. At the level of individual nodes the walk remains Markov."
+}

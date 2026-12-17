@@ -52,7 +52,11 @@ export const forecast: Setup = () => {
     return {
       title: finish + ' at t = ' + last,
       map: 'region',
-      forecast: here,
+      rings: {
+        title: 'Chance to finish in target',
+        legend: 'Mint = target   ·   Ring = chance from here   ·   Gold = walk',
+        inner: here,
+      },
       metrics: [
         ['From ' + names[i] + ' now', now],
         [

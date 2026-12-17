@@ -1,0 +1,22 @@
+[
+  [
+    "Inside",
+    "Y_t=\\mathbf 1\\{X_t\\in S\\}",
+    "Record a 1 if the node is in the mint set, 0 otherwise. Both groups have a 1 now. New arrivals had a 0 one step ago. The others had a 1."
+  ],
+  [
+    "Exit from a node",
+    "e_j=\\sum_{k\\notin S}P_t(j,k)",
+    "At the present temperature add the chances of moving from j to any outside node. These include the proposal and acceptance probabilities. In 2D look for Exit beside selected nodes."
+  ],
+  [
+    "Leave next",
+    "p_b=\\Pr(Y_{t+1}=0\\mid Y_t=1,Y_{t-1}=b)",
+    "Use b = 0 for new arrivals or b = 1 for the group already inside. Weight each node’s exit chance by its share within that group. The gap is p₀ minus p₁ in percentage points. Breaks in the curves mean a group has zero computed probability. In very cold runs, a tiny mass can round to zero."
+  ],
+  [
+    "All inside",
+    "p=\\frac{F_{\\rm out}}{\\mu_t(S)}",
+    "Divide the probability flowing out in one step by the probability inside now. Equivalently, average the two exit chances weighted by their group sizes when both groups are present. The blue line follows this pooled prediction."
+  ]
+]

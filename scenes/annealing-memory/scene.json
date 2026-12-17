@@ -1,0 +1,26 @@
+{
+  "id": "annealing-memory",
+  "version": 1,
+  "title": "When a region has memory",
+  "order": 95,
+  "family": "annealing",
+  "presentation": "memory",
+  "preview": "memory",
+  "description": "Compare new arrivals with walks that were already in the same subgraph. See when recording only the region loses the Markov property.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "Markov chain",
+    "lumpability",
+    "state aggregation",
+    "memory",
+    "conditional probability",
+    "subgraph",
+    "region",
+    "exit"
+  ],
+  "defaults": {
+    "start": 0,
+    "step": 40
+  }
+}

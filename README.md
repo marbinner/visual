@@ -12,6 +12,7 @@ Use the menu below the graph to carry your settings to [the transition matrix](h
 | --- | --- |
 | How do the acceptance function and cooling rate change the search? | [Probe five rules](https://marbinner.github.io/visual/#/annealing-acceptance) and [race six schedules](https://marbinner.github.io/visual/#/annealing-schedules). |
 | Which temperature makes the target most likely by my deadline? | [Drag across the heatmap](https://marbinner.github.io/visual/#/annealing-temperature) and switch **Inside now** to **Ever visited**. |
+| Does knowing which side a walk was on help predict its next move? | [Compare two groups inside the same region](https://marbinner.github.io/visual/#/annealing-memory), then try a flat ring. |
 | Can two chains at the same temperature remember different histories? | [Reverse the first 128 moves](https://marbinner.github.io/visual/#/annealing-order), then select **Max gap**. |
 | Can an uphill move improve the chance of a good finish? | [Follow a forecast](https://marbinner.github.io/visual/#/annealing-forecast) from C to E. |
 | What does a node represent in a real problem? | [Flip a vertex](https://marbinner.github.io/visual/#/annealing-cut-space) and locate the resulting cut in the state graph. |

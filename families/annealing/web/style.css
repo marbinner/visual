@@ -115,6 +115,10 @@
   .sa-tools:has(.sa-compare) button { padding-inline:4px }
 }
 
+@container stage (570px <= width < 850px) {
+  #stage:has(.sa-bar) .identities { column-gap:2cqw }
+}
+
 /* Keep room for the live result when a solver adds a fifth equation. */
 @container stage (min-width: 850px) {
   #stage:has(.sa-bar) .identities {

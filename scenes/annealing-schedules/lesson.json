@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 8,
+  "number": 9,
   "chapter": "Temperature and search",
   "review": [
     "annealing-region",

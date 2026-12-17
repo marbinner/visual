@@ -118,16 +118,11 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
   const spatial = s.view === '3d',
     mass = region || d.map === 'mass';
   const { small, x, width } = box(b);
-  const probability = d.forecast ?? k.mass;
+  const probability = d.rings?.inner ?? k.mass;
+  const outer = d.rings?.outer;
   const title = spatial
     ? 'Energy heights'
-    : d.forecast
-      ? 'Chance to finish in target'
-      : d.comparison
-        ? 'The two distributions'
-        : mass
-          ? 'State probabilities'
-          : 'State graph';
+    : (d.rings?.title ?? (mass ? 'State probabilities' : 'State graph'));
   const info = mass
     ? 't = ' + s.step + '   ·   T = ' + number(k.temperature)
     : names[source] + '   ·   E = ' + g.energy[source];
@@ -140,7 +135,9 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
     11,
     Math.min(30, Math.floor(Math.min(area.w / 17, area.h / 8) * (spatial ? 0.8 : 1))),
   );
-  const { points, base } = projection(frame, area, c, radius);
+  // Reserve space for a full probability halo even at a boundary node.
+  const inset = mass && !outer && !spatial ? Math.max(0, radius * 0.53 - 5) : 0;
+  const { points, base } = projection(frame, area, c, radius + inset);
   ctx.save();
   clip(ctx, area);
   ctx.lineCap = 'round';
@@ -229,7 +226,7 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
           : adjacent
             ? '#163849'
             : '#1a2e49';
-    if (mass && chance > 0 && !d.comparison)
+    if (mass && chance > 0 && !outer)
       disk(ctx, p, radius + 5 + Math.sqrt(chance) * radius * 0.53, color + '2a', color + '4a', 1);
     disk(ctx, p, radius, fill, color, active || (region && selected) ? 2.4 : 1.5);
     if (mass) {
@@ -241,8 +238,8 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
         ctx.lineWidth = 3.5;
         ctx.stroke();
       }
-      ring(chance, 4, d.comparison ? mint : color);
-      if (d.comparison) ring(d.comparison.mass(i), 9, purple);
+      ring(chance, 4, outer ? mint : color);
+      if (outer) ring(outer(i), 9, purple);
     } else if (active) disk(ctx, p, radius + 5, '', gold + '80', 1.5);
     if (mass && i === k.current)
       disk(ctx, [p[0] + radius * 0.7, p[1] - radius * 0.7], Math.max(4, radius * 0.22), gold, night, 2);
@@ -267,10 +264,11 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
       );
     }
   }
-  if (mass && !spatial && !d.comparison && radius > 13) {
+  if (mass && !spatial && (!outer || d.rings?.caption) && radius > 13) {
     // Lay the short captions out after all nodes. A small star can put a
     // leaf caption directly over its hub if every label goes below.
     const used: Point[] = [];
+    const extent = radius + (outer ? 10 : 5);
     const room = ([x, y]: Point) =>
       x >= area.x + 22 &&
       x <= area.x + area.w - 22 &&
@@ -279,48 +277,43 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
       used.every(([a, b]) => Math.abs(a - x) >= 45 || Math.abs(b - y) >= 17) &&
       points.every(
         ([a, b]) =>
-          Math.hypot(Math.max(0, Math.abs(x - a) - 22), Math.max(0, Math.abs(y - b) - 8)) >= radius + 5,
+          Math.hypot(Math.max(0, Math.abs(x - a) - 22), Math.max(0, Math.abs(y - b) - 8)) >= extent,
       );
     for (const i of nodes) {
+      const caption = d.rings?.caption?.(i) ?? percent(probability(i));
+      if (!caption) continue;
       const [x, y] = points[i];
       const candidates: Point[] = [
-        [x, y + radius + 15],
-        [x, y - radius - 15],
-        [x - radius - 29, y],
-        [x + radius + 29, y],
+        [x, y + extent + 9],
+        [x, y - extent - 9],
+        [x - extent - 24, y],
+        [x + extent + 24, y],
+        [x + extent + 24, y - extent],
+        [x - extent - 24, y - extent],
+        [x + extent + 24, y + extent],
+        [x - extent - 24, y + extent],
       ];
       const p = candidates.find(room);
       if (!p) continue;
       used.push(p);
       rect(ctx, p[0] - 22, p[1] - 8, 44, 16, night);
-      label(
-        ctx,
-        percent(probability(i)),
-        p[0],
-        p[1],
-        region && s.region & (1 << i) ? mint : blue,
-        10,
-        'center',
-        42,
-      );
+      label(ctx, caption, p[0], p[1], region && s.region & (1 << i) ? mint : blue, 10, 'center', 42);
     }
   }
   ctx.restore();
   if (foot === 50) history(frame, b, c);
   else {
-    const legend = d.forecast
-      ? 'Mint = target   ·   Ring = chance from here   ·   Gold = walk'
-      : d.comparison
-        ? 'Inner = forward   ·   Outer = reversed   ·   Gold = forward walk'
-        : d.map === 'flow'
-          ? 'Boundary flow   ·   Mint in   ·   Pink out'
-          : d.path
-            ? 'Gold path · numbers are energies'
-            : region
-              ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
-              : mass
-                ? 'Ring = probability   ·   Gold = walk'
-                : 'Gold = current or proposed   ·   Number = energy';
+    const legend =
+      d.rings?.legend ??
+      (d.map === 'flow'
+        ? 'Boundary flow   ·   Mint in   ·   Pink out'
+        : d.path
+          ? 'Gold path · numbers are energies'
+          : region
+            ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
+            : mass
+              ? 'Ring = probability   ·   Gold = walk'
+              : 'Gold = current or proposed   ·   Number = energy');
     label(ctx, legend, x + width * 0.5, b.y + b.h - 14, dim, small ? 10 : 12, 'center', width);
   }
   return (p: { x: number; y: number }) => nearest(points, p, radius + 6);

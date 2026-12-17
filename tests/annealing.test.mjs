@@ -7,6 +7,7 @@ import { firefox } from 'playwright';
 import { lowPass } from '../families/annealing/web/graph/barriers.ts';
 import { observe } from '../families/annealing/web/graph/ensemble.ts';
 import { forecastTable } from '../families/annealing/web/graph/forecast.ts';
+import { histories } from '../families/annealing/web/graph/memory.ts';
 import {
   config,
   contract,
@@ -565,4 +566,143 @@ test('forecasts distinguish a conditional next state from the chance over all pa
   await nextFrame(page);
   assert.match(await formula.innerText(), /Inside the target.*100%/);
   assert.match(await page.locator('#summary').innerText(), /All walks 56\.52%/);
+});
+
+test('previous sides partition occupancy and their conditional predictions recover the next outflow', async () => {
+  const simulate = simulator(await model());
+  for (const schedule of schedules) {
+    for (const [i, region] of [240, 51, 1, 0, 255, 85].entries()) {
+      const trace = simulate(
+        stateFrom(config, {
+          defaults: {
+            start: 0,
+            schedule,
+            region,
+            half: 12,
+            rule: rules[i % rules.length],
+            proposal: proposals[i % 3],
+            network: ['bridge', 'bypass', 'cube', 'cycle', 'star', 'flat'][i],
+          },
+        }),
+      );
+      const { entered, stayed, pooled, exitFrom } = histories(trace, region);
+      assert.ok(Number.isNaN(entered.exit[0]) && Number.isNaN(stayed.exit[0]));
+      for (let t = 1; t <= last; t++) {
+        const k = trace.frame(t);
+        close(entered.share[t], trace.at(t - 1, 'inflow'));
+        close(entered.share[t] + stayed.share[t], trace.at(t, 'mass'));
+        let flow = 0;
+        for (const g of [entered, stayed, pooled]) {
+          if (!g.share[t]) {
+            assert.ok(Number.isNaN(g.exit[t]));
+            continue;
+          }
+          assert.ok(g.exit[t] >= 0 && g.exit[t] <= 1 + 1e-12);
+          if (g === pooled) continue;
+          close(
+            nodes.reduce((total, j) => total + g.at(t, j), 0),
+            1,
+          );
+          flow += g.share[t] * g.exit[t];
+        }
+        close(flow, trace.at(t, 'outflow'));
+        if (pooled.share[t]) close(pooled.exit[t] * pooled.share[t], flow);
+        for (const j of nodes) {
+          const mass = entered.share[t] * entered.at(t, j) + stayed.share[t] * stayed.at(t, j);
+          close(mass, region & (1 << j) ? k.mass(j) : 0);
+          if (region & (1 << j))
+            close(
+              exitFrom(t, j),
+              nodes.reduce((p, n) => p + (region & (1 << n) ? 0 : k.p(j, n)), 0),
+            );
+        }
+      }
+    }
+  }
+});
+
+test('arrival through a single gate changes the prediction, and a lumpable ring erases the difference', async () => {
+  const simulate = simulator(await model());
+  const defaults = { start: 0, region: 240, temperature: 2 };
+  const trace = simulate(stateFrom(config, { defaults }));
+  const { entered, stayed, pooled } = histories(trace, 240);
+  assert.ok(Number.isNaN(stayed.exit[3]));
+  // At t=4 the group that entered at t=3 and stayed cannot leave next.
+  assert.equal(stayed.exit[4], 0);
+  close(entered.at(40, 4), 1);
+  close(entered.exit[40], 1 / 3);
+  close(stayed.exit[40], 0.00625780206176);
+  close(pooled.exit[40], 0.01871461362591);
+  const flat = simulate(stateFrom(config, { defaults: { ...defaults, network: 'flat', region: 51 } }));
+  const both = histories(flat, 51);
+  for (let t = 2; t <= last; t++) {
+    for (const g of [both.entered, both.stayed, both.pooled]) close(g.exit[t], 0.5);
+  }
+  const alternating = histories(flat, 85);
+  for (let t = 1; t <= last; t++) {
+    assert.ok(Number.isNaN(alternating.stayed.exit[t]));
+    if (t % 2) assert.ok(Number.isNaN(alternating.entered.exit[t]));
+    else close(alternating.entered.exit[t], 1);
+  }
+});
+
+test('region memory compares the same step and handles missing groups on a phone', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 375, height: 812 } },
+    'annealing-memory',
+  );
+  const summary = page.locator('#summary');
+  const formula = page.locator('.calculation');
+  await nextFrame(page);
+  assert.match(
+    await summary.textContent(),
+    /If just entered 33\.33%.*If already inside 0\.63%.*All inside 1\.87%/,
+  );
+  await page.getByRole('button', { name: 'Try a flat ring' }).click();
+  await nextFrame(page);
+  assert.match(await summary.textContent(), /Leave ABEF next.*All inside 50%.*Exit gap 0 pp/);
+  await page.locator('#viewport').press('g');
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /No previous step/);
+  assert.doesNotMatch(await summary.textContent(), /NaN|Infinity/);
+  await page.locator('#viewport').press('G');
+  await nextFrame(page);
+  await page.locator('#viewport').press('v');
+  await nextFrame(page);
+  assert.match(await summary.textContent(), /step 512.*chances.*50% and 50%/);
+  await page.getByRole('button', { name: 'Minima', exact: true }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /No new arrivals/);
+  await page.getByRole('button', { name: 'Invert', exact: true }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /No walks inside/);
+});
+
+test('subnormal region mass still gives a valid conditional exit probability', async () => {
+  const simulate = simulator(await model());
+  for (const rule of ['metropolis', 'barker']) {
+    // The only selected states share the maximum energy on a complete
+    // graph. Rounding the raw outflows individually can give 0 or 150%.
+    const trace = simulate(
+      stateFrom(config, {
+        defaults: {
+          rule,
+          network: 'custom',
+          custom: '0f012f00:fffffff',
+          region: 34,
+          start: 3,
+          proposal: 'raw',
+          schedule: 'geometric',
+          temperature: 1,
+          half: 61,
+        },
+      }),
+    );
+    const { pooled } = histories(trace, 34);
+    assert.ok(pooled.share[510] > 0 && pooled.share[510] < 1e-320);
+    close(pooled.exit[510], 6 / 7);
+  }
 });

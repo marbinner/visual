@@ -78,7 +78,7 @@ export function experiment(subject: Subject, setup: Setup) {
           'Max gap',
           () => {
             pause();
-            if (d.comparison) set('region', d.comparison.maxGap);
+            if (d.maxGap !== undefined) set('region', d.maxGap);
           },
           'Select a region with the largest probability gap',
         ),

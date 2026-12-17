@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 5,
+  "number": 6,
   "chapter": "Following probability",
   "review": [
     "annealing-matrix",
