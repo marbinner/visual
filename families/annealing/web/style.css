@@ -86,3 +86,7 @@
   .sa-tools select { padding-inline:2px; font-size:11px; width:100px }
   .sa-bar:has(.sa-tools select) > select { width:94px }
 }
+
+@container stage (max-width: 440px) {
+  .sa-tools .sa-end { display:none }
+}

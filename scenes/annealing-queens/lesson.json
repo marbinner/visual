@@ -1,0 +1,45 @@
+{
+  "course": "simulated-annealing",
+  "number": 12,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing-acceptance",
+    "annealing-tsp"
+  ],
+  "explore": {
+    "goal": "Why can a solved board become unsolved?",
+    "action": "Gold marks the two rows to exchange. Press Best to find the fewest attacks. Press Space to see whether the walk stays there.",
+    "label": "First solution",
+    "set": {
+      "count": 12,
+      "instance": 1,
+      "edit": "local",
+      "schedule": "geometric",
+      "rule": "metropolis",
+      "temperature": 3,
+      "half": 320,
+      "board": "current",
+      "span": 4096,
+      "seed": 42,
+      "step": 617
+    },
+    "notice": "Instance 1 with seed 42 reaches zero attacks at step 617. Press Space. At positive temperature a later proposal can spoil the board. Best so far keeps the solution."
+  },
+  "formula": "An attack occurs when the row separation equals the column separation. The goal is zero attacking pairs.",
+  "theory": "Swapping two occupied columns keeps every row and column valid. With all pairs allowed, the search graph has n! vertices and n(n−1)/2 edges per vertex. Adjacent swaps still connect the graph but require more moves to transport a queen across the board.",
+  "simulate": "Start with 12 queens. Compare Any rows with Adjacent rows at the same step. Check Best so far. Try a 24 by 24 board and slow the cooling. Watch how the number of attacks changes.",
+  "steps": [
+    "Represent the position by a list of distinct columns. Choose two rows i and j, and exchange the columns at these positions.",
+    "For each diagonal group of size m, add m(m−1)/2 pairs. Summing over both diagonal directions gives the energy.",
+    "Take the new energy minus the old one to get ΔE. Accept or reject, then keep the smallest energy seen. Recording a solution does not terminate the chain."
+  ],
+  "question": "A diagonal contains four queens. How much does this diagonal contribute to the energy?",
+  "hint": "Choose an unordered pair of queens from the four.",
+  "choices": [
+    "Three",
+    "Four",
+    "Six"
+  ],
+  "answer": 2,
+  "why": "Each queen attacks three others on that diagonal. Count the 12 ordered pairs once each way to get 6 unordered pairs."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "annealing-queens",
+  "version": 1,
+  "title": "N-queens",
+  "order": 86,
+  "family": "annealing",
+  "presentation": "queens",
+  "preview": "queens",
+  "description": "Place queens by swapping rows of a permutation. Follow attacking pairs, compare neighborhoods and watch a solution appear and disappear.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "chess",
+    "N queens",
+    "board",
+    "combinatorial optimization",
+    "permutation",
+    "swap",
+    "solutions"
+  ],
+  "defaults": {
+    "instance": 1,
+    "step": 17,
+    "span": 512
+  }
+}

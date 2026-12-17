@@ -44,17 +44,21 @@ export function toolbar(
   sections: Record<string, string>,
   seek: (n: number) => void,
   end: number,
+  picker?: { label: string; select: (value: string) => void },
 ) {
   const root = context.activity;
   root.classList.add('sa-bar');
   const menu = element('select');
-  menu.setAttribute('aria-label', 'Inspect the same settings in another view');
+  menu.setAttribute('aria-label', picker?.label ?? 'Inspect the same settings in another view');
   for (const [id, title] of Object.entries(sections)) menu.add(new Option(title, id));
   menu.value = subject;
   menu.onchange = () => {
     const id = menu.value;
-    menu.value = subject;
-    context.openWithSettings(id);
+    if (picker) picker.select(id);
+    else {
+      menu.value = subject;
+      context.openWithSettings(id);
+    }
   };
   const back = button('‹', () => seek(-1), 'Step back (,)'),
     step = button('Step ›', () => seek(1), 'Step forward (.)');
@@ -73,6 +77,7 @@ export function toolbar(
   buttons.append(back, step, speed);
   root.append(menu, tools, buttons);
   return {
+    menu,
     tools,
     update: (t: number) => {
       back.disabled = t <= 0;

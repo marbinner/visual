@@ -1,0 +1,45 @@
+{
+  "course": "simulated-annealing",
+  "number": 11,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing-barriers",
+    "annealing-schedules"
+  ],
+  "explore": {
+    "goal": "Can a longer route lead to a shorter one?",
+    "action": "Tap the map to preview the dashed edges. Step to decide. Use Climb to find an accepted increase and Best to jump to the shortest tour found.",
+    "label": "See the finish",
+    "set": {
+      "count": 12,
+      "instance": 4,
+      "edit": "local",
+      "schedule": "geometric",
+      "rule": "metropolis",
+      "temperature": 24,
+      "half": 320,
+      "board": "record",
+      "span": 4096,
+      "seed": 42,
+      "step": 4096
+    },
+    "notice": "On instance 4 with seed 42, annealing reaches 365 at step 378. Greedy stops improving at 374. Resample to see whether this advantage lasts."
+  },
+  "formula": "E = total length of the closed tour. Each edit is reversible with equal proposal probability.",
+  "theory": "A vertex of the search graph is one entire tour. Its neighbors are tours one reversal or swap away. The sampler pairs each proposed edit with the same edit of a greedy tour. After the paths diverge, the same positions can hold different cities. Only one run of each algorithm is shown.",
+  "simulate": "Select a 128-move time window. Use Climb and Step a few times. Compare the current and greedy tours at the same time. Then switch from 2-opt to Swap stops. Try 24 cities to see the lower bound.",
+  "steps": [
+    "For stops a, b, …, c, d, reversing b through c preserves all internal undirected distances. Compute the change using the two removed and two new edges.",
+    "At temperature T compare a uniform draw u with the chosen acceptance probability. The white tick on the bar marks u. The record remembers the shortest tour even after the walk leaves it.",
+    "Up to 12 cities, dynamic programming checks all visited subsets and endpoints. Larger instances use a lower bound from a minimum spanning tree on all but one city plus the two cheapest edges incident to that city, maximized over the omitted city."
+  ],
+  "question": "The best 24-city tour is 501 and the lower bound is 436. Which claim follows?",
+  "hint": "One number is the cost of an actual route. The other is a guaranteed floor.",
+  "choices": [
+    "The true optimum is between 436 and 501 inclusive.",
+    "The exact optimum is 436.",
+    "Exactly 65 units can still be saved."
+  ],
+  "answer": 0,
+  "why": "An achievable length is an upper bound on the minimum. A lower bound can be loose. The two would certify optimality if they met."
+}

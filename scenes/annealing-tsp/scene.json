@@ -1,0 +1,28 @@
+{
+  "id": "annealing-tsp",
+  "version": 1,
+  "title": "Traveling salesperson",
+  "order": 9,
+  "family": "annealing",
+  "presentation": "tsp",
+  "preview": "tsp",
+  "description": "Watch 2-opt reconnect cities. Preview a reversal, compare with a greedy tour and track the best route against an exact optimum or a lower bound.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "tour",
+    "TSP",
+    "traveling salesman",
+    "travelling salesman",
+    "2-opt",
+    "permutations",
+    "route planning",
+    "local minima",
+    "greedy"
+  ],
+  "defaults": {
+    "instance": 4,
+    "step": 19,
+    "span": 512
+  }
+}
