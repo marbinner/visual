@@ -1,0 +1,25 @@
+{
+  "id": "annealing-coloring",
+  "version": 1,
+  "title": "Graph coloring",
+  "order": 90,
+  "family": "annealing",
+  "presentation": "coloring",
+  "preview": "coloring",
+  "description": "Eliminate conflicts in a three-coloring. Follow one recoloring at a time and see how extra moves can change which search succeeds.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "graph colouring",
+    "3-coloring",
+    "constraint satisfaction",
+    "Potts model",
+    "conflict",
+    "graph search"
+  ],
+  "defaults": {
+    "instance": 6,
+    "step": 30,
+    "span": 512
+  }
+}

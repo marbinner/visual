@@ -1,0 +1,46 @@
+{
+  "course": "simulated-annealing",
+  "number": 14,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing-region",
+    "annealing-cut-space",
+    "annealing-maxcut"
+  ],
+  "explore": {
+    "goal": "Is the last balance the best balance?",
+    "action": "Each tile belongs to the blue or mint sum. Tap to transfer the outlined number in a preview. Compare the last state with Best so far.",
+    "label": "Compare at end",
+    "set": {
+      "count": 12,
+      "instance": 3,
+      "edit": "local",
+      "schedule": "geometric",
+      "rule": "metropolis",
+      "temperature": 50,
+      "half": 320,
+      "board": "current",
+      "span": 4096,
+      "seed": 42,
+      "step": 4096
+    },
+    "notice": "On instance 3 with seed 42, the final gap is 17. Best so far remembers a gap of 1 at step 300. Allow One or two transfers and compare again."
+  },
+  "formula": "D = blue sum − mint sum. The energy is |D|. Reversing one sign changes D by twice its signed weight.",
+  "theory": "An odd total can never split exactly in half. A small gap can still be a local minimum if every possible transfer overshoots. The mixed neighborhood chooses one or two items with equal probability, keeping all assignments connected while adding shortcuts.",
+  "simulate": "Compare the recorded gap and the current gap. Set the initial temperature to zero and inspect the last partition. Increase it and run again. Switch to One or two to allow simultaneous transfers. Use Resample to check how much the search path matters.",
+  "steps": [
+    "Write the two sums as B and M. The cost is |B − M|. Since B − M = B + M − 2M, every reachable signed sum has the same parity as the total.",
+    "A group of transfers changes D by twice the signed weight that moves. Compute ΔE as |D′| − |D|.",
+    "For an exact check, start with reachable sum zero. Each item adds a shifted copy of the reachable sums. Find the reachable sum closest to half the total. Either group can be named blue to respect the anchor."
+  ],
+  "question": "Blue exceeds mint by 9. A blue item of weight 7 transfers to mint. How does the energy change?",
+  "hint": "Subtract the weight from one group and add it to the other.",
+  "choices": [
+    "It falls by 7.",
+    "It falls by 4.",
+    "It rises by 5."
+  ],
+  "answer": 1,
+  "why": "The signed difference becomes 9 − 14 = −5. The new gap is 5, so the change is 5 − 9 = −4."
+}

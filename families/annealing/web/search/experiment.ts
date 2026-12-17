@@ -134,7 +134,10 @@ export function search(p: Puzzle) {
               : 'ΔE = ' + signed(k.delta) + '   ·   a = ' + percent(k.chance) + '   ·   ' + decision,
           evidence,
           hint: 'Tap to preview · Drag time',
-          disabled: s.schedule === 'fixed' ? ['half'] : [],
+          disabled: [
+            ...(s.schedule === 'fixed' ? ['half' as const] : []),
+            ...(p.kind === 'maxcut' && s.count === 4 ? ['instance' as const] : []),
+          ],
         };
       },
       hit(at) {

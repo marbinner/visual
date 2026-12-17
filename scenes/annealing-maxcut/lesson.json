@@ -1,0 +1,45 @@
+{
+  "course": "simulated-annealing",
+  "number": 13,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing-cut-space",
+    "annealing-barriers"
+  ],
+  "explore": {
+    "goal": "Which local minimum keeps greedy from the heaviest cut?",
+    "action": "Gold rings mark the next flip. Tap to preview it. Compare Best so far with Greedy, then allow One or two flips and try the same instance.",
+    "label": "Compare at end",
+    "set": {
+      "count": 14,
+      "instance": 2,
+      "edit": "local",
+      "schedule": "geometric",
+      "rule": "metropolis",
+      "temperature": 6,
+      "half": 320,
+      "board": "record",
+      "span": 4096,
+      "seed": 42,
+      "step": 4096
+    },
+    "notice": "On instance 2 with seed 42, the best cut weighs 64 out of 77. Greedy cuts 55. Switch to One or two. This time even greedy can reach 64."
+  },
+  "formula": "Maximizing crossing weight is equivalent to minimizing the uncut weight E. Their sum is constant.",
+  "theory": "The input graph specifies the objective. The search graph has 2ⁿ⁻¹ states once the first vertex is pinned. In a single-flip neighborhood, moving to a better configuration can require several steps through worse configurations. A pair flip can jump over those intermediate configurations.",
+  "simulate": "Choose four vertices to recover the small cut cube. Return to 14. Press Climb, examine the incident weights and predict the sign of the change. Switch to Greedy in the lower menu to see which assignment the baseline finds.",
+  "steps": [
+    "Color each vertex blue or mint. Count an edge once in E when both endpoints have the same color.",
+    "Choose one free vertex, or allow a mixture of one and two flips. Each edit has an equally likely inverse. Only edges crossing the boundary of the edited set change status.",
+    "Compare the best result to an exact search through all pinned assignments in Gray-code order. Consecutive assignments in that check differ by one bit. The exact check does not tell the annealer where to move."
+  ],
+  "question": "Two adjacent vertices switch sides simultaneously. What happens to the edge between them?",
+  "hint": "Test a blue–mint edge and then a blue–blue edge.",
+  "choices": [
+    "It becomes uncut.",
+    "It becomes cut.",
+    "It keeps its old status."
+  ],
+  "answer": 2,
+  "why": "Changing both bits preserves equality and inequality. Summing two separate single-flip changes without correcting for this edge would count it twice."
+}

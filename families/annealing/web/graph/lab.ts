@@ -11,6 +11,7 @@ export const subjects = {
   'annealing-acceptance': 'Acceptance',
   'annealing-barriers': 'Barriers',
   'annealing-schedules': 'Schedules',
+  'annealing-cut-space': 'Cut cube',
 } as const;
 export type Subject = keyof typeof subjects;
 export type Context = {

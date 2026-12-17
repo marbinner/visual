@@ -1,0 +1,41 @@
+{
+  "course": "simulated-annealing",
+  "number": 10,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing",
+    "annealing-matrix",
+    "annealing-region"
+  ],
+  "explore": {
+    "goal": "How can four vertices turn into eight states?",
+    "action": "Pick a letter on the cube. Each letter is a complete cut of the numbered graph. Click vertex 2, 3 or 4 to flip a bit and restart at a neighbor.",
+    "label": "See the best cut",
+    "set": {
+      "start": 5,
+      "step": 0,
+      "region": 32,
+      "temperature": 2,
+      "schedule": "fixed",
+      "rule": "metropolis"
+    },
+    "notice": "At F the bits 101 put vertices 2 and 4 on side 1. Only two edges of weight 1 remain uncut. Switch to Region mass below to follow the chance of visiting F."
+  },
+  "formula": "The search graph is a cube. A vertex is a complete assignment, and a move flips one of three free bits.",
+  "theory": "The weighted edges define the cost. The cube edges define the allowed changes. These play different roles. Each possible cut has a value even before a search starts. A run travels around the cube using the chosen temperature and acceptance law.",
+  "simulate": "Pick E, then click vertex 2. The assignment changes from 001 to 101 and the uncut weight drops from 7 to 2. Select F, choose Matrix and inspect its row. Try a lower temperature, then visit Region mass with F selected.",
+  "steps": [
+    "Pin the first of four vertices. Each of the remaining three vertices chooses either side independently. The resulting 8 states have 3 neighbors each and 12 undirected edges.",
+    "For F, vertices 1 and 3 are blue. Vertices 2 and 4 are mint. The two within-side edges weigh one each, so E = 2 and the cut is worth 11.",
+    "Moving from F to B flips vertex 4 and costs 4 more. With Metropolis at T = 2 the probability of this transition is exp(−2)/3, about 4.51%. The chance of staying also includes rejections on the other exits."
+  ],
+  "question": "If the rule allowed exactly two free bits to flip together and never a single bit, what would break?",
+  "hint": "Track whether an even or an odd number of free bits are set to one.",
+  "choices": [
+    "The uncut weight could no longer be computed.",
+    "The walk could not reach assignments of opposite parity.",
+    "All eight assignments would have equal energy."
+  ],
+  "answer": 1,
+  "why": "Two flips change the number of ones by zero or two in either direction. Its parity is invariant. Even infinite temperature cannot create an absent edge."
+}

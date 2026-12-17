@@ -1,0 +1,22 @@
+[
+  [
+    "Possible cuts",
+    "2^{4-1}=8",
+    "Label each side 0 or 1. Swapping both side names preserves the cut, so pin vertex 1 to 0. The three bits in order refer to vertices 2, 3 and 4. The first of those bits toggles A to B."
+  ],
+  [
+    "Uncut weight",
+    "E(x)=\\sum_{ij}w_{ij}\\mathbf1\\{x_i=x_j\\}",
+    "Each dashed edge joins vertices on the same side. Add its weight once. A smaller energy means a larger cut. The total weight here is 13."
+  ],
+  [
+    "Cut weight",
+    "C=13-E",
+    "The mint edges cross from blue to mint. Add their weights to get the cut value. Every edge is either cut or uncut."
+  ],
+  [
+    "One flip",
+    "P_{xy}=\\tfrac13 a_{xy}",
+    "Every cube state has three possible single-bit flips. Pick one of them uniformly. Its acceptance a depends on the selected rule and temperature. Rejected moves stay at the current assignment."
+  ]
+]

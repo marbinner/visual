@@ -1,0 +1,26 @@
+{
+  "id": "annealing-partition",
+  "version": 1,
+  "title": "Number partitioning",
+  "order": 89,
+  "family": "annealing",
+  "presentation": "partition",
+  "preview": "partition",
+  "description": "Balance two sums. Compare a single transfer with a paired move and see how a record of earlier visits can beat the final state.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "number partition",
+    "subset sum",
+    "binary optimization",
+    "balance",
+    "signed sums",
+    "local minimum",
+    "record"
+  ],
+  "defaults": {
+    "instance": 3,
+    "step": 19,
+    "span": 512
+  }
+}

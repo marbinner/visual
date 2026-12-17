@@ -1,0 +1,124 @@
+[
+  [
+    "Uncut cost",
+    "E=\\sum_{ij}w_{ij}\\mathbf1\\{x_i=x_j\\}",
+    "Sum the weights of dashed, same-side edges once each. The first vertex stays blue. A heavier edge is thicker. For a large instance the labels concentrate on edges involved in the next flip."
+  ],
+  [
+    "One flip",
+    "\\Delta E_i=W_{\\rm across}-W_{\\rm same}",
+    [
+      "edit",
+      "local"
+    ],
+    "Only edges incident to i can change. A crossing edge becomes uncut and increases the cost. An uncut edge becomes cut and reduces it."
+  ],
+  [
+    "Flip a set",
+    "\\Delta E_F=\\sum_{ij\\in\\partial F}\\pm w_{ij}",
+    [
+      "edit",
+      "mixed"
+    ],
+    "Only edges with one endpoint in the chosen set F change. Add a weight for an old crossing edge and subtract a weight for an old within-side edge. An edge joining two flipped vertices keeps its status."
+  ],
+  [
+    "Metropolis",
+    "a=\\min(1,e^{-\\Delta E/T})",
+    [
+      "rule",
+      "metropolis"
+    ],
+    "Symmetric edits give r = exp(−ΔE/T). Any improvement or tie passes and positive increases pass with probability r. At zero temperature uphill moves fail."
+  ],
+  [
+    "Barker",
+    "a=(1+e^{\\Delta E/T})^{-1}",
+    [
+      "rule",
+      "barker"
+    ],
+    "The same symmetric odds r = exp(−ΔE/T) now give a chance to reject any finite improvement at positive temperature. A tie passes half of the time."
+  ],
+  [
+    "Lazy Metropolis",
+    "a=\\tfrac12\\min(1,e^{-\\Delta E/T})",
+    [
+      "rule",
+      "lazy"
+    ],
+    "With r = exp(−ΔE/T), accept half as often as Metropolis. Extra holding reduces the number of edits in a fixed budget."
+  ],
+  [
+    "Threshold",
+    "a=\\mathbf1\\{\\Delta E\\le T\\}",
+    [
+      "rule",
+      "threshold"
+    ],
+    "Take every proposed increase of at most T. The threshold is deterministic even though the choice of edit is random."
+  ],
+  [
+    "Greedy",
+    "a=\\mathbf1\\{\\Delta E\\le0\\}",
+    [
+      "rule",
+      "greedy"
+    ],
+    "Accept improvements and ties. The current search now duplicates the greedy comparison for every seed."
+  ],
+  [
+    "Fixed",
+    "T_t=T_0",
+    [
+      "schedule",
+      "fixed"
+    ],
+    "Keep the same transition matrix. The walk can continue to escape basins, and can also keep leaving the best state."
+  ],
+  [
+    "Geometric",
+    "T_t=T_0\\,2^{-t/h}",
+    [
+      "schedule",
+      "geometric"
+    ],
+    "Each additional h steps cuts the temperature in half. Once the temperature falls below typical uphill changes, escapes become much rarer."
+  ],
+  [
+    "Linear",
+    "T_t=T_0\\max(0,1-t/(2h))",
+    [
+      "schedule",
+      "linear"
+    ],
+    "Subtract the same amount each step. After 2h steps T reaches zero and stays there. Level moves can still be accepted."
+  ],
+  [
+    "Logarithmic",
+    "T_t=\\tfrac{T_0}{1+\\log_2(1+t/h)}",
+    [
+      "schedule",
+      "log"
+    ],
+    "After the first half-life this schedule retains heat longer than the geometric and inverse schedules. Convergence results for logarithmic cooling have assumptions on the graph and the temperature scale. They give no guarantee at step 4096."
+  ],
+  [
+    "Inverse",
+    "T_t=\\tfrac{T_0}{1+t/h}",
+    [
+      "schedule",
+      "inverse"
+    ],
+    "After three half-life units, the inverse curve retains one quarter of its initial temperature. Compare this with one eighth for geometric cooling."
+  ],
+  [
+    "Reheat",
+    "T_t=T_0\\,2^{-((t/h)\\bmod 5)}",
+    [
+      "schedule",
+      "reheat"
+    ],
+    "The geometric schedule restarts every 5h steps. A reset changes the chances of subsequent moves. It does not restart the walker or erase earlier first visits."
+  ]
+]

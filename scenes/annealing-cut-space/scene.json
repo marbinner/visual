@@ -1,0 +1,28 @@
+{
+  "id": "annealing-cut-space",
+  "version": 1,
+  "title": "A graph of cuts",
+  "order": 87,
+  "family": "annealing",
+  "presentation": "cut-space",
+  "preview": "cut-space",
+  "description": "Connect a weighted four-vertex Max-Cut problem to its eight possible assignments. Flip one bit and identify the matching edge on the cube.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "Max-Cut",
+    "binary",
+    "hypercube",
+    "state space",
+    "neighborhood",
+    "combinatorial optimization",
+    "Markov chain",
+    "bit flip"
+  ],
+  "defaults": {
+    "network": "cube",
+    "start": 0,
+    "region": 32,
+    "step": 4
+  }
+}

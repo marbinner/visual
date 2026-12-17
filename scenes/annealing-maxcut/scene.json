@@ -1,0 +1,26 @@
+{
+  "id": "annealing-maxcut",
+  "version": 1,
+  "title": "Weighted Max-Cut",
+  "order": 88,
+  "family": "annealing",
+  "presentation": "maxcut",
+  "preview": "maxcut",
+  "description": "Split vertices into two groups with as much weight crossing as possible. Compare a one-vertex move with a mixture that allows pairs.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "maxcut",
+    "maximum cut",
+    "graph partitioning",
+    "binary",
+    "weighted graph",
+    "Ising",
+    "local minima"
+  ],
+  "defaults": {
+    "instance": 2,
+    "step": 19,
+    "span": 512
+  }
+}

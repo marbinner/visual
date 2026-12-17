@@ -21,17 +21,20 @@ export function experiment(subject: Subject, setup: Setup) {
     let c: Context, d: Detail, area: Bounds, hit: ReturnType<typeof stateGraph>;
     const seek = (offset: number) => set('step', Math.max(0, Math.min(last, c.state.step + offset)));
     const bar = toolbar(host, subject, subjects, seek, last);
-    const edit = editor(host.signal, (code) => {
-      set('custom', code);
-      set('network', 'custom');
-      set('step', 0);
-      set('probe', -1);
-    });
+    const cube = subject === 'annealing-cut-space';
+    const edit = cube
+      ? undefined
+      : editor(host.signal, (code) => {
+          set('custom', code);
+          set('network', 'custom');
+          set('step', 0);
+          set('probe', -1);
+        });
     const open = () => {
       pause();
-      edit(c.graph);
+      edit?.(c.graph);
     };
-    bar.tools.append(button('Edit graph', open));
+    if (!cube) bar.tools.append(button('Edit graph', open));
     const clear = button('Follow walk', () => {
       set('probe', -1);
       set('gap', -16);
@@ -121,11 +124,13 @@ export function experiment(subject: Subject, setup: Setup) {
           });
         text(
           detail,
-          state.proposal === 'symmetric'
-            ? 'Every edge has the same proposal chance. Unused slots stay put.'
-            : state.proposal === 'hastings'
-              ? 'Pick one neighbor uniformly. The thermal rules correct for unequal degrees.'
-              : 'Pick one neighbor uniformly. Without correction the thermal rules favor hubs.',
+          cube
+            ? 'Vertex 1 stays blue. Click any other numbered vertex to flip its side and start there.'
+            : state.proposal === 'symmetric'
+              ? 'Every edge has the same proposal chance. Unused slots stay put.'
+              : state.proposal === 'hastings'
+                ? 'Pick one neighbor uniformly. The thermal rules correct for unequal degrees.'
+                : 'Pick one neighbor uniformly. Without correction the thermal rules favor hubs.',
         );
         text(clock, clockText(state.schedule, state.half));
         return {
@@ -145,7 +150,12 @@ export function experiment(subject: Subject, setup: Setup) {
           evidence: d.evidence,
           hint: d.hint,
           formula: d.formula,
-          disabled: subject !== 'annealing-schedules' && state.schedule === 'fixed' ? ['half'] : [],
+          disabled: [
+            ...(subject !== 'annealing-schedules' && state.schedule === 'fixed'
+              ? ['half' as const]
+              : []),
+            ...(cube ? ['network' as const] : []),
+          ],
         };
       },
       hit(at) {
@@ -183,7 +193,9 @@ export function experiment(subject: Subject, setup: Setup) {
             ']': (n) => start((c.state.start + n) % 8),
           },
         },
-        { label: 'a', description: 'Edit the graph and energies', bindings: { a: open } },
+        ...(cube
+          ? []
+          : [{ label: 'a', description: 'Edit the graph and energies', bindings: { a: open } }]),
       ],
       draw(frame) {
         background(frame);
