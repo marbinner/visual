@@ -6,6 +6,11 @@ export const subjects = {
   annealing: 'Next move',
   'annealing-matrix': 'Matrix',
   'annealing-region': 'Region mass',
+  'annealing-flow': 'Boundary flow',
+  'annealing-equilibrium': 'Equilibrium',
+  'annealing-acceptance': 'Acceptance',
+  'annealing-barriers': 'Barriers',
+  'annealing-schedules': 'Schedules',
 } as const;
 export type Subject = keyof typeof subjects;
 export type Context = {
@@ -28,6 +33,7 @@ export type Detail = {
   map?: 'region' | 'flow' | 'mass' | 'energy';
   tap?: (i: number) => void;
   hit?: (at: Pointer) => Hit | undefined;
+  alternate?: (frame: Surface, area: Bounds) => void;
   draw: (frame: Surface, area: Bounds) => void;
 };
 export type Analysis = (c: Context) => Detail;

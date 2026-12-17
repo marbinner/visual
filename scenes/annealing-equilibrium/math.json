@@ -1,0 +1,17 @@
+[
+  [
+    "Detailed balance",
+    "\\pi_i P_{ij}=\\pi_j P_{ji}",
+    "At a fixed temperature, balanced forward and reverse probability flows make π stationary. With uniform neighbor proposals the reverse-to-forward proposal ratio is degree(i) / degree(j). Neighbors + MH uses this factor for the three thermal rules."
+  ],
+  [
+    "Distance",
+    "d_\\mathrm{TV}=\\tfrac12\\sum_i|\\mu_t(i)-\\pi_i|",
+    "This is also the largest possible error in the probability of a region. Select all nodes where the blue bar exceeds the purple bar to obtain such a region. The number above a bar pair is the purple reference probability."
+  ],
+  [
+    "Entropy",
+    "H(\\pi)=-\\sum_i\\pi_i\\log_2\\pi_i",
+    "For eight equally probable states entropy reaches 3 bits. Concentrating all the mass at one state gives 0 bits. The sidebar uses the current law, while the live formula uses the frozen target."
+  ]
+]

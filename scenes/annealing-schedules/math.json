@@ -1,0 +1,66 @@
+[
+  [
+    "Time scale",
+    "u=t/h,\\quad T_t=T_0 f(u)",
+    "h is the first time at which a falling schedule reaches half its initial temperature. The fixed baseline stays at T₀. Every trace uses the same initial state, graph and rule."
+  ],
+  [
+    "Fixed",
+    "f(u)=1",
+    [
+      "schedule",
+      "fixed"
+    ],
+    "Keep the same transition matrix. The walk can continue to escape basins, and can also keep leaving the best state."
+  ],
+  [
+    "Geometric",
+    "f(u)=2^{-u}",
+    [
+      "schedule",
+      "geometric"
+    ],
+    "Each additional h steps cuts the temperature in half. Once the temperature falls below typical uphill changes, escapes become much rarer."
+  ],
+  [
+    "Linear",
+    "f(u)=\\max(0,1-u/2)",
+    [
+      "schedule",
+      "linear"
+    ],
+    "Subtract the same amount each step. After 2h steps T reaches zero and stays there. Level moves can still be accepted."
+  ],
+  [
+    "Logarithmic",
+    "f(u)=1/[1+\\log_2(1+u)]",
+    [
+      "schedule",
+      "log"
+    ],
+    "After the first half-life this schedule retains heat longer than the geometric and inverse schedules. Convergence results for logarithmic cooling have assumptions on the graph and the temperature scale. They give no guarantee at step 512."
+  ],
+  [
+    "Inverse",
+    "f(u)=1/(1+u)",
+    [
+      "schedule",
+      "inverse"
+    ],
+    "After three half-life units, the inverse curve retains one quarter of its initial temperature. Compare this with one eighth for geometric cooling."
+  ],
+  [
+    "Reheat",
+    "f(u)=2^{-(u\\bmod 5)}",
+    [
+      "schedule",
+      "reheat"
+    ],
+    "The geometric schedule restarts every 5h steps. A reset changes the chances of subsequent moves. It does not restart the walker or erase earlier first visits."
+  ],
+  [
+    "History",
+    "\\mu_t=\\mu_0P_0\\cdots P_{t-1}",
+    "Two cooling curves can have the same temperature now but pass through different distributions on the way here. Multiply the kernels in chronological order. The law at step t precedes the move at Tₜ."
+  ]
+]

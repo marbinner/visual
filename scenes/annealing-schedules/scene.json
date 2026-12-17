@@ -1,0 +1,35 @@
+{
+  "id": "annealing-schedules",
+  "version": 1,
+  "title": "Cooling schedules",
+  "order": 8,
+  "family": "annealing",
+  "presentation": "schedules",
+  "preview": "schedules",
+  "description": "Race six schedules on one graph. Compare the chances of reaching a region, being there at a deadline or ending at a global minimum.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "cooling schedule",
+    "annealing rate",
+    "reheating",
+    "linear",
+    "exponential",
+    "geometric",
+    "logarithmic",
+    "Boltzmann",
+    "inverse",
+    "temperature",
+    "time horizon"
+  ],
+  "defaults": {
+    "temperature": 4,
+    "half": 48,
+    "schedule": "geometric",
+    "network": "bridge",
+    "start": 0,
+    "region": 240,
+    "score": "optimum",
+    "step": 256
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "course": "simulated-annealing",
+  "number": 6,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing",
+    "annealing-equilibrium"
+  ],
+  "explore": {
+    "goal": "What happens to a move that changes nothing?",
+    "action": "Drag the gold line to probe any energy change. Compare the five rules at zero, then raise the temperature and try a small climb.",
+    "label": "Try a tie",
+    "set": {
+      "gap": 0,
+      "temperature": 2,
+      "proposal": "symmetric",
+      "rule": "barker",
+      "schedule": "fixed"
+    },
+    "notice": "At equal energy, Barker and lazy Metropolis both accept half the proposals. The other three rules accept every tie. The curves differ again as soon as the move goes downhill."
+  },
+  "formula": "r = exp(−ΔE/T) q(y,x)/q(x,y), Metropolis accepts min(1,r), Barker accepts r/(1+r).",
+  "theory": "Each curve is conditional on a proposal. Multiply by the chance of proposing that move to obtain a graph transition. The probe tests a hypothetical change without editing energies. Follow walk links it to the next sampled change. For a corrected proposal the curves use the degree ratio of that edge.",
+  "simulate": "Choose Equal edge. Set T = 2 and drag to ΔE = 2. Compare Metropolis at about 37%, Barker at 27%, the lazy rule at 18%, threshold at 100% and greedy at 0%. Move a little to the right. Which one jumps?",
+  "steps": [
+    "For symmetric proposals compare the Boltzmann weights of the proposed state and current state. Their common normalization cancels, leaving r = exp(−ΔE/T).",
+    "Detailed balance requires a(r) = r a(1/r). Since both terms are probabilities, a(r) can be at most min(1,r). Metropolis attains this limit.",
+    "Barker also satisfies the identity. Multiply 1/(1+r), the acceptance in reverse, by r. The result is the forward probability r/(1+r)."
+  ],
+  "question": "For a symmetric proposal with r = 1/3, what is the Barker acceptance probability?",
+  "hint": "Convert odds to probability. One favorable part is compared with three other parts.",
+  "choices": [
+    "1/3",
+    "1/4",
+    "2/3"
+  ],
+  "answer": 1,
+  "why": "Divide r by 1 + r, giving (1/3)/(4/3) = 1/4."
+}

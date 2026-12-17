@@ -77,3 +77,12 @@
 @media (max-height:630px) and (min-width:936px) {
   #explorer:has(.sa-bar) { min-height:570px }
 }
+
+@container stage (max-width: 810px) {
+  .sa-tools:has(select) .sa-status { display:none }
+}
+@container stage (max-width: 500px) {
+  .sa-tools:has(select) > button { display:none }
+  .sa-tools select { padding-inline:2px; font-size:11px; width:100px }
+  .sa-bar:has(.sa-tools select) > select { width:94px }
+}

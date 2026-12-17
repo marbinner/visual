@@ -1,0 +1,27 @@
+{
+  "id": "annealing-barriers",
+  "version": 1,
+  "title": "Energy barriers",
+  "order": 85,
+  "family": "annealing",
+  "presentation": "barriers",
+  "preview": "barriers",
+  "description": "Find the lowest possible pass from a local minimum to any target set. Compare the energy barrier with the chance of arriving by a deadline.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "barrier",
+    "local minima",
+    "global optimum",
+    "minimax",
+    "landscape",
+    "escape",
+    "hitting time"
+  ],
+  "defaults": {
+    "start": 0,
+    "region": 64,
+    "step": 80,
+    "view": "3d"
+  }
+}

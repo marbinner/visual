@@ -221,7 +221,7 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
             ? '#163849'
             : '#1a2e49';
     if (mass && chance > 0)
-      disk(ctx, p, radius + 5 + Math.sqrt(chance) * radius * 0.75, color + '2a', color + '4a', 1);
+      disk(ctx, p, radius + 5 + Math.sqrt(chance) * radius * 0.53, color + '2a', color + '4a', 1);
     disk(ctx, p, radius, fill, color, active || (region && selected) ? 2.4 : 1.5);
     if (mass) {
       if (chance > 0) {
@@ -230,12 +230,6 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
         ctx.strokeStyle = color;
         ctx.lineWidth = 3.5;
         ctx.stroke();
-      }
-      if (!spatial && area.h > 168 && g.network !== 'cube' && radius > 13) {
-        const below = p[1] + radius + 23 < area.y + area.h;
-        const y = p[1] + (below ? 1 : -1) * (radius + 14);
-        rect(ctx, p[0] - 22, y - 8, 44, 16, night);
-        label(ctx, percent(chance), p[0], y, color, 10, 'center', 42);
       }
     } else if (active) disk(ctx, p, radius + 5, '', gold + '80', 1.5);
     if (mass && i === k.current)
@@ -261,16 +255,57 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
       );
     }
   }
+  if (mass && !spatial && radius > 13) {
+    // Lay the short captions out after all nodes. A small star can put a
+    // leaf caption directly over its hub if every label goes below.
+    const used: Point[] = [];
+    const room = ([x, y]: Point) =>
+      x >= area.x + 22 &&
+      x <= area.x + area.w - 22 &&
+      y >= area.y + 8 &&
+      y <= area.y + area.h - 8 &&
+      used.every(([a, b]) => Math.abs(a - x) >= 45 || Math.abs(b - y) >= 17) &&
+      points.every(
+        ([a, b]) =>
+          Math.hypot(Math.max(0, Math.abs(x - a) - 22), Math.max(0, Math.abs(y - b) - 8)) >= radius + 5,
+      );
+    for (const i of nodes) {
+      const [x, y] = points[i];
+      const candidates: Point[] = [
+        [x, y + radius + 15],
+        [x, y - radius - 15],
+        [x - radius - 29, y],
+        [x + radius + 29, y],
+      ];
+      const p = candidates.find(room);
+      if (!p) continue;
+      used.push(p);
+      rect(ctx, p[0] - 22, p[1] - 8, 44, 16, night);
+      label(
+        ctx,
+        percent(k.mass(i)),
+        p[0],
+        p[1],
+        region && s.region & (1 << i) ? mint : blue,
+        10,
+        'center',
+        42,
+      );
+    }
+  }
   ctx.restore();
   if (foot === 50) history(frame, b, c);
   else {
-    const legend = d.path
-      ? 'Gold path · numbers are energies'
-      : region
-        ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
-        : mass
-          ? 'Ring = probability   ·   Gold = walk'
-          : 'Gold = current or proposed   ·   Number = energy';
+    const legend =
+      d.map === 'flow'
+        ? 'Boundary flow   ·   Mint in   ·   Pink out'
+        : d.path
+          ? 'Gold path · numbers are energies'
+          : region
+            ? 'Mint = region   ·   Ring = probability   ·   Gold = walk'
+            : mass
+              ? 'Ring = probability   ·   Gold = walk'
+              : 'Gold = current or proposed   ·   Number = energy';
     label(ctx, legend, x + width * 0.5, b.y + b.h - 14, dim, small ? 10 : 12, 'center', width);
   }
   return (p: { x: number; y: number }) => nearest(points, p, radius + 6);

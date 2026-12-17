@@ -1,0 +1,36 @@
+[
+  [
+    "Odds",
+    "r=e^{-\\Delta E/T}",
+    [
+      "proposal",
+      "symmetric",
+      "raw"
+    ],
+    "For equal edge proposals this is the Gibbs ratio. Neighbors only uses it even when proposal probabilities differ, favoring hubs on a flat graph."
+  ],
+  [
+    "Odds",
+    "r=e^{-\\Delta E/T}\\frac{q_{yx}}{q_{xy}}",
+    [
+      "proposal",
+      "hastings"
+    ],
+    "The probe uses the reverse-to-forward proposal ratio of the sampled edge. For a self proposal this factor is one. Only the three thermal rules use these odds."
+  ],
+  [
+    "Metropolis and lazy",
+    "a_M=\\min(1,r),\\quad a_L=a_M/2",
+    "Ordinary Metropolis accepts the largest probability consistent with these forward and reverse odds. The lazy version flips a fair coin first. Half of all attempts stay, even for a big improvement."
+  ],
+  [
+    "Barker",
+    "a_B=\\frac{r}{1+r}",
+    "Barker turns the ratio into a probability smoothly. Both directions have nonzero acceptance for positive T. If a symmetric proposal makes a tie, r = 1 so a = 1/2."
+  ],
+  [
+    "Cutoffs",
+    "a=\\mathbf1\\{\\Delta E\\le b\\}",
+    "The indicator equals one for a true statement and zero otherwise. Threshold accepting sets b = T. Greedy uses b = 0. Both accept level moves. Neither applies the degree correction."
+  ]
+]

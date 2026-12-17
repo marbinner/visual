@@ -1,0 +1,42 @@
+{
+  "course": "simulated-annealing",
+  "number": 4,
+  "chapter": "Following probability",
+  "review": [
+    "annealing-region",
+    "annealing-matrix"
+  ],
+  "explore": {
+    "goal": "Can one extra edge matter more than a lower temperature?",
+    "action": "The dashed edges cross the mint region’s boundary. Compare occupancy at step 40 with and without a second route.",
+    "label": "Add a shortcut",
+    "set": {
+      "start": 0,
+      "step": 40,
+      "network": "bypass",
+      "schedule": "fixed",
+      "temperature": 2,
+      "region": 240,
+      "proposal": "symmetric",
+      "rule": "metropolis"
+    },
+    "notice": "Adding D–H raises occupancy on the right from 33% to 59% by step 40. The energies and frozen distribution are unchanged. The new edge avoids the highest state."
+  },
+  "formula": "μₜ₊₁(S) − μₜ(S) = Fₜ(in) − Fₜ(out)",
+  "theory": "A narrow connection can slow the exchange of probability between two much larger groups. Green arrows enter the selected set. Pink arrows leave it. Their difference gives the change in occupancy in one step. At equilibrium the net change is zero even when both flows are large.",
+  "simulate": "Select E–H. Use Edit graph to remove CE from Two basins. Start at A and raise the temperature. Without a crossing edge the probability on the right stays zero. Add CE again and compare.",
+  "steps": [
+    "Expand the next mass in S as a sum over all starting locations and all destinations in S.",
+    "Mass already in S either stays in S or leaves. Its contribution to the next total is the current mass minus the outward flow.",
+    "The remaining arrivals come from outside S. Add their flow. In a stationary distribution the two boundary flows must agree."
+  ],
+  "question": "A region contains 40% of the probability. In the next move 9% of total probability enters and 6% leaves. What is the new mass?",
+  "hint": "Each flow is already a fraction of the whole population. Count each boundary crossing with its sign.",
+  "choices": [
+    "37%",
+    "43%",
+    "55%"
+  ],
+  "answer": 1,
+  "why": "40% + 9% − 6% gives 43%. Moves within the region do not change its total."
+}

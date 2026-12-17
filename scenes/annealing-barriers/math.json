@@ -1,0 +1,17 @@
+[
+  [
+    "Lowest pass",
+    "H=\\min_{\\gamma:x\\to S}\\max_{i\\in\\gamma}E_i",
+    "Every route γ has a highest energy. H is the smallest possible such peak. The gold path attains this level. It is computed from the graph, independently of the random walk."
+  ],
+  [
+    "Barrier",
+    "B=H-E(x)",
+    "Measure the peak relative to the start. A low pass can still take a long time to find. The number of possible routes, the direction of the steps and the time spent at each temperature also matter."
+  ],
+  [
+    "Single climb",
+    "a(\\Delta E=B)=e^{-B/T}",
+    "For a single upward proposal of height B, symmetric Metropolis accepts with this probability. Reaching a whole region along a path with that barrier is a different event. The hit figure tracks that event across all paths."
+  ]
+]

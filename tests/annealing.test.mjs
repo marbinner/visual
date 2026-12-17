@@ -4,12 +4,13 @@ import test from 'node:test';
 
 import { firefox } from 'playwright';
 
+import { lowPass } from '../families/annealing/web/graph/barriers.ts';
 import { config, contract, simulator, proposals, last } from '../families/annealing/web/graph/model.ts';
 import { nodes, world } from '../families/annealing/web/graph/world.ts';
 import { schedules, rules } from '../families/annealing/web/rules.ts';
 import { bindModel, doubles } from '../runtime/model.ts';
 import { stateFrom } from '../runtime/schema.ts';
-import { canvasDigest, nextFrame, openSite } from './browser.mjs';
+import { canvasDigest, nextFrame, openSite, scene } from './browser.mjs';
 
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url));
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-11, a + ' differs from ' + b);
@@ -191,4 +192,83 @@ test('an edited, disconnected graph can be shared and reset with its energies an
   await page.locator('#reset').click();
   assert.equal(await page.locator('#network').inputValue(), 'bridge');
   assert.match(await page.locator('#summary').innerText(), /A 2/);
+});
+
+test('lowest pass distinguishes a shortcut, a zero-length trip and an unreachable target', async () => {
+  const normal = world('bridge', ''),
+    shortcut = world('bypass', '');
+  assert.deepEqual(lowPass(normal, 0, 64), { ceiling: 6, rise: 4, path: [0, 1, 2, 4, 5, 6] });
+  assert.deepEqual(lowPass(shortcut, 0, 64), { ceiling: 5, rise: 3, path: [0, 3, 7, 6] });
+  assert.deepEqual(lowPass(normal, 4, 240), { ceiling: 6, rise: 0, path: [4] });
+  assert.equal(lowPass(world('custom', '01234567:0000000'), 0, 64), undefined);
+  assert.equal(lowPass(normal, 0, 0), undefined);
+  const run = simulator(await model());
+  const hit = (network) =>
+    run(stateFrom(config, { defaults: { network, start: 0, region: 64 } })).at(80, 'hit');
+  assert.equal((100 * hit('bridge')).toFixed(2), '56.73');
+  assert.ok(hit('bypass') > 0.89);
+});
+
+test('frozen law, degree correction and periodicity stay distinct', async () => {
+  const simulate = simulator(await model());
+  const run = (defaults) =>
+    simulate(
+      stateFrom(config, { defaults: { network: 'star', rule: 'barker', start: 0, ...defaults } }),
+    );
+  for (const proposal of proposals) {
+    const tr = run({ proposal });
+    const k = tr.frame(last);
+    for (const i of nodes) {
+      close(k.reference(i), proposal === 'raw' ? (i === 0 ? 1 / 2 : 1 / 14) : 1 / 8);
+      close(k.mass(i), k.reference(i));
+      for (const j of nodes) close(k.reference(i) * k.p(i, j), k.reference(j) * k.p(j, i));
+    }
+  }
+  const even = run({ network: 'flat', rule: 'metropolis', region: 85 });
+  close(even.at(512, 'mass'), 1);
+  close(even.at(511, 'mass'), 0);
+  close(even.at(512, 'tv'), 0.5);
+  close(run({ network: 'flat', rule: 'lazy' }).at(512, 'tv'), 0);
+});
+
+test('schedule comparison, acceptance probe and graph views respond on a narrow screen', async (t) => {
+  const { page, url } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 360, height: 760 } },
+    'annealing-schedules',
+  );
+  const formula = page.locator('.calculation');
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /Geometric.*58\.8%/);
+  await page.getByRole('button', { name: 'Cool too fast' }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /Geometric.*6\.9%/);
+  await page.getByLabel('Schedule objective').selectOption('mean');
+  await nextFrame(page);
+  assert.match(await page.locator('#summary').innerText(), /Mean energy at step 256/);
+  await page.locator('#viewport').press('v');
+  await nextFrame(page);
+  await page.getByLabel('Schedule objective').selectOption('hit');
+  await nextFrame(page);
+  await page.getByRole('button', { name: 'Include A in region' }).click();
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /100%/);
+  for (const suffix of ['acceptance', 'barriers', 'equilibrium', 'flow', 'matrix', 'region']) {
+    const id = 'annealing-' + suffix;
+    await scene(page, url, id, JSON.parse(read('scenes/' + id + '/scene.json')).title);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+    if (suffix === 'acceptance') {
+      await page.getByRole('button', { name: 'Try a tie' }).click();
+      await nextFrame(page);
+      assert.match(await formula.innerText(), /Barker.*50%/);
+      await page.locator('#rule').selectOption('metropolis');
+      await nextFrame(page);
+      assert.match(await formula.innerText(), /Metropolis.*100%/);
+      await page.locator('#viewport').press('ArrowRight');
+      await nextFrame(page);
+      assert.match(await formula.innerText(), /\+0\.25/);
+    }
+  }
 });

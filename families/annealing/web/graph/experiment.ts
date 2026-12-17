@@ -8,7 +8,7 @@ import { button, element, metrics, text, toolbar } from '../ui.ts';
 import { editor } from './editor.ts';
 import { subjects, type Subject, type Detail, type Setup, type Context } from './lab.ts';
 import { stateGraph } from './map.ts';
-import { last, simulator, type State, type Model } from './model.ts';
+import { last, simulator, scores, type State, type Model } from './model.ts';
 import { names, nodes } from './world.ts';
 
 export function experiment(subject: Subject, setup: Setup) {
@@ -32,10 +32,20 @@ export function experiment(subject: Subject, setup: Setup) {
       edit(c.graph);
     };
     bar.tools.append(button('Edit graph', open));
-    const clear = button('Follow walk', () => set('probe', -1));
+    const clear = button('Follow walk', () => {
+      set('probe', -1);
+      set('gap', -16);
+    });
     const status = element('span');
     status.className = 'sa-status';
     bar.tools.append(clear, status);
+    const score = element('select');
+    score.setAttribute('aria-label', 'Schedule objective');
+    if (subject === 'annealing-schedules') {
+      for (const [id, label] of Object.entries(scores)) score.add(new Option(label, id));
+      score.onchange = () => set('score', score.value);
+      bar.tools.prepend(score);
+    }
     const region = element('div');
     region.className = 'sa-region';
     region.append(element('h2', 'Select a region'));
@@ -60,6 +70,10 @@ export function experiment(subject: Subject, setup: Setup) {
     const clock = element('p');
     clock.className = 'sa-caption';
     readout.append(region, detail, clock);
+    function adjust(n: number) {
+      const gap = c.state.gap < -15 ? c.step.delta : c.state.gap;
+      set('gap', Math.min(15, Math.max(-15, +(gap + 0.25 * n).toFixed(2))));
+    }
     function start(i: number) {
       set('step', 0);
       set('start', i);
@@ -81,6 +95,7 @@ export function experiment(subject: Subject, setup: Setup) {
         d = inspect(c);
         update(d.title, d.metrics);
         bar.update(state.step);
+        if (score.value !== state.score) score.value = state.score;
         text(
           status,
           'T = ' +
@@ -93,7 +108,10 @@ export function experiment(subject: Subject, setup: Setup) {
             trace.g.energy[k.best] +
             ')',
         );
-        clear.hidden = subject !== 'annealing-matrix' || state.probe < 0;
+        clear.hidden = !(
+          (subject === 'annealing-matrix' && state.probe >= 0) ||
+          (subject === 'annealing-acceptance' && state.gap >= -15)
+        );
         region.hidden = d.map !== 'region' && d.map !== 'flow';
         if (!region.hidden)
           buttons.forEach((button, i) => {
@@ -127,7 +145,7 @@ export function experiment(subject: Subject, setup: Setup) {
           evidence: d.evidence,
           hint: d.hint,
           formula: d.formula,
-          disabled: state.schedule === 'fixed' ? ['half'] : [],
+          disabled: subject !== 'annealing-schedules' && state.schedule === 'fixed' ? ['half'] : [],
         };
       },
       hit(at) {
@@ -146,6 +164,16 @@ export function experiment(subject: Subject, setup: Setup) {
         return d.hit?.(at);
       },
       shortcuts: [
+        ...(subject === 'annealing-acceptance'
+          ? [
+              {
+                label: '← →',
+                description: 'Probe a smaller or larger energy change',
+                repeat: true,
+                bindings: { ArrowLeft: (n: number) => adjust(-n), ArrowRight: (n: number) => adjust(n) },
+              },
+            ]
+          : []),
         {
           label: '[ ]',
           description: 'Start at the previous or next node',
@@ -159,9 +187,17 @@ export function experiment(subject: Subject, setup: Setup) {
       ],
       draw(frame) {
         background(frame);
-        const { left, right } = split(frame, subject === 'annealing-matrix' ? 0.51 : 0.55);
+        const { left, right } = split(
+          frame,
+          d.alternate ? 0.49 : subject === 'annealing-matrix' ? 0.51 : 0.55,
+        );
         area = left;
-        hit = stateGraph(frame, left, c, d);
+        if (d.alternate) {
+          hit = () => -1;
+          frame.ctx.save();
+          d.alternate(frame, left);
+          frame.ctx.restore();
+        } else hit = stateGraph(frame, left, c, d);
         frame.ctx.save();
         d.draw(frame, right);
         frame.ctx.restore();

@@ -12,6 +12,12 @@ import {
 import { base, labels, names, nodes, types, validWorld, world, type World } from './world.ts';
 
 export const last = 512;
+export const scores = {
+  mass: 'Inside now',
+  hit: 'Ever visited',
+  optimum: 'At a minimum',
+  mean: 'Mean energy',
+} as const;
 export const proposals = ['symmetric', 'hastings', 'raw'] as const;
 export const config = {
   layout: 'split',
@@ -30,8 +36,10 @@ export const config = {
     start: choice('Start', nodes, 2, [...names]),
   },
   storage: {
+    score: { value: 'mass', accept: (v: string) => Object.hasOwn(scores, v) },
     custom: { value: base, accept: validWorld },
     region: { min: 0, max: 255, value: 240, step: 1 },
+    gap: { min: -16, max: 15, step: 0.05, value: -16 },
     probe: { min: -1, max: 63, value: -1, step: 1 },
   },
   seeded: true,

@@ -1,0 +1,44 @@
+{
+  "course": "simulated-annealing",
+  "number": 8,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing-region",
+    "annealing-equilibrium",
+    "annealing-barriers"
+  ],
+  "explore": {
+    "goal": "Which schedule wins depends on what you count. Why?",
+    "action": "Drag time. Compare At a minimum with Ever visited. Change Steps to halve and watch the six schedules compete under the same deadline.",
+    "label": "Cool too fast",
+    "set": {
+      "step": 256,
+      "start": 0,
+      "network": "bridge",
+      "rule": "metropolis",
+      "temperature": 4,
+      "half": 4,
+      "schedule": "geometric",
+      "proposal": "symmetric",
+      "score": "optimum"
+    },
+    "notice": "Halving every 4 steps leaves only 6.9% of the mass at the global minimum by step 256. The same geometric rule with a 48-step half-life gets about 59%."
+  },
+  "formula": "T(t) = T₀ f(t/h), with f(1) = 1/2 for each cooling schedule.",
+  "theory": "A schedule trades time spent crossing barriers for time spent settling. All curves begin from the same state. The highlighted rule sets the single walk. Every comparison curve is an exact distribution calculation. The 3D view shows the graph for the highlighted schedule.",
+  "simulate": "Select E–H. At step 256 compare Fixed with Geometric under Ever visited, Inside now and At a minimum. Set h = 48 and choose Reheat. Look at the spike at step 240. The temperature jumps before the next move redistributes mass.",
+  "steps": [
+    "Set u = t/h. At u = 1 the linear, geometric, logarithmic, inverse and reheating curves all equal 1/2. Their earlier and later temperatures differ.",
+    "Start six copies of the same probability vector. For each curve compute the transition matrix at step t and multiply its current vector by that matrix.",
+    "Sum the final mass over a set, sum over global minima or weight each state by its energy. For ever visited, propagate paths that have avoided the set and count their first entries."
+  ],
+  "question": "Two runs have the same temperature at step 100 and use the same graph, proposal and acceptance rule. What must agree?",
+  "hint": "Separate the inputs to the next move from the history that led to the current node.",
+  "choices": [
+    "The current distribution",
+    "The best energy seen",
+    "The transition matrix at step 100"
+  ],
+  "answer": 2,
+  "why": "The transition rule uses the present temperature and graph. Earlier moves can produce different distributions and different records."
+}

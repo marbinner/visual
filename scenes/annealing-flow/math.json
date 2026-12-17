@@ -1,0 +1,12 @@
+[
+  [
+    "Edge flow",
+    "f_{ij}=\\mu_t(i)P_t(i,j)",
+    "Multiply the probability of being at the tail of an arrow by the probability of following it. Thickness grows with that flow. A very likely move can carry almost nobody if its starting node is rarely occupied."
+  ],
+  [
+    "Mass change",
+    "\\mu_{t+1}(S)-\\mu_t(S)=F_\\text{in}-F_\\text{out}",
+    "Add all the flows from outside to inside, then subtract those going out. Moves entirely within S cancel. The chart uses a square-root scale to make small flows visible. The live difference is in percentage points."
+  ]
+]

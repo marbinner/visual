@@ -1,0 +1,31 @@
+{
+  "id": "annealing-equilibrium",
+  "version": 1,
+  "title": "Equilibrium and mixing",
+  "order": 83,
+  "family": "annealing",
+  "presentation": "equilibrium",
+  "preview": "equilibrium",
+  "description": "Watch the actual state distribution chase a moving equilibrium. See how a hub can attract extra mass even when all energies agree.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "Gibbs",
+    "Boltzmann",
+    "stationary law",
+    "total variation",
+    "entropy",
+    "degree bias",
+    "Hastings",
+    "mixing time",
+    "Markov chain",
+    "detailed balance"
+  ],
+  "defaults": {
+    "network": "star",
+    "start": 0,
+    "step": 30,
+    "proposal": "raw",
+    "rule": "barker"
+  }
+}

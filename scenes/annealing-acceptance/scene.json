@@ -1,0 +1,24 @@
+{
+  "id": "annealing-acceptance",
+  "version": 1,
+  "title": "Acceptance rules",
+  "order": 84,
+  "family": "annealing",
+  "presentation": "acceptance",
+  "preview": "acceptance",
+  "description": "Drag a cost difference across five acceptance functions. Compare the soft, sharp and probabilistic boundaries of each rule.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "Metropolis",
+    "Barker",
+    "threshold accepting",
+    "greedy",
+    "probability",
+    "temperature",
+    "acceptance function"
+  ],
+  "defaults": {
+    "gap": 2
+  }
+}

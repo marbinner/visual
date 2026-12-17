@@ -1,0 +1,42 @@
+{
+  "course": "simulated-annealing",
+  "number": 7,
+  "chapter": "Temperature and search",
+  "review": [
+    "annealing-flow",
+    "annealing-acceptance"
+  ],
+  "explore": {
+    "goal": "How high must a path climb before it can descend?",
+    "action": "Rotate the graph or switch to 2D. The gold route reaches the selected target with the lowest possible peak. Try a shortcut and compare the hit chance.",
+    "label": "Lower the pass",
+    "set": {
+      "start": 0,
+      "region": 64,
+      "step": 80,
+      "network": "bypass",
+      "temperature": 2,
+      "rule": "metropolis",
+      "proposal": "symmetric",
+      "schedule": "fixed"
+    },
+    "notice": "The new route A → D → H → G peaks at 5 instead of 6. The barrier above A falls from 4 to 3 and the probability of visiting G by step 80 rises from 57% to 90%."
+  },
+  "formula": "B(x,S) = min over paths from x to S of max E along the path minus E(x).",
+  "theory": "Imagine flooding the graph up to energy h. Keep only vertices at or below the waterline. The first height where the start connects to the selected set is the lowest pass. The graph shows one shortest route at that height. The gold dot tracks the actual walker.",
+  "simulate": "Select just G and start at A. Lower T from 2 to 1 and compare the probability of hitting G by step 80. Now edit E from 6 to 3. The set of routes stays the same. Which vertex now sets the required peak?",
+  "steps": [
+    "Include the starting point and destination when finding the largest energy along each route. On Two basins every route from A to G must pass through E at energy 6.",
+    "The route A → B → C → E → F → G reaches G without going above 6. This attains the lower bound, so the lowest pass has height 6.",
+    "Subtract the starting energy of 2. The barrier is 4. With the shortcut D–H, a route can avoid E entirely and cross at height 5."
+  ],
+  "question": "A route has energies 2, 4, 3, 5, 1. How high is its peak above the start?",
+  "hint": "Find the highest single value and measure its height above the first one.",
+  "choices": [
+    "3",
+    "4",
+    "5"
+  ],
+  "answer": 0,
+  "why": "The peak is 5 and the start is 2. The rise is 3 even though the two uphill increments sum to 4."
+}

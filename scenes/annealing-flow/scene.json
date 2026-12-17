@@ -1,0 +1,26 @@
+{
+  "id": "annealing-flow",
+  "version": 1,
+  "title": "Crossing a bottleneck",
+  "order": 82,
+  "family": "annealing",
+  "presentation": "flow",
+  "preview": "flow",
+  "description": "Change the routes between basins. Track the probability crossing the boundary of your selected subgraph in each direction.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "conductance",
+    "boundary",
+    "flow",
+    "bottleneck",
+    "region",
+    "Markov chain",
+    "cut",
+    "flux"
+  ],
+  "defaults": {
+    "start": 0,
+    "step": 40
+  }
+}
