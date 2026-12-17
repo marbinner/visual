@@ -1,0 +1,53 @@
+[
+  [
+    "Two slots",
+    "L=u^\\top M v",
+    "Hold either vector fixed. The scalar depends linearly on the other one. Each cell of M tells how its row and column pair contribute."
+  ],
+  [
+    "Basis change",
+    "M^{\\prime}=B^\\top M B",
+    "The two basis arrows are (s,0) and (t,1). Substitute u = Bu′ and v = Bv′. The matrix and the vectors change so their complete contraction stays fixed."
+  ],
+  [
+    "Pullback",
+    "\\partial_u L=Mv,\\quad\\partial_v L=M^\\top u",
+    "The partial derivative in either slot is a linear measurement of displacements. The readout gives its components in the new basis."
+  ],
+  [
+    "Dot product",
+    "M=I",
+    [
+      "form",
+      "dot"
+    ],
+    "For perpendicular vectors this table gives zero in either basis when the coefficients are transformed as well."
+  ],
+  [
+    "Signed area",
+    "M=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}",
+    [
+      "form",
+      "area"
+    ],
+    "L = u₁v₂ − u₂v₁. The area is zero for parallel vectors. Swapping the arguments changes its sign."
+  ],
+  [
+    "Tensor product",
+    "M=\\alpha\\beta^\\top",
+    [
+      "form",
+      "product"
+    ],
+    "Apply α = (1,1) to u and β = (1,−1) to v, then multiply the results. This is the tensor product of the two covectors."
+  ],
+  [
+    "Second derivative",
+    "M=\\nabla^2 F",
+    [
+      "form",
+      "hessian"
+    ],
+    "For F(x,y) = x² + xy − y²/2, the rows are (2,1) and (1,−1). Its Hessian acts on two perturbations. Both coordinates here change linearly."
+  ]
+]

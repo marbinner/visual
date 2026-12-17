@@ -1,0 +1,28 @@
+{
+  "id": "tensor-basis",
+  "version": 1,
+  "title": "Vectors and covectors",
+  "order": 131,
+  "family": "autodiff",
+  "presentation": "basis",
+  "preview": "dual",
+  "description": "Skew a coordinate grid while keeping the arrow and its measurement fixed. Discover why backpropagation uses the transpose.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "dual vector",
+    "covector",
+    "coordinate transformation",
+    "basis change",
+    "gradient",
+    "linear functional",
+    "contravariant",
+    "covariant",
+    "dual space",
+    "transpose"
+  ],
+  "defaults": {
+    "stretch": 1.5,
+    "shear": 0.5
+  }
+}

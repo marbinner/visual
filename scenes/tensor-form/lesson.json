@@ -1,0 +1,46 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 27,
+  "chapter": "What a tensor represents",
+  "review": [
+    "tensor-basis",
+    "tensor-products",
+    "tensor-curvature"
+  ],
+  "explore": {
+    "goal": "Do perpendicular arrows stay perpendicular on a skewed grid?",
+    "action": "Pink gives the row factors, gold the column factors. Click a coefficient to see one product. Choose Terms and add the four entries on each side. Both totals start at zero.",
+    "label": "Measure signed area",
+    "set": {
+      "form": "area",
+      "ux": 1.5,
+      "uy": -0.5,
+      "vx": 0.5,
+      "vy": 1.5,
+      "stretch": 2,
+      "shear": 1,
+      "table": "matrix",
+      "tile": 1,
+      "point": "v"
+    },
+    "notice": "The parallelogram has signed area 2.5 in both grids. Swap the arrows. The area changes sign. Unlike the dot product, this tensor cares about the order."
+  },
+  "formula": "L = M(u,v) = Σᵢⱼ uᵢ Mᵢⱼ vⱼ,   M′ = BᵀMB",
+  "theory": "A bilinear form takes two vectors and gives a scalar. Hold one vector fixed and it becomes a linear measurement of the other. Its matrix records its values on every pair of basis vectors. That table is one coordinate description of the tensor. Here the two grids describe the very same form on the same arrows.",
+  "simulate": "Use Dot product. The changed coordinates alone give 1 × (−0.5) + (−0.5) × 1.5 = −1.25. Now include the matrix in the middle. Try Outer product and compare swapping the inputs. With Hessian, move one vector while holding the other still and watch the partial derivatives.",
+  "steps": [
+    "Expand the first vector along the basis. By linearity in that slot, its components become scalar multipliers. Do the same for the second slot. This gives a sum over all pairs of indices.",
+    "Since u = Bu′ and v = Bv′, substitute both into uᵀMv. Each slot contributes a factor of B, giving M′ = BᵀMB. For the dot product M starts as I, so M′ is the Gram matrix BᵀB.",
+    "The product of linear measurements α(u) and β(v) has matrix αβᵀ. Every column is a multiple of α. Adding such products builds more general bilinear forms.",
+    "The derivatives with respect to u and v are Mv and Mᵀu, expressed as columns. Holding one input fixed turns the other slot into a covector. The Hessian example uses a linear change of coordinates."
+  ],
+  "question": "Which matrix represents the ordinary Euclidean dot product after using a non-orthogonal basis B?",
+  "hint": "What is the inner product of basis arrow i with basis arrow j?",
+  "choices": [
+    "Always I",
+    "B⁻¹",
+    "BᵀB"
+  ],
+  "answer": 2,
+  "why": "Each coefficient is a dot product between two basis vectors, so M′ = BᵀIB. Off-diagonal entries can be nonzero."
+}

@@ -1,0 +1,40 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 26,
+  "chapter": "What a tensor represents",
+  "review": [
+    "tensor-vjp",
+    "tensor-jacobian",
+    "tensor-products"
+  ],
+  "explore": {
+    "goal": "How can different numbers describe the same arrow?",
+    "action": "Drag the gold arrow in either plot. Change Stretch and Shear. Compare the gold coordinates, the purple coefficients and the final reading. The arrow buttons follow a purple line.",
+    "label": "Stretch one basis vector",
+    "set": {
+      "vx": 2,
+      "vy": 1,
+      "stretch": 2,
+      "shear": 0
+    },
+    "notice": "The first basis arrow doubles. The first vector coordinate halves and the first measurement coefficient doubles. They still contribute 2 to the reading."
+  },
+  "formula": "v = Bv′,   α′ = Bᵀα,   α′ᵀv′ = αᵀv",
+  "theory": "A vector represents a displacement. A covector takes a displacement and returns a number, linearly. This one reads x + 2y. Its level lines are purple. The differential of a scalar loss is such a measurement on small displacements. Its components are partial derivatives. In a standard orthonormal frame we often draw those same components as a gradient arrow.",
+  "simulate": "Choose Ordinary axes. Slide the gold tip along a purple line with [ or ]. Now choose Skew grid. The arrow is unchanged. Count how many steps along blue and mint are needed to reach its tip. Compare the purple numbers with the readings at the blue and mint arrowheads.",
+  "steps": [
+    "The columns of B are the two new basis arrows drawn in the original coordinates. To express the same physical vector, solve v = Bv′. The new coordinates are B⁻¹v.",
+    "A measurement is determined by what it does to basis vectors. Apply α to each column of B. As a column of coefficients, the new covector is Bᵀα.",
+    "Substitute v = Bv′ into αᵀv. The same scalar equals (Bᵀα)ᵀv′. A coordinate changes one way, its matching dual changes the other way.",
+    "For a differentiable map, displacements pass through its Jacobian J. Measuring the resulting displacement with α gives αᵀJv. Moving this measurement back gives Jᵀα. This last step also works for rectangular J."
+  ],
+  "question": "You double the first basis vector and leave the second unchanged. What happens to the first partial derivative in the new coordinates?",
+  "hint": "One step in the first new coordinate travels twice as far in the original space.",
+  "choices": [
+    "It doubles.",
+    "It halves.",
+    "It must stay the same."
+  ],
+  "answer": 0,
+  "why": "The differential measures the displacement of a unit coordinate step. Twice the displacement gives twice the reading. The first coordinate of a fixed displacement halves."
+}

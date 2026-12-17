@@ -1,0 +1,31 @@
+{
+  "id": "tensor-form",
+  "version": 1,
+  "title": "A tensor with two inputs",
+  "order": 132,
+  "family": "autodiff",
+  "presentation": "form",
+  "preview": "form",
+  "description": "Contract two vectors with a bilinear form. Compare dot products, signed area, an outer product of measurements and a Hessian in two bases.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "bilinear form",
+    "geometric tensor",
+    "two slots",
+    "rank two",
+    "metric",
+    "basis change",
+    "determinant",
+    "orientation",
+    "dual space",
+    "outer product",
+    "Hessian",
+    "einsum"
+  ],
+  "defaults": {
+    "form": "dot",
+    "stretch": 2,
+    "shear": 1
+  }
+}

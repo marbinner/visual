@@ -1,0 +1,22 @@
+[
+  [
+    "New basis",
+    "B=\\begin{pmatrix}s&t\\\\0&1\\end{pmatrix}",
+    "The first column is the blue basis vector. The mint vector is the second column. Shear t tilts the second arrow. Stretch s stays positive, so these two vectors remain a basis."
+  ],
+  [
+    "Vector",
+    "v^{\\prime}=B^{-1}v",
+    "Multiply the new coordinates by B to reconstruct the original vector. In this experiment v′₂ = v₂ and v′₁ = (v₁ − t v₂)/s."
+  ],
+  [
+    "Covector",
+    "\\alpha^{\\prime}=B^\\top\\alpha",
+    "The same measurement has coefficients (1, 2) on the original axes. Evaluate it on the two new arrows to get (s, t + 2)."
+  ],
+  [
+    "Pairing",
+    "{\\alpha^{\\prime}}^\\top v^{\\prime}=\\alpha^\\top v",
+    "A contraction between the two lists produces one basis-independent number. It is the value of the linear function at the gold tip."
+  ]
+]
