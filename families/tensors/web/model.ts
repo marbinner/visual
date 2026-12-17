@@ -1,7 +1,7 @@
 import type { ModelOf, StateOf } from '../../../runtime/api.ts';
 import { choice } from '../../../runtime/lab.ts';
 import { floats } from '../../../runtime/model.ts';
-import { decode, parse, plan, shape, size, validCustom, type Plan } from './pattern.ts';
+import { decode, indices, parse, plan, shape, size, validCustom, type Plan } from './pattern.ts';
 
 export const operations = {
   contract: [
@@ -112,7 +112,7 @@ export const config = {
       'contract',
       keys.map((k) => operations[k][0]),
     ),
-    task: choice('Exercise', [...drills, 'fill', 'mixed', 'explore'], 'entry', [
+    task: choice('Exercise', [...drills, 'fill', 'mixed', 'explore', 'gradient'], 'entry', [
       'Find an entry',
       'Output shape',
       'Summed indices',
@@ -121,6 +121,7 @@ export const config = {
       'Fill the output',
       'Mixed practice',
       'Explore',
+      'Find a gradient',
     ]),
   },
   display: {
@@ -132,16 +133,20 @@ export const config = {
     shuffle: { label: 'Shuffle operations', value: false },
   },
   storage: {
+    wrt: choice('Differentiate with respect to', [0, 1, 2], 0),
+    incoming: choice('Incoming gradient', ['values', 'ones', 'first'], 'values'),
     custom: { value: 'ijk,kl->ijl:2232', accept: validCustom },
     cell: { value: -1, min: -1, max: 255, step: 1 },
     term: { value: 0, min: 0, max: 4095, step: 1 },
   },
 } as const;
 export type State = StateOf<typeof config>;
+const args = ['seed', 'entries', 'dimensions', 'a', 'b', 'c', 'output', 'selected'] as const;
 export const contract = {
   version: 1,
   functions: {
-    contract: ['seed', 'entries', 'dimensions', 'a', 'b', 'c', 'output', 'selected'],
+    contract: args,
+    pullback: [...args, 'source', 'incoming'],
   },
 } as const;
 
@@ -165,24 +170,46 @@ export function problem(s: Readonly<State>) {
   return plan(p, lengths);
 }
 
-export function compute(model: ModelOf<typeof contract>, p: Plan, s: Readonly<State>) {
-  const count = size(p, p.output),
-    terms = size(p, p.reduced);
+// The forward problem stays intact for sharing and editing. In a reverse
+// pass the incoming G occupies the differentiated operand's slot. Its
+// axes come from Y. The original operand becomes the destination.
+function transpose(p: Plan, which: number): Plan {
+  const inputs = p.inputs.slice();
+  const output = inputs[which];
+  inputs[which] = p.output;
+  return { ...p, inputs, output, reduced: [...p.labels].filter((k) => !output.includes(k)).join('') };
+}
+
+export function compute(model: ModelOf<typeof contract>, original: Plan, s: Readonly<State>) {
+  const wrt = s.task === 'gradient' ? (s.wrt < original.inputs.length ? s.wrt : 0) : -1;
+  const p = wrt < 0 ? original : transpose(original, wrt);
+  const names = p.inputs.map((_, i) => (i === wrt ? 'G' : 'ABC'[i]));
+  const destination = wrt < 0 ? 'Y' : '∇' + 'ABC'[wrt];
+  const count = size(p, p.output);
   const cell = s.cell < 0 ? (s.task === 'fill' ? 0 : pick(s.seed, 41, count)) : s.cell % count;
-  const term = s.term % terms;
+  // Repeated labels in the original operand impose equality constraints.
+  // Cells outside those diagonals have no forward uses.
+  const coordinate = indices(p, p.output, cell);
+  const valid = coordinate.every((x, i) => x === coordinate[p.output.indexOf(p.output[i])]);
+  const terms = valid ? size(p, p.reduced) : 0;
+  const term = terms ? s.term % terms : 0;
   const pack = (xs: number[]) => xs.reduceRight((acc, v) => acc * 16 + v, 0);
-  const codes = p.inputs.map((axes) => pack(Array.from(axes, (k) => p.labels.indexOf(k) + 1)));
-  const output = pack(Array.from(p.output, (k) => p.labels.indexOf(k) + 1));
-  const address = model.contract(
+  const code = (axes: string) => pack(Array.from(axes, (k) => original.labels.indexOf(k) + 1));
+  const codes = original.inputs.map(code);
+  const params = [
     s.seed,
     config.display.values.options.indexOf(s.values),
-    pack(shape(p, p.labels)),
+    pack(shape(original, original.labels)),
     codes[0],
     codes[1] ?? 0,
     codes[2] ?? 0,
-    output,
+    code(original.output),
     cell,
-  );
+  ] as const;
+  const address =
+    wrt < 0
+      ? model.contract(...params)
+      : model.pullback(...params, wrt, config.storage.incoming.options.indexOf(s.incoming));
   const lengths = p.inputs.map((axes) => size(p, axes));
   const n = lengths.reduce((a, b) => a + b, 0);
   const data = floats(model, address, n + count + terms * lengths.length);
@@ -192,6 +219,6 @@ export function compute(model: ModelOf<typeof contract>, p: Plan, s: Readonly<St
   const trace = data.subarray(n + count);
   const at = (t: number, i: number) => trace[t * inputs.length + i];
   const factors = (t: number) => inputs.map((values, i) => values[at(t, i)]);
-  return { p, cell, term, terms, count, inputs, result, at, factors };
+  return { p, original, wrt, names, destination, cell, term, terms, count, inputs, result, at, factors };
 }
 export type Calculation = ReturnType<typeof compute>;

@@ -229,7 +229,7 @@ test('the practice panel, grids and controls do not cover each other at phone wi
     [800, 1024],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const task of ['entry', 'shape', 'explore']) {
+    for (const task of ['entry', 'shape', 'explore', 'gradient']) {
       await page.locator('#panel').click();
       assert.equal(await page.locator('#settings').isVisible(), true);
       assert.ok((await page.locator('#settings').boundingBox()).y < height - 60);
@@ -271,7 +271,7 @@ test('practice puts the question and answer on a stable centerline on laptops an
     [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const task of ['entry', 'axes', 'notation', 'fill']) {
+    for (const task of ['entry', 'axes', 'notation', 'fill', 'gradient']) {
       await page.locator('#task').selectOption(task);
       await nextFrame(page);
       const box = await input.boundingBox();
@@ -364,4 +364,152 @@ test('a slow practice stylesheet holds back the first frame and leaves no rules 
   assert.equal(await page.locator('.tensor-form label').innerText(), 'Find Y[1, 0, 0]');
   await scene(page, url, 'normal', 'The bell curve');
   assert.equal(await page.locator(css).count(), 0);
+});
+
+test('every contraction pullback pairs with the original forward map, including diagonal scatter and broadcast', async () => {
+  const draw = await model();
+  const cases = keys.filter((k) => k !== 'custom').map((operation) => ({ operation }));
+  for (const custom of [
+    'iij,jk->ki:324',
+    'ij->i:33',
+    'ii->:3',
+    'ijij,k->:323',
+    'i,ijk,k->j:323',
+    'abcd,cdef,efab->:444444',
+    'ijkm,ab->ab:432211',
+    'abcd,ef->fcab:444444',
+  ])
+    cases.push({ operation: 'custom', custom });
+  for (const item of cases)
+    for (const values of ['binary', 'signed', 'positive']) {
+      const opt = { ...item, values, seed: 77 };
+      const forward = draw(opt);
+      const args = forward.inputs.map((t) => Array.from(t)),
+        y = Array.from(forward.result);
+      const { p } = forward;
+      const inner = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+      for (const incoming of ['ones', 'first', 'values']) {
+        let upstream;
+        for (let wrt = 0; wrt < args.length; wrt++) {
+          const c = draw({ ...opt, task: 'gradient', wrt, incoming });
+          assert.equal(c.wrt, wrt);
+          assert.equal(c.destination, '∇' + 'ABC'[wrt]);
+          assert.equal(c.p.output, p.inputs[wrt]);
+          const g = Array.from(c.inputs[wrt]);
+          if (upstream) assert.deepEqual(g, upstream);
+          upstream = g;
+          if (incoming !== 'values')
+            assert.deepEqual(
+              g,
+              y.map((_, i) => Number(incoming === 'ones' || i === 0)),
+            );
+          for (let k = 0; k < args.length; k++)
+            if (k !== wrt) assert.deepEqual(Array.from(c.inputs[k]), args[k]);
+          // Linearity in any single slot gives <G,Y> = <grad_x L,x>.
+          assert.equal(inner(args[wrt], c.result), inner(g, y));
+          const expected = Array(args[wrt].length).fill(0);
+          const contributions = expected.map(() => []);
+          const index = {};
+          const offset = (axes) => [...axes].reduce((n, key) => n * p.dimensions[key] + index[key], 0);
+          const walk = (depth) => {
+            if (depth < p.labels.length) {
+              const k = p.labels[depth];
+              for (index[k] = 0; index[k] < p.dimensions[k]; index[k]++) walk(depth + 1);
+              return;
+            }
+            const addresses = p.inputs.map(offset);
+            const target = addresses[wrt];
+            addresses[wrt] = offset(p.output);
+            const add = addresses.reduce((v, i, k) => v * (k === wrt ? g : args[k])[i], 1);
+            expected[target] += add;
+            contributions[target].push(addresses);
+          };
+          walk(0);
+          assert.deepEqual(Array.from(c.result), expected, p.code + ' wrt ' + wrt);
+          for (const cell of new Set([0, 1 % c.count, c.cell, c.count - 1])) {
+            const q = draw({ ...opt, task: 'gradient', cell, wrt, incoming, term: 4095 });
+            assert.equal(q.terms, contributions[cell].length);
+            assert.equal(q.term, q.terms ? 4095 % q.terms : 0);
+            contributions[cell].forEach((addrs, t) =>
+              addrs.forEach((address, k) => assert.equal(q.at(t, k), address)),
+            );
+            assert.equal(grade('entry', q, String(expected[cell])).kind, 'correct');
+          }
+        }
+      }
+    }
+});
+
+test('gradient practice keeps input, hint, grade and matching lesson together', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    {},
+    'tensors?operation=matmul&task=gradient&wrt=1',
+  );
+  const summary = page.locator('#summary'),
+    answer = page.locator('#tensor-answer'),
+    plot = page.locator('#viewport');
+  const g = page.getByRole('combobox', { name: 'Gradient to find' });
+  assert.match(await summary.innerText(), /Selected ∇B\[1, 1\]$/);
+  assert.equal(await g.inputValue(), '1');
+  assert.equal(await page.locator('.calculation').innerText(), '∇B[kj] = Σ(i) A[ik] G[ij]');
+  assert.equal(
+    await page.getByText('Learn ↗', { exact: true }).getAttribute('href'),
+    '#/tensor-linear?direction=right',
+  );
+  await plot.press('.');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-terms code').innerText(), /A\[1, 1\] × G\[1, 1\]/);
+  await answer.fill('29');
+  await answer.press('Enter');
+  await page.locator('.tensor-solution').waitFor();
+  assert.match(await summary.innerText(), /∇B\[1, 1\] = 29/);
+  await plot.press('b');
+  await nextFrame(page);
+  assert.equal(await page.locator('#task').inputValue(), 'entry');
+  await plot.press('b');
+  await nextFrame(page);
+  assert.equal(await g.inputValue(), '0');
+  await g.selectOption('1');
+  await page.getByRole('combobox', { name: 'Incoming gradient G' }).selectOption('ones');
+  await nextFrame(page);
+  assert.equal(await answer.inputValue(), '');
+  await page.getByRole('button', { name: 'Show solution' }).click();
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /∇B\[1, 1\] = 10/);
+});
+
+test('off-diagonal gradient practice never invents a use and custom editing starts with the original einsum', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    { viewport: { width: 365, height: 750 } },
+    'tensors?operation=trace&task=gradient&cell=1',
+  );
+  const plot = page.locator('#viewport'),
+    answer = page.locator('#tensor-answer');
+  await plot.press('.');
+  await nextFrame(page);
+  assert.match(await page.locator('.tensor-terms').innerText(), /Off diagonal/);
+  assert.equal(await page.getByRole('button', { name: 'Next term' }).isDisabled(), true);
+  await answer.fill('1');
+  await answer.press('Enter');
+  assert.match(await page.locator('#tensor-feedback').innerText(), /No term reads/);
+  await answer.fill('0');
+  await answer.press('Enter');
+  await page.locator('.tensor-solution').waitFor();
+  assert.match(await page.locator('#tensor-feedback').innerText(), /No uses/);
+  await page.getByRole('button', { name: 'Customize expression' }).click();
+  const text = page.getByRole('textbox', { name: 'Einsum expression' });
+  assert.equal(await text.inputValue(), 'ii->');
+  await text.fill('i,ij,j->');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await page.getByRole('combobox', { name: 'Gradient to find' }).selectOption('2');
+  await nextFrame(page);
+  assert.match(await page.locator('#summary').innerText(), /Selected ∇C/);
+  await page.getByRole('button', { name: 'Edit expression' }).click();
+  assert.equal(await text.inputValue(), 'i,ij,j->');
 });

@@ -8,6 +8,49 @@ import { traceDraw } from './trace-draw.ts';
 import { trace, viewCell, explanation, type Trace, type Direction } from './trace.ts';
 import { choiceBar, stepper, element, practice, lesson, editor, type StateLab } from './ui.ts';
 
+// Keep the slot being differentiated when moving to the trainer. Some
+// operations use a related drill because they need addition or a gather.
+const contractions: Partial<Record<Operation, string>> = {
+  single: 'bik,kj->bij:2232',
+  example: 'bi,ij->bj:132',
+  sum: 'ij->j:33',
+  hadamard: 'i,i->i:3',
+  kron: 'ij,kl->ikjl:2222',
+  tensor: 'ij,kl->ijkl:2222',
+};
+const related: Partial<Record<Operation, string>> = {
+  reshape: 'Transpose',
+  bias: 'Scale',
+  embedding: 'Sums',
+  unique: 'Transpose',
+  mean: 'Sums',
+  conv: 'Dot products',
+  stride: 'Dot products',
+};
+function practiceLink(a: HTMLAnchorElement, op: Operation, t: Trace, upstream: string) {
+  const spec = contractions[op],
+    hint = related[op];
+  const gradient = !!t.back && !hint;
+  const query = new URLSearchParams({
+    operation: spec ? 'custom' : operations[op][3],
+    task: gradient ? 'gradient' : 'entry',
+  });
+  if (spec) query.set('custom', spec);
+  if (gradient) {
+    query.set('wrt', t.back === t.b ? '1' : '0');
+    if (upstream === 'first' || upstream === 'ones') query.set('incoming', upstream);
+  }
+  const href = '#/tensors?' + query;
+  if (a.getAttribute('href') !== href) {
+    a.href = href;
+    a.textContent =
+      (hint ? 'Practice ' + hint.toLowerCase() : gradient ? 'Practice gradient' : 'Practice') + ' ↗';
+    a.title = hint
+      ? 'Related exercise with new inputs'
+      : 'Practice this ' + (gradient ? 'gradient' : 'operation') + ' with fresh numbers';
+  }
+}
+
 export function laboratory(ops: Operation[]) {
   const config = {
     layout: 'split',
@@ -158,13 +201,13 @@ export function laboratory(ops: Operation[]) {
           if (graph.b) opts.push(['right', '∇' + graph.b.name]);
           buttons = choiceBar('Calculate', opts, (v) => set('direction', v));
           fields.replaceChildren(buttons.box);
-          drills.href = '#/tensors?operation=' + operations[active][3] + '&task=entry';
         }
         t = trace(graph, run, s);
         buttons.show(t.back ? s.direction : 'value');
         seed.hidden = !t.back;
         const changed = edits(s.edits);
         seed.value = graph.y.cells.some((c) => changed.has(c.id)) ? 'edit' : s.upstream;
+        practiceLink(drills, active, t, seed.value);
         step.group.hidden = t.terms.length < 2;
         step.show(t.part + 1 + ' / ' + t.terms.length);
         const text = t.label(t.editing);

@@ -4,7 +4,7 @@
   "title": "Tensor practice",
   "order": 5,
   "family": "tensors",
-  "description": "Practice contractions, shapes and einsum. Trace any output cell back to its factors or build your own operation.",
+  "description": "Practice contractions, shapes, einsum and gradients. Trace any output cell back to its factors or build your own operation.",
   "tags": [
     "tensor",
     "contraction",
@@ -18,6 +18,9 @@
     "index",
     "batch",
     "attention",
+    "gradient",
+    "autodiff",
+    "backpropagation",
     "practice"
   ],
   "defaults": {}

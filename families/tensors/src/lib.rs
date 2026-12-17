@@ -106,7 +106,15 @@ impl Plan {
         let size = self.size();
         debug_assert_eq!(values.len(), size);
         let total = self.output.len;
-        let terms = self.assignments / total;
+        // A pullback may scatter into the diagonal of an input. The
+        // other cells receive no products, even for a repeated label.
+        let terms = self
+            .shape
+            .iter()
+            .zip(self.output.stride)
+            .filter(|&(n, stride)| *n > 0 && stride == 0)
+            .map(|(n, _)| *n)
+            .product::<usize>();
         values.resize(size + total + terms * self.factors.len(), 0.);
         let (inputs, tail) = values.split_at_mut(size);
         let (result, trace) = tail.split_at_mut(total);
@@ -134,7 +142,8 @@ impl Plan {
                 *k = 0;
             }
         }
-        debug_assert_eq!(pos, trace.len());
+        debug_assert!(pos == 0 || pos == trace.len());
+        values.truncate(size + total + pos);
     }
 }
 
@@ -143,6 +152,14 @@ thread_local! {static DATA:RefCell<Vec<f32>>=const{RefCell::new(Vec::new())};}
 #[unsafe(no_mangle)]
 pub extern "C" fn abi_version() -> u32 {
     1
+}
+
+fn sample(rng: &mut SplitMix64, entries: u32) -> f32 {
+    match entries {
+        1 => (rng.word() % 7) as f32 - 3.,
+        2 => (rng.word() % 2) as f32,
+        _ => (rng.word() % 4) as f32 + 1.,
+    }
 }
 
 #[unsafe(no_mangle)]
@@ -165,11 +182,56 @@ pub extern "C" fn contract(
     DATA.with_borrow_mut(|values| {
         let mut rng = SplitMix64(seed.into());
         values.clear();
-        values.extend((0..plan.size()).map(|_| match entries {
-            1 => (rng.word() % 7) as f32 - 3.,
-            2 => (rng.word() % 2) as f32,
-            _ => (rng.word() % 4) as f32 + 1.,
-        }));
+        values.extend((0..plan.size()).map(|_| sample(&mut rng, entries)));
+        plan.evaluate(values, selected as usize);
+        values.as_ptr()
+    })
+}
+
+// In each forward product, replace the differentiated factor by the
+// incoming derivative of its output. The factor's original address now
+// receives that term. This works at zero and for repeated index labels.
+#[unsafe(no_mangle)]
+pub extern "C" fn pullback(
+    seed: u32,
+    entries: u32,
+    dims: u32,
+    a: u32,
+    b: u32,
+    c: u32,
+    output: u32,
+    selected: u32,
+    source: u32,
+    incoming: u32,
+) -> *const f32 {
+    let Some(mut plan) = Plan::new(dims, [a, b, c], output) else {
+        return std::ptr::null();
+    };
+    let t = source as usize;
+    if t >= plan.factors.len() || selected as usize >= plan.factors[t].len || incoming > 2 {
+        return std::ptr::null();
+    }
+    DATA.with_borrow_mut(|values| {
+        let mut rng = SplitMix64(seed.into());
+        values.clear();
+        // Draw the complete forward operands first so the other entries
+        // are identical for every choice of differentiation target.
+        values.extend((0..plan.size()).map(|_| sample(&mut rng, entries)));
+        let base: usize = plan.factors[..t].iter().map(|f| f.len).sum();
+        let end = base + plan.factors[t].len;
+        let upstream = (0..plan.output.len).map(|i| match incoming {
+            1 => 1.,
+            2 => {
+                if i == 0 {
+                    1.
+                } else {
+                    0.
+                }
+            }
+            _ => sample(&mut rng, entries),
+        });
+        values.splice(base..end, upstream);
+        std::mem::swap(&mut plan.output, &mut plan.factors[t]);
         plan.evaluate(values, selected as usize);
         values.as_ptr()
     })
@@ -191,6 +253,20 @@ mod tests {
         let offsets = data.split_off(x.len() + plan.output.len);
         (data.split_off(x.len()), offsets)
     }
+    #[test]
+    fn trace_pullback_scatters_only_to_the_diagonal() {
+        let mut p = Plan::new(3, [0x11, 0, 0], 0).unwrap();
+        std::mem::swap(&mut p.output, &mut p.factors[0]);
+        for selected in [0, 1, 4, 8] {
+            let mut data = vec![7.];
+            p.evaluate(&mut data, selected);
+            assert_eq!(&data[1..10], &[7., 0., 0., 0., 7., 0., 0., 0., 7.]);
+            assert_eq!(data.len(), if selected == 1 { 10 } else { 11 });
+        }
+        assert!(pullback(42, 0, 3, 0x11, 0, 0, 0, 9, 0, 1).is_null());
+        assert!(pullback(42, 0, 3, 0x11, 0, 0, 0, 0, 1, 1).is_null());
+    }
+
     #[test]
     fn matrix_product_and_cell_witness() {
         // ik,kj->ij with sizes 2,3,2.

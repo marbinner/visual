@@ -1,5 +1,5 @@
+import { backwardControls, tutor, explain } from './backward.ts';
 import { button, field, node } from './elements.ts';
-import { names } from './grids.ts';
 import { operations, type Calculation, type State } from './model.ts';
 import { bindings, indices, location, offset, parse, shapeText, type Plan } from './pattern.ts';
 
@@ -63,20 +63,22 @@ export function inspector(
   choose: (value: number) => void,
   customize: (code: string) => void,
   panel: (open: boolean) => void,
+  action: Parameters<typeof backwardControls>[0],
 ) {
   const box = node('div', 'tensor-inspector');
   const slots = node('div', 'tensor-coordinates');
   const caption = node('h2', '', 'Output cell'),
     coords = node('div', 'axis-lengths');
   const origin = node('span', '', 'Indices start at 0');
-  slots.append(caption, coords, origin);
+  const grad = backwardControls(action);
+  slots.append(caption, grad.wrt, coords, origin, grad.incoming);
   const facts = node('div', 'tensor-facts');
   const note = node('p', 'tensor-note');
   const edit = editor(customize);
   function startEdit() {
     panel(true);
     edit.form.hidden = false;
-    edit.open(active.p);
+    edit.open(active.original);
   }
   const copy = button('Customize expression', startEdit);
   const help = node('details');
@@ -108,7 +110,11 @@ export function inspector(
     panel(false);
   });
   box.append(edit.form, facts, note, help, close);
-  side.append(copy, slots, score);
+  const links = node('div', 'tensor-links');
+  const learn = node('a', '', 'Learn ↗');
+  learn.title = 'Open a related lesson';
+  links.append(copy, learn);
+  side.append(links, slots, score);
   host.append(box);
   const key = 'visual.tensors.v1';
   let progress = { first: 0, total: 0, streak: 0 };
@@ -160,6 +166,10 @@ export function inspector(
     ) {
       active = c;
       const { p, cell } = c;
+      learn.href = tutor(s, c);
+      learn.hidden = writing;
+      grad.show(s, c);
+      caption.hidden = origin.hidden = c.wrt >= 0;
       const customized = s.operation === 'custom';
       if (fresh || writing) edit.form.hidden = true;
       copy.hidden = writing;
@@ -167,10 +177,15 @@ export function inspector(
       if (fresh) {
         fields = [];
         coords.replaceChildren();
-        for (const k of p.output) {
+        for (const [idx, k] of [...p.output].entries()) {
           const label = node('label', '', k);
           const sel = node('select');
-          sel.setAttribute('aria-label', 'Output index ' + k);
+          sel.setAttribute(
+            'aria-label',
+            'Output index ' +
+              k +
+              (p.output.lastIndexOf(k) !== p.output.indexOf(k) ? ' axis ' + idx : ''),
+          );
           for (let n = 0; n < p.dimensions[k]; n++) sel.add(new Option(String(n), String(n)));
           sel.onchange = () =>
             choose(
@@ -190,7 +205,10 @@ export function inspector(
       slots.hidden = !inspect || p.output.length === 0;
       origin.textContent = 'Indices start at 0';
       facts.replaceChildren();
-      const details = p.inputs.map((axes, i) => [names[i] + ' axes', axes.split('').join(' · ')]);
+      const details = p.inputs.map((axes, i) => [
+        c.names[i] + ' axes',
+        axes.split('').join(' · ') || 'Scalar',
+      ]);
       if (answers) {
         details.push(
           ['Output', shapeText(p, p.output)],
@@ -203,7 +221,7 @@ export function inspector(
         facts.append(line);
       }
       note.hidden = !answers;
-      note.textContent = answers ? operations[s.operation][2] : '';
+      note.textContent = answers ? (c.wrt >= 0 ? explain(c) : operations[s.operation][2]) : '';
       score.hidden = s.task === 'explore';
     },
   };
@@ -211,8 +229,9 @@ export function inspector(
 
 export function summands(c: Calculation, show: boolean) {
   const { p, term, at } = c;
+  if (!c.terms) return 'Repeated indices must agree';
   const fixed = bindings(p, p.reduced, term);
-  const factors = p.inputs.map((axes, i) => location(p, names[i], axes, at(term, i)));
+  const factors = p.inputs.map((axes, i) => location(p, c.names[i], axes, at(term, i)));
   let text = (fixed ? fixed + '   ·   ' : '') + factors.join(' × ');
   if (show) {
     const product = (t: number) => c.factors(t).reduce((prod, x) => prod * x, 1);

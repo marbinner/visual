@@ -5,7 +5,7 @@ export function question(d: Drill, c: Calculation) {
   const { p, cell } = c;
   switch (d) {
     case 'entry':
-      return ['Find ' + location(p, 'Y', p.output, cell), 'Integer'];
+      return ['Find ' + location(p, c.destination, p.output, cell), 'Integer'];
     case 'axes':
       return ['Which labels are summed out?', 'Letters or none'];
     case 'terms':
@@ -18,7 +18,22 @@ export function question(d: Drill, c: Calculation) {
 }
 
 /** Give a way into each question without revealing the answer. */
-export function direction(d: Drill, { p, terms }: Calculation) {
+export function direction(d: Drill, { p, terms, wrt, destination }: Calculation) {
+  if (wrt >= 0) {
+    if (!terms)
+      return 'A repeated index requires equal positions. Does the forward expression ever read this cell?';
+    return (
+      'G = ∂L/∂Y. ' +
+      (p.inputs.length === 1
+        ? 'Trace the highlighted value back to ' + destination + '.'
+        : 'Replace ' +
+          destination.slice(1) +
+          ' by G. ' +
+          (terms > 1
+            ? 'Multiply the highlighted entries and add over ' + [...p.reduced].join(', ') + '.'
+            : 'Multiply the highlighted entries for this use.'))
+    );
+  }
   switch (d) {
     case 'entry': {
       const single = p.inputs.length === 1;
@@ -54,6 +69,7 @@ export function hint(d: Drill, c: Calculation) {
   const { p, cell, terms, factors } = c;
   switch (d) {
     case 'entry': {
+      if (!terms) return 'An unused input cannot affect the loss. What derivative measures no change?';
       const fixed = bindings(p, p.output, cell);
       const start =
         (fixed ? 'Fix ' + fixed + '. ' : '') + (terms > 1 ? 'Add ' + terms + ' terms. ' : '');
@@ -80,7 +96,7 @@ export function solution(d: Drill, c: Calculation) {
   const { p, cell, terms } = c;
   switch (d) {
     case 'entry':
-      return location(p, 'Y', p.output, cell) + ' = ' + c.result[cell];
+      return location(p, c.destination, p.output, cell) + ' = ' + c.result[cell];
     case 'shape':
       return 'Shape of Y · ' + shapeText(p, p.output);
     case 'axes':
@@ -114,6 +130,7 @@ export function grade(d: Drill, c: Calculation, raw: string): Verdict {
         return wrong(
           'Count the terms for just one cell. Each distinct summed label contributes its length once.',
         );
+      if (!terms) return wrong('Check the repeated indices. No term reads this cell.');
       if (terms === 1)
         return wrong(
           p.inputs.length === 1
@@ -188,6 +205,7 @@ export function grade(d: Drill, c: Calculation, raw: string): Verdict {
 
 /** An exact expansion for short sums. Long sums remain inspectable term by term. */
 export function expansion(c: Calculation) {
+  if (!c.terms) return ['No uses → 0'];
   const parts: string[] = [];
   for (let i = 0; i < c.terms && i < 16; i++) parts.push(productText(c.factors(i)));
   return c.terms > 16 || parts.join(' + ').length > 200 ? undefined : parts;

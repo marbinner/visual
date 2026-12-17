@@ -176,8 +176,8 @@ export function activity(host: HTMLElement, actions: Actions) {
       box.dataset.state = open ? 'worked' : 'practice';
       row.hidden = !arithmetic;
       if (arithmetic) {
-        pos.textContent = 'Term ' + (c.term + 1) + ' / ' + c.terms;
-        prev.disabled = next.disabled = c.terms === 1;
+        pos.textContent = c.terms ? 'Term ' + (c.term + 1) + ' / ' + c.terms : 'Off diagonal';
+        prev.disabled = next.disabled = c.terms <= 1;
         expression.textContent = summands(c, open);
       }
       method.hidden = !open;

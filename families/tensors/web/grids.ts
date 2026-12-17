@@ -81,14 +81,14 @@ export function grids() {
     ctx.textBaseline = 'middle';
     for (let a = 0; a < n; a++) {
       const output = a === n - 1;
-      const name = output ? 'Y' : names[a],
+      const name = output ? c.destination : c.names[a],
         color = output ? gold : colors[a];
       const labels = axes[a],
         { row, col } = views[a];
       const height = p.dimensions[labels[row]] ?? 1,
         width = p.dimensions[labels[col]] ?? 1;
       const data = output ? result : inputs[a];
-      const chosen = output ? cell : at(term, a);
+      const chosen = output ? cell : terms ? at(term, a) : 0;
       const coord = indices(p, labels, chosen);
       const line = Math.floor(a / cols);
       const across = Math.min(cols, n - line * cols);
@@ -107,7 +107,7 @@ export function grids() {
           small ? 14 : 28,
         );
       if (output && !inspect) {
-        text('Y', cx, header, '600 ' + (small ? 14 : 18) + 'px' + sans, color);
+        text(name, cx, header, '600 ' + (small ? 14 : 18) + 'px' + sans, color);
         text('?', cx, cy + 10, (small ? 32 : 55) + 'px' + mono, gold);
         continue;
       }
@@ -137,7 +137,7 @@ export function grids() {
           gridX + (j + 0.5) * step,
           gridY - (small ? 10 : 17),
           labelSize,
-          inspect && j === coord[col] ? color : dim,
+          inspect && (output || terms > 0) && j === coord[col] ? color : dim,
           step,
         );
       }
@@ -148,7 +148,7 @@ export function grids() {
             gridX - (small ? 11 : 18),
             gridY + (i + 0.5) * step,
             labelSize,
-            inspect && i === coord[row] ? color : dim,
+            inspect && (output || terms > 0) && i === coord[row] ? color : dim,
             small ? 18 : 30,
           );
         for (let j = 0; j < width; j++) {
@@ -156,7 +156,7 @@ export function grids() {
           if (row >= 0) pos[row] = i;
           if (col >= 0) pos[col] = j;
           const index = offset(p, labels, pos);
-          const active = inspect && index === chosen,
+          const active = inspect && (output || terms > 0) && index === chosen,
             used = related.has(index);
           const x = gridX + j * step,
             y = gridY + i * step;

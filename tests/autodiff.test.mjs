@@ -122,6 +122,10 @@ test('edited vectors survive a change of product, pullback seeds round trip and 
   await nextFrame(page);
   await page.locator('#operation').selectOption('dot');
   assert.match(await summary.innerText(), /Y −5/);
+  assert.equal(
+    await page.locator('.ad-practice').getAttribute('href'),
+    '#/tensors?operation=dot&task=entry',
+  );
   await plot.press('.');
   await nextFrame(page);
   assert.match(await summary.innerText(), /a\[1\] × b\[1\]/);
@@ -153,7 +157,13 @@ test('edited vectors survive a change of product, pullback seeds round trip and 
   await page.locator('.ad-practice').click();
   await page.locator('#task').waitFor({ state: 'attached' });
   assert.equal(await page.locator('#operation').inputValue(), 'dot');
-  assert.equal(await page.locator('#task').inputValue(), 'entry');
+  assert.equal(await page.locator('#task').inputValue(), 'gradient');
+  assert.equal(await page.locator('.tensor-source').inputValue(), '0');
+  assert.equal(await page.locator('.tensor-incoming').inputValue(), 'ones');
+  await page.getByRole('link', { name: 'Learn ↗' }).click();
+  await page.locator('.ad-practice').waitFor();
+  assert.equal(await page.locator('#operation').inputValue(), 'dot');
+  assert.equal(await page.locator('#scene-title').innerText(), 'Three vector products');
 });
 
 test('a reverse step sees only contributions already sent and the full gradient agrees with forward mode', async () => {

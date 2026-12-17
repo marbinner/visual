@@ -182,6 +182,26 @@
   [
     "Terms per cell · S summed",
     "N=\\prod_{s\\in S}d_s",
+    [
+      "task",
+      "entry",
+      "shape",
+      "axes",
+      "terms",
+      "notation",
+      "fill",
+      "mixed",
+      "explore"
+    ],
     "Each summed label s has dₛ possible positions. Multiply those lengths, counting each label once. With no summed labels, there is one term per output cell."
+  ],
+  [
+    "Input gradient",
+    "\\partial_xL=\\sum_q G_q\\,\\partial_xY_q",
+    [
+      "task",
+      "gradient"
+    ],
+    "Here x is the selected entry of one input. G is the incoming gradient ∂L/∂Y. For each term that reads x, replace that factor by the corresponding G entry. Sum the resulting products. An input can have no uses if repeated indices disagree. Sampled draws G from the same value range as the inputs. All ones differentiates the sum of Y. First only differentiates the first output."
   ]
 ]

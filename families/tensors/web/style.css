@@ -71,8 +71,13 @@ header > #parameters select { width: 158px; height: 32px; font-size: 13px }
   gap: 7px; background: var(--chrome); border-top: 1px solid var(--edge);
   padding: 9px var(--pad); font-size: 12px; color: var(--low);
 }
-.tensor-options > button { justify-self: start; font-size: 12px; color: #bfd2e8; background: var(--control) }
-.tensor-options > button:hover, .tensor-terms button:enabled:hover { background: #344765 }
+.tensor-links > button { justify-self: start; font-size: 12px; color: #bfd2e8; background: var(--control) }
+.tensor-links > button:hover, .tensor-terms button:enabled:hover { background: #344765 }
+.tensor-links {display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.tensor-links a {color:var(--accent);white-space:nowrap}
+.tensor-links a:hover {text-decoration:underline}
+.tensor-coordinates select.tensor-source, .tensor-coordinates select.tensor-incoming {width:auto;color:var(--text);height:30px;padding:0 5px;min-width:58px;font-size:12px}
+.tensor-coordinates {flex-wrap:wrap}
 .tensor-score { grid-column: 3; justify-self: end; gap: 5px }
 .tensor-score button { color: var(--low); font-size: 11px; padding-inline: 4px; height: 26px }
 .axis-lengths { flex-wrap: wrap; gap: 7px 12px }
@@ -105,7 +110,7 @@ header > #parameters select { width: 158px; height: 32px; font-size: 13px }
   .tensor-options { grid-template-columns: 1fr 1fr; min-height: 48px; gap: 7px }
   .tensor-coordinates { grid-row: 1; grid-column: 1 / -1 }
   .tensor-score { grid-column: 2 }
-  .tensor-options > button { grid-column: 1 }
+  .tensor-links { grid-column: 1 }
   #explorer[data-layout=practice] .equations { gap: 4px 24px }
   .tensor-terms code { font-size: 12px }
 }
@@ -122,7 +127,7 @@ header > #parameters select { width: 158px; height: 32px; font-size: 13px }
   .tensor-terms code { width: 100%; font-size: 11px }
   .tensor-method, .tensor-feedback[data-kind=direction], .tensor-feedback, .tensor-feedback[data-kind=answer] { font-size: 12px }
   .tensor-options { padding-block: 9px; gap: 7px; font-size: 11px }
-  .tensor-options > button, .tensor-score button { font-size: 11px }
+  .tensor-links > button, .tensor-score button { font-size: 11px }
   .tensor-score { justify-content: end }
 }
 @media (max-width:990px) {

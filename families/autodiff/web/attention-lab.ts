@@ -5,7 +5,7 @@ import { attention, type Mix } from './attention.ts';
 import { cycle, num, small } from './draw.ts';
 import { edits, validEdits, encode } from './edits.ts';
 import { at, type Cell } from './model.ts';
-import { button, lesson, stepper, editor, type StateLab } from './ui.ts';
+import { button, lesson, stepper, editor, practice, type StateLab } from './ui.ts';
 
 export const config = {
   layout: 'split',
@@ -67,6 +67,10 @@ export function attentionLab(back: boolean) {
       },
       'Copy this value row to all tokens',
     );
+    const drill = practice('scores');
+    drill.textContent = 'Practice scores ↗';
+    drill.title = 'Practice the unscaled query and key contraction';
+    if (back) drill.href = '#/tensors?operation=scores&task=gradient';
     bar.append(
       button(back ? 'Forward →' : '← Backprop', swap),
       out.group,
@@ -74,6 +78,7 @@ export function attentionLab(back: boolean) {
       edit.box,
       uniform,
       button('Clear edits', () => set('edits', 'none')),
+      drill,
     );
     return {
       shortcuts: [
