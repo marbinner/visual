@@ -91,6 +91,7 @@ export const temperature: Setup = (_, host) => {
     field: Field | undefined;
   return ({ state: s, graph: g, trace, step: k, set }) => {
     const data = calculate(gridJob(s, g));
+    if (data && !(data instanceof Float64Array)) throw new Error('Expected temperature grid');
     const metric = s.score as Field;
     if (data !== old || metric !== field) {
       old = data;

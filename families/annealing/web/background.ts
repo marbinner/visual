@@ -1,12 +1,13 @@
 import type { CreateContext } from '../../../runtime/api.ts';
-import { calculate, type Job, type Result } from './calculations.ts';
-import type { Model } from './graph/model.ts';
+import { calculate, type Job, type Result, type Engine } from './calculations.ts';
 
 type Work = { key: string; job: Job };
 
 // One active job and one replaceable request. A response can never
 // display results from an earlier graph, even during a long slider drag.
-export function background(host: Pick<CreateContext<Model>, 'model' | 'worker' | 'refresh' | 'signal'>) {
+export function background(
+  host: Pick<CreateContext<Engine>, 'model' | 'worker' | 'refresh' | 'signal'>,
+) {
   let worker = host.worker();
   let requested: Work | undefined, pending: Work | undefined;
   let cached: { key: string; value: Result } | undefined;

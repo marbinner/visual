@@ -107,5 +107,14 @@
       "reheat"
     ],
     "The geometric schedule restarts every 5h steps. A reset changes the chances of subsequent moves. It does not restart the walker or erase earlier first visits."
+  ],
+  [
+    "Hit fraction",
+    "\\hat p_t=\\tfrac{1}{64}\\sum_r\\mathbf1\\{B_t^r\\le b\\}",
+    [
+      "comparison",
+      "batch"
+    ],
+    "In run r, B is the best cost through step t. The mint curve estimates how often a run has reached cost b or less. The blue curve uses the current cost. For each seed, greedy tries the same edit positions as the selected rule. The results are empirical estimates for this one starting configuration."
   ]
 ]

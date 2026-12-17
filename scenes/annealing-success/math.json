@@ -1,0 +1,22 @@
+[
+  [
+    "Good region",
+    "S_b=\\{x:E(x)\\le b\\}",
+    "In this example, x is a closed route and E is its length. Move the cost limit b to include every route at or below that length. The default limit is the exact optimum for these 12 cities."
+  ],
+  [
+    "Inside now",
+    "\\hat p_t=\\frac{1}{64}\\sum_r\\mathbf1\\{X_t^r\\in S_b\\}",
+    "Count the searches whose current solution meets the limit and divide by 64. They may leave the region in later steps. Each search starts with the same tour."
+  ],
+  [
+    "Best so far",
+    "B_t=\\min_{j\\le t} E(X_j)",
+    "The record keeps track of the best solution encountered. A run has visited the region if and only if this record is no larger than the cost limit."
+  ],
+  [
+    "Ever hit",
+    "\\hat F_t=\\frac{1}{64}\\sum_r\\mathbf1\\{B_t^r\\le b\\}",
+    "A search that met the target earlier continues to contribute to the hit curve. The dashed greedy curve counts both current and best successes for greedy because it never accepts an increase."
+  ]
+]

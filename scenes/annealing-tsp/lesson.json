@@ -21,12 +21,13 @@
       "board": "record",
       "span": 4096,
       "seed": 42,
-      "step": 4096
+      "step": 4096,
+      "comparison": "single"
     },
     "notice": "On instance 4 with seed 42, annealing reaches 365 at step 378. Greedy stops improving at 374. Resample to see whether this advantage lasts."
   },
   "formula": "E = total length of the closed tour. Each edit is reversible with equal proposal probability.",
-  "theory": "A vertex of the search graph is one entire tour. Its neighbors are tours one reversal or swap away. The sampler pairs each proposed edit with the same edit of a greedy tour. After the paths diverge, the same positions can hold different cities. Only one run of each algorithm is shown.",
+  "theory": "A vertex of the search graph is one entire tour. Its neighbors are tours one reversal or swap away. The sampler pairs each proposed edit with the same edit of a greedy tour. After the paths diverge, the same positions can hold different cities. Choose 64 runs to estimate success rates for the same instance.",
   "simulate": "Select a 128-move time window. Use Climb and Step a few times. Compare the current and greedy tours at the same time. Then switch from 2-opt to Swap stops. Try 24 cities to see the lower bound.",
   "steps": [
     "For stops a, b, …, c, d, reversing b through c preserves all internal undirected distances. Compute the change using the two removed and two new edges.",

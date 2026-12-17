@@ -5,7 +5,15 @@ import test from 'node:test';
 import { firefox } from 'playwright';
 
 import { nodes, side, world } from '../families/annealing/web/graph/world.ts';
-import { solver, contract, last } from '../families/annealing/web/search/model.ts';
+import { frequencies } from '../families/annealing/web/search/batch.ts';
+import {
+  solver,
+  contract,
+  last,
+  repeat,
+  argumentsFor,
+  trials,
+} from '../families/annealing/web/search/model.ts';
 import { bindModel } from '../runtime/model.ts';
 import { stateFrom } from '../runtime/schema.ts';
 import { canvasDigest, nextFrame, openSite, scene } from './browser.mjs';
@@ -222,4 +230,71 @@ test('the two graphs remain linked and solver examples replay on a phone', async
     await nextFrame(page);
     assert.equal(await page.locator('#seed').innerText(), changed);
   }
+});
+
+test('64-trial counts match individual seeds, including wraparound, previous visits and larger targets', async () => {
+  const { instance } = await WebAssembly.instantiate(read('dist/families/annealing/model.wasm'));
+  const model = bindModel(contract, instance.exports);
+  for (const kind of Object.keys(sizes)) {
+    const { config } = await import('../families/annealing/web/views/' + kind + '/index.ts');
+    const s = stateFrom(config, JSON.parse(read('scenes/annealing-' + kind + '/scene.json')));
+    if (kind === 'coloring') s.seed = 0xfffffffe;
+    const next = repeat(model, argumentsFor(kind, s));
+    let k = next.next();
+    while (!k.done) k = next.next();
+    const runs = solver(model, kind);
+    const ref = runs(s).reference;
+    const counts = frequencies(k.value, ref);
+    const larger = frequencies(k.value, ref + 3);
+    const hits = new Uint8Array(last + 1);
+    for (let i = 0; i < trials; i++) {
+      const r = runs({ ...s, seed: (s.seed + i) >>> 0 });
+      for (let t = 0; t <= last; t += 8) {
+        const pos = (i * (last + 1) + t) * 2;
+        assert.equal(k.value[pos], r.at(t, 'cost'));
+        assert.equal(k.value[pos + 1], r.at(t, 'greedy'));
+        if (r.at(r.at(t, 'record'), 'cost') <= ref) hits[t]++;
+      }
+    }
+    for (let t = 0; t <= last; t++) {
+      if (t % 8 === 0) assert.equal(counts.hit[t], hits[t]);
+      assert.ok(counts.hit[t] >= counts.inside[t]);
+      assert.ok(t === 0 || counts.hit[t] >= counts.hit[t - 1]);
+      assert.ok(t === 0 || counts.greedy[t] >= counts.greedy[t - 1]);
+      assert.ok(larger.hit[t] >= counts.hit[t] && larger.inside[t] >= counts.inside[t]);
+    }
+    if (kind === 'tsp') {
+      assert.deepEqual([counts.hit[512], counts.greedy[512]], [22, 29]);
+      assert.deepEqual([counts.inside[last], counts.hit[last], counts.greedy[last]], [62, 64, 29]);
+    }
+    if (kind === 'partition') assert.deepEqual([counts.inside[last], counts.hit[last]], [3, 38]);
+  }
+});
+
+test('paired runs share the single trajectory, respond to the goal and update after changing rules', async (t) => {
+  const { page } = await openSite(t, 'Canvas', firefox, {}, 'annealing-success');
+  const done = () =>
+    page.waitForFunction(() =>
+      document.getElementById('summary').textContent.includes('of 64 searches'),
+    );
+  await done();
+  const summary = page.locator('#summary');
+  assert.match(await summary.innerText(), /22 of 64 searches.*greedy count is 29/);
+  await page.locator('#viewport').press('e');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /64 of 64 searches.*62 inside/);
+  const threshold = page.getByLabel('Maximum cost for success');
+  await threshold.fill('778');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Target E ≤ 778.*greedy count is 64/);
+  await threshold.fill('365');
+  await page.locator('#viewport').press('w');
+  await nextFrame(page);
+  assert.match(await summary.innerText(), /Current Length 365/);
+  await page.locator('#viewport').press('w');
+  await nextFrame(page);
+  await done();
+  await page.locator('#rule').selectOption('greedy');
+  await done();
+  assert.match(await summary.innerText(), /29 of 64 searches.*29 inside/);
 });

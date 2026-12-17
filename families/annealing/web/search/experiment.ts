@@ -5,6 +5,7 @@ import type { CreateContext, Experiment } from '../../../../runtime/api.ts';
 import { box, label, split } from '../draw.ts';
 import { clockText, number, percent, signed } from '../rules.ts';
 import { button, element, metrics, text, toolbar } from '../ui.ts';
+import { comparison } from './batch.ts';
 import type { Puzzle } from './board.ts';
 import { history } from './history.ts';
 import {
@@ -48,13 +49,19 @@ export function search(p: Puzzle) {
     status.className = 'sa-status';
     const end = button('End', () => go(last), 'Go to the end of this run (G)');
     end.className = 'sa-end';
-    bar.tools.append(up, button('Best', best, 'Go to the best solution in this run (b)'), end, status);
+    const jump = button('Best', best, 'Go to the best solution in this run (b)');
+    bar.tools.append(up, jump, end, status);
+    const compare = comparison(host, bar.tools);
+    let batch: ReturnType<typeof compare.prepare>;
     const detail = element('p'),
       clock = element('p');
     detail.className = clock.className = 'sa-caption';
     readout.append(detail, clock);
     return {
       cameraSize: () => area,
+      change(s, name) {
+        if (name === 'instance' || name === 'count') s.threshold = -1;
+      },
       describe(s) {
         run = simulate(s);
         k = run.frame(s.step, s.board as Board);
@@ -75,13 +82,20 @@ export function search(p: Puzzle) {
           [ref, String(run.reference)],
         ];
         if (extra) parts.push(extra);
-        update(result, parts);
+        batch = compare.prepare(s, run);
+        end.hidden = up.hidden = jump.hidden = !!batch;
+        if (batch) update(batch.title, [...batch.metrics, [ref, String(run.reference)]]);
+        else update(result, parts);
         text(
           detail,
-          'Resample keeps the problem and start fixed. Greedy tests the same edits and takes every tie or improvement.',
+          batch?.description ??
+            'Resample keeps the problem and start fixed. Greedy tests the same edits and takes every tie or improvement.',
         );
         text(clock, clockText(s.schedule, s.half));
-        text(status, 'T = ' + number(k.temperature, 3) + '   ·   ' + result);
+        text(
+          status,
+          'T = ' + number(k.temperature, 3) + '   ·   ' + (batch ? 'First seed ' + s.seed : result),
+        );
         const decision = k.accepted ? 'accept' : 'reject';
         const trial =
           p.move(run, k) +
@@ -100,40 +114,43 @@ export function search(p: Puzzle) {
           '.';
         const message = k.t === last ? 'The run has ended.' : trial;
         const evidence =
+          batch?.evidence ??
           message +
-          ' The lowest cost through step ' +
-          k.t +
-          ' is ' +
-          k.best +
-          ', first seen at step ' +
-          k.record +
-          '. Greedy has cost ' +
-          k.greedy +
-          '. ' +
-          ref +
-          ' ' +
-          run.reference +
-          '.';
+            ' The lowest cost through step ' +
+            k.t +
+            ' is ' +
+            k.best +
+            ', first seen at step ' +
+            k.record +
+            '. Greedy has cost ' +
+            k.greedy +
+            '. ' +
+            ref +
+            ' ' +
+            run.reference +
+            '.';
         return {
           summary:
+            batch?.summary ??
             p.title +
-            '. ' +
-            boards[k.board] +
-            ' ' +
-            p.metric +
-            ' ' +
-            k.value +
-            '. ' +
-            evidence +
-            ' ' +
-            p.caption(run, k) +
-            '.',
+              '. ' +
+              boards[k.board] +
+              ' ' +
+              p.metric +
+              ' ' +
+              k.value +
+              '. ' +
+              evidence +
+              ' ' +
+              p.caption(run, k) +
+              '.',
           formula:
-            k.t === last
+            batch?.formula ??
+            (k.t === last
               ? 'Best ' + k.best + '   ·   ' + ref + ' ' + run.reference
-              : 'ΔE = ' + signed(k.delta) + '   ·   a = ' + percent(k.chance) + '   ·   ' + decision,
+              : 'ΔE = ' + signed(k.delta) + '   ·   a = ' + percent(k.chance) + '   ·   ' + decision),
           evidence,
-          hint: 'Tap to preview · Drag time',
+          hint: batch ? 'Adjust cost limit · Drag time' : 'Tap to preview · Drag time',
           disabled: [
             ...(s.schedule === 'fixed' ? ['half' as const] : []),
             ...(p.kind === 'maxcut' && s.count === 4 ? ['instance' as const] : []),
@@ -148,6 +165,7 @@ export function search(p: Puzzle) {
         return { cursor: 'ew-resize', tap: () => jump(at.x), drag: (q) => jump(q.x) };
       },
       shortcuts: [
+        { label: 'w', description: 'Toggle 64 paired runs', bindings: { w: compare.toggle } },
         { label: 'b', description: 'Jump to the best solution in this run', bindings: { b: best } },
         { label: 'u', description: 'Inspect the next accepted uphill move', bindings: { u: climb } },
         {
@@ -185,7 +203,7 @@ export function search(p: Puzzle) {
           'center',
           width,
         );
-        chart = plot(frame, right, frame.state, run, k, p);
+        chart = batch ? batch.draw(frame, right) : plot(frame, right, frame.state, run, k, p);
       },
     };
   };

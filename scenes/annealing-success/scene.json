@@ -1,0 +1,30 @@
+{
+  "id": "annealing-success",
+  "version": 1,
+  "title": "Success over many runs",
+  "order": 92,
+  "family": "annealing",
+  "presentation": "tsp",
+  "preview": "success",
+  "description": "Compare 64 pairs of searches at once. Choose a cost limit and a budget, then measure how often each method reaches that region and stays there.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "repeated trials",
+    "greedy",
+    "occupancy",
+    "first passage",
+    "tour",
+    "hit rate",
+    "probability",
+    "Monte Carlo",
+    "search budget"
+  ],
+  "defaults": {
+    "instance": 4,
+    "step": 512,
+    "span": 4096,
+    "comparison": "batch",
+    "threshold": 365
+  }
+}

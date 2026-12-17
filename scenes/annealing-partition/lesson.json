@@ -22,13 +22,14 @@
       "board": "current",
       "span": 4096,
       "seed": 42,
-      "step": 4096
+      "step": 4096,
+      "comparison": "single"
     },
     "notice": "On instance 3 with seed 42, the final gap is 17. Best so far remembers a gap of 1 at step 300. Allow One or two transfers and compare again."
   },
   "formula": "D = blue sum − mint sum. The energy is |D|. Reversing one sign changes D by twice its signed weight.",
   "theory": "An odd total can never split exactly in half. A small gap can still be a local minimum if every possible transfer overshoots. The mixed neighborhood chooses one or two items with equal probability, keeping all assignments connected while adding shortcuts.",
-  "simulate": "Compare the recorded gap and the current gap. Set the initial temperature to zero and inspect the last partition. Increase it and run again. Switch to One or two to allow simultaneous transfers. Use Resample to check how much the search path matters.",
+  "simulate": "Compare the recorded gap and the current gap. Set the initial temperature to zero and inspect the last partition. Increase it and run again. Switch to One or two to allow simultaneous transfers. Choose 64 runs and compare Ever hit with Inside now.",
   "steps": [
     "Write the two sums as B and M. The cost is |B − M|. Since B − M = B + M − 2M, every reachable signed sum has the same parity as the total.",
     "A group of transfers changes D by twice the signed weight that moves. Compute ΔE as |D′| − |D|.",

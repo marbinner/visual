@@ -21,13 +21,14 @@
       "board": "record",
       "span": 4096,
       "seed": 42,
-      "step": 4096
+      "step": 4096,
+      "comparison": "single"
     },
     "notice": "For instance 6 and seed 42, greedy solves this run while annealing misses by one conflict. Recolor one reverses their rankings. Resample before generalizing."
   },
   "formula": "A conflict is an edge whose endpoints have the same color. Zero conflicts gives a valid coloring.",
   "theory": "Colorings are states in a graph with 3ⁿ vertices. Each single recoloring offers two choices at each vertex. The input graph is built by drawing a hidden valid coloring and connecting vertices only when those colors differ. The search starts separately and receives no hidden colors.",
-  "simulate": "Set the time window to 128 moves. Tap the graph to see the proposed colors. Use Step to see whether that edit happens. Compare Greedy and Best so far at the end. Try a few other seeds before judging the move set.",
+  "simulate": "Set the time window to 128 moves. Tap the graph to see the proposed colors. Use Step to see whether that edit happens. Compare Greedy and Best so far at the end. Choose 64 runs to compare how often each method solves this graph.",
   "steps": [
     "For a single recoloring, count the incident edges that will become conflicts. Subtract the conflicts that disappear to get ΔE.",
     "In the mixed neighborhood, choose a single vertex or an unordered pair with equal probability, then shift the chosen colors by one or two modulo three. The inverse shift is equally likely.",

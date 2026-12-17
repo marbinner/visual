@@ -21,7 +21,8 @@
       "board": "current",
       "span": 4096,
       "seed": 42,
-      "step": 617
+      "step": 617,
+      "comparison": "single"
     },
     "notice": "Instance 1 with seed 42 reaches zero attacks at step 617. Press Space. At positive temperature a later proposal can spoil the board. Best so far keeps the solution."
   },

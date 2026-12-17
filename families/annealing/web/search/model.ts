@@ -70,7 +70,11 @@ export function configuration(p: Problem) {
         '32 moves',
       ]),
     },
-    storage: { board: { value: 'current', accept: (value: string) => Object.hasOwn(boards, value) } },
+    storage: {
+      board: { value: 'current', options: Object.keys(boards) },
+      comparison: { value: 'single', options: ['single', 'batch'] },
+      threshold: { value: -1, min: -1, max: 5000, step: 1 },
+    },
     timeline: { last, start: 0, rate: 96, label: 'Attempted moves', format: (t: number) => 't = ' + t },
     seeded: true,
   } as const satisfies Config;
@@ -188,43 +192,44 @@ function trajectory(model: Model, address: number, n: number, kind: Kind, altern
 }
 export type Run = ReturnType<typeof trajectory>;
 export type Step = ReturnType<Run['frame']>;
+
+export function argumentsFor(kind: Kind, s: Readonly<State>) {
+  return [
+    kinds.indexOf(kind),
+    s.count,
+    s.instance,
+    +(s.edit === 'mixed'),
+    scheduleIndex(s.schedule),
+    s.temperature,
+    s.half,
+    ruleIndex(s.rule),
+    s.seed,
+  ] as const;
+}
 export function solver(model: Model, kind: Kind) {
   if (model.search_stride() !== 8 * stride || model.search_last() !== last)
     throw new Error('Invalid solver layout');
-  const run = memo(
-    (
-      n: number,
-      instance: number,
-      alternate: boolean,
-      schedule: number,
-      temp: number,
-      half: number,
-      rule: number,
-      seed: number,
-    ) => {
-      const addr = model.search_trace(
-        kinds.indexOf(kind),
-        n,
-        instance,
-        +alternate,
-        schedule,
-        temp,
-        half,
-        rule,
-        seed,
-      );
-      return trajectory(model, addr, n, kind, alternate);
-    },
+  const run = memo((...args: Parameters<Model['search_trace']>) =>
+    trajectory(model, model.search_trace(...args), args[1], kind, !!args[3]),
   );
-  return (s: Readonly<State>) =>
-    run(
-      s.count,
-      s.instance,
-      s.edit === 'mixed',
-      scheduleIndex(s.schedule),
-      s.temperature,
-      s.half,
-      ruleIndex(s.rule),
-      s.seed,
-    );
+  return (s: Readonly<State>) => run(...argumentsFor(kind, s));
+}
+
+export const trials = 64;
+// Keep the two costs per step. These are integers even in the route
+// problem. Their full history fits in one MiB for all 64 paired trials.
+export function* repeat(model: Model, args: ReturnType<typeof argumentsFor>) {
+  const result = new Uint16Array((last + 1) * trials * 2);
+  const [kind, n, instance, edit, clock, temp, h, rule, seed] = args;
+  for (let i = 0; i < trials; i++) {
+    const addr = model.search_trace(kind, n, instance, edit, clock, temp, h, rule, (seed + i) >>> 0);
+    const data = doubles(model, addr, stride * (last + 1));
+    for (let t = 0; t <= last; t++) {
+      const base = 2 * (i * (last + 1) + t);
+      result[base] = data[t * stride + channel.cost];
+      result[base + 1] = data[t * stride + channel.greedy];
+    }
+    yield;
+  }
+  return result;
 }

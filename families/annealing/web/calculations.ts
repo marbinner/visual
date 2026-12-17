@@ -1,5 +1,6 @@
 import { doubles } from '../../../runtime/model.ts';
 import { last, type Model } from './graph/model.ts';
+import { repeat, type argumentsFor, type Model as Search } from './search/model.ts';
 
 export type GridJob = {
   kind: 'grid';
@@ -12,14 +13,20 @@ export type GridJob = {
   start: number;
   region: number;
 };
-export type Job = GridJob;
+export type Job = GridJob | { kind: 'batch'; args: ReturnType<typeof argumentsFor> };
+export type Engine = Model | Search;
 export const levels = 241;
 export const cells = levels * (last + 1);
 export const fields = ['mass', 'hit', 'optimum', 'mean'] as const;
 
 // One row per attainable initial temperature. The axes are time and T0.
 // Keep all four scores so changing the question is immediate.
-export function* calculate(model: Model, job: Job) {
+export function* calculate(model: Engine, job: Job) {
+  if (job.kind === 'batch') {
+    if (!('search_trace' in model)) throw new Error('Missing solver');
+    return yield* repeat(model, job.args);
+  }
+  if (!('graph_curve' in model)) throw new Error('Missing graph model');
   const data = new Float64Array(cells * fields.length);
   for (let row = 0; row < levels; row++) {
     const address = model.graph_curve(
@@ -43,4 +50,4 @@ export function* calculate(model: Model, job: Job) {
   }
   return data;
 }
-export type Result = Float64Array<ArrayBuffer>;
+export type Result = Float64Array<ArrayBuffer> | Uint16Array<ArrayBuffer>;

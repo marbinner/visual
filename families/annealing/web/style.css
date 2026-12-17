@@ -90,3 +90,27 @@
 @container stage (max-width: 440px) {
   .sa-tools .sa-end { display:none }
 }
+
+.sa-target { flex-wrap:nowrap; min-width:0; font:12px var(--mono); white-space:nowrap }
+.sa-target span { color:var(--accent) }
+.sa-target input[type=range] { width:clamp(90px,15vw,210px); min-width:0 }
+.sa-compare { color:var(--accent) !important; border:1px solid #2c515d }
+.sa-compare[aria-pressed=true] { background:#1f414e }
+@container stage (max-width: 850px) {
+  .sa-tools:has(.sa-compare) .sa-status { display:none }
+}
+@container stage (max-width: 618px) {
+  .sa-bar:has(.sa-target:not([hidden])) > select { display:none }
+  .sa-bar:has(.sa-compare) > select { width:100px }
+}
+@container stage (max-width: 500px) {
+  .sa-bar:has(.sa-compare) .sa-end { display:none }
+  .sa-bar:has(.sa-compare) { padding-inline:6px; gap:5px }
+  .sa-tools:has(.sa-compare) { min-width:0; gap:4px }
+  .sa-target { font-size:11px; gap:5px }
+}
+@container stage (max-width: 407px) {
+  .sa-bar:has(.sa-compare) > select { width:76px }
+  .sa-target input[type=range] { width:65px }
+  .sa-tools:has(.sa-compare) button { padding-inline:4px }
+}

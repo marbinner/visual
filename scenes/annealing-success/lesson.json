@@ -1,0 +1,48 @@
+{
+  "course": "simulated-annealing",
+  "number": 17,
+  "chapter": "Combinatorial search",
+  "review": [
+    "annealing-ensemble",
+    "annealing-tsp",
+    "annealing-region"
+  ],
+  "explore": {
+    "goal": "Can the ranking reverse when the search gets more time?",
+    "action": "At step 512 compare Ever hit with Greedy. Drag to the last step, then loosen the cost limit below the diagrams. The tour shows the first seed.",
+    "label": "Longer budget",
+    "set": {
+      "instance": 4,
+      "seed": 42,
+      "step": 4096,
+      "span": 4096,
+      "count": 12,
+      "edit": "local",
+      "temperature": 24,
+      "rule": "metropolis",
+      "schedule": "geometric",
+      "half": 320,
+      "comparison": "batch",
+      "board": "current",
+      "threshold": 365
+    },
+    "notice": "With seeds 42–105, greedy leads 29 to 22 at step 512. By step 4096 all 64 annealing runs have hit 365 and 62 are there now. Greedy still has 29."
+  },
+  "formula": "Each point is the fraction of 64 runs meeting a cost target now or at any earlier step.",
+  "theory": "Only the random choices change between runs. Keep the same problem, initial tour and budget. Each pair gets the same proposed edits. Counts summarize these seeds on one instance. Changing the instance, move set, deadline or cost limit can change the ranking.",
+  "simulate": "Switch to One run to inspect the first trajectory. Return to 64 runs and move the cost limit. The counts update using the saved trajectories. Try another instance, a fresh group of seeds or a different cooling schedule. Every combinatorial scene has this comparison.",
+  "steps": [
+    "Pick a threshold b and a fixed start. The set of all solutions with cost at most b is a subgraph of the search space. Its nodes need not be connected to one another.",
+    "For each seed, record both the current energy and its running minimum. At step t, count current energies at most b for occupancy and minima at most b for first hits by t.",
+    "Divide by 64. One run shifts the estimated probability by about 1.56 percentage points. Repeat across other instances before treating a difference as a general property of the algorithms."
+  ],
+  "question": "All 64 runs visited the target, yet 62 are there at the deadline. What can you conclude?",
+  "hint": "A run can leave, return and still be inside at the deadline.",
+  "choices": [
+    "Exactly two runs have ever left the target.",
+    "Two runs visited the target and are outside it now.",
+    "Every run stayed in the target after entering."
+  ],
+  "answer": 1,
+  "why": "Subtract current successes from cumulative hits. This counts paths that entered and are currently outside. The other paths may also have left and returned."
+}

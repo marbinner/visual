@@ -21,7 +21,8 @@
       "board": "record",
       "span": 4096,
       "seed": 42,
-      "step": 4096
+      "step": 4096,
+      "comparison": "single"
     },
     "notice": "On instance 2 with seed 42, the best cut weighs 64 out of 77. Greedy cuts 55. Switch to One or two. This time even greedy can reach 64."
   },
