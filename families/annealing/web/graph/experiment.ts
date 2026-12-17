@@ -72,6 +72,17 @@ export function experiment(subject: Subject, setup: Setup) {
       button('Minima', () => set('region', c.graph.optimal)),
       button('Invert', () => set('region', 255 - c.state.region)),
     );
+    if (subject === 'annealing-order')
+      presets.append(
+        button(
+          'Max gap',
+          () => {
+            pause();
+            if (d.comparison) set('region', d.comparison.maxGap);
+          },
+          'Select a region with the largest probability gap',
+        ),
+      );
     region.append(checks, presets);
     const detail = element('p');
     detail.className = 'sa-caption';

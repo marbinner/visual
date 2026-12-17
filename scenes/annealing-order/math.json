@@ -1,0 +1,22 @@
+[
+  [
+    "Forward",
+    "\\mu_m=\\mu_0 P_0 \\cdots P_{m-1}",
+    "Use the temperatures in their original order. The mint ring on each node shows the resulting probability. The gold dot follows one realization of this walk."
+  ],
+  [
+    "Reversed",
+    "\\nu_m=\\mu_0 P_{m-1}\\cdots P_0",
+    "Read those same m matrices from right to left. Only their order changes. The outer violet ring shows how likely the node is under this second experiment."
+  ],
+  [
+    "Shared future",
+    "\\nu_{t+1}=\\nu_t P_t",
+    "From step m onward both chains use the same matrix at each time. Given the same current node, they have identical odds for the next move. After m the largest gap can only shrink or stay constant, though the gap on an individual set can grow."
+  ],
+  [
+    "Largest gap",
+    "d_t=\\max_S(\\mu_t(S)-\\nu_t(S))",
+    "Choose every node with a positive difference. This adds up all the excess probability. The total deficit is just as large because both distributions sum to one. So the largest gap is half the sum of absolute differences, also called the total variation distance."
+  ]
+]

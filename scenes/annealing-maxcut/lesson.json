@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 14,
+  "number": 15,
   "chapter": "Combinatorial search",
   "review": [
     "annealing-cut-space",

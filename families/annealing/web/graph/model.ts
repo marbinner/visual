@@ -45,7 +45,7 @@ export const config = {
   seeded: true,
   timeline: { start: 0, last, rate: 4, label: 'Markov step', format: (t: number) => 't = ' + t },
 } as const satisfies Config;
-export type State = StateOf<typeof config> & { walkers?: number };
+export type State = StateOf<typeof config> & { walkers?: number; reverse?: number };
 export const contract = {
   version: 1,
   functions: {
@@ -133,7 +133,17 @@ export function trajectory(data: Float64Array, g: World, paths?: Uint8Array) {
       best: at(t, 'best'),
     };
   }
-  return { g, at, frame, paths };
+  // Apply an existing transition to a distribution without building an
+  // entire Step. Useful for comparing two orders of the very same matrices.
+  function advance(t: number, from: Float64Array, to: Float64Array) {
+    const offset = prefix + t * stride + 32;
+    to.fill(0);
+    for (let i = 0; i < 8; i++) {
+      if (!from[i]) continue;
+      for (let j = 0; j < 8; j++) to[j] += from[i] * data[offset + i * 8 + j];
+    }
+  }
+  return { g, at, frame, paths, advance };
 }
 export type Trace = ReturnType<typeof trajectory>;
 export type Step = ReturnType<Trace['frame']>;

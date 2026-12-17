@@ -1,6 +1,6 @@
 {
   "course": "simulated-annealing",
-  "number": 15,
+  "number": 16,
   "chapter": "Combinatorial search",
   "review": [
     "annealing-region",

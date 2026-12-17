@@ -11,9 +11,10 @@ export const subjects = {
   'annealing-acceptance': 'Acceptance',
   'annealing-barriers': 'Barriers',
   'annealing-schedules': 'Schedules',
-  'annealing-cut-space': 'Cut cube',
-  'annealing-ensemble': 'Many walks',
   'annealing-temperature': 'Time × heat',
+  'annealing-order': 'Order matters',
+  'annealing-ensemble': 'Many walks',
+  'annealing-cut-space': 'Cut cube',
 } as const;
 export type Subject = keyof typeof subjects;
 export type Context = {
@@ -31,6 +32,7 @@ export type Detail = {
   evidence: string;
   hint: string;
   active?: number;
+  comparison?: { mass: (i: number) => number; maxGap: number };
   edge?: number;
   path?: number[];
   map?: 'region' | 'flow' | 'mass' | 'energy';

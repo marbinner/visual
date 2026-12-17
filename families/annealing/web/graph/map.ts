@@ -118,7 +118,13 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
   const spatial = s.view === '3d',
     mass = region || d.map === 'mass';
   const { small, x, width } = box(b);
-  const title = spatial ? 'Energy heights' : mass ? 'State probabilities' : 'State graph';
+  const title = spatial
+    ? 'Energy heights'
+    : d.comparison
+      ? 'The two distributions'
+      : mass
+        ? 'State probabilities'
+        : 'State graph';
   const info = mass
     ? 't = ' + s.step + '   ·   T = ' + number(k.temperature)
     : names[source] + '   ·   E = ' + g.energy[source];
@@ -220,17 +226,20 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
           : adjacent
             ? '#163849'
             : '#1a2e49';
-    if (mass && chance > 0)
+    if (mass && chance > 0 && !d.comparison)
       disk(ctx, p, radius + 5 + Math.sqrt(chance) * radius * 0.53, color + '2a', color + '4a', 1);
     disk(ctx, p, radius, fill, color, active || (region && selected) ? 2.4 : 1.5);
     if (mass) {
-      if (chance > 0) {
+      function ring(prob: number, offset: number, stroke: string) {
+        if (prob <= 0) return;
         ctx.beginPath();
-        ctx.arc(...p, radius + 4, -Math.PI / 2, 2 * Math.PI * chance - Math.PI / 2);
-        ctx.strokeStyle = color;
+        ctx.arc(...p, radius + offset, -Math.PI / 2, 2 * Math.PI * prob - Math.PI / 2);
+        ctx.strokeStyle = stroke;
         ctx.lineWidth = 3.5;
         ctx.stroke();
       }
+      ring(chance, 4, d.comparison ? mint : color);
+      if (d.comparison) ring(d.comparison.mass(i), 9, purple);
     } else if (active) disk(ctx, p, radius + 5, '', gold + '80', 1.5);
     if (mass && i === k.current)
       disk(ctx, [p[0] + radius * 0.7, p[1] - radius * 0.7], Math.max(4, radius * 0.22), gold, night, 2);
@@ -255,7 +264,7 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
       );
     }
   }
-  if (mass && !spatial && radius > 13) {
+  if (mass && !spatial && !d.comparison && radius > 13) {
     // Lay the short captions out after all nodes. A small star can put a
     // leaf caption directly over its hub if every label goes below.
     const used: Point[] = [];
@@ -296,8 +305,9 @@ export function stateGraph(frame: Surface, b: Bounds, c: Context, d: Detail) {
   ctx.restore();
   if (foot === 50) history(frame, b, c);
   else {
-    const legend =
-      d.map === 'flow'
+    const legend = d.comparison
+      ? 'Inner = forward   ·   Outer = reversed   ·   Gold = forward walk'
+      : d.map === 'flow'
         ? 'Boundary flow   ·   Mint in   ·   Pink out'
         : d.path
           ? 'Gold path · numbers are energies'

@@ -1,0 +1,31 @@
+{
+  "id": "annealing-order",
+  "version": 1,
+  "title": "Why order matters",
+  "order": 93,
+  "family": "annealing",
+  "presentation": "order",
+  "preview": "order",
+  "description": "Reverse the first moves of a cooling schedule. Compare two distributions after they return to the same temperature, then find the region where they differ most.",
+  "tags": [
+    "Simulated annealing",
+    "optimization",
+    "Markov chain",
+    "time-inhomogeneous",
+    "temperature history",
+    "matrix product",
+    "total variation",
+    "memory",
+    "subgraph",
+    "cooling",
+    "noncommutative"
+  ],
+  "defaults": {
+    "temperature": 4,
+    "schedule": "linear",
+    "half": 64,
+    "start": 0,
+    "region": 64,
+    "step": 128
+  }
+}

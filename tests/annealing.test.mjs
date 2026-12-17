@@ -14,6 +14,7 @@ import {
   proposals,
   last,
 } from '../families/annealing/web/graph/model.ts';
+import { reversed } from '../families/annealing/web/graph/order.ts';
 import { nodes, world } from '../families/annealing/web/graph/world.ts';
 import { schedules, rules } from '../families/annealing/web/rules.ts';
 import { bindModel, doubles } from '../runtime/model.ts';
@@ -435,4 +436,74 @@ test('temperature sweeps also run when Workers are unavailable', async (t) => {
   );
   assert.equal(page.workers().length, 0);
   assert.match(await page.locator('#summary').innerText(), /18\.71%/);
+});
+
+test('reordering kernels changes the law and the common future contracts total variation', async () => {
+  const sim = simulator(await model());
+  const run = (patch = {}) =>
+    sim(
+      stateFrom(config, {
+        defaults: { start: 0, temperature: 4, half: 64, schedule: 'linear', region: 64, ...patch },
+      }),
+    );
+  const tr = run(),
+    two = reversed(tr, 2, 64);
+  for (const j of nodes) {
+    const expected = nodes.reduce((sum, i) => sum + tr.frame(1).p(0, i) * tr.frame(0).p(i, j), 0);
+    close(two.at(2, j), expected);
+  }
+  const one = reversed(tr, 1, 64),
+    backward = reversed(tr, 128, 64);
+  close(backward.at(128, 6), 0.22315424142015372);
+  close(tr.at(128, 'mass'), 0.6017163854610919);
+  for (const schedule of schedules) {
+    const direct = run({ schedule });
+    const rev = reversed(direct, 128, 64);
+    let prev = 1;
+    for (let t = 0; t <= last; t++) {
+      close(one.mass[t], tr.at(t, 'mass'));
+      close(rev.temperature(t), direct.at(t < 128 ? 127 - t : t, 'temperature'));
+      close(rev.mass[t], rev.at(t, 6));
+      close(
+        nodes.reduce((s, i) => s + rev.at(t, i), 0),
+        1,
+      );
+      const tv = nodes.reduce((s, i) => s + Math.abs(direct.frame(t).mass(i) - rev.at(t, i)) / 2, 0);
+      if (t > 128) assert.ok(tv <= prev + 1e-12);
+      if (schedule === 'fixed') close(tv, 0);
+      prev = tv;
+    }
+  }
+});
+
+test('Max gap selects the subset attaining the TV distance at this step', async (t) => {
+  const { page } = await openSite(
+    t,
+    'Canvas',
+    firefox,
+    { viewport: { width: 1140, height: 680 } },
+    'annealing-order',
+  );
+  const formula = page.locator('.calculation');
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /60\.17%.*22\.32%/);
+  await page.getByRole('button', { name: /largest probability gap/ }).click();
+  await nextFrame(page);
+  assert.match(
+    await page.locator('#summary').textContent(),
+    /Region AG.*Difference \+61\.56 pp.*Largest gap 61\.56 pp/,
+  );
+  await page.locator('#viewport').press('e');
+  await nextFrame(page);
+  assert.match(await formula.innerText(), /60\.35%.*53\.8%/);
+  await page.locator('#reverse').fill('1');
+  await nextFrame(page);
+  assert.match(await page.locator('#summary').textContent(), /Difference 0 pp.*Largest gap 0 pp/);
+  assert.ok(
+    await page.evaluate(
+      () =>
+        document.querySelector('.calculation').getBoundingClientRect().right <=
+        document.querySelector('#stage').getBoundingClientRect().right,
+    ),
+  );
 });
