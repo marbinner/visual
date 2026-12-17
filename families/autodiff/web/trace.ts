@@ -1,4 +1,5 @@
 import { cycle, num, factor, mint, blue, purple } from './draw.ts';
+import { edits } from './edits.ts';
 import { at, shape, type Cell, type Run, type Tensor } from './model.ts';
 import type { Algebra, Operation } from './operations.ts';
 
@@ -12,21 +13,6 @@ export const upstream = (rule: Seeds, i: number) =>
       : rule === 'cancel'
         ? [1, 1, 1, -1, -1, -1, 0, 0, 0][i % 9]
         : [2, -1, 1, 3, 1, -2, -1, 2, 3][i % 9];
-export const edits = (s: string) =>
-  s === 'none'
-    ? new Map<number, number>()
-    : new Map(
-        s.split(',').map((pair) => {
-          const [i, v] = pair.split('.');
-          return [+i, +v] as const;
-        }),
-      );
-export const validEdits = (s: string) =>
-  s === 'none' ||
-  (s.length <= 310 && /^(?:[0-9]|[1-4][0-9])\.-?[0-9](?:,(?:[0-9]|[1-4][0-9])\.-?[0-9])*$/.test(s));
-export function encode(m: Map<number, number>) {
-  return Array.from(m, ([key, v]) => key + '.' + v).join(',') || 'none';
-}
 type Term = { factors: Cell[]; scale: number; value: number };
 export type TraceState = {
   direction: Direction;

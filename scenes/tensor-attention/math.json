@@ -1,0 +1,17 @@
+[
+  [
+    "Score",
+    "S=\\frac{QK^\\top}{\\sqrt{2}\\,\\tau}",
+    "Q and K are 3 × 2. Contract the feature index, leaving one row per query and one column per source. τ = 1 gives ordinary scaled dot-product attention."
+  ],
+  [
+    "Normalize",
+    "A_{i:}=\\operatorname{softmax}(S_{i:})",
+    "Softmax acts separately on every row. In Past and self, future scores are set to −∞ before normalizing. The weights sum to one on the visible sources."
+  ],
+  [
+    "Read",
+    "O_{ic}=\\sum_j A_{ij} V_{jc}",
+    "The source token index j disappears. Both output channels use the same weights. V has three rows and two channels."
+  ]
+]

@@ -1,0 +1,43 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 25,
+  "chapter": "Inside a transformer",
+  "review": [
+    "tensor-vjp",
+    "tensor-backprop",
+    "tensor-linear"
+  ],
+  "explore": {
+    "goal": "What happens when a small change repeats 16 times?",
+    "action": "Read the mint curve from right to left. At gain 0.75 the gradient reaches the input at about 1% of its starting length. Raise gain past one. Drag across layers to inspect a step.",
+    "label": "Cancel the skip",
+    "set": {
+      "activation": "linear",
+      "gain": 1,
+      "turn": 180,
+      "skip": "residual",
+      "depth": 16,
+      "channel": 0,
+      "layer": 16
+    },
+    "notice": "A half-turn is −I. Add the identity and the two paths cancel. Click Plain and the gradient keeps its length across all 16 layers."
+  },
+  "formula": "h(ℓ) = r h(ℓ−1) + f(W h(ℓ−1)),   g(ℓ−1) = J(ℓ)ᵀ g(ℓ)",
+  "theory": "This stack isolates how derivatives travel through depth. The input is the column vector (0.8, −0.3). Every layer uses the same rotation and gain. The loss is one coordinate of the final vector. Its gradient starts as a unit vector at the output. Each reverse step multiplies by a transposed local Jacobian. Even small changes in length can compound quickly.",
+  "simulate": "Set Linear, Plain and gain 1. Rotate the matrix. Which quantities change while the gradient length stays fixed? Then use gain 1.2 and compare Linear with Tanh. Switch to ReLU and look for a blocked direction. Add skip to let each layer also copy its input directly.",
+  "steps": [
+    "Write W = aR, with R a two-dimensional rotation. In this view the hidden vector is a column. Each layer first multiplies by W and then applies f to the two components separately.",
+    "Differentiate one layer. Multiplying the rows of W by the two activation slopes gives D W. Add rI for the direct path, where r is zero or one.",
+    "At the last layer L selects one coordinate, so its gradient has length one. Pass it backward through each transposed Jacobian. For linear layers without a skip, a rotation preserves length and each step multiplies it by a.",
+    "With a linear activation and a skip, the squared length multiplier is 1 + 2a cos φ + a². A skip can reinforce the other path, oppose it or cancel it."
+  ],
+  "question": "With linear layers, no skip, gain ½ and a unit output gradient, how long is the gradient eight layers back?",
+  "hint": "Rotations preserve lengths. Multiply by one half at each step.",
+  "choices": [
+    "1/16",
+    "1/256",
+    "8"
+  ],
+  "answer": 1,
+  "why": "The length is (½)⁸ = 1/256. Direction can change at every layer."
+}

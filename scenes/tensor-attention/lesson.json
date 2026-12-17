@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 23,
+  "chapter": "Inside a transformer",
+  "review": [
+    "tensor-contraction",
+    "tensor-matmul",
+    "tensor-softmax"
+  ],
+  "explore": {
+    "goal": "Where does a token get its output from?",
+    "action": "Click an entry in O, then a weight in A. The gold sum uses that row of weights and one column of V. Click Q or K and move the gold slider to change the mix.",
+    "label": "Hide future tokens",
+    "set": {
+      "mask": "causal",
+      "tau": 1,
+      "cell": 2,
+      "source": 2,
+      "edits": "none",
+      "edit": 2
+    },
+    "notice": "Token 1 can now read only tokens 0 and 1. Their scores tie. The first output channel is ½ × 2 + ½ × 0 = 1. The masked source contributes exactly zero."
+  },
+  "formula": "S = QKᵀ / (√2 τ),   A = softmax over keys,   O = AV",
+  "theory": "Imagine each token offers a key and a value. A query determines which keys match. The keys influence the proportions, while the values supply the content. This head starts with the projected queries, keys and values for one sequence. Each matrix has three token rows and two feature columns. Additional batches and heads can repeat the same computation independently.",
+  "simulate": "The middle query initially ties two keys. Set its first coordinate to 3. Lower the temperature and follow the weight given to token 0. Switch the mask to Past and self. Select token 0 in O. Its only allowed weight is one, however you edit its query. Press b to trace the same entry backward.",
+  "steps": [
+    "Contract Q[i,d] and K[j,d] over d. This produces a 3 × 3 matrix of token pairs. Dividing by √2 is the usual scaling for a key of length two. The extra temperature τ lets you adjust the sharpness.",
+    "For each query i, apply softmax along j. With the causal mask, skip keys j > i, exactly as if their scores were −∞. Renormalize the remaining weights.",
+    "For an output coordinate O[i,c], multiply each weight A[i,j] by V[j,c] and sum over j. An entire output row is a weighted average of the available value rows."
+  ],
+  "question": "If Q and K stay fixed while one row of V changes, what moves?",
+  "hint": "Which tensors determine the normalized weights?",
+  "choices": [
+    "Only the attention weights.",
+    "Outputs that read that row. The weights stay fixed.",
+    "Every query and every key."
+  ],
+  "answer": 1,
+  "why": "V is read after softmax. Its change is passed to each output in proportion to that row’s weight. Masked pairs pass nothing."
+}

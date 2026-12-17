@@ -1,0 +1,22 @@
+[
+  [
+    "Seed",
+    "L=O_{ic}",
+    "The gradient of this scalar with respect to O is one in the selected cell and zero elsewhere. This isolates one row of the full attention Jacobian."
+  ],
+  [
+    "Value path",
+    "\\partial_{V_{jc}} L=A_{ij}",
+    "Changing a source value directly affects the weighted average. Other channels receive zero."
+  ],
+  [
+    "Score path",
+    "\\partial_{S_{ij}} L=A_{ij}(V_{jc}-L)",
+    "A score changes the proportions. A value above the current weighted average gives a positive score gradient for any positive weight. A masked pair has zero effective weight and derivative."
+  ],
+  [
+    "Query",
+    "\\nabla_Q L=\\frac{(\\nabla_S L)K}{\\sqrt{2}\\,\\tau}",
+    "Multiply the score gradient by K to get the query gradient. For keys, transpose the score gradient and multiply by Q, dividing by the same factor."
+  ]
+]

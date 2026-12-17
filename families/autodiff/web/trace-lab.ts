@@ -1,20 +1,12 @@
 import type { Config, StateOf } from '../../../runtime/api.ts';
 import { choice, slider } from '../../../runtime/lab.ts';
 import { num, cycle } from './draw.ts';
+import { validEdits, encode, edits } from './edits.ts';
 import { shape, type Cell, type Run } from './model.ts';
 import { algebra, operations, type Operation } from './operations.ts';
 import { traceDraw } from './trace-draw.ts';
-import {
-  trace,
-  viewCell,
-  validEdits,
-  encode,
-  edits,
-  explanation,
-  type Trace,
-  type Direction,
-} from './trace.ts';
-import { choiceBar, stepper, element, practice, lesson, write, type StateLab } from './ui.ts';
+import { trace, viewCell, explanation, type Trace, type Direction } from './trace.ts';
+import { choiceBar, stepper, element, practice, lesson, editor, type StateLab } from './ui.ts';
 
 export function laboratory(ops: Operation[]) {
   const config = {
@@ -76,15 +68,7 @@ export function laboratory(ops: Operation[]) {
     const fields = element('div', '', 'ad-choices');
     let buttons: ReturnType<typeof choiceBar<Direction>>;
     const step = stepper('Term', next);
-    const edit = element('label', '', 'ad-range');
-    const label = element('output');
-    const slider = element('input');
-    slider.type = 'range';
-    slider.min = '-9';
-    slider.max = '9';
-    slider.step = '1';
-    slider.oninput = () => adjust(slider.valueAsNumber);
-    edit.append(label, slider);
+    const edit = editor(9, adjust);
     const seed = element('select');
     seed.setAttribute('aria-label', 'Incoming gradient G');
     for (const [v, text] of [
@@ -104,7 +88,7 @@ export function laboratory(ops: Operation[]) {
       set('upstream', seed.value as State['upstream']);
     };
     const drills = practice('');
-    bar.append(fields, seed, step.group, edit, drills);
+    bar.append(fields, seed, step.group, edit.box, drills);
     function backward() {
       set('direction', !t.back ? 'left' : t.back === t.a && t.b ? 'right' : 'value');
     }
@@ -185,10 +169,7 @@ export function laboratory(ops: Operation[]) {
         step.show(t.part + 1 + ' / ' + t.terms.length);
         const text = t.label(t.editing);
         const val = t.value(t.editing);
-        write(label, text + ' = ' + num(val));
-        slider.setAttribute('aria-label', 'Edit ' + text);
-        slider.value = String(val);
-        slider.style.setProperty('--fill', ((val + 9) / 18) * 100 + '%');
+        edit.show(text, val, num(val));
         const evidence = t.back
           ? explanation(active, t) + ' G gives the weights in L = Σ G·Y.'
           : operations[active][2];

@@ -1,0 +1,27 @@
+{
+  "id": "tensor-depth",
+  "version": 1,
+  "title": "Why gradients vanish or explode",
+  "order": 130,
+  "family": "autodiff",
+  "presentation": "depth",
+  "preview": "depth",
+  "description": "Propagate a two-component signal through up to 32 layers. Read the gradient in reverse and test how a residual path changes it.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "deep networks",
+    "vanishing gradient",
+    "exploding gradient",
+    "residual connection",
+    "ResNet",
+    "skip",
+    "Jacobian product",
+    "rotation",
+    "tanh",
+    "ReLU"
+  ],
+  "defaults": {
+    "layer": 1
+  }
+}

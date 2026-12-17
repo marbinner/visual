@@ -1,0 +1,28 @@
+{
+  "id": "tensor-attention-backward",
+  "version": 1,
+  "title": "Backpropagate through attention",
+  "order": 129,
+  "family": "autodiff",
+  "presentation": "attention-grad",
+  "preview": "attgrad",
+  "description": "Separate the gradient of a value from the gradient of its score. See why large attention weights can give tiny score gradients.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "attention backward",
+    "transformer",
+    "self attention",
+    "scaled dot product",
+    "backpropagation",
+    "query",
+    "key",
+    "value",
+    "softmax derivative",
+    "causal mask"
+  ],
+  "defaults": {
+    "cell": 2,
+    "source": 1
+  }
+}

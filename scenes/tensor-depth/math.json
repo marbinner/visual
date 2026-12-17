@@ -1,0 +1,26 @@
+[
+  [
+    "Layer",
+    "h_\\ell=r h_{\\ell-1}+f(W h_{\\ell-1})",
+    "Each h has two entries, W is a gain a times a rotation by φ. The direct path coefficient r is zero for Plain and one for Add skip."
+  ],
+  [
+    "Local derivative",
+    "J_\\ell=rI+D_\\ell W",
+    "D is diagonal and holds the two activation slopes at the preactivation. The local derivative maps a small input displacement to an output displacement."
+  ],
+  [
+    "Backward",
+    "g_{\\ell-1}=J_\\ell^\\top g_\\ell",
+    "g(ℓ) is the derivative of the selected output L with respect to the two entries of h at layer ℓ. The display multiplies the actual transpose by the incoming vector."
+  ],
+  [
+    "Linear gain",
+    "\\|g_0\\|_2=(r^2+2ra\\cos\\phi+a^2)^{N/2}",
+    [
+      "activation",
+      "linear"
+    ],
+    "For a linear activation the length multiplier is independent of direction. When r is zero, a unit final gradient has input length aᴺ. When r is one, φ determines how the two paths combine."
+  ]
+]

@@ -121,3 +121,24 @@ export function lesson<C extends Config>(build: (ctx: Environment<C>, bar: HTMLE
     };
   };
 }
+
+export function editor(max: number, onInput: (v: number) => void) {
+  const box = element('label', '', 'ad-range');
+  const label = element('output');
+  const slider = element('input');
+  slider.type = 'range';
+  slider.min = String(-max);
+  slider.max = String(max);
+  slider.step = '1';
+  slider.oninput = () => onInput(slider.valueAsNumber);
+  box.append(label, slider);
+  return {
+    box,
+    show: (name: string, value: number, text: string) => {
+      write(label, name + ' = ' + text);
+      slider.setAttribute('aria-label', 'Edit ' + name);
+      slider.value = String(value);
+      slider.style.setProperty('--fill', ((value + max) / (2 * max)) * 100 + '%');
+    },
+  };
+}

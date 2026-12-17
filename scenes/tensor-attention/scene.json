@@ -1,0 +1,29 @@
+{
+  "id": "tensor-attention",
+  "version": 1,
+  "title": "Attention is a weighted sum",
+  "order": 128,
+  "family": "autodiff",
+  "presentation": "attention",
+  "preview": "attention",
+  "description": "Read one attention head as two tensor contractions. Score the keys, normalize over tokens, then mix the values.",
+  "tags": [
+    "tensor",
+    "autodiff",
+    "transformer",
+    "self attention",
+    "query",
+    "key",
+    "value",
+    "causal mask",
+    "softmax",
+    "QKV",
+    "temperature",
+    "scaled dot product",
+    "language model"
+  ],
+  "defaults": {
+    "cell": 2,
+    "source": 2
+  }
+}

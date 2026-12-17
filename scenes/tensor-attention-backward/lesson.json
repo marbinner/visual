@@ -1,0 +1,41 @@
+{
+  "course": "tensors-and-autodiff",
+  "number": 24,
+  "chapter": "Inside a transformer",
+  "review": [
+    "tensor-attention",
+    "tensor-softmax",
+    "tensor-linear"
+  ],
+  "explore": {
+    "goal": "Does high attention mean a large score gradient?",
+    "action": "A shows forward weights. All ∇ grids show derivatives of the highlighted output. Select a weight and compare the source value with the average. Press b to check the values.",
+    "label": "Match all values",
+    "set": {
+      "mask": "all",
+      "tau": 1,
+      "cell": 2,
+      "source": 1,
+      "edits": "12.1,13.-1,14.1,15.-1,16.1,17.-1",
+      "edit": 2
+    },
+    "notice": "All scores lose their influence. No reweighting can change the average of identical values. The value gradients still add to one. Edit one V entry with the gold slider."
+  },
+  "formula": "For L = O[i,c],   ∂L/∂S[i,j] = A[i,j] (V[j,c] − L)",
+  "theory": "There are two ways a source can change the output. Its value can change, holding the weight fixed. Its score can change, redistributing weight across all sources. The second effect depends on what that source would replace. Every ∇ grid holds the derivative of one selected output, equivalent to seeding its entry with one and all others with zero.",
+  "simulate": "Compare ∇V with the selected row of A. Now look at ∇S. Which sources would raise the average by receiving more weight? Click a V entry and vary it until its score gradient changes sign. Choose Past and self and inspect the first token. Its single source has unit value derivative and zero score derivative.",
+  "steps": [
+    "For L = Σⱼ A[i,j] V[j,c], the derivative with respect to V[j,c] is the weight Aᵢⱼ. Other value channels have zero derivative. The derivative with respect to Aᵢⱼ is the value V[j,c].",
+    "Multiply this row of values by the softmax Jacobian. The diagonal term is Aᵢⱼ V[j,c]. The normalization subtracts Aᵢⱼ times the current weighted average, leaving Aᵢⱼ (V[j,c] − L).",
+    "In matrix form, multiply ∇S by K for the query gradient and its transpose by Q for the key gradient. Both inherit the score scaling. A masked pair contributes no derivative to the raw score."
+  ],
+  "question": "A source has weight 0.6, value 2 and the current output equals 2. What are its value and score gradients respectively?",
+  "hint": "The score matters through the difference from the current average.",
+  "choices": [
+    "0.6 and 0",
+    "0 and 0.6",
+    "0.6 and 1.2"
+  ],
+  "answer": 0,
+  "why": "A higher score would exchange one value for an equal average. Changing the value itself still changes the output by 0.6 times the perturbation."
+}
