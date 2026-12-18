@@ -28,7 +28,7 @@ Between inputs, each firing site sends one pulse along each outgoing link, then 
 - Tap a site to excite it. Press `i` to probe its neighborhood, `b` to excite the selected site and `u` to undo. Editing an earlier step replaces later taps. Press `f` to read the equations.
 - The [21 classical and ragtime editions](SCORES.md) load individually. **Source** opens the edition page. *Glass steps* is a short original study generated in the player.
 - **Open MIDI** reads a Standard MIDI file of type 0 or 1 in this tab. The player supports multiple tracks, tempo changes, SMPTE timing and sustain pedal. Use files up to 8 MiB and under 30 minutes. The parser also limits event counts and sustained voices. A shared link contains the settings, time and taps. For a local score, reopen the same file to restore that passage. The file and its name stay out of the link.
-- Browser audio schedules the score at its original note times. The built-in synth uses one pitched timbre, simple percussion on channel 10 and up to 96 simultaneous voices. It ignores instrument changes and pitch bends. The simulation rounds note times to the nearest 50 ms and caches checkpoints for replay and seeking.
+- Browser audio schedules the score at its original note times. The animation follows the audio clock, including when the sound device takes time to start. Muting resumes from the same step on the browser clock. A stalled audio clock falls back to silent playback after four seconds. The built-in synth uses one pitched timbre, simple percussion on channel 10 and up to 96 simultaneous voices. It ignores instrument changes and pitch bends. The simulation rounds note times to the nearest 50 ms and caches checkpoints for replay and seeking.
 
 ## Adding a world
 

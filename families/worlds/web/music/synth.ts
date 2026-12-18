@@ -2,13 +2,21 @@ import { hz, type Score, type Note } from './score.ts';
 
 // The simulation gets discrete onsets. The synth schedules the original
 // sub-tick times a little ahead on the audio clock, including after a seek.
-export function synth(onError: () => void) {
+export function synth(onError: () => void, showWait: (waiting: boolean) => void) {
   let audio: AudioContext | undefined, wave: PeriodicWave | undefined, bus: GainNode | undefined;
   let timer: number | undefined,
     origin = 0,
     cursor = 0;
+  let firstStep = 0,
+    lastTime = 0,
+    changedAt = 0,
+    waiting = false;
+  function wait(active: boolean) {
+    if (active !== waiting) showWait((waiting = active));
+  }
   const voices = new Set<OscillatorNode>();
   function stop() {
+    wait(false);
     window.clearInterval(timer);
     if (bus && audio) {
       bus.gain.setTargetAtTime(0, audio.currentTime, 0.007);
@@ -59,15 +67,22 @@ export function synth(onError: () => void) {
         wave = audio.createPeriodicWave(new Float32Array(harmonics.length), harmonics);
       }
       const ctx = audio;
-      void ctx.resume().catch(onError);
+      const ready = ctx.resume();
       bus = ctx.createGain();
+      const active = bus;
+      void ready.catch(() => {
+        if (bus === active) fail();
+      });
       bus.gain.value = 0.14;
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -12;
       limiter.ratio.value = 8;
       bus.connect(limiter).connect(ctx.destination);
       const from = step / hz;
-      origin = ctx.currentTime + 0.015 - from;
+      firstStep = step;
+      lastTime = ctx.currentTime;
+      changedAt = performance.now();
+      origin = lastTime + 0.015 - from;
       cursor = 0;
       while (cursor < score.notes.length && score.notes[cursor].time < from) {
         const note = score.notes[cursor++];
@@ -83,12 +98,36 @@ export function synth(onError: () => void) {
       schedule();
       timer = window.setInterval(schedule, 32);
     } catch {
-      onError();
+      fail();
     }
+  }
+  function fail() {
+    stop();
+    onError();
+  }
+  // The audio device can start much later than the first animation frame.
+  // Use the same clock for the score and the simulation, even across a stall.
+  function playhead() {
+    if (!bus || !audio) return;
+    const time = audio.currentTime;
+    if (time !== lastTime) {
+      changedAt = performance.now();
+      lastTime = time;
+      wait(false);
+    } else {
+      const delay = performance.now() - changedAt;
+      if (delay > 4000) {
+        fail();
+        return;
+      }
+      if (delay > 300) wait(true);
+    }
+    return Math.max(firstStep, Math.floor((time - origin) * hz));
   }
   return {
     play,
     stop,
+    playhead,
     dispose() {
       stop();
       void audio?.close();

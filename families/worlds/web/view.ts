@@ -155,6 +155,7 @@ export function define(id: Id, config: Config, world: World) {
     return {
       lastStep: control.last,
       playback: control.playback,
+      playhead: control.playhead,
       dispose: control.dispose,
       shortcuts: [
         {

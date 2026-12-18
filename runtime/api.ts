@@ -165,6 +165,8 @@ export interface Experiment<S = State, D = object> {
   lastStep?(state: Readonly<S>): number;
   /** Called synchronously on play so audio can start in the initiating gesture. */
   playback?(playing: boolean, state: Readonly<S>): void;
+  /** Use an external clock while it is active. Return undefined to resume wall time. */
+  playhead?(): number | undefined;
   change?(state: S, name: keyof S): void;
   describe?(state: Readonly<S>): {
     summary?: string;

@@ -9,6 +9,7 @@
 .world-songs{flex:1}
 .world-strip{margin-top:6px;gap:12px;color:#bdd1eb;font:11px var(--mono)}
 .world-strip .world-roll{position:relative;flex:1;height:34px;background:#061326;overflow:hidden;cursor:pointer}
+.world-wait::after{content:"Waiting for audio…";position:absolute;inset:0;display:grid;place-items:center;color:#ffdc9b;background:#061326e6}
 .world-strip a{color:#83e9db}
 .world-chord{width:16ch;color:#ffdc9b;text-align:center;white-space:nowrap}
 @container stage (max-width:560px){.world-chord{display:none}}

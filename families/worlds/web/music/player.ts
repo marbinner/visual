@@ -70,7 +70,6 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
     msg.textContent = text;
     msg.hidden = !text;
   };
-  const sound = synth(() => report('Audio unavailable. You can still play the simulation.'));
   const strip = document.createElement('div');
   strip.className = 'world-strip';
   const canvas = document.createElement('canvas');
@@ -81,6 +80,10 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
   scrub.setAttribute('aria-label', 'Jump in score');
   scrub.className = 'world-roll';
   scrub.append(canvas);
+  const sound = synth(
+    () => report('Audio unavailable. You can still play the simulation.'),
+    (waiting) => scrub.classList.toggle('world-wait', waiting),
+  );
   const status = document.createElement('span'),
     chord = document.createElement('span'),
     credits = document.createElement('a');
@@ -294,6 +297,7 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
     last(s: Settings) {
       return s.score === 'free' ? freeLength : (library.get(s.score)?.length ?? maxSteps);
     },
+    playhead: sound.playhead,
     playback(on: boolean, s: Settings) {
       playing = on;
       if (on && current && audible) sound.play(current, s.step);

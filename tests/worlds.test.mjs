@@ -110,6 +110,14 @@ test('a local file drives all six worlds and shared links leave its content and 
   const requests = [];
   page.on('request', (req) => requests.push([req.method(), req.url()]));
   await page.evaluate(() => {
+    // Model an audio device which opens several frames after the gesture.
+    const now = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'currentTime').get;
+    window.blocked = true;
+    Object.defineProperty(AudioContext.prototype, 'currentTime', {
+      get() {
+        return window.blocked ? 0 : now.call(this);
+      },
+    });
     const start = OscillatorNode.prototype.start;
     window.tones = [];
     OscillatorNode.prototype.start = function (...args) {
@@ -133,6 +141,9 @@ test('a local file drives all six worlds and shared links leave its content and 
   );
   const plot = page.locator('#viewport');
   await plot.press('r');
+  await page.locator('.world-wait').waitFor();
+  assert.equal(await page.locator('#scrub').inputValue(), '0');
+  await page.evaluate(() => (window.blocked = false));
   await page.waitForFunction(
     () => window.tones.length > 0 && Number(document.querySelector('#scrub').value) > 3,
   );

@@ -219,6 +219,13 @@ export function createHost(
     if (!renderer || !w || !h) return;
     try {
       if (playing && timeline) {
+        // Rebase on the audio clock while active, so muting can resume from
+        // the current step even if sound took time to start.
+        const external = experiment.playhead?.();
+        if (external !== undefined) {
+          playing.start = time;
+          playing.step = external;
+        }
         // Elapsed time, never frame count, determines the discrete step.
         const elapsed = Math.max(0, time - playing.start);
         const step = Math.min(
