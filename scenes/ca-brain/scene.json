@@ -1,0 +1,20 @@
+{
+  "id": "ca-brain",
+  "version": 1,
+  "title": "Brian’s Brain",
+  "order": 160,
+  "family": "automata",
+  "presentation": "brain",
+  "preview": "brain",
+  "description": "What keeps a pulse from immediately turning back? Press Space. Drag a cluster across the board. Slow to 0.125× and follow the violet cells immediately behind the bright front.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "brain",
+    "Brian’s Brain",
+    "excitable medium",
+    "refractory",
+    "sparks"
+  ],
+  "defaults": {}
+}

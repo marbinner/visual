@@ -1,0 +1,35 @@
+{
+  "course": "cellular-automata",
+  "number": 1,
+  "chapter": "Local rules",
+  "explore": {
+    "goal": "How can a pattern move when every cell stays put?",
+    "action": "Press Play or Space. Stamp a glider into an empty region. Use Probe to predict the next cell, then step with the period key.",
+    "label": "Isolate a glider",
+    "set": {
+      "initial": 1,
+      "step": 0,
+      "birth": 8,
+      "survive": 12,
+      "marks": "x"
+    },
+    "notice": "Advance four ticks. The same five-cell pattern reappears one square down and right. Try four more."
+  },
+  "formula": "Add the eight surrounding bits. The center itself is excluded.",
+  "theory": "Updates happen simultaneously. Every cell counts its eight neighbors, including diagonals. The two button rows specify which counts cause birth or survival. A glider moves by changing which cells are alive.",
+  "simulate": "Select Blank, press g, then stamp a Blinker. Advance two ticks. Change the Birth row and find a way to stop the oscillation. The rules apply from time zero.",
+  "steps": [
+    "In a row of three, the middle cell has two neighbors, so it survives under Life. Each endpoint has just one and dies.",
+    "The sites above and below the middle see all three cells, so both are born. The new column has the same shape rotated 90°.",
+    "The next update reverses the rotation. Its period is two."
+  ],
+  "question": "Under B3/S23, what happens to an empty cell with two living neighbors?",
+  "hint": "Read the Birth row. Survival is only for an occupied site.",
+  "choices": [
+    "It fills",
+    "It stays empty",
+    "It alternates"
+  ],
+  "answer": 1,
+  "why": "Only three neighbors give birth. Two keep a live cell alive."
+}

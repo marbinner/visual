@@ -1,0 +1,21 @@
+{
+  "id": "ca-forest",
+  "version": 1,
+  "title": "Forest fire",
+  "order": 163,
+  "family": "automata",
+  "presentation": "forest",
+  "preview": "forest",
+  "description": "Can a fire cross the forest without jumping a gap? Press Play. Drag to ignite a patch. Compare Sparse and Dense with regrowth and lightning off. Look for paths across shared edges.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "forest",
+    "fire",
+    "percolation",
+    "spread",
+    "regrowth",
+    "stochastic"
+  ],
+  "defaults": {}
+}

@@ -1,0 +1,37 @@
+{
+  "course": "cellular-automata",
+  "number": 2,
+  "chapter": "Local rules",
+  "review": [
+    "ca-life"
+  ],
+  "explore": {
+    "goal": "Can eight bits generate both triangles and chaos?",
+    "action": "Time runs downward. Compare Rule 90 with Rule 30. Toggle a three-bit neighborhood in the panel to change its output.",
+    "label": "Try Rule 30",
+    "set": {
+      "initial": 0,
+      "rule": 30,
+      "step": 118,
+      "marks": "x"
+    },
+    "notice": "Both pictures start with a single bit. Rule 30 breaks left–right symmetry. Probe the newest row and advance one tick to check your prediction."
+  },
+  "formula": "Read the three adjacent sites as a binary number between zero and seven.",
+  "theory": "Each site looks at the left, center and right bits. Their values form a binary address. The bit at that address in the rule number becomes the new center. Past rows are kept as a picture of time.",
+  "simulate": "Choose Rule 90. Start with Two cells. Watch what happens where expanding triangles overlap. Draw on the newest row to add another disturbance.",
+  "steps": [
+    "Three binary sites produce eight triples. Each has two possible outputs, giving 256 possible rules.",
+    "Under Rule 90 the output is one exactly when the outside bits differ. Two overlapping signals can cancel.",
+    "With a single center bit the first three rows contain one, two and two active bits. The central bit in the third row sees two equal outside bits."
+  ],
+  "question": "Under Rule 90, what does 101 produce?",
+  "hint": "Ignore the middle and compare the outside bits.",
+  "choices": [
+    "0",
+    "1",
+    "It depends on time"
+  ],
+  "answer": 0,
+  "why": "The outside bits agree, so their exclusive OR is zero."
+}

@@ -1,0 +1,12 @@
+[
+  [
+    "Reagent A",
+    "\\Delta A=L(A)-AB^2+F(1-A)",
+    "The change per tick includes diffusion, consumption and replenishment. L is the weighted neighbor average minus the center."
+  ],
+  [
+    "Activator B",
+    "\\Delta B=\\tfrac12 L(B)+AB^2-(F+k)B",
+    "B diffuses at half the rate. It grows by converting A and decays in proportion to its own concentration."
+  ]
+]

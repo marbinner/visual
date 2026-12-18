@@ -1,0 +1,20 @@
+{
+  "id": "ca-ant",
+  "version": 1,
+  "title": "Langton’s ant",
+  "order": 162,
+  "family": "automata",
+  "presentation": "ant",
+  "preview": "ant",
+  "description": "When does an erratic walk start repeating? Press +104 a few times. Track the gold ant’s direction and position. Choose Tangle to see the walk before its repeating stretch.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "ant",
+    "Langton",
+    "turmite",
+    "highway",
+    "emergence"
+  ],
+  "defaults": {}
+}

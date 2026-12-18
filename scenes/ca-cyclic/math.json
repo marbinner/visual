@@ -1,0 +1,12 @@
+[
+  [
+    "Target",
+    "r=(x+1)\\bmod q",
+    "After the last of q colors, the successor is phase zero."
+  ],
+  [
+    "Advance",
+    "x'=r\\iff n_r\\ge k",
+    "Count sites in phase r. With fewer than k votes the old color remains."
+  ]
+]

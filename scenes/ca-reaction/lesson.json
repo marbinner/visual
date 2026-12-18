@@ -1,0 +1,38 @@
+{
+  "course": "cellular-automata",
+  "number": 8,
+  "chapter": "Fields and motion",
+  "review": [
+    "ca-cyclic"
+  ],
+  "explore": {
+    "goal": "What makes a spot split or grow into a stripe?",
+    "action": "Press Play and inject B in a dark region. Compare Coral and Mitosis at the same time. Watch the border of a spot.",
+    "label": "Grow one seed",
+    "set": {
+      "initial": 1,
+      "feed": 260,
+      "kill": 610,
+      "step": 480,
+      "marks": "x"
+    },
+    "notice": "Four bright cores grew from one elongated patch. Press g and play through the first split. Increase removal and see if any survive."
+  },
+  "formula": "The change per tick includes diffusion, consumption and replenishment. L is the weighted neighbor average minus the center.",
+  "theory": "Two concentrations compete. The local reaction consumes A and produces B. Diffusion replenishes A faster than it spreads B. The picture shows B. An edge with access to fresh A can grow differently from the crowded center.",
+  "simulate": "Start with Scattered. Choose Worms. Advance to step 1500 and compare with Mitosis. Keep the same seed so every patch starts in the same location.",
+  "steps": [
+    "The reaction A + 2B → 3B has net change −1 in A and +1 in B. Its rate in this model is AB².",
+    "Diffuse with a weighted neighbor average minus the center. Use weight 0.2 per side and 0.05 per diagonal. A diffuses twice as fast as B.",
+    "Add feed F(1 − A) and remove (F + k)B. Apply all terms simultaneously, with one unit of time per step."
+  ],
+  "question": "On a uniform field with A = 1 and B = 0, what can start a pattern?",
+  "hint": "Evaluate AB² and the neighbor differences first.",
+  "choices": [
+    "A seed of B",
+    "Waiting longer",
+    "Faster diffusion alone"
+  ],
+  "answer": 0,
+  "why": "All terms vanish in this uniform state. An injected patch makes the local reaction possible."
+}

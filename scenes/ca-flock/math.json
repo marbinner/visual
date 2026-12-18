@@ -1,0 +1,17 @@
+[
+  [
+    "Steering",
+    "z=v+aA+bC+sS",
+    "Add alignment A, cohesion C and separation S to the unit heading. Each slider scales one term."
+  ],
+  [
+    "Heading",
+    "v'=z/\\|z\\|",
+    "Normalize before moving. A near-zero steering result retains the previous heading."
+  ],
+  [
+    "Order",
+    "P=\\|\\tfrac1N\\sum_i v_i\\|",
+    "All headings parallel gives one. Headings that balance give zero."
+  ]
+]

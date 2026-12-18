@@ -1,0 +1,17 @@
+[
+  [
+    "Count",
+    "n_i=\\sum_{j\\sim i}x_j",
+    "Add the eight surrounding bits. The center itself is excluded."
+  ],
+  [
+    "Birth",
+    "0\\to1\\iff n_i\\in B",
+    "A highlighted number in the first row turns an empty site on."
+  ],
+  [
+    "Survival",
+    "1\\to1\\iff n_i\\in S",
+    "A highlighted number in the second row keeps an occupied site alive. Other live cells die."
+  ]
+]

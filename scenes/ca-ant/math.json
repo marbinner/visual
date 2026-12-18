@@ -1,0 +1,12 @@
+[
+  [
+    "Tile",
+    "c'=(c+1)\\bmod q",
+    "The turn string has q letters. Read letter c before advancing the tile color."
+  ],
+  [
+    "Move",
+    "p'=p+R_c v",
+    "Rotate the unit heading v by a quarter turn using the old tile. Move one cell in that direction."
+  ]
+]

@@ -1,0 +1,39 @@
+{
+  "course": "cellular-automata",
+  "number": 10,
+  "chapter": "Fields and motion",
+  "review": [
+    "ca-cyclic"
+  ],
+  "explore": {
+    "goal": "Can a flock turn together without a leader?",
+    "action": "Press Play. Drag through the flock to make a swirl. The gold agent sees only the neighbors inside its ring. Watch Order as the flock recovers.",
+    "label": "Switch off steering",
+    "set": {
+      "initial": 0,
+      "align": 0,
+      "cohesion": 0,
+      "separate": 0,
+      "step": 110,
+      "marks": "x"
+    },
+    "notice": "The agents travel straight through the wrapping edges. Their positions change but their headings and the order score stay constant until you intervene."
+  },
+  "formula": "Add alignment A, cohesion C and separation S to the unit heading. Each slider scales one term.",
+  "theory": "Each agent samples neighbors less than ten cells away. Alignment adjusts its heading, cohesion steers toward the group center, and short-range separation pushes close pairs apart. The gold agent is only a visual reference.",
+  "simulate": "Choose School and replay with r. Compare the order score with Drift at step 300. Try Clusters. Can you make several coherent groups with low global order?",
+  "steps": [
+    "Average the nearby unit headings and subtract the current heading. Average the shortest displacements across the wrapping boundary for cohesion.",
+    "For neighbors closer than √8, sum the negative displacement divided by 0.1 plus squared distance. This is separation.",
+    "Weight the three terms, add to the heading and normalize to unit length. Move 0.54 cells. All agents read the same old flock."
+  ],
+  "question": "Two equally large groups fly in exactly opposite directions. What is their global order?",
+  "hint": "Average vectors before taking the magnitude.",
+  "choices": [
+    "One",
+    "One half",
+    "Zero"
+  ],
+  "answer": 2,
+  "why": "The two vector sums cancel. Strong local agreement can coexist with low global order."
+}

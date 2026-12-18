@@ -1,0 +1,37 @@
+{
+  "course": "cellular-automata",
+  "number": 3,
+  "chapter": "Traveling patterns",
+  "review": [
+    "ca-life"
+  ],
+  "explore": {
+    "goal": "What keeps a pulse from immediately turning back?",
+    "action": "Press Space. Drag a cluster across the board. Slow to 0.125× and follow the violet cells immediately behind the bright front.",
+    "label": "Launch pulses",
+    "set": {
+      "initial": 1,
+      "threshold": 2,
+      "step": 3,
+      "marks": "x"
+    },
+    "notice": "The fronts are paired with a violet wake. A violet cell must become quiet before it can fire again."
+  },
+  "formula": "One means firing, two means resting and zero means quiet.",
+  "theory": "A cell is quiet, firing, or resting. Resting lasts exactly one tick and prevents immediate reactivation. Only firing neighbors count. Blue trails are a visual record of earlier activity.",
+  "simulate": "Start Blank. Use Spark to place a neighboring pair. Step once with a firing count of two. Try again with a count of one.",
+  "steps": [
+    "Each firing site becomes resting. Each resting site becomes quiet.",
+    "Count bright neighbors around every quiet site. Only the sites with exactly k fire.",
+    "Two adjacent sparks on an empty grid share four other neighbors. With k = 2, those four all fire together."
+  ],
+  "question": "A resting site has exactly two firing neighbors. Under the default rule, what comes next?",
+  "hint": "Only quiet sites can use the neighbor count.",
+  "choices": [
+    "Firing",
+    "Resting",
+    "Quiet"
+  ],
+  "answer": 2,
+  "why": "Resting always transitions to quiet. It can respond on the following update."
+}

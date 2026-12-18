@@ -1,0 +1,12 @@
+[
+  [
+    "Recovery",
+    "1\\to2\\to0",
+    "One means firing, two means resting and zero means quiet."
+  ],
+  [
+    "Ignition",
+    "0\\to1\\iff n_{\\rm fire}=k",
+    "The neighbor count must equal the chosen threshold exactly."
+  ]
+]

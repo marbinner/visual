@@ -1,0 +1,21 @@
+{
+  "id": "ca-flock",
+  "version": 1,
+  "title": "Flocking",
+  "order": 167,
+  "family": "automata",
+  "presentation": "flock",
+  "preview": "flock",
+  "description": "Can a flock turn together without a leader? Press Play. Drag through the flock to make a swirl. The gold agent sees only the neighbors inside its ring. Watch Order as the flock recovers.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "flock",
+    "boids",
+    "swarm",
+    "alignment",
+    "emergence",
+    "collective motion"
+  ],
+  "defaults": {}
+}

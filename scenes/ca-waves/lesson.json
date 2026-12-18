@@ -1,0 +1,39 @@
+{
+  "course": "cellular-automata",
+  "number": 9,
+  "chapter": "Fields and motion",
+  "review": [
+    "ca-reaction"
+  ],
+  "explore": {
+    "goal": "Why are there quiet lines between two moving sources?",
+    "action": "Play through several cycles. Seek out regions that stay dark. Select Slits, then draw a wall across one opening.",
+    "label": "Open two slits",
+    "set": {
+      "initial": 2,
+      "period": 14,
+      "damping": 4,
+      "speed": 58,
+      "step": 236,
+      "marks": "x"
+    },
+    "notice": "The driven line on the left launches waves through two gaps. Each gap becomes a new source of curved wavefronts on the right."
+  },
+  "formula": "Sum the four differences. At a local peak this term pulls downward.",
+  "theory": "Each site remembers its last two heights. Its neighbors pull it toward their average. Opposite displacements cancel, and matching displacements reinforce. The borders and painted walls hold their height at zero.",
+  "simulate": "Start with Still water and draw a crest. Watch it reflect. Then use Twins, double the period and compare the distance between neighboring crests.",
+  "steps": [
+    "Away from sources, subtract the previous height from the current height to estimate the last motion.",
+    "Multiply that motion by 1 − γ. Add c² times the sum of the four neighbor heights minus four times the center.",
+    "Add this new motion to the current height. The update is linear, so adding two solutions adds their heights at every point."
+  ],
+  "question": "At one point two waves separately give +0.3 and −0.3. What is the combined height there?",
+  "hint": "The height is signed. Add the contributions.",
+  "choices": [
+    "0.6",
+    "0",
+    "−0.6"
+  ],
+  "answer": 1,
+  "why": "The two displacements cancel at that instant. The water may still be moving."
+}

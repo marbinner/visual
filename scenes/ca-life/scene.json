@@ -1,0 +1,20 @@
+{
+  "id": "ca-life",
+  "version": 1,
+  "title": "Conway’s Game of Life",
+  "order": 158,
+  "family": "automata",
+  "description": "How can a pattern move when every cell stays put? Press Play or Space. Stamp a glider into an empty region. Use Probe to predict the next cell, then press . to check.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "life",
+    "glider",
+    "B3/S23",
+    "Conway",
+    "HighLife",
+    "Seeds",
+    "rule editor"
+  ],
+  "defaults": {}
+}

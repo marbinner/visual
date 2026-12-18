@@ -1,0 +1,17 @@
+[
+  [
+    "Address",
+    "j=4L+2C+R",
+    "Read the three adjacent sites as a binary number between zero and seven."
+  ],
+  [
+    "Next bit",
+    "x'=\\lfloor r/2^j\\rfloor\\bmod 2",
+    "Shift the rule number r right by j places and read its lowest bit."
+  ],
+  [
+    "Rules",
+    "2^{2^3}=256",
+    "Each of eight neighborhoods can independently map to zero or one."
+  ]
+]

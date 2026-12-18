@@ -1,0 +1,22 @@
+{
+  "id": "ca-waves",
+  "version": 1,
+  "title": "Wave interference",
+  "order": 166,
+  "family": "automata",
+  "presentation": "waves",
+  "preview": "waves",
+  "description": "Why are there quiet lines between two moving sources? Play through several cycles. Seek out regions that stay dark. Select Slits, then draw a wall across one opening.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "waves",
+    "interference",
+    "water",
+    "double slit",
+    "diffraction",
+    "wave equation",
+    "ripples"
+  ],
+  "defaults": {}
+}

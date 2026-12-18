@@ -1,0 +1,39 @@
+{
+  "course": "cellular-automata",
+  "number": 4,
+  "chapter": "Traveling patterns",
+  "review": [
+    "ca-brain"
+  ],
+  "explore": {
+    "goal": "How does random color noise organize into rotating waves?",
+    "action": "Press g and play from the start. Watch the first coherent fronts form. Switch from Spirals to Islands to slow the chase.",
+    "label": "Four neighbors",
+    "set": {
+      "states": 6,
+      "threshold": 1,
+      "neighbors": 4,
+      "initial": 0,
+      "step": 44,
+      "marks": "x"
+    },
+    "notice": "Only neighbors across edges count. Follow the diamond-shaped fronts, then change Neighbors back to eight."
+  },
+  "formula": "After the last of q colors, the successor is phase zero.",
+  "theory": "Each phase can only advance to its successor. The last phase wraps to zero. The chase spreads around defects in the color order, sometimes leaving a rotating core.",
+  "simulate": "Choose Uniform. Drag Scramble through its center. Increase Required from one to two, then to five with four neighbors. Which structures can keep moving?",
+  "steps": [
+    "Identify the successor of the center color, wrapping after q − 1.",
+    "Count neighboring sites that already show that successor.",
+    "If at least k qualify, advance exactly one phase. Otherwise keep the center unchanged."
+  ],
+  "question": "Can a cell change with four neighbors and a requirement of five?",
+  "hint": "A neighbor contributes at most one vote.",
+  "choices": [
+    "Always",
+    "Never",
+    "Only at phase zero"
+  ],
+  "answer": 1,
+  "why": "Five votes are impossible on a four-neighbor grid."
+}

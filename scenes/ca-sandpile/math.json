@@ -1,0 +1,17 @@
+[
+  [
+    "Batches",
+    "q_i=\\lfloor h_i/4\\rfloor",
+    "A site with 11 grains can topple twice in this tick."
+  ],
+  [
+    "Update",
+    "h_i'=h_i-4q_i+\\sum_{j\\sim i}q_j+r_i",
+    "Each neighbor sends its old batch count. Only the center receives the ongoing input r."
+  ],
+  [
+    "Balance",
+    "M=I-L",
+    "Every grain left equals one that was supplied and has not been lost through a boundary or removed."
+  ]
+]

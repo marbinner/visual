@@ -1,0 +1,20 @@
+{
+  "id": "ca-cyclic",
+  "version": 1,
+  "title": "Cyclic color waves",
+  "order": 161,
+  "family": "automata",
+  "presentation": "cyclic",
+  "preview": "cyclic",
+  "description": "How does random color noise organize into rotating waves? Press g and play from the start. Watch the first coherent fronts form. Switch from Spirals to Islands to slow the chase.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "cyclic",
+    "spirals",
+    "phase",
+    "oscillator",
+    "waves"
+  ],
+  "defaults": {}
+}

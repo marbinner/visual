@@ -1,0 +1,38 @@
+{
+  "course": "cellular-automata",
+  "number": 7,
+  "chapter": "Growth and avalanches",
+  "review": [
+    "ca-forest"
+  ],
+  "explore": {
+    "goal": "How can a few grains trigger an avalanche?",
+    "action": "Press Play and drop grains on the bright pile. Compare Single drop and Cascade. Watch Unstable sites and Grains left.",
+    "label": "Prime every cell",
+    "set": {
+      "initial": 2,
+      "pile": 100,
+      "rain": 0,
+      "step": 8,
+      "marks": "x"
+    },
+    "notice": "The same center load now spreads through sites already holding three grains. Follow the wave until it reaches an edge."
+  },
+  "formula": "A site with 11 grains can topple twice in this tick.",
+  "theory": "Sites can hold zero through three grains without moving. Every group of four sends one grain in each cardinal direction. A grain leaving the rectangle is lost. The center receives the chosen extra grains after each tick.",
+  "simulate": "Choose Single drop. Wait until the unstable count stays at zero. Add four grains in a corner using the +4 tool. Step once and check the loss counter.",
+  "steps": [
+    "Write a height as h = 4q + r. There are q topplings and r grains left locally.",
+    "Collect q from each adjacent site, using the heights before any topplings.",
+    "Every grain sent to another site stays on the board. Only boundary losses and external edits or additions change the total."
+  ],
+  "question": "A corner with eight grains topples on an otherwise empty board. With no new input, how many grains leave the board?",
+  "hint": "The corner has two missing neighbors. Each toppling sends four grains.",
+  "choices": [
+    "Two",
+    "Eight",
+    "Four"
+  ],
+  "answer": 2,
+  "why": "Two topplings send two grains in each of two outward directions."
+}

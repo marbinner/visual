@@ -1,0 +1,21 @@
+{
+  "id": "ca-sandpile",
+  "version": 1,
+  "title": "Sandpile avalanches",
+  "order": 164,
+  "family": "automata",
+  "presentation": "sandpile",
+  "preview": "sandpile",
+  "description": "How can a few grains trigger an avalanche? Press Play and drop grains on the bright pile. Compare Single drop and Cascade. Watch Unstable sites and Grains left.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "sandpile",
+    "Abelian",
+    "sand",
+    "cascade",
+    "criticality",
+    "avalanche"
+  ],
+  "defaults": {}
+}

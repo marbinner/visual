@@ -1,0 +1,40 @@
+{
+  "course": "cellular-automata",
+  "number": 6,
+  "chapter": "Growth and avalanches",
+  "review": [
+    "ca-brain"
+  ],
+  "explore": {
+    "goal": "Can a fire cross the forest without jumping a gap?",
+    "action": "Press Play. Drag to ignite a patch. Compare Sparse and Dense with regrowth and lightning off. Look for paths across shared edges.",
+    "label": "Watch one front",
+    "set": {
+      "initial": 1,
+      "step": 23,
+      "growth": 0,
+      "lightning": 0,
+      "density": 74,
+      "seed": 42,
+      "marks": "x"
+    },
+    "notice": "An unbroken line starts the fire. The front bends around gaps, leaving green islands disconnected from the advancing fire."
+  },
+  "formula": "An exposed tree burns. An isolated tree burns with probability f, so 100 ppm means one chance in ten thousand.",
+  "theory": "Each tick turns burning trees into bare ground. A tree catches fire from a burning neighbor or a random strike. Bare ground can regrow. The four neighbors wrap at the edges. This is an idealized lattice model.",
+  "simulate": "Turn off lightning and regrowth. Start a center spark in forests of 45% and 80% density. Press Shift + R to try other forests. How consistently does the fire reach an edge?",
+  "steps": [
+    "At time zero only the ignited sites burn.",
+    "With no new sparks or trees, a tree at graph distance d from the ignition burns at time d. Only paths through trees count.",
+    "A tree with no such path stays green. Adding one tree across a gap can change the fate of an entire cluster."
+  ],
+  "question": "With no lightning or regrowth, can a tree catch fire from a diagonal neighbor alone?",
+  "hint": "Trace the four sides of the cell.",
+  "choices": [
+    "Yes",
+    "No",
+    "Only at the edge"
+  ],
+  "answer": 1,
+  "why": "Only north, east, south and west count. The wrapping edges preserve this rule."
+}

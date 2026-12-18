@@ -1,0 +1,17 @@
+[
+  [
+    "Ignition",
+    "P(T\\to F)=\\begin{cases}1&n_F>0\\\\ f&n_F=0\\end{cases}",
+    "An exposed tree burns. An isolated tree burns with probability f, so 100 ppm means one chance in ten thousand."
+  ],
+  [
+    "Growth",
+    "P(\\varnothing\\to T)=p",
+    "A site that was already empty can grow a tree with probability p."
+  ],
+  [
+    "Burnout",
+    "F\\to\\varnothing",
+    "A burning tree becomes empty for at least one tick."
+  ]
+]

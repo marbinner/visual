@@ -1,0 +1,23 @@
+{
+  "id": "ca-elementary",
+  "version": 1,
+  "title": "Elementary automata",
+  "order": 159,
+  "family": "automata",
+  "presentation": "elementary",
+  "preview": "elementary",
+  "description": "Can eight bits generate both triangles and chaos? Time runs downward. Compare Rule 90 with Rule 30. Toggle a three-bit neighborhood in the panel to change its output.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "elementary",
+    "Wolfram",
+    "Rule 30",
+    "Rule 90",
+    "Rule 110",
+    "Sierpinski",
+    "space time",
+    "binary"
+  ],
+  "defaults": {}
+}

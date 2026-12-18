@@ -1,0 +1,37 @@
+{
+  "course": "cellular-automata",
+  "number": 5,
+  "chapter": "Traveling patterns",
+  "review": [
+    "ca-life"
+  ],
+  "explore": {
+    "goal": "When does an erratic walk start repeating?",
+    "action": "Press +104 a few times. Track the gold ant’s direction and position. Choose Tangle to see the walk before its repeating stretch.",
+    "label": "Watch the highway",
+    "set": {
+      "initial": 0,
+      "turns": 0,
+      "step": 10800,
+      "marks": "x"
+    },
+    "notice": "Press +104. Compare the coordinates and direction with the previous ones. The ant adds another translated segment."
+  },
+  "formula": "The turn string has q letters. Read letter c before advancing the tile color.",
+  "theory": "On the first color, turn right. On the second, turn left. Flip the tile and take one step. Longer turn cycles add tile colors. Two ants share the field and act in order.",
+  "simulate": "Press g, then use the period key to walk the first eight steps. Toggle a tile ahead of the ant. Press G to compare the later path. The board wraps at its edges.",
+  "steps": [
+    "Start facing north at (96,48). A right turn sends the ant east to (97,48).",
+    "Three more right turns return it to its starting position and heading.",
+    "The starting tile has changed, so the fifth turn is left. A position and direction alone do not determine the next move."
+  ],
+  "question": "After four steps on an empty board under RL, what has changed?",
+  "hint": "The ant visits four distinct sites before returning.",
+  "choices": [
+    "Only the heading",
+    "Four tiles",
+    "Nothing"
+  ],
+  "answer": 1,
+  "why": "The ant is back at its starting position and heading. Four sites are marked."
+}

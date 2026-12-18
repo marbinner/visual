@@ -1,0 +1,38 @@
+#explorer:has(.ca-bar) #stage:has(#study:not([hidden])){grid-template-rows:auto minmax(284px,1fr) auto auto}
+.ca-bar,.ca-presets{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.ca-bar{padding:7px 12px;min-width:0;border-top:1px solid var(--edge);color:#b8cbe2;font-size:12px}
+.ca-bar label{font-size:12px;gap:6px}
+.ca-bar label:last-of-type{margin-left:auto}
+.ca-bar select,.ca-bar button,.ca-bits button{white-space:nowrap;font-size:12px;min-width:24px;height:30px;padding:0 8px;background:var(--control);color:#d7e4f4;border-radius:6px}
+.ca-bar select{color:#7fede2}
+.ca-presets{margin-left:8px}
+.ca-bar button:disabled{opacity:.45;cursor:default}
+.ca-bar button:not(:disabled):hover,.ca-bits button:hover{background:#354864}
+.ca-bar button[aria-pressed=true],.ca-bits button[aria-pressed=true]{background:#1e535d;color:#9bf9e4}
+.ca-bits{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.ca-bits button{padding:0;white-space:pre;min-width:0;height:27px;font:12px var(--mono);border-radius:4px}
+.ca-bits:has(button:last-child:nth-child(8)) button{font:10px/1.7 var(--mono);height:42px}
+.ca-note,.ca-rules p{font:12px/1.5 system-ui;color:#afc5e1;margin:10px 0 5px;text-wrap:pretty}
+.ca-note{margin-top:15px}
+#explorer:has(.ca-bar) aside section{padding-block:16px}
+@container stage (max-width:890px){
+.ca-bar,.ca-presets{gap:4px}
+.ca-bar{padding:6px 9px}
+.ca-bar button,.ca-bar select{font-size:11px;padding:0 6px}
+.ca-presets{order:1;margin-left:0}
+}
+@container stage (max-width:650px){
+.ca-bar label{font-size:0;gap:0}
+.ca-presets{width:100%}
+.ca-bar label:last-of-type{margin-left:0}
+}
+@media(max-width:1024px) and (orientation:portrait), (max-width:600px){
+#explorer:has(.ca-bar) aside #readout,#explorer:has(.ca-bar) aside .layers{grid-column:1/-1}
+#explorer:has(.ca-bar) aside .layers{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-inline:var(--pad);padding-top:0}
+#explorer:has(.ca-bar) .ca-bits button{height:34px}
+#explorer:has(.ca-bar) .ca-bits:has(button:last-child:nth-child(8)) button{height:46px;font-size:12px}
+}
+@media(max-width:650px){
+#explorer:has(.ca-bar) #stage:has(#study:not([hidden])){grid-template-rows:auto minmax(236px,1fr) auto auto}
+.ca-bar select,.ca-bar button{height:32px}
+}

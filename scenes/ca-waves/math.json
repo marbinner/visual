@@ -1,0 +1,17 @@
+[
+  [
+    "Curvature",
+    "Lh_i=\\sum_{j\\sim i}(h_j-h_i)",
+    "Sum the four differences. At a local peak this term pulls downward."
+  ],
+  [
+    "Motion",
+    "v'=(1-\\gamma)v+c^2 Lh",
+    "v is the last change in height. Damping removes some of it each tick."
+  ],
+  [
+    "Height",
+    "h'=h+v'",
+    "After updating the motion, advance the height. Sources are driven separately."
+  ]
+]

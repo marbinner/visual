@@ -1,0 +1,21 @@
+{
+  "id": "ca-reaction",
+  "version": 1,
+  "title": "Reaction–diffusion",
+  "order": 165,
+  "family": "automata",
+  "presentation": "reaction",
+  "preview": "reaction",
+  "description": "What makes a spot split or grow into a stripe? Press Play and inject B in a dark region. Compare Coral and Mitosis at the same time. Watch the border of a spot.",
+  "tags": [
+    "cellular automata",
+    "simulations",
+    "reaction",
+    "Gray-Scott",
+    "Turing patterns",
+    "morphogenesis",
+    "chemical",
+    "diffusion"
+  ],
+  "defaults": {}
+}
