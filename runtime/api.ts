@@ -117,12 +117,8 @@ export interface Renderer<D = object> {
   name: 'Canvas' | 'WebGL2' | 'WebGPU';
 }
 
-export type Pointer = { x: number; y: number; type: string };
-export interface Hit {
-  cursor?: string;
-  tap?(): void;
-  drag?(at: Pointer): void;
-}
+import type { Pointer, Hit } from '../rendering/types.ts';
+export type { Pointer, Hit };
 export interface Shortcut {
   label: string;
   description: string;

@@ -1,0 +1,17 @@
+[
+  [
+    "Bit budget",
+    "w=1+e+m",
+    "One sign bit, e exponent bits and m fraction bits. The colors in each bar show the split."
+  ],
+  [
+    "Gap at one",
+    "\\epsilon=2^{-m}",
+    "One unit in the last place at 1 is the distance to the next larger value."
+  ],
+  [
+    "Relative error",
+    "\\frac{|\\hat x-x|}{|x|}",
+    "Divide the absolute difference by the input magnitude. Multiply by 100 to read the percentage. At zero this ratio is undefined."
+  ]
+]

@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 4,
+  "chapter": "Density and rounding",
+  "review": [
+    "float-formats",
+    "float-range"
+  ],
+  "explore": {
+    "goal": "Why is there more room on one side of 1?",
+    "action": "Select a dot below. Press × 2 and compare the two gaps. Each upper strip covers a doubling. The lower ruler uses equal distances.",
+    "label": "Lose an integer",
+    "set": {
+      "dtype": "fp32",
+      "power": 24,
+      "offset": 1,
+      "radius": 4
+    },
+    "notice": "The first FP32 number above 16,777,216 is 16,777,218. The odd integer in between has no dot."
+  },
+  "formula": "In a full normal band [2ᵏ, 2ᵏ⁺¹), Δ = 2ᵏ⁻ᵐ",
+  "theory": "The fraction is an integer counter. A full band has the same number of codes as the next one, but the next band is twice as wide. Density per unit length halves every time the exponent increases. Δ is a unit in the last place, or ULP, on the right.",
+  "simulate": "Pick FP4 and visit One. All positive points are close enough to inspect. Now choose FP64 and press Gap of 1. Double once. Pick the next dot and open its bits. The local view uses offsets so that even a single FP64 step stays visible.",
+  "steps": [
+    "Write the value as (2ᵐ + F) × 2ᵏ⁻ᵐ. Increasing F by one adds 2ᵏ⁻ᵐ.",
+    "Just below 2ᵏ the normal exponent is k − 1, so that step is half as large. At the smallest normal, the step stays the same on both sides.",
+    "The first normal power with step one is 2ᵐ. Double it and every step on the right skips an integer."
+  ],
+  "question": "What is the distance from 1 to its immediate predecessor in FP16?",
+  "hint": "Its predecessor lies in the band beginning at ½.",
+  "choices": [
+    "2⁻¹⁰",
+    "2⁻¹¹",
+    "2⁻⁹"
+  ],
+  "answer": 1,
+  "why": "There are 1024 steps across the interval from ½ to 1. Each has width 1/2048."
+}

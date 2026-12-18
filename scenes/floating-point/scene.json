@@ -1,0 +1,28 @@
+{
+  "id": "floating-point",
+  "version": 1,
+  "title": "Inside a floating-point number",
+  "order": 141,
+  "family": "floating",
+  "description": "How can eight switches store 1.375? Flip the pink bit to change the sign. Flip the last mint bit and watch the number move one step. Try typing 0.1 below.",
+  "tags": [
+    "floating point",
+    "precision",
+    "bits",
+    "IEEE 754",
+    "sign",
+    "mantissa",
+    "binary",
+    "exponent",
+    "FP4",
+    "bfloat16",
+    "FP8",
+    "FP16",
+    "FP32",
+    "FP64",
+    "NaN",
+    "infinity",
+    "hex"
+  ],
+  "defaults": {}
+}

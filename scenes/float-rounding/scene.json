@@ -1,0 +1,22 @@
+{
+  "id": "float-rounding",
+  "version": 1,
+  "title": "Where rounding happens",
+  "order": 145,
+  "family": "floating",
+  "presentation": "rounding",
+  "preview": "rounding",
+  "description": "Who gets the midpoint? Drag the gold input between dots. Compare 0.5 Δ and 1.5 Δ. A mint dot is the stored result. The lower curve shows the signed error.",
+  "tags": [
+    "floating point",
+    "precision",
+    "ULP",
+    "guard bit",
+    "round to nearest even",
+    "ties",
+    "sticky",
+    "roundoff",
+    "truncation"
+  ],
+  "defaults": {}
+}

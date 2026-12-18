@@ -1,0 +1,17 @@
+[
+  [
+    "Local step",
+    "\\Delta=2^{\\max(k,1-B)-m}",
+    "The exponent stops shrinking at 1 − B. This makes the subnormal steps equal."
+  ],
+  [
+    "Density",
+    "\\rho=1/\\Delta",
+    "In a uniform region this is the number of steps per unit distance. The lower ruler is centered on the chosen power."
+  ],
+  [
+    "Consecutive integers",
+    "|n|\\leq 2^{m+1}",
+    "All integers in this range fit in the formats here. Above the endpoint, some integers are skipped."
+  ]
+]

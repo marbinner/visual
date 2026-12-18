@@ -1,0 +1,24 @@
+{
+  "id": "float-range",
+  "version": 1,
+  "title": "The range of floating point",
+  "order": 143,
+  "family": "floating",
+  "presentation": "range",
+  "preview": "range",
+  "description": "Which formats reach a given power of two? Drag the gold line across the bands. A dot means this power is exact. Click a format name, then try Smallest and Min normal.",
+  "tags": [
+    "floating point",
+    "precision",
+    "logarithmic",
+    "subnormal",
+    "dynamic range",
+    "FP4",
+    "FP8",
+    "float16",
+    "BF16",
+    "FP64",
+    "density"
+  ],
+  "defaults": {}
+}

@@ -1,0 +1,17 @@
+[
+  [
+    "Probe",
+    "x=2^k",
+    "Each mark counts powers of two. The probe is exact when the row has a gold dot."
+  ],
+  [
+    "First normal",
+    "N=2^{1-B}",
+    "Bias B fixes the scale where the implicit leading bit first appears."
+  ],
+  [
+    "First positive",
+    "a=N\\,2^{-m}",
+    "The last fraction bit alone gives the smallest nonzero magnitude. Purple spans the tail from a to N."
+  ]
+]

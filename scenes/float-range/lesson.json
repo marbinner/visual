@@ -1,0 +1,37 @@
+{
+  "course": "floating-point",
+  "number": 3,
+  "chapter": "Density and rounding",
+  "review": [
+    "floating-point",
+    "float-formats"
+  ],
+  "explore": {
+    "goal": "Which formats reach a given power of two?",
+    "action": "Drag the gold line across the bands. A dot means this power is exact. Click a format name, then try Smallest and Min normal.",
+    "label": "Probe 2⁻²⁰",
+    "set": {
+      "extent": "half",
+      "power": -20,
+      "dtype": "fp16"
+    },
+    "notice": "FP16 reaches this power in its purple subnormal tail. Only 16 positive FP16 values lie from 2⁻²⁰ up to, but excluding, 2⁻¹⁹."
+  },
+  "formula": "Count positive values between successive powers of two",
+  "theory": "Equal screen distances here multiply the value by equal factors. Blue or mint marks normal values. A purple tail continues toward zero using a fixed step. Negative values mirror the positive bands. Zero cannot appear on a logarithmic axis.",
+  "simulate": "Compare BF16 with FP32 in the ±150 window. Their normal ranges almost coincide. Now select All formats and sweep the FP64 band. Switch to a closer window and press One to recenter.",
+  "steps": [
+    "Minimum normal is 2 raised to one minus the bias. Allow a leading zero and the smallest positive value becomes another m powers smaller.",
+    "Each normal doubling has 2ᵐ settings for the fraction unless special codes take a slot at the top. E4M3 reserves its last magnitude for NaN.",
+    "Inside the tail, the count doubles each time the probe doubles. Starting at the smallest positive number, the counts are 1, 2, 4 and so on."
+  ],
+  "question": "How many positive values lie in [1, 2) for FP32?",
+  "hint": "Hold sign and exponent fixed. Each of 23 fraction bits can vary.",
+  "choices": [
+    "23",
+    "2²⁴",
+    "2²³"
+  ],
+  "answer": 2,
+  "why": "All 23 fraction bits are free. The hidden leading bit is fixed."
+}

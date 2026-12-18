@@ -1,0 +1,36 @@
+{
+  "course": "floating-point",
+  "number": 2,
+  "chapter": "Bits and values",
+  "review": [
+    "floating-point"
+  ],
+  "explore": {
+    "goal": "What do you buy with sixteen bits?",
+    "action": "Pick 1.001 below. Compare the FP16 and BF16 rows. Then pick 65536 and see which one still fits.",
+    "label": "Trade precision for range",
+    "set": {
+      "value": "65536",
+      "dtype": "bf16",
+      "metric": "error"
+    },
+    "notice": "BF16 stores 65536 exactly. FP16 overflows to infinity. The extra exponent bits make a difference here."
+  },
+  "formula": "1 + m significant bits, including the implicit leading 1",
+  "theory": "More exponent bits extend the scale. More fraction bits divide each doubling into finer steps. At unit scale binary16 has 10 fraction bits, bfloat16 has 7, single has 23 and double has 52. The E and M numbers in smaller formats count stored exponent and fraction bits.",
+  "simulate": "Type 0.1. Switch Last column to Signed error. Even the FP64 value has a tiny positive error. Select a row and choose Inspect these bits. Compare 1e-8 with 65536 before deciding which format you prefer.",
+  "steps": [
+    "FP16 and BF16 each spend one bit on sign. Their remaining budgets split into 5 + 10 and 8 + 7.",
+    "At one, FP16 steps by 1/1024 and BF16 by 1/128. The FP16 grid is eight times finer.",
+    "At 65536 we need exponent 16. FP16 stops at exponent 15. The FP8 rows use saturation and show their finite limits."
+  ],
+  "question": "At 1, which format has the smaller step?",
+  "hint": "Compare the number after M.",
+  "choices": [
+    "FP8 E5M2",
+    "FP8 E4M3",
+    "They match"
+  ],
+  "answer": 1,
+  "why": "E4M3 has a step of 1/8. E5M2 has a step of 1/4 and reaches larger magnitudes."
+}

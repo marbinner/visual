@@ -13,3 +13,10 @@ export interface GPU<M = unknown> extends Canvas<M> {
   context: GPUCanvasContext;
   format: GPUTextureFormat;
 }
+
+export type Pointer = { x: number; y: number; type: string };
+export interface Hit {
+  cursor?: string;
+  tap?(): void;
+  drag?(at: Pointer): void;
+}

@@ -1,0 +1,17 @@
+[
+  [
+    "Input",
+    "|x|=2^k+t\\Delta",
+    "t is the position in steps from the start of this band. The negative toggle mirrors the ruler."
+  ],
+  [
+    "Error",
+    "r=(\\hat x-x)/\\Delta",
+    "Positive means the stored value is greater. A limit of half a step applies to nearest within this uniform window."
+  ],
+  [
+    "Unit roundoff",
+    "u=2^{-(m+1)}",
+    "Nearest rounding with normal input and result, away from overflow, gives relative error at most u. This is half the gap above one."
+  ]
+]

@@ -1,0 +1,34 @@
+{
+  "course": "floating-point",
+  "number": 1,
+  "chapter": "Bits and values",
+  "review": [],
+  "explore": {
+    "goal": "How can eight switches store 1.375?",
+    "action": "Flip the pink bit to change the sign. Flip the last mint bit and watch the number move one step. Try typing 0.1 below.",
+    "label": "Store 0.1",
+    "set": {
+      "value": "0.1",
+      "dtype": "e4m3",
+      "overflow": "clamp"
+    },
+    "notice": "The stored value is 0.1015625. One tenth repeats in binary, so even FP64 has a small error. Open Exact reading for the fraction."
+  },
+  "formula": "x = (−1)ˢ × (1 + F / 2ᵐ) × 2ᴱ⁻ᴮ for normal numbers",
+  "theory": "A float is scientific notation in base two. A leading 1 is automatic for normal values. The fraction stores only the bits after the binary point. A separate exponent shifts that point left or right. Subtracting a fixed bias lets an unsigned field describe negative exponents.",
+  "simulate": "Enter 1, then flip the first, second and third mint bits one at a time. Compare the contributions ½, ¼ and ⅛. With FP16, press Max then Next to reach infinity. Flip a fraction bit to make NaN.",
+  "steps": [
+    "The bits 0 0111 011 have sign 0, exponent field 7 and fraction field 3.",
+    "The FP8 E4M3 bias is 7. The true exponent is 7 − 7 = 0. The significand is 1 + 3/8 = 1.375.",
+    "Changing 0111 to 1000 doubles the value. Field zero instead removes the leading 1 and fixes the exponent at 1 − bias."
+  ],
+  "question": "What is the value of 1 0111 010 in FP8 E4M3?",
+  "hint": "Read 010 as 0/2 + 1/4 + 0/8 after the binary point.",
+  "choices": [
+    "−1.25",
+    "−1.5",
+    "1.25"
+  ],
+  "answer": 0,
+  "why": "The sign is negative. The true exponent is zero and the fraction contributes ¼."
+}

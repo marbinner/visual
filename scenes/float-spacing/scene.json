@@ -1,0 +1,23 @@
+{
+  "id": "float-spacing",
+  "version": 1,
+  "title": "A microscope for float density",
+  "order": 144,
+  "family": "floating",
+  "presentation": "spacing",
+  "preview": "spacing",
+  "description": "Why is there more room on one side of 1? Select a dot below. Press × 2 and compare the two gaps. Each upper strip covers a doubling. The lower ruler uses equal distances.",
+  "tags": [
+    "floating point",
+    "precision",
+    "ULP",
+    "number line",
+    "epsilon",
+    "spacing",
+    "magnification",
+    "binade",
+    "integers",
+    "density"
+  ],
+  "defaults": {}
+}

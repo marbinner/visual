@@ -1,0 +1,27 @@
+{
+  "id": "float-formats",
+  "version": 1,
+  "title": "One value, nine formats",
+  "order": 142,
+  "family": "floating",
+  "presentation": "formats",
+  "preview": "formats",
+  "description": "What do you buy with sixteen bits? Pick 1.001 below. Compare the FP16 and BF16 rows. Then pick 65536 and see which one still fits.",
+  "tags": [
+    "floating point",
+    "precision",
+    "bfloat16",
+    "BF16",
+    "float16",
+    "double",
+    "float32",
+    "FP8",
+    "FP6",
+    "FP4",
+    "E4M3",
+    "E5M2",
+    "quantization",
+    "epsilon"
+  ],
+  "defaults": {}
+}

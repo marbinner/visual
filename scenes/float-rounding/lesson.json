@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 5,
+  "chapter": "Density and rounding",
+  "review": [
+    "float-spacing"
+  ],
+  "explore": {
+    "goal": "Who gets the midpoint?",
+    "action": "Drag the gold input between dots. Compare 0.5 Δ and 1.5 Δ. A mint dot is the stored result. The lower curve shows the signed error.",
+    "label": "Try the second tie",
+    "set": {
+      "dtype": "e4m3",
+      "power": 0,
+      "position": 1.5,
+      "negative": false,
+      "rounding": "even"
+    },
+    "notice": "The input 1.1875 is equally close to 1.125 and 1.25. The last bit of 1.25 is zero, so it wins."
+  },
+  "formula": "Nearest-even picks an even last bit at an exact tie",
+  "theory": "The computer must choose one point from the grid. Nearest minimizes distance. At a tie, even refers to the last retained binary digit. Toward zero drops the tail. Toward positive or negative infinity selects a bound. These choices affect the direction of accumulated error.",
+  "simulate": "Choose To +∞. Move the probe between two dots, then turn on Negative input. Does rounding still increase the magnitude? Return to Nearest even. Compare 0.475, 0.5 and 0.525 in the discarded bits.",
+  "steps": [
+    "Use the right-hand spacing Δ at the chosen power. The slider gives additional distance in multiples of Δ.",
+    "A guard bit of 0 places a positive magnitude below half a step. Guard 1 with any later bit set puts it above half.",
+    "Guard 1, round 0 and sticky 0 mean an exact tie. Increment the retained magnitude only if the last retained bit is odd."
+  ],
+  "question": "For nearest-even, what happens with discarded bits 100 and an even retained integer?",
+  "hint": "The three bits mean guard, round and sticky.",
+  "choices": [
+    "Keep the retained bits",
+    "Increment by one",
+    "Always choose the larger magnitude"
+  ],
+  "answer": 0,
+  "why": "Exactly half was discarded. The retained pattern already ends in zero."
+}
