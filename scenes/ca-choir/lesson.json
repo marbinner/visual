@@ -1,0 +1,41 @@
+{
+  "course": "invented-rules",
+  "number": 6,
+  "chapter": "Choosing neighbors",
+  "review": [
+    "ca-lace"
+  ],
+  "explore": {
+    "goal": "What happens when the hand of a clock points to the clock it follows?",
+    "action": "Press i to trace a listening chain. Move with the arrow keys. Step with the period key and watch the gold loop rewire.",
+    "label": "Line up all clocks",
+    "set": {
+      "initial": 3,
+      "step": 0,
+      "reach": 4,
+      "listen": 18,
+      "local": 36,
+      "audience": true,
+      "loops": false,
+      "marks": "x"
+    },
+    "notice": "Every site has one listener. Press i. The path wraps eastward in 36 hops. Paint a Vortex and look for sites that gained several listeners or lost their only one."
+  },
+  "formula": "Round each component of a radius-r vector to a cell. Use the start of the current 1/64-turn sector for θ, with zero pointing east and positive angles clockwise. Edges wrap.",
+  "theory": "Each phase runs from zero to one turn. Its hand selects one distant site. The clock adjusts toward that site and its four immediate neighbors by the shortest signed phase gaps. Once it moves, the hand can select a different site. A probe follows the graph at one frozen instant. A loop in that graph need not repeat in time.",
+  "simulate": "Choose Whorls, switch off Count listeners and play. Turn it back on near a sharp color boundary. Now set Distant pull to zero. The graph is still visible, but its long edges no longer affect the next phase. Highlight all loops. In Unison, all 10,368 sites lie on loops. What fraction survive after a vortex?",
+  "steps": [
+    "At phase zero every hand points east. Each clock listens to the one four cells ahead on a row of length 144.",
+    "After 36 jumps the chain returns to its start. An offset of five would need all 144 jumps.",
+    "Any fixed snapshot has exactly one outgoing link per clock. Following links must revisit a clock, even when the number of incoming links varies wildly."
+  ],
+  "question": "A site has five listeners. What must be true elsewhere on the board?",
+  "hint": "Count outgoing links and incoming links over the whole graph.",
+  "choices": [
+    "All clocks are synchronized",
+    "At least five loops exist",
+    "At least four sites have no listeners"
+  ],
+  "answer": 2,
+  "why": "One site uses four more than its share of the incoming links. Each site with no listeners contributes a deficit of just one."
+}

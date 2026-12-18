@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 mod cells;
 mod fields;
+mod inventions;
 #[cfg(test)]
 mod tests;
 use fields::WALL;
@@ -19,6 +20,12 @@ enum Kind {
     Dye,
     Wave,
     Flock,
+    Script,
+    Glass,
+    Rewind,
+    Rails,
+    Lace,
+    Choir,
 }
 use Kind::*;
 #[derive(Clone, Copy)]
@@ -161,7 +168,13 @@ impl World {
                 Flock => s.flock(cfg, &mut self.next_agents),
                 Dye => s.diffuse(cfg, &mut self.scratch, &mut self.scratch_aux),
                 Wave => s.wave(cfg, &mut self.scratch),
-                _ => s.generation(cfg, &mut self.scratch),
+                Life | Brain | Cyclic | Fire => s.generation(cfg, &mut self.scratch),
+                Script => s.script(cfg, &mut self.scratch, &mut self.scratch_aux),
+                Glass => s.glass(cfg, &mut self.scratch),
+                Rewind => s.rewind(cfg, &mut self.scratch),
+                Rails => s.rails(cfg, &mut self.scratch, &mut self.scratch_aux),
+                Lace => s.lace(cfg, &mut self.scratch),
+                Choir => s.choir(cfg, &mut self.scratch),
             }
             s.t += 1;
             while let Some(m) = self.marks.get(event).filter(|m| m.t == s.t) {
@@ -194,7 +207,10 @@ pub extern "C" fn init(
     b: usize,
     c: usize,
 ) {
-    let kind = [Life, Line, Brain, Cyclic, Ant, Fire, Sand, Dye, Wave, Flock][id];
+    let kind = [
+        Life, Line, Brain, Cyclic, Ant, Fire, Sand, Dye, Wave, Flock, Script, Glass, Rewind, Rails,
+        Lace, Choir,
+    ][id];
     let cfg = Config {
         kind,
         w,

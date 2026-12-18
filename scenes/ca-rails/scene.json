@@ -1,0 +1,22 @@
+{
+  "id": "ca-rails",
+  "version": 1,
+  "title": "Ghost rails",
+  "order": 171,
+  "family": "automata",
+  "presentation": "rails",
+  "preview": "rails",
+  "description": "Can traffic be perfectly aligned while going nowhere on average? Watch the trails with Space. Choose Counterflow and compare axis order with heading order. Draw a swirl across both streams.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "rails",
+    "particles",
+    "orientation",
+    "collective motion",
+    "nematic",
+    "counterflow"
+  ],
+  "defaults": {}
+}

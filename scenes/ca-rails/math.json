@@ -1,0 +1,17 @@
+[
+  [
+    "Axis",
+    "Q(v)=(v_x^2-v_y^2,2v_xv_y)",
+    "A unit velocity at angle θ writes the direction 2θ. A particle and its reverse leave identical marks."
+  ],
+  [
+    "Turn",
+    "\\tan\\delta=\\operatorname{clip}_{\\pm0.45}(k\\,Q\\times M)+\\beta",
+    "M is the old field three units ahead. The signed determinant steers the heading by δ. The turn lies between −90° and 90°."
+  ],
+  [
+    "Trail",
+    "M'=\\rho(0.6M+0.4\\bar M)+0.36\\!\\sum Q",
+    "Average the four nearest neighbors for the diffusion term. Add the incoming axes of particles landing here. The orders are the lengths of the means of Q and v across all particles."
+  ]
+]

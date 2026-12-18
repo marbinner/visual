@@ -27,7 +27,7 @@
 .ca-bar label:last-of-type{margin-left:0}
 }
 @media(max-width:1024px) and (orientation:portrait), (max-width:600px){
-#explorer:has(.ca-bar) aside #readout,#explorer:has(.ca-bar) aside .layers{grid-column:1/-1}
+#explorer:has(.ca-bar) aside :is(#readout,.layers,footer){grid-column:1/-1;grid-row:auto}
 #explorer:has(.ca-bar) aside .layers{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-inline:var(--pad);padding-top:0}
 #explorer:has(.ca-bar) .ca-bits button{height:34px}
 #explorer:has(.ca-bar) .ca-bits:has(button:last-child:nth-child(8)) button{height:46px;font-size:12px}
@@ -36,3 +36,11 @@
 #explorer:has(.ca-bar) #stage:has(#study:not([hidden])){grid-template-rows:auto minmax(236px,1fr) auto auto}
 .ca-bar select,.ca-bar button{height:32px}
 }
+@media(min-width:680px) and (max-width:1024px) and (orientation:portrait){
+#explorer:has(.ca-bar) aside{grid-template-columns:1fr 1fr}
+#explorer:has(.ca-bar) aside #readout{grid-column:2}
+}
+.ca-variants{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:4px}
+.ca-variants button{display:grid;grid-template-columns:minmax(0,1fr);height:auto;justify-items:center;background:#071325;border:1px solid var(--edge);border-radius:6px;padding:3px;color:#c3d7eb;font:11px/1.4 var(--mono)}
+.ca-variants button:hover,.ca-variants button:focus-visible{color:#ffde87;border-color:currentColor}
+.ca-variants canvas{position:static;width:min(100%,55px);height:auto;image-rendering:pixelated;aspect-ratio:1}

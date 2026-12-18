@@ -1,8 +1,9 @@
-import type { Config, Field } from '../../../runtime/api.ts';
+import type { Config, Field, CreateContext, Context2D } from '../../../runtime/api.ts';
 import { choice } from '../../../runtime/lab.ts';
+import type { Board, Fields, Engine } from './model.ts';
 import { validMarks } from './model.ts';
 
-export type Kind =
+type Classic =
   | 'life'
   | 'elementary'
   | 'brain'
@@ -13,6 +14,17 @@ export type Kind =
   | 'reaction'
   | 'waves'
   | 'flock';
+type Invention = 'script' | 'glass' | 'rewind' | 'rails' | 'lace' | 'choir';
+export type Kind = Classic | Invention;
+export interface Artwork {
+  smooth?: boolean;
+  display?: Record<string, Field>;
+  panel?(ctx: CreateContext<Engine, Board>, container: HTMLElement): (s: Board) => void;
+  pixels(s: Board, f: Fields, buf: Uint32Array): { rows: [string, string | number][]; formula: string };
+  inspect(s: Board, f: Fields, cell: number): string;
+  draw?(g: Context2D, s: Board, f: Fields, cell: number, u: number): void;
+  key?(s: Board): [string, string][];
+}
 const ids: Record<Kind, number> = {
   life: 0,
   elementary: 1,
@@ -24,9 +36,14 @@ const ids: Record<Kind, number> = {
   reaction: 7,
   waves: 8,
   flock: 9,
+  script: 10,
+  glass: 11,
+  rewind: 12,
+  rails: 13,
+  lace: 14,
+  choir: 15,
 };
-export interface Spec {
-  kind: Kind;
+export type Spec = ({ kind: Classic; art?: never } | { kind: Invention; art: Artwork }) & {
   width: number;
   rate: number;
   start: number;
@@ -39,7 +56,7 @@ export interface Spec {
   presets: Record<string, Record<string, number>>;
   key: [string, string][];
   note: string;
-}
+};
 export function configure(s: Spec): Config {
   const mask = (value: number) => ({ value, min: 0, max: 511, step: 1 });
   return {
@@ -49,7 +66,8 @@ export function configure(s: Spec): Config {
       ...(['life', 'brain', 'forest', 'flock'].includes(s.kind)
         ? { trails: { label: 'Trails', value: true } }
         : {}),
-      ...(!['reaction', 'waves', 'flock'].includes(s.kind)
+      ...s.art?.display,
+      ...(!s.art?.smooth && !['reaction', 'waves', 'flock'].includes(s.kind)
         ? { lattice: { label: 'Grid lines', value: true } }
         : {}),
     },

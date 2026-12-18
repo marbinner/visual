@@ -1,0 +1,40 @@
+{
+  "course": "invented-rules",
+  "number": 4,
+  "chapter": "Memory and motion",
+  "review": [
+    "ca-glass"
+  ],
+  "explore": {
+    "goal": "Can traffic be perfectly aligned while going nowhere on average?",
+    "action": "Watch the trails with Space. Choose Counterflow and compare axis order with heading order. Draw a swirl across both streams.",
+    "label": "Start opposing streams",
+    "set": {
+      "step": 142,
+      "initial": 1,
+      "steer": 148,
+      "retention": 91,
+      "bias": 0,
+      "particles": true,
+      "marks": "x"
+    },
+    "notice": "The axes nearly agree even though the mean heading almost vanishes. Hide particles to see what a stream passing in the opposite direction reads."
+  },
+  "formula": "A unit velocity at angle θ writes the direction 2θ. A particle and its reverse leave identical marks.",
+  "theory": "Each particle senses a two-component field three cells ahead. It turns toward the local axis, moves at unit speed, and stamps its incoming axis at the new site. The old field diffuses and fades. Doubling the heading angle makes a westbound particle reinforce the trail of an eastbound particle.",
+  "simulate": "Choose Currents and lower steering to zero. The colors still record traffic. Can a painted swirl steer anyone? Raise steering, then change retention. Try Orbit for a built-in turning bias.",
+  "steps": [
+    "For heading (1,0), the stored pair is (1,0). For (−1,0), it is also (1,0).",
+    "Equal eastbound and westbound crowds have mean velocity zero. Both groups still contribute the same axis, so axis order is one.",
+    "A vertical lane writes (−1,0). Equal horizontal and vertical deposits in the same cell cancel in the field."
+  ],
+  "question": "Which pair of streams reinforces a shared rail most strongly?",
+  "hint": "Double the two angles. Compare the resulting directions.",
+  "choices": [
+    "North and east",
+    "East and west",
+    "Northeast and northwest"
+  ],
+  "answer": 1,
+  "why": "Opposite headings differ by half a turn. Doubling makes the difference one full turn, so their marks coincide."
+}

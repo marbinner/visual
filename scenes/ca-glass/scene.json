@@ -1,0 +1,21 @@
+{
+  "id": "ca-glass",
+  "version": 1,
+  "title": "Turning glass",
+  "order": 169,
+  "family": "automata",
+  "presentation": "glass",
+  "preview": "glass",
+  "description": "Can a beam write a mirror for the rays behind it? Hide rays to reveal the charge left by each beam. Watch the ray count as the paths begin to turn.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "glass",
+    "rays",
+    "lattice gas",
+    "conservation",
+    "charge"
+  ],
+  "defaults": {}
+}

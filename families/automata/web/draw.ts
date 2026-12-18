@@ -32,7 +32,7 @@ export function stage(spec: Spec) {
     g.beginPath();
     g.rect(0, 0, width, area);
     g.clip();
-    g.imageSmoothingEnabled = ['waves', 'reaction', 'flock'].includes(spec.kind);
+    g.imageSmoothingEnabled = spec.art?.smooth || ['waves', 'reaction', 'flock'].includes(spec.kind);
     g.drawImage(map, left, top, w * u, h * u);
     g.strokeStyle = '#283c55';
     g.strokeRect(left - 0.5, top - 0.5, w * u + 1, h * u + 1);
@@ -52,7 +52,15 @@ export function stage(spec: Spec) {
       }
       g.stroke();
     }
-    if (f.agents.length) {
+    if (spec.art?.draw) {
+      g.save();
+      g.translate(left, top);
+      g.beginPath();
+      g.rect(0, 0, u * w, u * h);
+      g.clip();
+      spec.art.draw(g, s, f, cell, u);
+      g.restore();
+    } else if (f.agents.length) {
       g.save();
       g.translate(left, top);
       g.beginPath();
@@ -136,7 +144,7 @@ export function stage(spec: Spec) {
               continue;
             g.drawImage(
               map,
-              (col + w) % w,
+              spec.kind === 'rewind' ? (cell % w < h ? 0 : h) + ((col + h) % h) : (col + w) % w,
               (yy + h) % h,
               1,
               1,
@@ -183,7 +191,7 @@ export function stage(spec: Spec) {
           x += swatch;
         }
       }
-      for (const [color, label] of spec.key) {
+      for (const [color, label] of spec.art?.key?.(s) ?? spec.key) {
         if (s.trails === false && ['Trail', 'Ash'].includes(label)) continue;
         g.fillStyle = color;
         g.beginPath();

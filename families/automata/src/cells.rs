@@ -70,6 +70,7 @@ impl State {
                 self.added = base as usize * cfg.size() + a;
             }
             Dye | Wave | Flock => self.init_field(cfg),
+            Script | Glass | Rewind | Rails | Lace | Choir => self.init_invention(cfg),
             _ => {
                 for i in 0..cfg.size() {
                     self.cells[i] = match kind {
@@ -115,6 +116,10 @@ impl State {
     }
     fn stamp(&mut self, cfg: Config, at: usize, tool: usize) {
         let Config { kind, w, h, .. } = cfg;
+        if matches!(kind, Script | Glass | Rewind | Rails | Lace | Choir) {
+            self.edit_invention(cfg, at, tool);
+            return;
+        }
         if kind == Line {
             self.cells[(self.t % h) * w + at % w] = (tool != 0) as u8 as f32;
             return;

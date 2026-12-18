@@ -1,0 +1,37 @@
+{
+  "course": "invented-rules",
+  "number": 1,
+  "chapter": "Leaving traces",
+  "gallery": "Six experiments in changing the rules. Play with inheritance, interrupt a perfect rewind or follow a chain of clocks. Press Space to play, i to probe a site and e to compare a second run.",
+  "explore": {
+    "goal": "Can a longer trail drive a growing pattern extinct?",
+    "action": "Press Space. Then compare the same program with a longer trail. Tap a thumbnail to flip one instruction.",
+    "label": "Leave trails for 26 ticks",
+    "set": {
+      "step": 132,
+      "initial": 0,
+      "word": 96,
+      "lifetime": 26,
+      "flip": 6,
+      "marks": "x"
+    },
+    "notice": "No tips remain by tick 132. Set Trail life back to 18 at this tick. You should see 176 tips. Skip ahead to tick 500 and count again."
+  },
+  "formula": "Read the least significant bit first. The display shows instructions in execution order.",
+  "theory": "Every tip carries eight instructions. A zero advances straight. A one sends children left and right at 45°. Both inherit the rotated program, then the right child flips one chosen bit. Tips can enter only cells that were empty before the tick. Two or more arrivals make a knot. Old positions and knots block growth until their clocks run out.",
+  "simulate": "Choose Single and press g. Use Copy and set Program to 1. Step nine times, then set Right fork flips to Bit 0. Compare the paths near the first branch. The thumbnails always run one isolated seed for 19 ticks.",
+  "steps": [
+    "Program 1 starts with a fork. Move its low bit to the far end to get 128.",
+    "With Copy, both children read zero next. With Bit 0, the right child gets 129, so it forks immediately.",
+    "The rule never asks how many tips are alive. Each branch changes the empty space available to its descendants."
+  ],
+  "question": "After rotating program 1, which program does the right child get if it flips bit 0?",
+  "hint": "Bit 0 has value one. Toggle it after rotating.",
+  "choices": [
+    "0",
+    "128",
+    "129"
+  ],
+  "answer": 2,
+  "why": "Rotation puts the old one at bit 7. Flipping the new bit 0 sets a second one, giving 128 + 1."
+}

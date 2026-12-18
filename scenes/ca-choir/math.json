@@ -1,0 +1,17 @@
+[
+  [
+    "Aim",
+    "j=i+\\operatorname{round}(r\\,e_\\theta)",
+    "Round each component of a radius-r vector to a cell. Use the start of the current 1/64-turn sector for θ, with zero pointing east and positive angles clockwise. Edges wrap."
+  ],
+  [
+    "Gap",
+    "d(a,b)=b-a-\\operatorname{round}(b-a)",
+    "Phases use turns. A difference of 0.98 becomes −0.02. At half turns the rounding is away from zero."
+  ],
+  [
+    "Update",
+    "p'=(p+1/80+k\\,d(p,p_j)+b\\bar d)\\bmod 1",
+    "Add the natural drift, distant pull and local pull on the mean signed gap to the four nearest neighbors. Every clock reads the same old board."
+  ]
+]

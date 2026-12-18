@@ -1,0 +1,17 @@
+[
+  [
+    "Rivals",
+    "R=(1-m)A_r+mD_r",
+    "A averages the sites at (±r,0) and (0,±r). D averages the four corners (±r,±r). Memory m selects the mixture."
+  ],
+  [
+    "Target",
+    "z=\\tfrac12+k(N-R)-F(m-\\tfrac12)",
+    "N is the immediate four-site average. Move brightness v 40% toward z, then clip to the unit interval."
+  ],
+  [
+    "Memory",
+    "m'=m+0.075(v-m)",
+    "Use the old brightness v. A slow trace means the sites that dominate inhibition can change after the brightness has moved on."
+  ]
+]

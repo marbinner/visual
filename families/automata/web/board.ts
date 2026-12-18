@@ -72,6 +72,7 @@ export function createView(spec: Spec) {
       mask('survive', 'Survival');
     }
     if (line) mask('rule', 'Output for');
+    const updatePanel = spec.art?.panel?.(ctx, switches);
     readout.append(title, switches, stats, note);
     const bar = document.createElement('div');
     bar.className = 'ca-bar';
@@ -122,7 +123,7 @@ export function createView(spec: Spec) {
     function moveProbe(dx: number, dy: number) {
       if (brush !== modes.length - 2) setTool(modes.length - 2);
       const h = w / 2,
-        center = Math.floor(h / 2) * w + w / 2;
+        center = Math.floor(h / 2) * w + (kind === 'rewind' ? h + Math.floor(h / 2) : w / 2);
       const k = probe < 0 ? center : probe;
       probe = ((Math.floor(k / w) + (dy % h) + h) % h) * w + (((k % w) + (dx % w) + w) % w);
       ctx.refresh();
@@ -199,6 +200,7 @@ export function createView(spec: Spec) {
           rate = s.pace;
         }
         speed.select.selectedIndex = pace.indexOf(s.pace);
+        updatePanel?.(s);
         frame = play(s);
         activity.setAttribute('aria-busy', String(frame.t !== s.step));
         const { rows, formula } = pixels(spec, s, frame, plot.buf);

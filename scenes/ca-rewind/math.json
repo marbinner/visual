@@ -1,0 +1,17 @@
+[
+  [
+    "Forward",
+    "(P,C)\\mapsto(C,P\\oplus F(C))",
+    "All masks are computed simultaneously on a single bit plane. Now and Past each wrap inside their own square."
+  ],
+  [
+    "Inverse",
+    "(A,B)\\mapsto(B\\oplus F(A),A)",
+    "The old present is A. The old past is B with the very same mask toggled off."
+  ],
+  [
+    "Gate",
+    "U=W\\oplus E,\\quad V=N\\oplus S",
+    "Let h be the XOR of northwest, center and southeast. Hinge uses V if h is one and U otherwise. Linear uses U XOR V. Union takes (U OR V) XOR h."
+  ]
+]

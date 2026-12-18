@@ -1,0 +1,22 @@
+{
+  "id": "ca-script",
+  "version": 1,
+  "title": "Forkscript",
+  "order": 168,
+  "family": "automata",
+  "presentation": "script",
+  "preview": "script",
+  "description": "Can a longer trail drive a growing pattern extinct? Press Space. Then compare the same program with a longer trail. Tap a thumbnail to flip one instruction.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "script",
+    "branching",
+    "program",
+    "growth",
+    "inheritance",
+    "mutations"
+  ],
+  "defaults": {}
+}

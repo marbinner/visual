@@ -1,0 +1,40 @@
+{
+  "course": "invented-rules",
+  "number": 2,
+  "chapter": "Leaving traces",
+  "review": [
+    "ca-script"
+  ],
+  "explore": {
+    "goal": "Can a beam write a mirror for the rays behind it?",
+    "action": "Hide rays to reveal the charge left by each beam. Watch the ray count as the paths begin to turn.",
+    "label": "Freeze the first turn",
+    "set": {
+      "step": 7,
+      "initial": 0,
+      "threshold": 7,
+      "hand": 0,
+      "leak": 0,
+      "beams": true,
+      "marks": "x"
+    },
+    "notice": "Red marks a turn. Go back one tick with the comma key. No site has collected seven units of charge yet. Step forward and check how many rays survive."
+  },
+  "formula": "H and V count horizontal and vertical arrivals. On an empty leak tick, reduce the magnitude of q by one first.",
+  "theory": "Each site has four lanes. A ray streams one cell in its lane. Incoming horizontal rays add one charge each and vertical ones subtract one. At the threshold the site rotates all arrivals together and spends one threshold of charge. Under Charge, positive turns clockwise and negative turns counterclockwise. Tiles alternates the turn across eight-cell squares.",
+  "simulate": "Try Parcels with all three presets. Empty sites forget one unit toward zero at multiples of the leak interval. Turn leakage on, then hide rays and watch which paths fade. Painting replaces a site's lanes and can change the total.",
+  "steps": [
+    "Start a site at +6 with threshold 7. An eastbound arrival brings it to +7.",
+    "Charge turns that ray clockwise to face south and subtracts 7. The site now has zero charge.",
+    "Streaming permutes lanes between sites. Turning permutes them within a site. Neither step destroys a ray."
+  ],
+  "question": "An eastbound and a northbound ray enter an uncharged cell together. What leaves?",
+  "hint": "Count both signs before deciding whether to turn.",
+  "choices": [
+    "Both continue straight",
+    "Both turn clockwise",
+    "They annihilate"
+  ],
+  "answer": 0,
+  "why": "The arrivals cancel in the charge calculation. Each still occupies a separate outgoing lane."
+}

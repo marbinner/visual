@@ -1,0 +1,17 @@
+[
+  [
+    "Arrival",
+    "z=q+H-V",
+    "H and V count horizontal and vertical arrivals. On an empty leak tick, reduce the magnitude of q by one first."
+  ],
+  [
+    "Spend",
+    "q'=z-K\\operatorname{sgn}(z)[|z|\\ge K]",
+    "If the magnitude reaches K, rotate all arrivals a quarter turn. Store the remainder."
+  ],
+  [
+    "Rays",
+    "N'=\\sum_x(H_x+V_x)=N",
+    "Edges wrap. Each occupied lane reaches one distinct lane after the move and rotation, so only a brush can change the count."
+  ]
+]

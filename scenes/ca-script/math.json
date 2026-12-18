@@ -1,0 +1,17 @@
+[
+  [
+    "Read",
+    "b=w\\bmod 2",
+    "Read the least significant bit first. The display shows instructions in execution order."
+  ],
+  [
+    "Rotate",
+    "u=\\lfloor w/2\\rfloor+128b",
+    "Move the instruction just read to the end of the eight-bit queue."
+  ],
+  [
+    "Fork",
+    "(w_L,w_R)=(u,u\\oplus 2^j)",
+    "On a fork, only the right child toggles bit j. Copy omits the toggle. A straight tip takes u."
+  ]
+]

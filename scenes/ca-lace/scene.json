@@ -1,0 +1,21 @@
+{
+  "id": "ca-lace",
+  "version": 1,
+  "title": "Echo lace",
+  "order": 172,
+  "family": "automata",
+  "presentation": "lace",
+  "preview": "lace",
+  "description": "Can two equally bright cells see different neighborhoods? Press i to inspect a cell. Gold marks its diagonal rivals, blue its axial rivals. Bigger dots carry more weight. Watch the weights shift with Space.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "lace",
+    "feedback",
+    "inhibition",
+    "memory",
+    "pattern formation"
+  ],
+  "defaults": {}
+}

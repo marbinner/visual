@@ -9,6 +9,7 @@ export const contract = {
     advance: ['target', 'budget'],
     data: ['channel'],
     counter: ['channel'],
+    variants: ['word', 'lifetime', 'flip'],
   },
 } as const;
 export type Engine = ModelOf<typeof contract>;

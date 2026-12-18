@@ -1,0 +1,40 @@
+{
+  "course": "invented-rules",
+  "number": 5,
+  "chapter": "Choosing neighbors",
+  "review": [
+    "ca-rails"
+  ],
+  "explore": {
+    "goal": "Can two equally bright cells see different neighborhoods?",
+    "action": "Press i to inspect a cell. Gold marks its diagonal rivals, blue its axial rivals. Bigger dots carry more weight. Watch the weights shift with Space.",
+    "label": "Write a hidden memory",
+    "set": {
+      "step": 0,
+      "initial": 3,
+      "offset": 3,
+      "contrast": 146,
+      "fatigue": 114,
+      "memory": false,
+      "marks": "x"
+    },
+    "notice": "Use Memory only to draw on the uniform board. Press the period key once. The mark turns dark before any new pattern can arrive. Set fatigue to zero and compare the same tick."
+  },
+  "formula": "A averages the sites at (±r,0) and (0,±r). D averages the four corners (±r,±r). Memory m selects the mixture.",
+  "theory": "A cell compares its four immediate neighbors with two more distant sets of four. A bright history increases the influence of diagonal rivals. A dark history favors the four sites along the axes. Fatigue also nudges a bright history toward darkness. Together these feedbacks can move boundaries through a stationary grid.",
+  "simulate": "Choose Noise and switch between Maze and Pearls. Toggle Memory alone. Compare a cyan edge with a pink one. Cyan means brightness ran ahead of its trace. Pink marks the opposite lag.",
+  "steps": [
+    "On a uniform board every average equals ½. Changing the rival weights alone leaves that comparison at zero.",
+    "Paint memory m = 1. The fatigue penalty is now 1.14 × ½. The updated brightness is ½ − 0.4 × 0.57 = 0.272.",
+    "Set fatigue to zero and return to the first step. Brightness remains uniform. The memory slowly relaxes toward ½."
+  ],
+  "question": "With memory 0.8, how much total weight goes to the four axial rivals?",
+  "hint": "The two sets of distant rivals share weight one.",
+  "choices": [
+    "0.2",
+    "0.5",
+    "0.8"
+  ],
+  "answer": 0,
+  "why": "Corners carry weight m. Axial rivals share the remaining 1 − m."
+}

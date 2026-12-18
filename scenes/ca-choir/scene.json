@@ -1,0 +1,22 @@
+{
+  "id": "ca-choir",
+  "version": 1,
+  "title": "Roving choir",
+  "order": 173,
+  "family": "automata",
+  "presentation": "choir",
+  "preview": "choir",
+  "description": "What happens when the hand of a clock points to the clock it follows? Press i to trace a listening chain. Move with the arrow keys. Step with the period key and watch the gold loop rewire.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "choir",
+    "oscillator",
+    "directed graph",
+    "phase",
+    "synchronization",
+    "cycles"
+  ],
+  "defaults": {}
+}

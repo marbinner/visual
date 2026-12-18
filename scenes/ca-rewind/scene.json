@@ -1,0 +1,22 @@
+{
+  "id": "ca-rewind",
+  "version": 1,
+  "title": "Broken rewind",
+  "order": 170,
+  "family": "automata",
+  "presentation": "rewind",
+  "preview": "rewind",
+  "description": "How much of a flower can one wrong bit destroy? Press Space to replay. The two flowers scramble together. At step 64 the right copy changes one bit. Watch them run backward.",
+  "tags": [
+    "cellular automata",
+    "invented rules",
+    "simulations",
+    "rewind",
+    "reversible",
+    "information",
+    "chaos",
+    "bit flip",
+    "XOR"
+  ],
+  "defaults": {}
+}

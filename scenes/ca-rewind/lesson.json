@@ -1,0 +1,40 @@
+{
+  "course": "invented-rules",
+  "number": 3,
+  "chapter": "Memory and motion",
+  "review": [
+    "ca-glass"
+  ],
+  "explore": {
+    "goal": "How much of a flower can one wrong bit destroy?",
+    "action": "Press Space to replay. The two flowers scramble together. At step 64 the right copy changes one bit. Watch them run backward.",
+    "label": "Catch the error",
+    "set": {
+      "step": 64,
+      "gate": 0,
+      "initial": 0,
+      "defects": 1,
+      "plane": 0,
+      "difference": true,
+      "marks": "x"
+    },
+    "notice": "The right side now shows only differences. Advance with the period key. Watch a single site spread. Press G to jump to the final damage, then set Flips at turn to zero."
+  },
+  "formula": "All masks are computed simultaneously on a single bit plane. Now and Past each wrap inside their own square.",
+  "theory": "Each site has two bits, Now and Past. The forward step uses a neighborhood of Now to toggle Past, then swaps their roles. The backward step can still read that very same neighborhood. The two halves wrap independently. The inverse runs the equations for 64 more ticks. It never reloads the original flower.",
+  "simulate": "Switch from Hinge to Linear. Toggle Show differences on right and try a different starting pattern. The linear error pattern ignores the starting image. The hinge can send the same error down different paths.",
+  "steps": [
+    "Write one pair as (P,C). The next pair is (C,P XOR F(C)).",
+    "The inverse knows C from the first entry, so it can compute F(C) again. XOR with the same bit twice leaves P unchanged.",
+    "In Hinge, the parity of northwest, center and southeast selects a pair of neighbors. One changed bit can change both the selector and the selected values."
+  ],
+  "question": "Must the local gate F itself be invertible for a clean rewind?",
+  "hint": "Which input to F survives the forward update?",
+  "choices": [
+    "Yes, every output needs a unique input",
+    "No, the pair retains C",
+    "Only on even boards"
+  ],
+  "answer": 1,
+  "why": "C is carried forward unchanged in the first slot. Recompute the same mask and XOR again."
+}

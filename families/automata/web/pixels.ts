@@ -1,9 +1,9 @@
 import type { Spec } from './config.ts';
 import type { Board, Fields } from './model.ts';
 
-const dark = 0x071325;
-const rgba = (v: number) => 0xff000000 | ((v & 255) << 16) | (v & 65280) | (v >> 16);
-function ramp(...stops: number[]) {
+export const dark = 0x071325;
+export const rgba = (v: number) => 0xff000000 | ((v & 255) << 16) | (v & 65280) | (v >> 16);
+export function ramp(...stops: number[]) {
   const lut = new Uint32Array(256);
   for (let i = 0; i <= 255; i++) {
     const x = (i * (stops.length - 1)) / 255,
@@ -32,7 +32,7 @@ const trees = ramp(0x197b6a, 0x29996f, 0x54cf95);
 const smoke = ramp(dark, 0x493345, 0xa33c48, 0xf98247);
 const sand = [dark, 0x426aba, 0x55dec1, 0xffba63, 0xfff5c4].map(rgba);
 const ant = [dark, 0x79e5df, 0x576dd4, 0xff8f65, 0xf3ca6b].map(rgba);
-const percentage = (v: number) => (100 * v).toFixed(1) + '%';
+export const percentage = (v: number) => (100 * v).toFixed(1) + '%';
 const digits = (mask: number) =>
   Array.from({ length: 9 }, (_, i) => ((mask >> i) & 1 ? i : '')).join('');
 export const ruleName = (s: Board) => 'B' + digits(+s.birth) + '/S' + digits(+s.survive);
@@ -42,6 +42,7 @@ export const idx = (row: number, x: number, w: number, h: number, t: number) =>
 // One low-resolution pixel per lattice cell. A palette lookup and a single
 // transfer replace thousands of drawing calls per frame.
 export function pixels(spec: Spec, s: Board, f: Fields, buf: Uint32Array) {
+  if (spec.art) return spec.art.pixels(s, f, buf);
   const { cells: v, aux, agents, t } = f,
     w = spec.width,
     h = w / 2,
@@ -199,6 +200,7 @@ export function pixels(spec: Spec, s: Board, f: Fields, buf: Uint32Array) {
 }
 
 export function inspect(spec: Spec, s: Board, f: Fields, cell: number) {
+  if (spec.art) return spec.art.inspect(s, f, cell);
   const { cells, aux, t } = f;
   const w = spec.width,
     h = w / 2,
