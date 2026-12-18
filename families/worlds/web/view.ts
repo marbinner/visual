@@ -70,7 +70,7 @@ export const depth = (p: Projection, [x, y, z]: Vec) =>
 export function define(id: Id, config: Config, world: World) {
   function create(ctx: CreateContext<Engine, Settings>): Experiment<Settings> {
     const control = player(ctx, id),
-      run = simulation(ctx.model, world);
+      run = simulation(ctx, world);
     ctx.legend.hidden = true;
     const title = document.createElement('h2'),
       table = document.createElement('dl'),
@@ -287,7 +287,6 @@ export function define(id: Id, config: Config, world: World) {
         g.fillStyle = f.t === s.step ? '#65e5d5' : '#ffd280';
         g.fillText((f.t === s.step ? 't = ' : 'Seeking ') + f.t, w - 12, h + 13);
         g.textAlign = 'left';
-        if (f.t !== s.step) ctx.refresh();
       },
     };
   }

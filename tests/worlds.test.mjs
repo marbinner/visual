@@ -193,6 +193,21 @@ test('classic score replay, orbit, teaching examples and phone controls', async 
   await plot.press('.');
   assert.equal(await settle(page), initial);
   assert.equal(await canvasDigest(page), before);
+  // Interrupt a long seek with another target and return to the reference step.
+  const seek = (step) =>
+    page.locator('#scrub').evaluate((el, value) => {
+      el.value = String(value);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }, step);
+  await seek(1200);
+  await nextFrame(page);
+  await seek(52);
+  assert.equal(await settle(page), initial);
+  assert.equal(await canvasDigest(page), before);
+  await seek(560);
+  assert.match(await settle(page), /^Step 560\./);
+  await seek(52);
+  assert.equal(await settle(page), initial);
   await page.getByLabel('MIDI influence').selectOption('0');
   assert.notEqual(await settle(page), initial);
   const { rows } = JSON.parse(readFileSync('dist/catalog/course-musical-worlds.json'));

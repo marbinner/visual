@@ -1,4 +1,4 @@
-import type { ModelOf } from '../../../runtime/api.ts';
+import type { CreateContext, ModelOf } from '../../../runtime/api.ts';
 import { floats } from '../../../runtime/model.ts';
 import type { Settings } from './config.ts';
 import type { Graph } from './graph.ts';
@@ -54,7 +54,28 @@ function upload(m: Engine, channel: number, n: number, data: Uint32Array) {
   const base = m.reserve(channel, n);
   new Uint32Array(m.memory.buffer, base, data.length).set(data);
 }
-export function simulation(m: Engine, rule: Rule) {
+// Yield after a few milliseconds even when the first seek spans thousands of ticks.
+function advance(m: Engine, target: number) {
+  const end = performance.now() + 5;
+  let t;
+  do {
+    t = m.advance(target, 12);
+  } while (t !== target && performance.now() < end);
+  return t;
+}
+
+export function simulation({ model: m, refresh, signal }: CreateContext<Engine, Settings>, rule: Rule) {
+  // Queue short tasks without tying simulation speed to the refresh rate.
+  const { port1, port2 } = new MessageChannel();
+  let job = 0;
+  signal.addEventListener(
+    'abort',
+    () => {
+      port1.close();
+      port2.close();
+    },
+    { once: true },
+  );
   let shape = '',
     signature = '',
     previous: Score | undefined,
@@ -84,16 +105,23 @@ export function simulation(m: Engine, rule: Rule) {
       previous = song;
       signature = sig;
     }
-    const end = performance.now() + 5;
-    let t = 0;
-    do {
-      t = m.advance(s.step, 12);
-    } while (t !== s.step && performance.now() < end);
-    return {
-      graph: g,
-      t,
-      data: new Uint8Array(m.memory.buffer, m.sites(), 4 * g.points.length),
-      particles: gravity ? floats(m, m.particles(), 9 * 1440) : new Float32Array(),
+    const request = ++job;
+    const target = s.step;
+    const t = advance(m, target);
+    const data = new Uint8Array(m.memory.buffer, m.sites(), 4 * g.points.length);
+    const particles = gravity ? floats(m, m.particles(), 9 * 1440) : new Float32Array();
+    if (t === target) return { graph: g, t, data, particles };
+
+    // During a long jump, run more chunks between paints. The next control
+    // change cancels this job. Show progress at most ten times per second.
+    const repaint = performance.now() + 100;
+    port1.onmessage = (event) => {
+      if (event.data !== job || request !== job) return;
+      if (advance(m, target) === target || performance.now() >= repaint) refresh();
+      else port2.postMessage(request);
     };
+    port2.postMessage(request);
+    // A checkpoint may grow Wasm memory before a camera redraw.
+    return { graph: g, t, data: data.slice(), particles: particles.slice() };
   };
 }
