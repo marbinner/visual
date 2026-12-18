@@ -29,19 +29,47 @@ export const art: Artwork = {
         f.t < 64
           ? 'Scramble · ' + (64 - f.t) + ' to turn'
           : f.t === 64
-            ? 'Turn · ' + s.defects + ' flips'
+            ? 'Turn · ' + s.defects + (s.defects === 1 ? ' flip' : ' flips')
             : 'Inverse · ' + (128 - f.t) + ' left',
       rows: [
         ['Unequal bits', bits],
         ['Unequal sites', changed],
-        ['Area affected', percentage(changed / (h * h))],
+        [
+          'Area affected',
+          changed > 0 && changed < 8
+            ? ((100 * changed) / (h * h)).toFixed(2) + '%'
+            : percentage(changed / (h * h)),
+        ],
       ],
     };
   },
-  draw(g, s, _, cell, u) {
+  draw(g, s, f, cell, u) {
     const side = h * u;
     g.fillStyle = '#071325';
     g.fillRect(side - 2, 0, 4, side);
+    // At the turn a single erroneous bit may be only two pixels wide.
+    // Outline actual differences, including manual edits, on the test side.
+    if (f.t === 64) {
+      g.beginPath();
+      let count = 0;
+      for (let i = 0; i < f.cells.length && count <= 8; i++) {
+        if (i % w < h || (f.cells[i] === f.cells[i - h] && f.aux[i] === f.aux[i - h])) continue;
+        const x = ((i % w) + 0.5) * u,
+          y = (Math.floor(i / w) + 0.5) * u,
+          r = Math.max(7, 1.6 * u);
+        count++;
+        g.moveTo(x + r, y);
+        g.arc(x, y, r, 0, 2 * Math.PI);
+      }
+      if (count <= 8) {
+        g.lineWidth = 4;
+        g.strokeStyle = '#071325';
+        g.stroke();
+        g.lineWidth = 1.6;
+        g.strokeStyle = '#ffed9a';
+        g.stroke();
+      }
+    }
     g.font = 'bold 11px system-ui';
     g.textBaseline = 'middle';
     for (const half of [0, 1]) {

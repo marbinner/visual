@@ -2,6 +2,37 @@
 
 [Choose a simulation in the gallery](https://marbinner.github.io/visual/#/catalog?course=cellular-automata). Each opens at an interesting point in its history. Press **Space** to play, or **r** to run from the beginning.
 
+## Invented rules
+
+[Open the six experiments](https://marbinner.github.io/visual/#/catalog?course=invented-rules). These are rule designs for this project. They combine ideas from reversible automata, particle systems, feedback and phase coupling. Similar mechanisms may exist elsewhere.
+
+| Experiment | What to try |
+| --- | --- |
+| [Forkscript](https://marbinner.github.io/visual/#/ca-script) | A growing tip runs an eight-bit program. On a fork, the right child can change one instruction. Choose a thumbnail to flip a bit in the starting program. Try **Copy** to suppress later mutations. |
+| [Turning glass](https://marbinner.github.io/visual/#/ca-glass?step=6) | Step once. Of 2,584 rays, 2,200 turn. Hide rays and trace the charge they leave behind. Every move and turn is a permutation of lanes, so the total stays fixed until you paint. |
+| [Broken rewind](https://marbinner.github.io/visual/#/ca-rewind?step=64&difference=true) | The two squares have identical histories until one bit changes on the right. Press Space to watch the damage spread backward through time. Compare **Linear** and **One bit**. Change the starting image. Which error pattern stays the same? |
+| [Ghost rails](https://marbinner.github.io/visual/#/ca-rails?initial=1) | Rightward and leftward particles reinforce the same horizontal trail. Watch axis order stay near one while heading order stays near zero. Paint a swirl, then lower steering to zero. |
+| [Echo lace](https://marbinner.github.io/visual/#/ca-lace?initial=3&step=0&marks=x.0003420420) | A single brush stroke at the center changed only memory. Press `i` to see its weight on diagonal rivals. Step once. Brightness drops from 0.5 to 0.272. Set fatigue to zero and repeat. |
+| [Roving choir](https://marbinner.github.io/visual/#/ca-choir?initial=3&step=0&loops=true) | Each clock listens to one other clock. Press `i` and change reach from four to five. One lap now visits 144 clocks instead of 36. Try **Whorls** and watch how many sites still belong to loops as you play. |
+
+### A one-tick difference
+
+Take the two starting seeds of Forkscript, program 96, with bit 6 flipped on the right branch. Open a row to inspect the corresponding run at tick 500. Use `,` and `.` to step or `r` to replay.
+
+| Trail life | Tips at tick 50 | Tick 132 | Tick 250 | Tick 500 |
+| --- | ---: | ---: | ---: | ---: |
+| [17](https://marbinner.github.io/visual/#/ca-script?lifetime=17&step=500) | 216 | 264 | 0 | 0 |
+| [18](https://marbinner.github.io/visual/#/ca-script?lifetime=18&step=500) | 168 | 176 | 192 | 360 |
+| [19](https://marbinner.github.io/visual/#/ca-script?lifetime=19&step=500) | 160 | 96 | 32 | 0 |
+
+An earlier opening lets an extra tip through. That tip can block a later one or meet it in a collision. Even a shorter trail can wipe out a population. These counts describe one finite board. Survival to tick 500 leaves long-term survival open.
+
+### How to read a listening loop
+
+The gold paths in Roving choir show cycles in the graph of who listens to whom **at the displayed instant**. Each site has one outgoing edge. Remove sites with zero listeners, subtract their votes from the sites they followed, and repeat. Every site left lies on a cycle. This takes linear time in the number of clocks. Press `.` and the graph can change.
+
+The [discrete rules](src/inventions/discrete.rs) and [field updates](src/inventions/continuous.rs) share the same playback and edit history as the classic simulations. Each view adds its own probe and color mapping. The [browser tests](../../tests/inventions.test.mjs) check the eight miniature variants, loop counts, rewind and mobile layouts.
+
 ## What should I watch?
 
 | Experiment | A prediction to test |

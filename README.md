@@ -2,6 +2,12 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Invented rules](https://marbinner.github.io/visual/#/catalog?course=invented-rules)
+
+[Change one instruction in a growing pattern](https://marbinner.github.io/visual/#/ca-script), [flip one bit while a flower runs backward](https://marbinner.github.io/visual/#/ca-rewind) or [follow a loop of clocks](https://marbinner.github.io/visual/#/ca-choir?loops=true). Each experiment lets you edit the board, step through the update and inspect its equations.
+
+The [field guide](families/automata/README.md#invented-rules) includes six experiments and a puzzle about why a branch survives when its trails last 18 ticks but dies out at 17 or 19.
+
 ## [Cellular automata and simulations](https://marbinner.github.io/visual/#/catalog?course=cellular-automata)
 
 [Stamp a glider](https://marbinner.github.io/visual/#/ca-life), [edit a one-dimensional rule](https://marbinner.github.io/visual/#/ca-elementary), [grow spirals from noise](https://marbinner.github.io/visual/#/ca-cyclic?step=0), [split a chemical spot](https://marbinner.github.io/visual/#/ca-reaction?initial=1&feed=260&kill=610&step=0&zoom=2) or [steer a flock](https://marbinner.github.io/visual/#/ca-flock). Press Space to play, `i` to inspect a neighborhood and `u` to undo a stroke. Share includes your drawing and when each stroke was made.

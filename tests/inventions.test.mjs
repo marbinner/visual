@@ -74,7 +74,7 @@ test('choosing a one-bit variant, restoring the original, and rewinding through 
   await scene(page, url, 'ca-rewind', 'Broken rewind');
   assert.match(await settle(page), /Time 128.*Unequal bits 7323 /);
   await page.locator('.ca-presets button', { hasText: 'Turn' }).click();
-  assert.match(await settle(page), /Time 64.*Unequal bits 1 /);
+  assert.match(await settle(page), /Time 64.*Turn · 1 flip\..*Unequal bits 1 .*Area affected 0\.01%/);
   await page.locator('#viewport').press(',');
   assert.match(await settle(page), /Time 63.*Unequal bits 0 /);
   await page.locator('.ca-presets button', { hasText: 'Clean' }).click();
