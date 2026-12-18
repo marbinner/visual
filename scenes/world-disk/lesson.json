@@ -1,0 +1,41 @@
+{
+  "course": "musical-worlds",
+  "number": 5,
+  "chapter": "Changing graphs",
+  "review": [
+    "world-sphere"
+  ],
+  "explore": {
+    "goal": "How can the outermost ring contain most of the world?",
+    "action": "Press r to send a pulse from the center. Compare the number of sites on the rim with the total. Zoom in to see the small heptagons.",
+    "label": "Catch the echo",
+    "set": {
+      "score": "free",
+      "marks": "x",
+      "shells": 6,
+      "echo": 1,
+      "gate": 2,
+      "repeat": 0,
+      "life": 7,
+      "step": 13
+    },
+    "notice": "All 1,008 cells in the last shell fire again. Advance one step and look inward. Switch the rim to Absorb to remove the return wave."
+  },
+  "formula": "Use a complex coordinate with magnitude below one. This transformation moves the origin to c while preserving hyperbolic distances.",
+  "theory": "Seven-sided tiles meet three at a corner in a hyperbolic plane. Inside the disk model the tiles look smaller near the edge although their hyperbolic areas agree. This finite patch keeps sites up to R graph steps from the center. Each incomplete boundary tile can repeat its first activation once, after L ticks.",
+  "simulate": "Select Absorb, Any input and a single pulse. Step through the shell counts. Try smaller disks. Then turn on MIDI to seed neighboring tiles and overlap the echoes.",
+  "steps": [
+    "The center has seven neighbors. At distance two there are 21 sites. Their children keep adding new tiles faster than a flat perimeter would.",
+    "Shells zero through six contain 1, 7, 21, 56, 147, 385 and 1,008 sites. Together they total 1,625.",
+    "The first wave reaches shell six at tick six. With L = 7 its first echo begins at tick thirteen."
+  ],
+  "question": "Which shell contains more than half the sites when R = 6?",
+  "hint": "Compare 1,008 with the sum of all earlier shells.",
+  "choices": [
+    "The first",
+    "The fifth",
+    "The sixth"
+  ],
+  "answer": 2,
+  "why": "The six earlier shells together have only 617 sites."
+}

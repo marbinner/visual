@@ -1,0 +1,17 @@
+[
+  [
+    "Pitch",
+    "j=p\\bmod 12",
+    "The remainder j selects a well. The second well for a particle in group j is seven semitones higher."
+  ],
+  [
+    "Pull",
+    "F_j=\\frac{k A_j(c_j-x)}{(\\|c_j-x\\|^2+0.05)^{3/2}}",
+    "The center of well j is cⱼ. Its power A decays by d each tick. The slider value is scaled by 1.05 × 10⁻⁷. The constant in the denominator limits close encounters."
+  ],
+  [
+    "Motion",
+    "v'=0.981(v+\\sum F_j)-0.0036x+T",
+    "T is a tangential push in the particle’s preferred orbital plane. The spring pulls toward the center. The new velocity moves the particle."
+  ]
+]

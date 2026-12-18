@@ -1,0 +1,22 @@
+{
+  "id": "world-disk",
+  "version": 1,
+  "title": "Hyperbolic echoes",
+  "order": 178,
+  "family": "worlds",
+  "presentation": "disk",
+  "preview": "disk",
+  "description": "How can the outermost ring contain most of the world? Press r to send a pulse from the center. Compare the number of sites on the rim with the total. Zoom in to see the small heptagons.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "cellular automata",
+    "Poincaré disk",
+    "hyperbolic",
+    "heptagons",
+    "reflection",
+    "geometry"
+  ],
+  "defaults": {}
+}

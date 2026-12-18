@@ -1,0 +1,37 @@
+{
+  "course": "musical-worlds",
+  "number": 1,
+  "chapter": "In space",
+  "gallery": "Choose one of 21 classical MIDI scores or open your own file. Press Space to play, then switch worlds below the plot to follow the same music through a different space. Choose Detached to hear the piece without driving the model.",
+  "explore": {
+    "goal": "Can a chord keep moving after the keys are released?",
+    "action": "Press Space. Choose a piece or Open MIDI, then drag to orbit. Try Detached and listen while the particles follow their own rhythm.",
+    "label": "Follow Bach",
+    "set": {
+      "score": "61",
+      "marks": "x",
+      "step": 0,
+      "pull": 45,
+      "fade": 6,
+      "drive": 2
+    },
+    "notice": "Play the invention. A high note and its lower octave share a well. Turn Attraction down to zero and watch the motion outlast the force."
+  },
+  "formula": "The remainder j selects a well. The second well for a particle in group j is seven semitones higher.",
+  "theory": "The twelve wells lie in pitch order around a ring. Every particle feels a central spring, a gentle tangential drive and two wells separated by seven semitones. A note strikes one well. Its pull fades each tick. Velocity persists, so the same note can bend an incoming path or slow an outgoing one.",
+  "simulate": "Press g and tap a note, then step with the period key. In the music menu, compare a quiet piece by Satie with a Joplin rag. Switch worlds to carry the score and time to a cellular grid. Files opened from your device stay in this tab.",
+  "steps": [
+    "MIDI notes 60 and 72 have remainder zero after division by twelve. Both power the C well.",
+    "A particle assigned to C responds to C and G. One assigned to F also responds to C.",
+    "A spring accelerates each particle toward the origin. A small force perpendicular to its radius keeps it circling after the wells fade."
+  ],
+  "question": "If every pitch rises by one octave, which wells are struck?",
+  "hint": "Look at the remainder after dividing by twelve.",
+  "choices": [
+    "The same wells",
+    "The opposite wells",
+    "Only one well"
+  ],
+  "answer": 0,
+  "why": "Adding twelve leaves every pitch class unchanged. The audio rises by an octave."
+}

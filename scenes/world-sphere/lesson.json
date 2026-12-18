@@ -1,0 +1,41 @@
+{
+  "course": "musical-worlds",
+  "number": 4,
+  "chapter": "Folded surfaces",
+  "review": [
+    "world-ribbon"
+  ],
+  "explore": {
+    "goal": "How far can a wave travel in one step on a sphere?",
+    "action": "Press v to see both hemispheres. Look for waves starting at the gold pentagons. Turn off the links and replay.",
+    "label": "Jump to the antipode",
+    "set": {
+      "score": "free",
+      "marks": "x",
+      "gate": 2,
+      "portals": 1,
+      "step": 1,
+      "repeat": 0,
+      "life": 12,
+      "view": "2d"
+    },
+    "notice": "The first pentagon has five neighbors on the surface. Its sixth pulse reaches the opposite pentagon. Switch to Local and count the firing cells again."
+  },
+  "formula": "Here d counts only surface neighbors in the triangulated sphere. Each pentagon contributes one.",
+  "theory": "Start with an icosahedron. Repeatedly subdivide its triangles and project their corners back onto the sphere. The original twelve corners each have five surface neighbors. Other sites have six. The linked model adds an edge between opposite pentagons, changing travel time without stretching the surface.",
+  "simulate": "Set the music to a slow prelude. Every pitch class starts a pulse at a pentagon. Switch the gates to Local. Then try Odd count and see where fronts cancel.",
+  "steps": [
+    "Each triangular face touches three edges and each edge separates two faces. This gives 3F = 2E.",
+    "For a triangulated sphere V − E + F = 2. Substituting gives 6V − 2E = 12.",
+    "The sum of all vertex degrees is 2E. Relative to six neighbors, twelve sites each lack one connection."
+  ],
+  "question": "How many undirected links pair the twelve pentagons with their opposites?",
+  "hint": "Each new edge supplies two endpoints.",
+  "choices": [
+    "6",
+    "12",
+    "30"
+  ],
+  "answer": 0,
+  "why": "Each pair shares a single two-way connection."
+}

@@ -1,0 +1,17 @@
+[
+  [
+    "Travel",
+    "x'=(x+1)\\bmod112",
+    "Every pulse advances one column. Branches add the two adjacent lanes where they exist."
+  ],
+  [
+    "Twist",
+    "T(y)=20-y",
+    "Apply this map only across the half-twisted seam. The straight seam keeps y."
+  ],
+  [
+    "Return",
+    "T(T(y))=y",
+    "A reflected lane recovers its orientation after two laps. Collisions and cooling may interrupt a branched pattern."
+  ]
+]

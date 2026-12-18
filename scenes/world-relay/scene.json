@@ -1,0 +1,22 @@
+{
+  "id": "world-relay",
+  "version": 1,
+  "title": "Switchboard",
+  "order": 179,
+  "family": "worlds",
+  "presentation": "relay",
+  "preview": "relay",
+  "description": "Can a note change the route taken by the next one? Follow the arrows from the large hubs. Step with the period key. Each hub rewires its outgoing edge just after sending.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "cellular automata",
+    "graph",
+    "networks",
+    "routing",
+    "rotor",
+    "hexagonal"
+  ],
+  "defaults": {}
+}

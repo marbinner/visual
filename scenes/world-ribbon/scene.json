@@ -1,0 +1,23 @@
+{
+  "id": "world-ribbon",
+  "version": 1,
+  "title": "Möbius loom",
+  "order": 176,
+  "family": "worlds",
+  "presentation": "ribbon",
+  "preview": "ribbon",
+  "description": "Can a pulse return upside down without ever turning? Press Space to follow the moving pattern, then v to unroll it. Watch which lane emerges across the gold seam.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "cellular automata",
+    "3D",
+    "Möbius",
+    "topology",
+    "cylinder",
+    "lanes",
+    "orientation"
+  ],
+  "defaults": {}
+}

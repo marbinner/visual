@@ -39,7 +39,7 @@ function assets(folder, prefix = '') {
     if (!entry.isFile() || entry.name.endsWith('.ts')) continue;
     const file = join(entry.parentPath, entry.name);
     const path = relative(folder, file).replaceAll('\\', '/');
-    if (!/^[a-z0-9_/-]+\.(html|css|svg)$/.test(path)) throw new Error('Unexpected asset ' + path);
+    if (!/^[a-z0-9_/-]+\.(html|css|svg|mid)$/.test(path)) throw new Error('Unexpected asset ' + path);
     data.set(prefix + path, readFileSync(file));
   }
   return data;

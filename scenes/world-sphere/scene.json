@@ -1,0 +1,23 @@
+{
+  "id": "world-sphere",
+  "version": 1,
+  "title": "Twelve gates",
+  "order": 177,
+  "family": "worlds",
+  "presentation": "sphere",
+  "preview": "sphere",
+  "description": "How far can a wave travel in one step on a sphere? Press v to see both hemispheres. Look for waves starting at the gold pentagons. Turn off the links and replay.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "cellular automata",
+    "3D",
+    "sphere",
+    "icosahedron",
+    "geodesic",
+    "shortcut",
+    "pentagon"
+  ],
+  "defaults": {}
+}

@@ -1,0 +1,42 @@
+{
+  "course": "musical-worlds",
+  "number": 3,
+  "chapter": "Folded surfaces",
+  "review": [
+    "world-crystal"
+  ],
+  "explore": {
+    "goal": "Can a pulse return upside down without ever turning?",
+    "action": "Press Space to follow the moving pattern, then v to unroll it. Watch which lane emerges across the gold seam.",
+    "label": "Send a lone traveler",
+    "set": {
+      "score": "free",
+      "marks": "x",
+      "stride": 0,
+      "twist": 1,
+      "repeat": 0,
+      "life": 18,
+      "gate": 1,
+      "step": 111,
+      "view": "2d"
+    },
+    "notice": "The pulse is in lane 4. Step once. It returns to the first column in lane 16. A straight seam would leave it in lane 4."
+  },
+  "formula": "Every pulse advances one column. Branches add the two adjacent lanes where they exist.",
+  "theory": "The ribbon has 112 columns and 21 lanes. Every firing site sends one column forward. At a branch it also sends to adjacent lanes within the strip. A half twist reflects the destination lane when crossing the seam. The 3D strip and the map show the same state.",
+  "simulate": "Set Branch every to Never. Use 112 followed by the period key to jump one lap. Try a center-lane pulse by tapping the middle of the map. Then choose an étude to send many notes around the same seam.",
+  "steps": [
+    "Label lanes from 0 to 20. In a half twist the two outside edges exchange positions on crossing the seam.",
+    "Lane 4 maps to 20 − 4 = 16. The next crossing sends 16 back to 4.",
+    "Only lane 10 solves y = 20 − y. A lone pulse there returns after one lap."
+  ],
+  "question": "With branching off, when does a lone pulse outside the center lane first revisit its initial site on the twisted strip?",
+  "hint": "The column repeats every 112 steps. Count the lane reversals.",
+  "choices": [
+    "21 steps",
+    "112 steps",
+    "224 steps"
+  ],
+  "answer": 2,
+  "why": "Two seam crossings undo the reflection."
+}

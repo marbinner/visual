@@ -112,7 +112,13 @@ export function createHost(
     if (!suspended && renderer && state && !pending && !signal.aborted)
       pending = requestAnimationFrame(draw);
   }
+  const lastStep = () => Math.min(timeline?.last ?? 0, experiment.lastStep?.(state) ?? Infinity);
   function describe() {
+    if (timeline && experiment.lastStep) {
+      const end = lastStep();
+      if (scrub.max !== String(end)) scrub.max = String(end);
+      if (Number(state.step) > end) state.step = end;
+    }
     const {
       summary = '',
       note = '',
@@ -131,7 +137,7 @@ export function createHost(
     if (timeline) {
       scrub.value = String(state.step);
       fill(scrub);
-      const text = timeline.format?.(Number(state.step)) ?? state.step + ' / ' + timeline.last;
+      const text = timeline.format?.(Number(state.step)) ?? state.step + ' / ' + lastStep();
       $('step-out').textContent = text;
       if (timeline.format) scrub.setAttribute('aria-valuetext', text);
     }
@@ -178,6 +184,7 @@ export function createHost(
   }
   function playback(next: typeof playing) {
     playing = next;
+    experiment.playback?.(!!next, state);
     $('play-icon').toggleAttribute('hidden', !!next);
     $('pause-icon').toggleAttribute('hidden', !next);
     const action = next ? 'Pause' : 'Play';
@@ -193,7 +200,7 @@ export function createHost(
   function toggle() {
     if (!timeline) return;
     if (playing) return pause();
-    if (state.step === timeline.last) state.step = 0;
+    if (Number(state.step) >= lastStep()) state.step = 0;
     playback({ step: Number(state.step), start: performance.now() });
     dirty = true;
     request();
@@ -201,11 +208,7 @@ export function createHost(
   function seek(value: number, relative = false) {
     if (!timeline) return;
     pause();
-    change(
-      'step',
-      clamp((relative ? Number(state.step) : 0) + Math.round(value), 0, timeline.last),
-      true,
-    );
+    change('step', clamp((relative ? Number(state.step) : 0) + Math.round(value), 0, lastStep()), true);
   }
   function draw(time: number) {
     pending = 0;
@@ -215,12 +218,12 @@ export function createHost(
         // Elapsed time, never frame count, determines the discrete step.
         const elapsed = Math.max(0, time - playing.start);
         const step = Math.min(
-          timeline.last,
+          lastStep(),
           playing.step + Math.floor((elapsed * timeline.rate * speed) / 1000),
         );
         dirty ||= state.step !== step;
         state.step = step;
-        if (step === timeline.last) playback(null);
+        if (step === lastStep()) playback(null);
         else {
           request();
           if (!dirty && !moving) return;

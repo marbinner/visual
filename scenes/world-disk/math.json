@@ -1,0 +1,17 @@
+[
+  [
+    "Disk",
+    "z\\mapsto\\frac{z+c}{1+\\bar c z}",
+    "Use a complex coordinate with magnitude below one. This transformation moves the origin to c while preserving hyperbolic distances."
+  ],
+  [
+    "Boundary",
+    "f_R=|S_R|/\\sum_{j=0}^R|S_j|",
+    "Sⱼ is the set of tiles whose minimum number of edge crossings from the center is j."
+  ],
+  [
+    "Echo",
+    "t_{\\rm echo}=t_{\\rm first}+L",
+    "A boundary cell repeats its first pulse after recovery if no external strike interrupts it. The rim belongs to this finite simulation."
+  ]
+]

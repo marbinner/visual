@@ -1,0 +1,32 @@
+{
+  "id": "world-orbits",
+  "version": 1,
+  "title": "Resonant orbits",
+  "order": 174,
+  "family": "worlds",
+  "description": "Can a chord keep moving after the keys are released? Press Space. Choose a piece or Open MIDI, then drag to orbit. Try Detached and listen while the particles follow their own rhythm.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "particles",
+    "3D",
+    "orbit",
+    "gravity",
+    "classical",
+    "piano",
+    "pitch",
+    "fifths",
+    "Bach",
+    "Debussy",
+    "Chopin",
+    "Joplin",
+    "Beethoven",
+    "Mozart",
+    "Satie",
+    "Schubert",
+    "Schumann",
+    "Tchaikovsky"
+  ],
+  "defaults": {}
+}

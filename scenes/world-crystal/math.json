@@ -1,0 +1,17 @@
+[
+  [
+    "Neighborhood",
+    "n_i=\\sum_{j\\sim i}[a_j=1]",
+    "Count firing neighbors across faces. Edge and corner contacts do not carry the pulse."
+  ],
+  [
+    "Odd gate",
+    "B_i=[a_i=0](n_i\\bmod 2)",
+    "Only a ready cell can respond to ordinary arrivals. The Fire on control replaces parity with another test."
+  ],
+  [
+    "Recovery",
+    "1\\to2\\to\\cdots\\to L\\to0",
+    "Age one means firing and age zero means ready. A tap or MIDI strike can restart a cooling site."
+  ]
+]

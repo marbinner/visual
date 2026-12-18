@@ -1,0 +1,17 @@
+[
+  [
+    "Send",
+    "j=(i+1+r_i)\\bmod7",
+    "A firing hub i sends to hub j in addition to local neighbors. The counter ranges from zero through five."
+  ],
+  [
+    "Rotate",
+    "r'_i=(r_i+k)\\bmod6",
+    "Update the counter only if the hub fired. The displayed arrow is its next route."
+  ],
+  [
+    "Period",
+    "P=6/\\gcd(k,6)",
+    "This counts different destinations for one repeatedly activated hub. The whole network can have a different period."
+  ]
+]

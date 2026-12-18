@@ -1,0 +1,24 @@
+{
+  "id": "world-crystal",
+  "version": 1,
+  "title": "Crystal pulse",
+  "order": 175,
+  "family": "worlds",
+  "presentation": "crystal",
+  "preview": "crystal",
+  "description": "How can one pulse carve holes in a solid wave? Drag to rotate the cube. Lower Top layer to cut through the center. Compare Odd count and Any input.",
+  "tags": [
+    "MIDI",
+    "music",
+    "simulations",
+    "cellular automata",
+    "3D",
+    "voxel",
+    "crystal",
+    "lattice",
+    "parity",
+    "slice",
+    "cube"
+  ],
+  "defaults": {}
+}

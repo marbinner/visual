@@ -124,7 +124,9 @@ export async function replay({ scenario, frames, warmup }) {
       inputTime = performance.now();
       if (field) {
         const slider = el(field);
-        slider.value = min + (max - min) * (0.5 + 0.5 * Math.sin((i * Math.PI) / 32));
+        // A score may be shorter than the timeline's configured upper bound.
+        const ratio = field === 'scrub' ? Number(slider.max) / max : 1;
+        slider.value = ratio * (min + (max - min) * (0.5 + 0.5 * Math.sin((i * Math.PI) / 32)));
         slider.dispatchEvent(new Event('input'));
       } else {
         const key =

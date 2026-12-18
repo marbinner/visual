@@ -1,0 +1,17 @@
+[
+  [
+    "Curvature",
+    "\\sum_i(6-d_i)=12",
+    "Here d counts only surface neighbors in the triangulated sphere. Each pentagon contributes one."
+  ],
+  [
+    "Opposite",
+    "x_j=-x_i",
+    "Linked gates send a pulse to the point on the far side of the sphere at the same time as their local transmissions."
+  ],
+  [
+    "Wave",
+    "t_i=\\operatorname{dist}_G(s,i)",
+    "For one source and Any input, the first arrival time equals the shortest path length in the chosen graph."
+  ]
+]

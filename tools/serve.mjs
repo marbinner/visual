@@ -11,6 +11,7 @@ const types = {
   '.json': 'application/json',
   '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
+  '.mid': 'audio/midi',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain',
 };

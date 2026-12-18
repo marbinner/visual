@@ -1,0 +1,42 @@
+{
+  "course": "musical-worlds",
+  "number": 2,
+  "chapter": "In space",
+  "review": [
+    "world-orbits"
+  ],
+  "explore": {
+    "goal": "How can one pulse carve holes in a solid wave?",
+    "action": "Drag to rotate the cube. Lower Top layer to cut through the center. Compare Odd count and Any input.",
+    "label": "Slice the first collision",
+    "set": {
+      "score": "free",
+      "marks": "x",
+      "step": 2,
+      "gate": 1,
+      "life": 7,
+      "boundary": 0,
+      "slice": 0,
+      "repeat": 0,
+      "view": "2d"
+    },
+    "notice": "Four bright tips lie on the axes of this slice. Each diagonal site had two ways to receive a pulse. Switch to Any input to fill the missing diagonals."
+  },
+  "formula": "Count firing neighbors across faces. Edge and corner contacts do not carry the pulse.",
+  "theory": "Every cell of this 23 × 23 × 23 lattice sends to its six face neighbors. A ready cell decides whether to fire using the incoming count. Firing lasts one tick followed by L − 1 cooling ticks. With odd parity, equally timed arrivals can cancel. The exterior can stop signals or wrap them to the opposite face.",
+  "simulate": "Select Any input and watch a single pulse. Once a face lights up, enable Wrap. Then choose a MIDI file. Bass notes arrive lower in the cube. Tap an empty square in Slice to inject an extra source.",
+  "steps": [
+    "At time zero a single cell fires. At time one all six adjacent cells fire.",
+    "Two steps along an axis there is one shortest route. One step along each of two axes has two possible orders.",
+    "Odd count keeps the six axial tips. Any input also accepts the twelve two-axis sites. The center is still recovering."
+  ],
+  "question": "With a single starting cell, how many sites fire at tick two under Odd count?",
+  "hint": "Three axes each have two signs.",
+  "choices": [
+    "18",
+    "6",
+    "12"
+  ],
+  "answer": 1,
+  "why": "Each of the six axial tips receives one pulse. The diagonals each receive two and cancel."
+}

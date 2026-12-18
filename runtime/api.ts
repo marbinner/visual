@@ -161,6 +161,10 @@ export type Frame<S, D> = {
   time: number;
 };
 export interface Experiment<S = State, D = object> {
+  /** A loaded score or other external input may shorten the configured timeline. */
+  lastStep?(state: Readonly<S>): number;
+  /** Called synchronously on play so audio can start in the initiating gesture. */
+  playback?(playing: boolean, state: Readonly<S>): void;
   change?(state: S, name: keyof S): void;
   describe?(state: Readonly<S>): {
     summary?: string;
