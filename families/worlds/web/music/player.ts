@@ -40,8 +40,7 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
   const stage = menu('World', worlds);
   stage.value = id;
   stage.onchange = () => {
-    ctx.set('marks', 'x');
-    ctx.openWithSettings('world-' + stage.value);
+    ctx.openWithSettings('world-' + stage.value, ['score', 'drive', 'step']);
   };
   const music = menu('Music', [
     ['free', 'No MIDI · free run'],
@@ -82,7 +81,8 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
   scrub.setAttribute('aria-label', 'Jump in score');
   scrub.className = 'world-roll';
   scrub.append(canvas);
-  const status = document.createElement('output'),
+  const status = document.createElement('span'),
+    chord = document.createElement('span'),
     credits = document.createElement('a');
   credits.textContent = 'Source ↗';
   credits.target = '_blank';
@@ -119,7 +119,8 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
   const edits = document.createElement('span');
   edits.className = 'world-edits';
   edits.append(undo, clear);
-  strip.append(status, scrub, credits);
+  chord.className = 'world-chord';
+  strip.append(status, scrub, chord, credits);
   row.append(stage, music, load, file, drive, volume, edits);
   panel.append(row, strip, msg);
   activity.append(panel);
@@ -148,9 +149,13 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
       if (f.size > maxBytes) throw new Error('Choose a MIDI file up to 8 MiB.');
       const track = parseMidi(new Uint8Array(await f.arrayBuffer()), f.name);
       if (ctx.signal.aborted) return;
+      const reconnect = key === 'local' && !current;
       library.set('local', track);
       key = '';
-      select('local');
+      if (reconnect) {
+        ctx.refresh();
+        ctx.focusPlot();
+      } else select('local');
     } catch (e) {
       report(e instanceof Error ? e.message : 'Cannot read the MIDI file.');
     }
@@ -238,7 +243,11 @@ export function player(ctx: CreateContext<Engine, Settings>, id: Id) {
     pen.fillStyle = '#fff3bc';
     pen.fillRect(x(now), 0, 2, canvas.height);
     status.textContent = clock(now) + ' / ' + clock(song.length / hz);
-    scrub.title = Array.from(sounding).join(' ') || 'Rest';
+    const pitches = [...sounding];
+    scrub.title = pitches.join(' ') || 'Rest';
+    const label =
+      pitches.length > 3 ? pitches.slice(0, 3).join(' ') + ' +' + (pitches.length - 3) : scrub.title;
+    if (label !== chord.textContent) chord.textContent = label;
   }
   // The roll shows a seven-second window. Click a note's position to seek.
   scrub.onclick = (e) => {

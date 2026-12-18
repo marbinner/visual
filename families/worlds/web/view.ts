@@ -193,10 +193,20 @@ export function define(id: Id, config: Config, world: World) {
         ctx.activity.setAttribute('aria-busy', String(f.t !== s.step));
         const music = !!score && s.drive > 0;
         toggle.textContent = observe
-          ? 'Probe active · tap to inject instead'
+          ? 'Tap to probe · switch to inject'
           : 'Tap to inject · switch to probe';
         toggle.setAttribute('aria-pressed', String(observe));
-        const text = music ? world.mapping : 'Choose music or open a MIDI file to drive this world.';
+        const drive = [
+          'Detached plays the score while the world follows its free rhythm.',
+          'Only note attacks give a push.',
+          'Held notes give a smaller push every 0.6 s.',
+          'Attacks and held notes give 50% more input than Sustain.',
+        ][s.drive];
+        const text = !score
+          ? 'Choose music or open a MIDI file to drive this world.'
+          : music
+            ? world.mapping + ' ' + drive
+            : drive;
         if (hint.textContent !== text) hint.textContent = text;
         let active = 0,
           reached = 0,

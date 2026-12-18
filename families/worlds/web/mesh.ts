@@ -18,14 +18,17 @@ export class Mesh {
   private source?: Graph;
   private key = '';
   private cache = new Map<string, number>();
-  prepare(graph: Graph, m: Projection, extent: number) {
+  prepare(graph: Graph, m: Projection, extent: number, faces = 1) {
     const key = [m.w, m.h, m.scale, m.cx, m.cy, m.xx, m.yx, m.zy, extent].join(',');
-    if (this.source === graph && this.key === key) return false;
+    if (this.source === graph && this.key === key) {
+      if (faces > 1) this.cells.fill(0);
+      return false;
+    }
     this.source = graph;
     this.key = key;
     const width = Math.min(m.w, Math.ceil(extent * 2 * m.scale) + 4);
     this.offset = Math.max(0, Math.min(m.w - width, Math.floor(m.cx - width / 2)));
-    this.scale = Math.min(2, Math.sqrt(780000 / (width * m.h)));
+    this.scale = Math.min(faces === 1 ? 2 : 1.5, Math.sqrt(780000 / (width * m.h)));
     const w = Math.ceil(width * this.scale),
       h = Math.ceil(m.h * this.scale);
     if (!this.canvas || this.canvas.width !== w || this.canvas.height !== h) {
@@ -37,10 +40,10 @@ export class Mesh {
       this.pixels = new Uint32Array(this.image.data.buffer);
       this.cells = new Uint16Array(w * h);
     } else this.cells.fill(0);
-    this.colors = new Uint32Array(graph.points.length + 1);
+    this.colors = new Uint32Array(graph.points.length * faces + 1);
     return true;
   }
-  tile(i: number, face: Vec[], m: Projection, inset: number) {
+  tile(i: number, face: Vec[], m: Projection, inset: number, ox = m.cx, oy = m.cy) {
     const x = this.xs,
       y = this.ys,
       spans = this.spans,
@@ -53,8 +56,8 @@ export class Mesh {
       cy = 0;
     for (let j = 0; j < n; j++) {
       const [a, b, c] = face[j];
-      x[j] = this.scale * (m.cx - this.offset + a * m.xx + b * m.yx);
-      y[j] = this.scale * (m.cy + a * m.xy + b * m.yy + c * m.zy);
+      x[j] = this.scale * (ox - this.offset + a * m.xx + b * m.yx);
+      y[j] = this.scale * (oy + a * m.xy + b * m.yy + c * m.zy);
       cx += x[j] / n;
       cy += y[j] / n;
     }

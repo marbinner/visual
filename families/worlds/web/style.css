@@ -10,6 +10,8 @@
 .world-strip{margin-top:6px;gap:12px;color:#bdd1eb;font:11px var(--mono)}
 .world-strip .world-roll{position:relative;flex:1;height:34px;background:#061326;overflow:hidden;cursor:pointer}
 .world-strip a{color:#83e9db}
+.world-chord{width:16ch;color:#ffdc9b;text-align:center;white-space:nowrap}
+@container stage (max-width:560px){.world-chord{display:none}}
 .world-message{color:#ffdc9b;padding:5px 0 0}
 .world-note{margin:12px 0 0;color:#bacce4;font:12px/1.5 system-ui;text-wrap:pretty}
 .world-map{color:#8ddfdc}

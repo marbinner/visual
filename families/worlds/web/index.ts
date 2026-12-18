@@ -22,7 +22,7 @@ export const { config, create } = define('orbits', configSpec, {
   params: (s) => [+s.pull, +s.fade],
   note: 'Each dot orbits the center and feels two wells a fifth apart. Tap a note to pull its two groups of particles. Drag to orbit or press v for an overhead view.',
   mapping:
-    'Pitch lights one of twelve wells. Stronger notes pull harder. Held notes replenish the force as it fades.',
+    'Pitch lights one of twelve wells. Stronger notes pull harder until the well reaches full power.',
   info(f) {
     let count = 0,
       strongest = 0,

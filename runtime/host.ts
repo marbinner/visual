@@ -44,11 +44,15 @@ export function createHost(
       if (playing) playing = { step: Number(state.step), start: performance.now() };
       speed = factor;
     },
-    openWithSettings(id) {
+    openWithSettings(id, keys) {
       if (!slug(id) || id === scene.id) return;
       pause();
       history.replaceState(null, '', link());
-      location.hash = snapshot({ ...scene, id }, state, camera());
+      if (keys) {
+        const params = new URLSearchParams();
+        for (const key of keys) if (Object.hasOwn(state, key)) params.set(key, String(state[key]));
+        location.hash = '#/' + id + '?' + params;
+      } else location.hash = snapshot({ ...scene, id }, state, camera());
     },
     showSettings,
     legend,

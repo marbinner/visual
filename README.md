@@ -2,6 +2,12 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Musical worlds](https://marbinner.github.io/visual/#/catalog?course=musical-worlds)
+
+[Let Debussy pull particles into orbit](https://marbinner.github.io/visual/#/world-orbits?score=1778&step=160), [send Bach through a sphere](https://marbinner.github.io/visual/#/world-sphere?score=61&step=50) or [weave Joplin around a Möbius strip](https://marbinner.github.io/visual/#/world-ribbon?score=23&step=112). Press Space to play. Switch worlds below the plot to hear the same passage in a new geometry.
+
+Choose from [21 public-domain MIDI editions](families/worlds/SCORES.md) or use **Open MIDI** for a file on your device. Your file stays in this tab. The [guide](families/worlds/README.md) explains the note mappings and how to compare each system with and without the music driving it.
+
 ## [Invented rules](https://marbinner.github.io/visual/#/catalog?course=invented-rules)
 
 [Change one instruction in a growing pattern](https://marbinner.github.io/visual/#/ca-script), [flip one bit while a flower runs backward](https://marbinner.github.io/visual/#/ca-rewind) or [follow a loop of clocks](https://marbinner.github.io/visual/#/ca-choir?loops=true). Each experiment lets you edit the board, step through the update and inspect its equations.

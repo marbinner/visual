@@ -140,8 +140,8 @@ export type CreateContext<M, S = State> = {
   /** Pause for a diagram edit or change playback speed without a time jump. */
   pause(): void;
   setSpeed(factor: number): void;
-  /** Inspect the same state in a related scene. Back returns to this step. */
-  openWithSettings(id: string): void;
+  /** Inspect all or selected settings in a related scene. Back restores the full state. */
+  openWithSettings(id: string, keys?: readonly string[]): void;
   focusPlot(): void;
   showSettings(open: boolean): void;
   legend: HTMLElement;
