@@ -1,0 +1,20 @@
+{
+  "id": "float-cancellation",
+  "version": 1,
+  "title": "When subtraction exposes error",
+  "order": 148,
+  "family": "floating",
+  "presentation": "cancellation",
+  "preview": "cancellation",
+  "description": "Can an exact subtraction give a completely wrong answer? Track A and B down the two rulers. Try Straddle a step. Compare FP16 and FP32. Look at the subtraction error separately.",
+  "tags": [
+    "floating point",
+    "precision",
+    "cancellation",
+    "catastrophic",
+    "conditioning",
+    "relative error",
+    "sensitivity"
+  ],
+  "defaults": {}
+}

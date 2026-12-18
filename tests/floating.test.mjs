@@ -102,16 +102,98 @@ test('edit and flip bits, follow exact decimal to another format, step at the pr
   await page.locator('#dtype').selectOption('fp64');
   assert.match(await summary(), /5.55112e-18/);
   await page.locator('.fp-links').selectOption('float-formats');
-  await page.locator('#metric').waitFor();
+  await page.locator('#explorer:not([inert]) #metric').waitFor();
   assert.match(await summary(), /5.55112e-18/);
   await page.locator('.lesson-bar a:nth-child(3)').click();
-  await page.locator('#extent').waitFor();
+  await page.locator('#explorer:not([inert]) #extent').waitFor();
   await plot.press('}');
-  await page.locator('#radius').waitFor();
+  await page.locator('#explorer:not([inert]) #radius').waitFor();
   await plot.press('e');
   assert.match(await summary(), /Selected 16777218/);
   await plot.press('}');
-  await page.locator('#position').waitFor();
+  await page.locator('#explorer:not([inert]) #position').waitFor();
   await page.getByRole('button', { name: '1.5 Δ', exact: true }).click();
   assert.match(await summary(), /Stored 1.25/);
+});
+
+import { operation, order, fused } from '../families/floating/web/arithmetic.ts';
+test('exact arithmetic separates conversion, intermediate and output errors', () => {
+  const { first, second, before, result, exact, tail } = operation(
+    all.fp64,
+    'add',
+    decimal('0.1'),
+    decimal('0.2'),
+  );
+  assert.equal(precise(exact), '3 / 10');
+  assert.equal(tail.grs, '100');
+  assert.ok(tail.inc);
+  assert.equal(
+    precise(sub(before, exact)),
+    precise(add(sub(first.x, decimal('0.1')), sub(second.x, decimal('0.2')))),
+  );
+  assert.equal(precise(sub(result.x, before)), '1 / 36028797018963968');
+  assert.equal(show(result.x, 17), String(0.1 + 0.2));
+  const c = operation(all.fp16, 'sub', decimal('1.0003'), decimal('1.0001'));
+  assert.equal(precise(c.exact), '1 / 5000');
+  assert.equal(c.before.n, 0n);
+  assert.equal(c.result.x.n, 0n);
+  const e = fused(all.e4m3, decimal('1.125'), decimal('.875'), decimal('-1'));
+  assert.equal(precise(e.once), '−1 / 64');
+  assert.equal(e.split.n, 0n);
+  const h = fused(all.fp16, q(256n), q(256n), q(-512n));
+  assert.equal(show(h.split), '∞');
+  assert.equal(show(h.once), '65024');
+  const a = order(all.fp16, q(4096n), q(-4096n), q(1n));
+  assert.equal(show(a.left), '1');
+  assert.equal(show(a.right), '0');
+});
+test('four basic operations agree with host single and double precision over the exponent range', () => {
+  const number = (x) => Number(show(x, 19).replace('−', '-').replace('∞', 'Infinity'));
+  let seed = 123;
+  const next = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed;
+  };
+  const buf = new DataView(new ArrayBuffer(8));
+  for (const f of [all.fp32, all.fp64]) {
+    const pick = () => {
+      buf.setUint32(0, next());
+      buf.setUint32(4, next());
+      const word = f.bits === 64 ? buf.getBigUint64(0) : BigInt(buf.getUint32(0));
+      const val = f.bits === 64 ? buf.getFloat64(0) : buf.getFloat32(0);
+      return [decode(f, word).x, val];
+    };
+    for (let i = 0; i < 1024; i++) {
+      const [x, a] = pick(),
+        [y, b] = pick();
+      for (const [op, want] of Object.entries({ add: a + b, sub: a - b, mul: a * b, div: a / b })) {
+        const out = operation(f, op, x, y);
+        assert.equal(number(out.result.x), f.bits === 64 ? want : Math.fround(want));
+      }
+    }
+  }
+});
+test('a phone-sized arithmetic view follows the stored operands into cancellation and fusion', async (t) => {
+  const { page, url } = await openSite(
+    t,
+    'Canvas',
+    undefined,
+    { viewport: { width: 360, height: 790 }, hasTouch: true },
+    'float-arithmetic',
+  );
+  const summary = async () => {
+    await nextFrame(page);
+    return page.locator('#summary').innerText();
+  };
+  await page.getByRole('button', { name: '1 ÷ 3', exact: true }).tap();
+  assert.match(await summary(), /Total error 0.0104167/);
+  await page.locator('.fp-links').selectOption('float-cancellation');
+  await page.getByRole('button', { name: 'Nearly equal' }).tap();
+  await page.locator('#dtype').selectOption('fp16');
+  assert.match(await summary(), /Subtraction error 0.*Relative error 100%/);
+  await page.goto(url + '#/float-fma');
+  await page.locator('.fp-bar').getByRole('button', { name: 'Close product' }).waitFor();
+  assert.match(await summary(), /Fused −0.015625/);
+  await page.locator('#viewport').press('e');
+  assert.match(await summary(), /Separate ∞.*Fused 65024/);
 });

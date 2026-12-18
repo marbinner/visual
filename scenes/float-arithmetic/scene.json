@@ -1,0 +1,24 @@
+{
+  "id": "float-arithmetic",
+  "version": 1,
+  "title": "Inside a floating-point operation",
+  "order": 147,
+  "family": "floating",
+  "presentation": "arithmetic",
+  "preview": "arithmetic",
+  "description": "Where do bits disappear during a calculation? Choose Store, Align, Normalize and Round. Blue rows are stored operands. Gold shows their result before rounding. Try multiplication and division too.",
+  "tags": [
+    "floating point",
+    "precision",
+    "add",
+    "subtract",
+    "multiply",
+    "divide",
+    "IEEE 754",
+    "guard",
+    "sticky",
+    "arithmetic",
+    "0.1 + 0.2"
+  ],
+  "defaults": {}
+}

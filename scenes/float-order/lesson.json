@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 10,
+  "chapter": "Inside an operation",
+  "review": [
+    "float-rounding",
+    "float-cancellation"
+  ],
+  "explore": {
+    "goal": "Can parentheses change a sum?",
+    "action": "Trace the subtotal on each side. Press Reorder to move the small term. Then compare FP16, BF16 and FP32.",
+    "label": "Keep every term",
+    "set": {
+      "dtype": "fp32",
+      "left": "4096",
+      "right": "-4096",
+      "third": "1"
+    },
+    "notice": "FP32 keeps 4095 and 4096 distinct. Both parenthesizations return 1. Try FP16 again with the same terms."
+  },
+  "formula": "R(R(A+B)+C) can differ from R(A+R(B+C))",
+  "theory": "The first addition sets the scale of the intermediate result. A contribution smaller than half a local gap can disappear. Later cancellation can reveal the loss. Different reduction trees can therefore give different answers.",
+  "simulate": "In FP16, try A = 4096, B = −4096 and C = 1. Increase C to 2. What changed between the two consecutive tests?",
+  "steps": [
+    "Left first gives exactly zero for 4096 − 4096. The final addition gives 1.",
+    "Right first gives an exact intermediate of −4095. This lies halfway between −4096 and −4094 in FP16. Nearest-even chooses −4096.",
+    "The final addition now gives zero. The inputs and mathematical sum were unchanged."
+  ],
+  "question": "Which operation lost the small term in the right-first FP16 path?",
+  "hint": "Look for a subtotal with magnitude near 4096.",
+  "choices": [
+    "Storing 1",
+    "The final cancellation",
+    "Rounding −4096 + 1"
+  ],
+  "answer": 2,
+  "why": "The stored subtotal was already −4096. The subsequent cancellation was exact."
+}

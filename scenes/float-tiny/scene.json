@@ -1,0 +1,22 @@
+{
+  "id": "float-tiny",
+  "version": 1,
+  "title": "The last steps before zero",
+  "order": 146,
+  "family": "floating",
+  "presentation": "tiny",
+  "preview": "tiny",
+  "description": "What happens when the exponent cannot shrink further? Halve the starting value. The two paths either keep subnormal results or flush them to zero. Drag over the plot to compare errors.",
+  "tags": [
+    "floating point",
+    "precision",
+    "gradual underflow",
+    "subnormals",
+    "denormals",
+    "flush to zero",
+    "relative error",
+    "FP16",
+    "BF16"
+  ],
+  "defaults": {}
+}

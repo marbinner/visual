@@ -1,0 +1,17 @@
+[
+  [
+    "Stored inputs",
+    "A=a+\\delta_a,\\ B=b+\\delta_b",
+    "Follow each colored point to see how storing that number moved it on the shared axis."
+  ],
+  [
+    "Input effect",
+    "\\delta_a-\\delta_b",
+    "The errors can cancel or reinforce. This contribution exists before final rounding."
+  ],
+  [
+    "Condition",
+    "\\kappa=\\frac{|a|+|b|}{|a-b|}",
+    "Larger κ allows stronger amplification of relative input errors. It is undefined for equal inputs."
+  ]
+]

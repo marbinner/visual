@@ -1,0 +1,12 @@
+[
+  [
+    "Left first",
+    "R(R(A+B)+C)",
+    "Evaluate A + B first, store the result, then add C and round again."
+  ],
+  [
+    "Right first",
+    "R(A+R(B+C))",
+    "The first rounding now happens at the scale of B + C. The two exact mathematical expressions agree."
+  ]
+]

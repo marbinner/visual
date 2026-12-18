@@ -1,0 +1,36 @@
+{
+  "course": "floating-point",
+  "number": 8,
+  "chapter": "Inside an operation",
+  "review": [
+    "float-arithmetic"
+  ],
+  "explore": {
+    "goal": "Can an exact subtraction give a completely wrong answer?",
+    "action": "Track A and B down the two rulers. Try Straddle a step. Compare FP16 and FP32. Look at the subtraction error separately.",
+    "label": "Straddle a step",
+    "set": {
+      "dtype": "fp16",
+      "left": "1.0005",
+      "right": "1.0004"
+    },
+    "notice": "The true difference is 0.0001. The stored operands are one FP16 step apart, giving 0.0009765625. The subtraction adds no new error."
+  },
+  "formula": "(a + δa) − (b + δb) = (a − b) + (δa − δb)",
+  "theory": "Close inputs share leading digits. Subtraction removes those common digits and leaves the part most affected by input errors. A problem with large sensitivity can still give a perfect answer when the inputs happen to fit.",
+  "simulate": "Choose Exact pair and change format. Then try A = 10001 and B = 10000. Predict which formats can keep both as separate numbers.",
+  "steps": [
+    "Write A and B for the stored values. The difference before final rounding is A − B.",
+    "Subtract the ideal answer a − b. The remaining error is the difference of the two input errors.",
+    "If both inputs have relative error at most u, their contribution to the relative error of a nonzero difference is at most κu. Final rounding can add another term."
+  ],
+  "question": "Two distinct positive inputs round to the same finite value. How large is the relative error of their computed difference?",
+  "hint": "Compare zero with the exact nonzero difference.",
+  "choices": [
+    "0%",
+    "100%",
+    "It is undefined"
+  ],
+  "answer": 1,
+  "why": "The entire difference has disappeared. The absolute error equals the magnitude of the exact difference."
+}

@@ -1,0 +1,17 @@
+[
+  [
+    "Halvings",
+    "x_j=a\\,2^{1-B-j}",
+    "a is the start multiple. The slider j counts halvings from the smallest normal scale."
+  ],
+  [
+    "Subnormal",
+    "\\hat x=F\\,2^{1-B-m}",
+    "F counts equal steps starting at zero. A flushed output discards any nonzero subnormal."
+  ],
+  [
+    "Error",
+    "|\\hat x-x|/x",
+    "The positive input is the denominator. The chart shows this fraction as a percent."
+  ]
+]

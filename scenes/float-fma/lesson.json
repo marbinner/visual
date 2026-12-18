@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 9,
+  "chapter": "Inside an operation",
+  "review": [
+    "float-arithmetic",
+    "float-cancellation"
+  ],
+  "explore": {
+    "goal": "What changes when the product stays exact until the addition?",
+    "action": "Follow the same three stored inputs down both paths. The left rounds the product first. Compare the final errors.",
+    "label": "Avoid overflow",
+    "set": {
+      "dtype": "fp16",
+      "left": "256",
+      "right": "256",
+      "third": "-512"
+    },
+    "notice": "256² = 65536 overflows FP16. Fusing the addition of −512 before rounding keeps 65024, which fits."
+  },
+  "formula": "Separate rounds twice. Fused rounds the combined result once.",
+  "theory": "A fused multiply-add evaluates the product of stored inputs and the addition as one expression, then rounds. It cannot undo input conversion. This matters in dot products where a product is added to a running total.",
+  "simulate": "Try Close product with FP8 E4M3. Increase fraction precision to FP16 and compare both paths again. Then run Large product in FP16.",
+  "steps": [
+    "1.125 and 0.875 both fit in E4M3. The exact product is 1 − (1/8)² = 63/64.",
+    "The nearest E4M3 product is 1. Adding −1 afterward gives zero.",
+    "Fusing first leaves −1/64. That is exactly the negative of the smallest normal magnitude."
+  ],
+  "question": "Which source of error remains possible with a fused multiply-add?",
+  "hint": "Check when the original decimal operands first enter the format.",
+  "choices": [
+    "Rounding the intermediate product",
+    "Storing the inputs and rounding the final result",
+    "Neither"
+  ],
+  "answer": 1,
+  "why": "Fusion removes the separate rounding of the product. The inputs and output still have finite precision."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "float-fma",
+  "version": 1,
+  "title": "Fused multiply-add",
+  "order": 149,
+  "family": "floating",
+  "presentation": "fma",
+  "preview": "fma",
+  "description": "What changes when the product stays exact until the addition? Follow the same three stored inputs down both paths. The left rounds the product first. Compare the final errors.",
+  "tags": [
+    "floating point",
+    "precision",
+    "FMA",
+    "fusion",
+    "rounding",
+    "multiply accumulate",
+    "dot product",
+    "intermediate overflow"
+  ],
+  "defaults": {}
+}

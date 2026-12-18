@@ -1,0 +1,12 @@
+[
+  [
+    "Separate",
+    "R(R(AB)+C)",
+    "The gold branch stores a product in the chosen format before the addition."
+  ],
+  [
+    "Fused",
+    "R(AB+C)",
+    "The mint branch combines both exact operations on stored operands before its single rounding."
+  ]
+]

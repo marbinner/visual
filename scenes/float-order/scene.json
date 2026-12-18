@@ -1,0 +1,25 @@
+{
+  "id": "float-order",
+  "version": 1,
+  "title": "Why adding in a different order matters",
+  "order": 150,
+  "family": "floating",
+  "presentation": "order",
+  "preview": "order",
+  "description": "Can parentheses change a sum? Trace the subtotal on each side. Press Reorder to move the small term. Then compare FP16, BF16 and FP32.",
+  "tags": [
+    "floating point",
+    "precision",
+    "nonassociativity",
+    "sum",
+    "reduction",
+    "order of operations",
+    "parallel arithmetic"
+  ],
+  "defaults": {
+    "dtype": "fp16",
+    "left": "4096",
+    "right": "-4096",
+    "third": "1"
+  }
+}

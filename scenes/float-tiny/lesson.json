@@ -1,0 +1,37 @@
+{
+  "course": "floating-point",
+  "number": 6,
+  "chapter": "Density and rounding",
+  "review": [
+    "float-spacing",
+    "float-rounding"
+  ],
+  "explore": {
+    "goal": "What happens when the exponent cannot shrink further?",
+    "action": "Halve the starting value. The two paths either keep subnormal results or flush them to zero. Drag over the plot to compare errors.",
+    "label": "Find the last tie",
+    "set": {
+      "dtype": "fp16",
+      "factor": 1,
+      "halves": 11
+    },
+    "notice": "At 2⁻²⁵ the exact input is half of the smallest FP16 step. Nearest-even chooses zero. Go back one step and gradual underflow is still exact."
+  },
+  "formula": "xⱼ = a × 2¹⁻ᴮ⁻ʲ",
+  "theory": "Below the first normal number, the exponent stays fixed. Fraction bits now represent multiples of the smallest step. These subnormal values gradually lose relative precision. Some hardware flushes subnormal results to zero. Here you can compare both policies.",
+  "simulate": "Choose Start multiple 1. Halve past the first normal, then continue to the last step. Now try 1.125. Watch how rounding error changes even before the result vanishes. Each sample starts from the exact input.",
+  "steps": [
+    "A normal at the bottom of the FP16 range has scale 2⁻¹⁴. Ten stored fraction bits make the smallest step 2⁻²⁴.",
+    "A subnormal result has the form F × 2⁻²⁴. Rounding to the nearest integer F keeps absolute error at most half a step in the tail.",
+    "Half a fixed step becomes a larger fraction of x as x shrinks. Returning zero for nonzero x gives relative error 100%."
+  ],
+  "question": "With gradual underflow, which is the smallest positive FP16 number?",
+  "hint": "Start from exponent −14 and count ten fraction bits.",
+  "choices": [
+    "2⁻¹⁴",
+    "2⁻²⁴",
+    "2⁻²⁵"
+  ],
+  "answer": 1,
+  "why": "Only the last fraction bit is set, giving 2⁻¹⁴ × 2⁻¹⁰."
+}

@@ -1,0 +1,40 @@
+{
+  "course": "floating-point",
+  "number": 7,
+  "chapter": "Inside an operation",
+  "review": [
+    "floating-point",
+    "float-rounding"
+  ],
+  "explore": {
+    "goal": "Where do bits disappear during a calculation?",
+    "action": "Choose Store, Align, Normalize and Round. Blue rows are stored operands. Gold shows their result before rounding. Try multiplication and division too.",
+    "label": "Add 0.1 and 0.2",
+    "set": {
+      "dtype": "fp64",
+      "phase": 3,
+      "left": "0.1",
+      "right": "0.2",
+      "op": "add",
+      "rounding": "even"
+    },
+    "notice": "The result is about 0.30000000000000004. Part of the discrepancy came from storing the inputs. Adding those stored values produced an exact tie that rounded upward."
+  },
+  "formula": "Total error = input effect + rounding of the operation",
+  "theory": "These stages describe the arithmetic, independent of circuit design. Store each input. For addition or subtraction, move the binary points to a common scale. For multiplication or division, combine the scales. Normalize and round once for the chosen format.",
+  "simulate": "Start again at FP8 E4M3 with A = 1.5 and B = 0.1875. Check Align. Try 1 ÷ 3 to see a repeating result. Change the rounding direction and watch the last bit.",
+  "steps": [
+    "At scale 2⁰, the addends have binary significands 1.1 and 0.0011. Their exact sum is 1.1011₂.",
+    "Three fraction bits retain 101. The next bit is 1 and nothing follows, so the sum is halfway. The retained integer is odd.",
+    "Increment to 1.110₂, which is 1.75. The rounding error is 0.0625. Both original inputs fit exactly."
+  ],
+  "question": "Which operation needs the exponents aligned before combining the significands?",
+  "hint": "Can you add digits representing different powers directly?",
+  "choices": [
+    "Multiplication",
+    "Division",
+    "Addition"
+  ],
+  "answer": 2,
+  "why": "Each column being added must represent the same power of two. Multiplication adds exponents and division subtracts them."
+}

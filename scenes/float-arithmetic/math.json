@@ -1,0 +1,40 @@
+[
+  [
+    "Store",
+    "A=R(a),\\quad B=R(b)",
+    "Lowercase letters are exact typed decimals. R uses the chosen rounding rule. Formats through FP8 saturate in this lab."
+  ],
+  [
+    "Align",
+    "b\\,2^j=(b\\,2^{j-k})2^k",
+    [
+      "op",
+      "add",
+      "sub"
+    ],
+    "This b is a significand. Right shift the smaller operand by the difference of exponents to put both in the same units."
+  ],
+  [
+    "Multiply",
+    "(a2^i)(b2^j)=ab\\,2^{i+j}",
+    [
+      "op",
+      "mul"
+    ],
+    "Multiply the significands and add the scale exponents. A product at least two needs normalization."
+  ],
+  [
+    "Divide",
+    "a2^i/(b2^j)=(a/b)2^{i-j}",
+    [
+      "op",
+      "div"
+    ],
+    "Divide significands and subtract exponents. The quotient can repeat even for two exact inputs."
+  ],
+  [
+    "Operation",
+    "z=A\\circ B,\\quad y=R(z)",
+    "Gold shows z with extra bits. Round at the last retained place. The panel separates the effect of storing inputs from y − z."
+  ]
+]
