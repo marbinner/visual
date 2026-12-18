@@ -1,0 +1,39 @@
+{
+  "course": "floating-point",
+  "number": 4,
+  "chapter": "Density and rounding",
+  "review": [
+    "floating-point",
+    "float-range"
+  ],
+  "explore": {
+    "goal": "Where are all the floats hiding?",
+    "action": "Start with every FP4 value. Choose a bar, then Zoom ×16 to spread its values across the ruler. Try 0 to 16 with FP32.",
+    "label": "Count below one",
+    "set": {
+      "dtype": "fp32",
+      "column": 0,
+      "tile": "0",
+      "bandwidth": 0,
+      "heights": "linear"
+    },
+    "notice": "There are 1,065,353,216 distinct FP32 values in [0, 1), including zero. Only 8,388,608 fit in [1, 2). Switch Bar scale to log to see the smaller bars."
+  },
+  "formula": "Count [a,b) as the number strictly below b minus the number strictly below a",
+  "theory": "All columns have equal width on the real line. The bar counts actual stored values in that interval. A float spends about the same number of codes on each doubling, so many more fit near zero. A log bar scale changes heights only. The horizontal axis stays linear.",
+  "simulate": "Select FP4 and Full range. Count the dots. There are 16 bit patterns but only 15 distinct positions. Try FP64, then Near 1. Each interval has width equal to the upward gap at 1. Compare counts on either side.",
+  "steps": [
+    "Ignore the sign. The finite nonnegative bit patterns run in numerical order from the zero pattern to the largest finite code. Reflect the nonzero values across zero.",
+    "For FP32 below one there are 127 exponent fields from 0 through 126. Each has 2²³ combinations of fraction bits. Field zero includes the zero value.",
+    "Multiply 127 by 8,388,608. Subtracting ranks gives this count without generating a billion points. Zooming narrows the range while the exact count stays available."
+  ],
+  "question": "How many distinct finite real values does FP4 E2M1 encode?",
+  "hint": "Check whether opposite signs always produce different real numbers.",
+  "choices": [
+    "16",
+    "15",
+    "14"
+  ],
+  "answer": 1,
+  "why": "All 16 encodings are finite. Positive and negative zero occupy one point."
+}

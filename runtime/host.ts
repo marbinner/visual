@@ -201,7 +201,11 @@ export function createHost(
   function seek(value: number, relative = false) {
     if (!timeline) return;
     pause();
-    change('step', clamp((relative ? Number(state.step) : 0) + value, 0, timeline.last), true);
+    change(
+      'step',
+      clamp((relative ? Number(state.step) : 0) + Math.round(value), 0, timeline.last),
+      true,
+    );
   }
   function draw(time: number) {
     pending = 0;

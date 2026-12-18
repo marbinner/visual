@@ -79,7 +79,7 @@ export function precise(x: Q) {
     d = x.d / a;
   return (x.neg ? '−' : '') + n + (d === 1n ? '' : ' / ' + d);
 }
-export const ratio = (x: Q) => Number(show(x, 16).replace('−', '-'));
+export const ratio = (x: Q) => Number(show(x, 17).replace('−', '-'));
 export const err = (x: Q, y: Q) => (finite(x) && finite(y) ? show(sub(y, x), 6) : '—');
 export const relative = (x: Q, y: Q) =>
   finite(x) && finite(y) && x.n ? show(mul(q(100n), abs(div(sub(y, x), x))), 5) + '%' : '—';

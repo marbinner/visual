@@ -1,6 +1,6 @@
 {
   "course": "floating-point",
-  "number": 16,
+  "number": 17,
   "chapter": "Neural network arithmetic",
   "review": [
     "float-rounding",

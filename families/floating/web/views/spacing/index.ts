@@ -169,7 +169,7 @@ export const create = lesson(config, (ctx, bar) => {
             const x = w * (i ? 0.74 : 0.26);
             d.text('Gap  ' + v, x, h * 0.61, i ? mint : blue, 13, w * 0.43, 'center', 'mono');
           }
-          for (const point of points) {
+          for (const [idx, point] of points.entries()) {
             const { delta, i } = point,
               x = px(delta),
               active = point === selected,
@@ -190,8 +190,9 @@ export const create = lesson(config, (ctx, bar) => {
                 'center',
                 'mono',
               );
-            const tw = ((w / 2 - p) / n) * (i < 0 && k > normal ? 0.5 : 1);
-            d.target(box(x - tw / 2, y - 24, tw, 48), () => ctx.set('offset', i));
+            const left = idx ? (x + px(points[idx - 1].delta)) / 2 : x - 12;
+            const right = idx + 1 < points.length ? (x + px(points[idx + 1].delta)) / 2 : x + 12;
+            d.target(box(left, y - 24, right - left, 48), () => ctx.set('offset', i));
           }
           d.text(
             'Selected  ' +

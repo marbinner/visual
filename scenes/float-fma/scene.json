@@ -2,7 +2,7 @@
   "id": "float-fma",
   "version": 1,
   "title": "Fused multiply-add",
-  "order": 149,
+  "order": 150,
   "family": "floating",
   "presentation": "fma",
   "preview": "fma",

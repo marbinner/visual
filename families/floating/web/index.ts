@@ -160,7 +160,12 @@ export const create = lesson(config, (ctx, bar) => {
     button('0.1', () => set('value', '0.1')),
     button('Smallest', () => update(1n)),
     button('Max', () => update(f.max)),
-    links(ctx, { 'float-formats': 'Compare formats', 'float-spacing': 'Inspect spacing' }),
+    links(ctx, {
+      'float-formats': 'Compare formats',
+      'float-density': 'Count values',
+      'float-range': 'Show range',
+      'float-spacing': 'Inspect spacing',
+    }),
   );
 
   return {

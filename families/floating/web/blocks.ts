@@ -1,4 +1,5 @@
-import { all, fmt, type Format } from './formats.ts';
+import { ratio } from './exact.ts';
+import { all, decode, fmt, type Format } from './formats.ts';
 import { type Model } from './model.ts';
 export const recipes = ['raw', 'tensor', 'mx', 'fine'] as const;
 export type Recipe = (typeof recipes)[number];
@@ -15,16 +16,7 @@ export function weights(power: number) {
 }
 export function blocks(model: Model, f: Format, x: number[], recipe: Recipe) {
   const width = recipe === 'fine' ? 16 : recipe === 'mx' ? 32 : 64;
-  const max = Math.abs(model.quantize(f.code, Infinity));
-  const limit = f.clamps
-    ? max
-    : f.code === 510
-      ? 65504
-      : f.code === 807
-        ? 3.3895313892515355e38
-        : f.code === 823
-          ? 3.4028234663852886e38
-          : Number.MAX_VALUE;
+  const limit = ratio(decode(f, f.max).x);
   const peak = Math.max(...x.map(Math.abs));
   // Compare shared-scale designs using ideal scale arithmetic. The fine
   // recipe is specific to FP4. Its global factor rescales the E4M3 field.

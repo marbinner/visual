@@ -1,6 +1,6 @@
 {
   "course": "floating-point",
-  "number": 9,
+  "number": 10,
   "chapter": "Inside an operation",
   "review": [
     "float-arithmetic",

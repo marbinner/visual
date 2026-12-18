@@ -1,6 +1,6 @@
 {
   "course": "floating-point",
-  "number": 13,
+  "number": 14,
   "chapter": "Neural network arithmetic",
   "review": [
     "float-fma",

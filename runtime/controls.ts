@@ -69,14 +69,19 @@ export function controls(config: Config, change: Change, signal: AbortSignal) {
           if (field.limitBy) limits.set(input, field.limitBy);
           input.step = String(field.step);
           const digits = String(field.step).split('.')[1]?.length ?? 0;
+          // A Firefox range drag can produce 5.00000000000001 even at step 1.
+          // Exponents, indices and other integer settings must stay integral.
+          const integer = Number.isInteger(field.min) && Number.isInteger(field.step);
+          const read = () => (integer ? Math.round(input.valueAsNumber) : input.valueAsNumber);
           const show = () => {
-            output.value = field.format?.(input.valueAsNumber) ?? input.valueAsNumber.toFixed(digits);
+            const value = read();
+            output.value = field.format?.(value) ?? value.toFixed(digits);
             if (field.format) input.setAttribute('aria-valuetext', output.value);
             fill(input);
           };
           input.oninput = () => {
             show();
-            change(name, input.valueAsNumber, true);
+            change(name, read(), true);
           };
           update.set(name, (value) => {
             input.value = String(value);

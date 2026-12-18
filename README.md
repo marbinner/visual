@@ -2,6 +2,12 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Floating-point arithmetic](https://marbinner.github.io/visual/#/catalog?course=floating-point)
+
+[Flip a bit](https://marbinner.github.io/visual/#/floating-point), [store the same decimal in nine formats](https://marbinner.github.io/visual/#/float-formats) or [count every float in a selected interval](https://marbinner.github.io/visual/#/float-density). Press `[` and `]` to change formats, `e` to try an example, and `f` for a reading of the equations.
+
+The [17-lesson guide](families/floating/README.md) follows a number through [rounding](https://marbinner.github.io/visual/#/float-rounding), [arithmetic](https://marbinner.github.io/visual/#/float-arithmetic), [error propagation](https://marbinner.github.io/visual/#/float-propagation) and training. Try [FP4 block scaling](https://marbinner.github.io/visual/#/float-blocks), [mixing precisions in a dot product](https://marbinner.github.io/visual/#/float-dot) and [a weight that stops changing](https://marbinner.github.io/visual/#/float-updates).
+
 ## [Simulated annealing](https://marbinner.github.io/visual/#/catalog?course=simulated-annealing)
 
 [Start at a single node](https://marbinner.github.io/visual/#/annealing). Watch the gold proposal, compare the uniform draw with its acceptance probability and press **Step**. The arrows show the chance of actually moving. **Edit graph** changes energies and edges. Press `v` to lift the nodes to their energy heights.

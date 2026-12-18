@@ -1,6 +1,6 @@
 {
   "course": "floating-point",
-  "number": 11,
+  "number": 12,
   "chapter": "Error over time",
   "review": [
     "float-spacing",

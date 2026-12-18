@@ -1,10 +1,10 @@
 {
   "course": "floating-point",
-  "number": 4,
+  "number": 5,
   "chapter": "Density and rounding",
   "review": [
-    "float-formats",
-    "float-range"
+    "float-range",
+    "float-density"
   ],
   "explore": {
     "goal": "Why is there more room on one side of 1?",

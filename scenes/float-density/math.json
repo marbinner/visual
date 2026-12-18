@@ -1,0 +1,17 @@
+[
+  [
+    "Width",
+    "\\Delta=2^k",
+    "Each column covers Δ units. Zooming into a column reduces the width of each new column by a factor of sixteen."
+  ],
+  [
+    "Count",
+    "N[a,b)=C(b)-C(a)",
+    "C(x) counts distinct finite numbers strictly less than x. Subtract to include a and exclude b."
+  ],
+  [
+    "Density",
+    "\\rho=N/\\Delta",
+    "The same count in a narrower interval means greater density per unit of length."
+  ]
+]

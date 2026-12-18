@@ -40,7 +40,8 @@ export const create = lesson(config, (ctx, bar) => {
     inspect(s, f) {
       total = f.m + 3;
       n = Math.min(total, s.halves);
-      const start = q(BigInt(8 * s.factor), 8n);
+      const factor = Math.round(8 * s.factor) / 8;
+      const start = q(BigInt(8 * factor), 8n);
       const samples = Array.from({ length: total + 1 }, (_, i) => {
         const x = mul(start, pow(f.emin - i)),
           a = encode(f, x),
@@ -51,7 +52,7 @@ export const create = lesson(config, (ctx, bar) => {
       const { a, b, x } = samples[n];
       return {
         title: f.name + ' · ' + a.kind,
-        formula: 'x = ' + s.factor + ' × ' + p2(f.emin - n),
+        formula: 'x = ' + factor + ' × ' + p2(f.emin - n),
         hint: 'Drag to halve repeatedly · , . step · [ ] formats',
         rows: [
           ['First normal', p2(f.emin)],

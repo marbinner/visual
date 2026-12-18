@@ -1,0 +1,24 @@
+{
+  "id": "float-density",
+  "version": 1,
+  "title": "How many floats fit here?",
+  "order": 144,
+  "family": "floating",
+  "presentation": "density",
+  "preview": "density",
+  "description": "Where are all the floats hiding? Start with every FP4 value. Choose a bar, then Zoom ×16 to spread its values across the ruler. Try 0 to 16 with FP32.",
+  "tags": [
+    "floating point",
+    "precision",
+    "number line",
+    "histogram",
+    "density",
+    "float32",
+    "FP4",
+    "FP8",
+    "signed zero",
+    "linear scale",
+    "count"
+  ],
+  "defaults": {}
+}

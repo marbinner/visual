@@ -39,7 +39,7 @@ export const create = lesson(config, (ctx, bar) => {
         u = gap(f, k),
         origin = pow(k),
         sg = s.negative ? -1 : 1;
-      pos = s.position;
+      pos = Math.round(s.position * 40) / 40;
       const point = (n: number) => {
         const v = add(origin, mul(u, q(BigInt(n), 40n)));
         return s.negative ? negate(v) : v;
@@ -130,7 +130,9 @@ export const create = lesson(config, (ctx, bar) => {
             const a = j / 80;
             const rounded =
               s.rounding === 'even'
-                ? Math.round(a)
+                ? a === 0.5
+                  ? 0
+                  : Math.round(a)
                 : s.rounding === (sg > 0 ? 'up' : 'down')
                   ? Math.ceil(a)
                   : Math.floor(a);

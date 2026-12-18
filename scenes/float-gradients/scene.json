@@ -2,7 +2,7 @@
   "id": "float-gradients",
   "version": 1,
   "title": "Saving tiny gradients",
-  "order": 155,
+  "order": 156,
   "family": "floating",
   "presentation": "gradients",
   "preview": "gradients",

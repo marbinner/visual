@@ -1,6 +1,6 @@
 {
   "course": "floating-point",
-  "number": 5,
+  "number": 6,
   "chapter": "Density and rounding",
   "review": [
     "float-spacing"

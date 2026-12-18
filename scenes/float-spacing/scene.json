@@ -2,7 +2,7 @@
   "id": "float-spacing",
   "version": 1,
   "title": "A microscope for float density",
-  "order": 144,
+  "order": 145,
   "family": "floating",
   "presentation": "spacing",
   "preview": "spacing",

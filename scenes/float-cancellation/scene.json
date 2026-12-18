@@ -2,7 +2,7 @@
   "id": "float-cancellation",
   "version": 1,
   "title": "When subtraction exposes error",
-  "order": 148,
+  "order": 149,
   "family": "floating",
   "presentation": "cancellation",
   "preview": "cancellation",

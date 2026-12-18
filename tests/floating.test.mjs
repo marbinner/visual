@@ -106,6 +106,14 @@ test('edit and flip bits, follow exact decimal to another format, step at the pr
   assert.match(await summary(), /5.55112e-18/);
   await page.locator('.lesson-bar a:nth-child(3)').click();
   await page.locator('#explorer:not([inert]) #extent').waitFor();
+  await page.locator('#power').evaluate((input) => {
+    Object.defineProperty(input, 'valueAsNumber', { value: 5.00000000000001, configurable: true });
+    input.dispatchEvent(new Event('input'));
+    delete input.valueAsNumber;
+  });
+  assert.match(await summary(), /Positive values in \[2⁵, 2⁶\)/);
+  await plot.press('}');
+  await page.locator('#explorer:not([inert]) #column').waitFor();
   await plot.press('}');
   await page.locator('#explorer:not([inert]) #radius').waitFor();
   await plot.press('e');
@@ -288,4 +296,42 @@ test('Firefox walks every float lesson, restores examples and distinguishes time
     }
     if (i + 1 < rows.length) await plot.press('}');
   }
+});
+
+import { atRank, below, ruler, ticks } from '../families/floating/web/density.ts';
+test('signed counts merge the two zeros and zooming preserves every mark, including binary64 subnormals', () => {
+  for (const f of Object.values(all)) {
+    const full = ruler(f, -8n, f.emax - 2);
+    assert.equal(full.total, 2n * f.max + 1n);
+    assert.equal(below(f, negate(q(0n))), f.max);
+    for (const i of [0n, 1n, f.max - 1n, f.max, f.max + 1n, 2n * f.max])
+      assert.equal(below(f, atRank(f, i).x), i);
+    const tail = ruler(f, -8n, f.emin - f.m);
+    assert.equal(tail.bins[7], 1n);
+    assert.equal(tail.bins[8], 1n);
+    if (f.bits <= 8) {
+      const counts = Array(16).fill(0n);
+      for (let n = 0n; n <= f.mask; n++) {
+        const v = decode(f, n);
+        if (!v.x.d || (v.kind === 'zero' && v.neg)) continue;
+        const bin = Math.floor(Number(show(v.x, 15).replace('−', '-')) / 2 ** (f.emax - 2)) + 8;
+        counts[bin]++;
+      }
+      assert.deepEqual(full.bins, counts);
+    }
+    if (f.m >= 4) {
+      const central = ruler(f, f.unit - 8n, -f.m);
+      assert.equal(central.total, 24n);
+      const marks = ticks(f, f.unit - 8n, -f.m, central.ranks);
+      assert.deepEqual(
+        marks.map((m) => m[0]),
+        Array.from({ length: 24 }, (_, i) => (i < 16 ? i / 2 : i - 8)),
+      );
+    }
+    for (let i = 0; i < 16; i++)
+      assert.equal(ruler(f, BigInt(i - 8) * 16n, f.emax - 6).total, full.bins[i]);
+  }
+  const r = ruler(all.fp32, 0n, 0);
+  assert.equal(r.bins[0], 1065353216n);
+  assert.equal(r.bins[1], 8388608n);
 });

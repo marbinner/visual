@@ -2,7 +2,7 @@
   "id": "float-sum",
   "version": 1,
   "title": "How a sum stops growing",
-  "order": 151,
+  "order": 152,
   "family": "floating",
   "presentation": "sum",
   "preview": "sum",

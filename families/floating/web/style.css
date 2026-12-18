@@ -11,12 +11,12 @@
 .fp-detail{grid-column:1/-1;overflow-wrap:anywhere}
 .fp-detail summary{color:var(--accent);cursor:pointer}
 .fp-detail p{font:12px/1.55 var(--mono);margin-top:8px}
-#readout:has(.fp-note) dd{max-width:18ch;overflow-wrap:anywhere;text-align:right}
+#readout:has(.fp-note) dd{max-width:21ch;overflow-wrap:anywhere;text-align:right}
 #readout:has(.fp-note) dl{grid-template-columns:minmax(60px,1fr) auto;align-items:baseline}
 @container stage (max-width:870px){.fp-bar{padding:6px 10px;gap:5px}.fp-bar button,.fp-bar select{padding-inline:6px;font-size:11px}.fp-bar label input{width:92px}}
 @media(max-width:650px){
 #explorer:has(.fp-bar) #stage:has(#study:not([hidden])){grid-template-rows:auto minmax(378px,1fr) auto auto}
-#readout:has(.fp-note) dd{max-width:12ch}
+#readout:has(.fp-note) dd{max-width:15ch}
 .fp-bar label input{width:80px}
 .fp-bar .fp-links{margin-left:0}
 }

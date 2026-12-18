@@ -2,7 +2,7 @@
   "id": "float-order",
   "version": 1,
   "title": "Why adding in a different order matters",
-  "order": 150,
+  "order": 151,
   "family": "floating",
   "presentation": "order",
   "preview": "order",

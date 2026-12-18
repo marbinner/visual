@@ -1,7 +1,7 @@
 export { contract } from '../../model.ts';
 import { slider, choice } from '../../../../../runtime/lab.ts';
 import { weights, blocks, recipes } from '../../blocks.ts';
-import { dtype, fmt, p2 } from '../../formats.ts';
+import { all, dtype, fmt, p2 } from '../../formats.ts';
 import {
   base,
   lesson,
@@ -53,7 +53,8 @@ export const create = lesson(config, (ctx, bar) => {
       if (name === 'dtype' && s.dtype !== 'fp4' && s.recipe === 'fine') s.recipe = 'mx';
     },
     inspect(s, f) {
-      const r = s.recipe === 'fine' && s.dtype !== 'fp4' ? 'mx' : s.recipe;
+      const r = s.recipe;
+      if (r === 'fine') f = all.fp4;
       const x = weights(s.outlier),
         b = blocks(ctx.model, f, x, r),
         i = s.element;

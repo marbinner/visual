@@ -29,6 +29,8 @@ export function valid(field: Spec, value: unknown): value is Value {
   if (field.options) return field.options.some((option) => option === value);
   if (!('min' in field)) return typeof value === 'boolean';
   if (!inRange(value, field.min, field.max)) return false;
+  if (Number.isInteger(field.min) && Number.isInteger(field.step) && !Number.isInteger(value))
+    return false;
   const n = (value - field.min) / field.step;
   return Math.abs(n - Math.round(n)) < 1e-6;
 }

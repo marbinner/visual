@@ -2,7 +2,7 @@
   "id": "float-dot",
   "version": 1,
   "title": "Mixed precision in a dot product",
-  "order": 153,
+  "order": 154,
   "family": "floating",
   "presentation": "dot",
   "preview": "dot",

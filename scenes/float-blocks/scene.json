@@ -2,7 +2,7 @@
   "id": "float-blocks",
   "version": 1,
   "title": "FP4 and FP8 block scaling",
-  "order": 154,
+  "order": 155,
   "family": "floating",
   "presentation": "blocks",
   "preview": "blocks",

@@ -2,7 +2,7 @@
   "id": "float-propagation",
   "version": 1,
   "title": "How errors propagate",
-  "order": 152,
+  "order": 153,
   "family": "floating",
   "presentation": "propagation",
   "preview": "propagation",
