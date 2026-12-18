@@ -2,6 +2,12 @@
 
 [Browse the experiments](https://marbinner.github.io/visual/#/catalog) or open one directly. Every experiment runs in the browser. Share copies the parameters, seed, current step and active camera into a link.
 
+## [Cellular automata and simulations](https://marbinner.github.io/visual/#/catalog?course=cellular-automata)
+
+[Stamp a glider](https://marbinner.github.io/visual/#/ca-life), [edit a one-dimensional rule](https://marbinner.github.io/visual/#/ca-elementary), [grow spirals from noise](https://marbinner.github.io/visual/#/ca-cyclic?step=0), [split a chemical spot](https://marbinner.github.io/visual/#/ca-reaction?initial=1&feed=260&kill=610&step=0&zoom=2) or [steer a flock](https://marbinner.github.io/visual/#/ca-flock). Press Space to play, `i` to inspect a neighborhood and `u` to undo a stroke. Share includes your drawing and when each stroke was made.
+
+[The experiment guide](families/automata/README.md) also covers Brian’s Brain, Langton’s ant, forest fires, sandpile avalanches and a wave tank with a double slit.
+
 ## [Floating-point arithmetic](https://marbinner.github.io/visual/#/catalog?course=floating-point)
 
 [Flip a bit](https://marbinner.github.io/visual/#/floating-point), [store the same decimal in nine formats](https://marbinner.github.io/visual/#/float-formats) or [count every float in a selected interval](https://marbinner.github.io/visual/#/float-density). Press `[` and `]` to change formats, `e` to try an example, and `f` for a reading of the equations.

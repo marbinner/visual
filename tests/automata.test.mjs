@@ -132,4 +132,12 @@ test('the cellular course can be stepped, compared, inspected and restored on a 
     assert.equal(await settle(page), before);
     if (i + 1 < rows.length) await plot.press('}');
   }
+  await page.locator('.lesson-index').tap();
+  await page.waitForSelector('#curriculum section img');
+  assert.equal(await page.locator('#curriculum section img').count(), rows.length);
+  assert.equal(
+    await page.locator('#curriculum section a').first().getAttribute('href'),
+    '#/' + rows[0].id,
+  );
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 });

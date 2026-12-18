@@ -204,6 +204,7 @@ impl State {
         }
     }
 
+    #[inline(never)]
     pub(super) fn generation(&mut self, cfg: Config, out: &mut Vec<f32>) {
         let Config {
             w, h, kind, a, b, ..
@@ -313,6 +314,7 @@ impl State {
             *y = (*y + *dy + h as f32) % h as f32;
         }
     }
+    #[inline(never)]
     pub(super) fn sand(&mut self, cfg: Config, out: &mut Vec<f32>) {
         let Config { w, h, b, .. } = cfg;
         out.fill(0.);

@@ -71,6 +71,8 @@ struct World {
     next_agents: Vec<[f32; 4]>,
     marks: Vec<Mark>,
     checkpoints: Vec<State>,
+    // Keep the last few ticks between snapshots for single-frame rewind.
+    recent: [Option<State>; 8],
     stride: usize,
 }
 impl World {
@@ -93,6 +95,7 @@ impl World {
             next_agents: now.agents.clone(),
             marks: vec![],
             checkpoints: vec![now.clone()],
+            recent: std::array::from_fn(|_| None),
             now,
             stride: match cfg.kind {
                 Ant => 512,
@@ -111,6 +114,11 @@ impl World {
         self.marks.push(m);
         if m.t == self.now.t {
             self.now.stroke(self.cfg, m);
+            for entry in &mut self.recent {
+                if entry.as_ref().is_some_and(|s| s.t >= m.t) {
+                    *entry = None;
+                }
+            }
             self.checkpoints.truncate(m.t / self.stride + 1);
             if m.t.is_multiple_of(self.stride) {
                 self.checkpoints[m.t / self.stride].clone_from(&self.now)
@@ -120,6 +128,16 @@ impl World {
     // Return after a bounded batch. Large random seeks can yield back to
     // the browser between batches. Rewind includes PRNG and field history.
     fn seek(&mut self, target: usize, limit: usize) -> usize {
+        if target == self.now.t {
+            return target;
+        }
+        if let Some(past) = self.recent[target % self.recent.len()]
+            .as_ref()
+            .filter(|s| s.t == target)
+        {
+            self.now.clone_from(past);
+            return target;
+        }
         let idx = (target / self.stride).min(self.checkpoints.len() - 1);
         if self.now.t > target || self.now.t < idx * self.stride {
             self.now.clone_from(&self.checkpoints[idx]);
@@ -128,6 +146,14 @@ impl World {
         let cfg = self.cfg;
         for _ in self.now.t..target.min(self.now.t + limit) {
             let s = &mut self.now;
+            if target - s.t <= self.recent.len() && !matches!(cfg.kind, Ant | Line) {
+                let slot = &mut self.recent[s.t % self.recent.len()];
+                if let Some(old) = slot {
+                    old.clone_from(s);
+                } else {
+                    *slot = Some(s.clone());
+                }
+            }
             match cfg.kind {
                 Line => s.row(cfg),
                 Ant => s.walk(cfg),

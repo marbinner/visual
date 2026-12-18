@@ -98,6 +98,14 @@ export async function replay({ scenario, frames, warmup }) {
   await next();
   await next();
 
+  // A reset can need several simulation batches. Do not count a callback
+  // from the previous workload as a response to the first measured input.
+  const deadline = performance.now() + 10000;
+  while (document.querySelector('#stage > .activity[aria-busy=true]')) {
+    if (performance.now() > deadline) throw new Error('Simulation did not finish resetting');
+    await next();
+  }
+
   const times = [],
     draws = [],
     latencies = [];

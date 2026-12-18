@@ -29,9 +29,10 @@ export type Lesson = {
 };
 
 export type Outline = {
+  gallery?: string;
   id: string;
   title: string;
-  rows: { id: string; title: string; goal: string; chapter: string; number: number }[];
+  rows: { id: string; title: string; goal: string; chapter: string; number: number; preview?: string }[];
 };
 export const indexURL = (id: string) => '#/catalog?course=' + id;
 export const numberLabel = (n: number) => String(n).padStart(2, '0');
@@ -60,6 +61,8 @@ export async function outline(course: string, signal: AbortSignal) {
   const data: Outline = await response.json();
   if (signal.aborted) return;
   const box = $('curriculum');
+  const gallery = data.rows.every((row) => row.preview && row.goal);
+  box.classList.toggle('course-gallery', gallery);
   const title = $('library-title');
   const done = data.rows.filter((row) => solved(row.id)).length;
   const next = data.rows.find((row) => !solved(row.id));
@@ -79,6 +82,7 @@ export async function outline(course: string, signal: AbortSignal) {
   const path = document.createElement('p');
   path.className = 'course-path';
   path.textContent =
+    data.gallery ??
     'Make a prediction in Explore, then try the example. Open Theory for the idea, Simulate for an experiment or Derive for the steps. Solve the Challenge to track your progress on this device.';
   const by = document.createElement('div');
   by.className = 'course-view';
@@ -139,11 +143,23 @@ export async function outline(course: string, signal: AbortSignal) {
     }
     const topic = document.createTextNode(row.title);
     titles.push(topic);
-    a.append(num, topic, mark);
+    if (gallery && row.preview) {
+      const img = document.createElement('img');
+      img.src = row.preview;
+      img.alt = '';
+      img.loading = 'lazy';
+      const caption = document.createElement('div');
+      const name = document.createElement('strong');
+      name.append(topic);
+      const question = document.createElement('p');
+      question.textContent = row.goal;
+      caption.append(name, question);
+      a.append(num, img, caption, mark);
+    } else a.append(num, topic, mark);
     section.append(a);
   }
   displayGoals(false);
-  by.hidden = !data.rows.every((row) => row.goal);
+  by.hidden = gallery || !data.rows.every((row) => row.goal);
   const count = chapters.length;
   jump.hidden = count < 2;
   $('result-count').textContent =

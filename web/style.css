@@ -362,6 +362,19 @@ header:has(#return:not([hidden])) #browse svg { display: none }
 .course-intro progress { flex: 1 0 80px; max-width: 260px; height: 6px; accent-color: var(--accent) }
 #curriculum h3 { font-size: 16px; margin: 5px 8px 10px; color: var(--bright); font-weight: 550; letter-spacing: -.25px }
 #curriculum section a { display: grid; grid-template-columns: 26px 1fr 14px; gap: 4px; align-items: center; border-radius: 6px; padding: 9px 8px; color: #c3d0e0 }
+#curriculum.course-gallery {grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+#curriculum.course-gallery section a {grid-template-columns:20px 116px minmax(0,1fr) 14px;gap:10px}
+#curriculum.course-gallery img {display:block;aspect-ratio:2;width:100%;border-radius:5px;background:#071325}
+#curriculum.course-gallery strong {font-size:15px;color:var(--bright);font-weight:550}
+#curriculum.course-gallery section a:hover strong {color:var(--accent)}
+#curriculum.course-gallery section p {margin-top:4px;color:#aabdd6;font-size:13px;line-height:1.4;text-wrap:pretty}
+@media (max-width:525px){
+  #curriculum.course-gallery section {padding:9px}
+  #curriculum.course-gallery section a {grid-template-columns:30% minmax(0,1fr) 14px;gap:9px;padding-inline:5px}
+  #curriculum.course-gallery section a span:first-child {display:none}
+  #curriculum.course-gallery section p {font-size:12px}
+  #curriculum.course-gallery strong {font-size:14px}
+}
 #curriculum section span:last-child { text-align: right }
 #curriculum section span { font: 12px var(--mono); color: var(--low) }
 #curriculum section a:hover { background: #182d45; color: white }

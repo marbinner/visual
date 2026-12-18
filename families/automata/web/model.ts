@@ -83,10 +83,10 @@ export function simulation(model: Engine, id: number, w: number, h: number, args
       model.paint(read(s.marks, i), Number(s.marks[i + 3]), read(s.marks, i + 4), read(s.marks, i + 7));
     }
     saved = s.marks;
-    const end = performance.now() + 7;
+    const end = performance.now() + 5;
     let t;
     do {
-      t = model.advance(s.step, id === 4 ? 1024 : 5);
+      t = model.advance(s.step, id === 4 ? 1024 : 2);
     } while (t < s.step && performance.now() < end);
     const count = model.counter(2);
     return {

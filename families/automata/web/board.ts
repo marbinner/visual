@@ -200,6 +200,7 @@ export function createView(spec: Spec) {
         }
         speed.select.selectedIndex = pace.indexOf(s.pace);
         frame = play(s);
+        activity.setAttribute('aria-busy', String(frame.t !== s.step));
         const { rows, formula } = pixels(spec, s, frame, plot.buf);
         plot.update();
         show(title, (line ? 'Row ' : 'Time ') + frame.t + '  ·  ' + w + ' × ' + w / 2);

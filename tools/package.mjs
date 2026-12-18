@@ -122,7 +122,8 @@ export function writeScenes(out, scenes, families, home) {
     ]),
   );
   const fragments = new Map();
-  for (const course of outlines) json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
+  const galleries = new Map();
+  const previews = new Map();
   for (const { id, scene, lesson } of records) {
     if (ids.has(id)) throw new Error('Duplicate scene ' + id);
     ids.add(id);
@@ -146,6 +147,12 @@ export function writeScenes(out, scenes, families, home) {
     if (!family.assets.has('web/' + art + '.svg')) throw new Error(id + ': missing preview ' + art);
     const { title, description, tags } = scene;
     const preview = './families/' + scene.family + '/web/' + art + '.svg?v=' + family.rev;
+    if (lesson?.gallery !== undefined) {
+      if (typeof lesson.gallery !== 'string' || !lesson.gallery.trim() || galleries.has(lesson.course))
+        throw new Error(id + ': provide one gallery introduction per course');
+      galleries.set(lesson.course, lesson.gallery);
+    }
+    if (lesson) previews.set(id, preview);
     json(join(out, 'scenes', id, 'scene.json'), {
       ...scene,
       revision: family.rev,
@@ -164,6 +171,13 @@ export function writeScenes(out, scenes, families, home) {
       preview,
       order: id === home ? -Infinity : (scene.order ?? Infinity),
     });
+  }
+  for (const course of outlines) {
+    if (galleries.has(course.id)) {
+      course.gallery = galleries.get(course.id);
+      for (const row of course.rows) row.preview = previews.get(row.id);
+    }
+    json(join(out, 'catalog', 'course-' + course.id + '.json'), course);
   }
   if (!ids.has(home)) throw new Error('Missing default scene ' + home);
   entries.sort(

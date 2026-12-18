@@ -9,6 +9,11 @@ fn delta(d: f32, span: f32) -> f32 {
         d
     }
 }
+// Avoid copying the six slices for each of the two stencils per cell.
+#[inline(always)]
+fn lap([top, mid, bot]: [&[f32]; 3], l: usize, x: usize, r: usize) -> f32 {
+    0.2 * (mid[l] + mid[r] + top[x] + bot[x]) + 0.05 * (top[l] + top[r] + bot[l] + bot[r]) - mid[x]
+}
 impl State {
     pub(super) fn init_field(&mut self, cfg: Config) {
         let Config {
@@ -63,6 +68,7 @@ impl State {
         }
     }
     // Traverse three contiguous rows. Wrapping is confined to their ends.
+    #[inline(never)]
     pub(super) fn diffuse(&mut self, cfg: Config, out: &mut Vec<f32>, other: &mut Vec<f32>) {
         let Config { w, h, a, b, .. } = cfg;
         let feed = a as f32 / 10000.;
@@ -79,21 +85,17 @@ impl State {
             for x in 0..w {
                 let l = if x == 0 { w - 1 } else { x - 1 };
                 let r = if x + 1 == w { 0 } else { x + 1 };
-                let lap = |[top, mid, bot]: [&[f32]; 3]| {
-                    0.2 * (mid[l] + mid[r] + top[x] + bot[x])
-                        + 0.05 * (top[l] + top[r] + bot[l] + bot[r])
-                        - mid[x]
-                };
                 let v = va[1][x];
                 let u = ua[1][x];
                 let ab2 = u * v * v;
-                out[x] = v + 0.5 * lap(va) + ab2 - remove * v;
-                other[x] = u + lap(ua) - ab2 + feed * (1. - u);
+                out[x] = v + 0.5 * lap(va, l, x, r) + ab2 - remove * v;
+                other[x] = u + lap(ua, l, x, r) - ab2 + feed * (1. - u);
             }
         }
         std::mem::swap(&mut self.aux, other);
         std::mem::swap(&mut self.cells, out);
     }
+    #[inline(never)]
     pub(super) fn wave(&mut self, cfg: Config, out: &mut Vec<f32>) {
         let Config {
             w,
@@ -158,6 +160,7 @@ impl State {
             }
         }
     }
+    #[inline(never)]
     pub(super) fn flock(&mut self, cfg: Config, next: &mut Vec<[f32; 4]>) {
         let Config { w, h, a, b, c, .. } = cfg;
         let width = w as f32;

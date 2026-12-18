@@ -1,6 +1,7 @@
 {
   "course": "cellular-automata",
   "number": 1,
+  "gallery": "Pick a pattern. Press Space to play or pause, drag on the board to change the simulation, and use the timeline to rewind. Try Probe to see what’s happening at one site.",
   "chapter": "Local rules",
   "explore": {
     "goal": "How can a pattern move when every cell stays put?",
