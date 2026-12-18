@@ -83,7 +83,9 @@ export function simulation(model: Engine, id: number, w: number, h: number, args
       model.paint(read(s.marks, i), Number(s.marks[i + 3]), read(s.marks, i + 4), read(s.marks, i + 7));
     }
     saved = s.marks;
-    const end = performance.now() + 5;
+    // Leave time for painting at 60 Hz. At fast playback a single frame
+    // can require 6–7 diffusion steps, even with no seek in progress.
+    const end = performance.now() + (s.pace > 1 ? 10 : 5);
     let t;
     do {
       t = model.advance(s.step, id === 4 ? 1024 : 2);
