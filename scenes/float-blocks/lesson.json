@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 14,
+  "chapter": "Neural network arithmetic",
+  "review": [
+    "float-formats",
+    "float-dot"
+  ],
+  "explore": {
+    "goal": "Can one large weight erase its neighbors?",
+    "action": "Select weight 11. Compare One scale, Blocks of 32 and FP4 blocks of 16. Vary the last weight with Outlier. Watch which zeros disappear.",
+    "label": "Protect the first block",
+    "set": {
+      "dtype": "fp4",
+      "recipe": "mx",
+      "outlier": 5,
+      "element": 11
+    },
+    "notice": "Weight 11 is −0.125. It was rounded to zero with one global scale of 8. A separate scale of 0.125 for the first 32 weights lets it fit exactly."
+  },
+  "formula": "Divide by a shared scale, round the code, multiply the scale back",
+  "theory": "FP4 E2M1 has positive levels 0.5, 1, 1.5, 2, 3, 4 and 6, plus zero and signs. A scale changes the unit. A smaller block can adapt locally but needs more metadata. The 32-wide experiment uses MX-style power-of-two scaling. The FP4 16-wide option illustrates NVFP4-style two-level scaling.",
+  "simulate": "Set the format to FP8 E4M3 and compare None with Blocks of 32. Then switch to FP4. Select an outlier of 512 and check both the zero count and RMS error. Why could these measures prefer different choices?",
+  "steps": [
+    "With one scale, fit a peak of 32 inside maximum code 6. The smallest power of two at least 32/6 is 8. The smallest nonzero reconstructed magnitude becomes 4.",
+    "Blocks of 32 use one 8-bit scale per group. The first group peaks at 0.5. Its scale is 0.125 and the first positive level is 0.0625.",
+    "For blocks of 16 the lab takes a shared multiplier h = global peak / (448 × 6). Each block rounds its peak divided by 6h to E4M3. Multiply that scale code by h to recover its local scale."
+  ],
+  "question": "How many bits per weight do FP4 elements and one 8-bit scale per 32 require, ignoring padding?",
+  "hint": "Distribute eight bits evenly across 32 weights.",
+  "choices": [
+    "4",
+    "4.5",
+    "4.25"
+  ],
+  "answer": 2,
+  "why": "Four bits per element plus 8/32 bits for its share of the scale."
+}

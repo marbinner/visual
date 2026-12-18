@@ -1,0 +1,39 @@
+{
+  "course": "floating-point",
+  "number": 11,
+  "chapter": "Error over time",
+  "review": [
+    "float-spacing",
+    "float-order"
+  ],
+  "explore": {
+    "goal": "How many ones can you add before the sum freezes?",
+    "action": "Start at 257. Compare In order and Pairwise. Drag to 4096. Try FP16 and use First error to find the new stopping point.",
+    "label": "Freeze at 2048",
+    "set": {
+      "dtype": "fp16",
+      "step": 2049,
+      "sequence": 0,
+      "measure": "values",
+      "thirdline": "kahan"
+    },
+    "notice": "2048 + 1 is a tie in FP16. Step forward a few more times. Kahan carries a missing unit to the next addition. Repeated ordinary addition never does."
+  },
+  "formula": "A running total can lose a term smaller than half its local step",
+  "theory": "In order adds each stored input to one running total. Pairwise first combines neighboring inputs in a binary tree. Kahan estimates the residue from each addition and subtracts it from the next input. Each plotted point is a reduction of that prefix.",
+  "simulate": "Try BF16 with 1 then 1/512. Look at Signed errors and switch Kahan to FP32 sum. Then try Tenths. Which error can a wider accumulator still leave behind?",
+  "steps": [
+    "BF16 has seven stored fraction bits. The upward step at 256 is 2. Adding 1 reaches a tie, so even rounding returns 256.",
+    "At 4096 terms a balanced tree uses twelve levels of additions. At each level two equal powers of two add to another representable power.",
+    "For the first lost 1, Kahan estimates (256 − 256) − 1 = −1. The next corrected input is 1 − (−1) = 2. This example recovers the missing term. Other sequences need not be exact."
+  ],
+  "question": "Which change lets BF16 sum 4096 ones exactly here?",
+  "hint": "Think about which partial sums the algorithm needs to store.",
+  "choices": [
+    "Continue one at a time",
+    "Add smaller pieces of one",
+    "Merge equal partial sums in pairs"
+  ],
+  "answer": 2,
+  "why": "Every internal sum in that tree is a power of two within range."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "float-sum",
+  "version": 1,
+  "title": "How a sum stops growing",
+  "order": 151,
+  "family": "floating",
+  "presentation": "sum",
+  "preview": "sum",
+  "description": "How many ones can you add before the sum freezes? Start at 257. Compare In order and Pairwise. Drag to 4096. Try FP16 and use First error to find the new stopping point.",
+  "tags": [
+    "floating point",
+    "precision",
+    "accumulation",
+    "sums",
+    "pairwise",
+    "Kahan",
+    "BF16",
+    "error growth",
+    "prefix"
+  ],
+  "defaults": {}
+}

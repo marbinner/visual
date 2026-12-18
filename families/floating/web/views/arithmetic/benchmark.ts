@@ -1,1 +1,1 @@
-export const benchmark = { motions: [{ name: 'stage', keys: [']', '['], hold: 2 }] };
+export const benchmark = { motions: [{ name: 'stage', keys: ['.', ','], hold: 2 }] };

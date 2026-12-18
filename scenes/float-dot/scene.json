@@ -1,0 +1,22 @@
+{
+  "id": "float-dot",
+  "version": 1,
+  "title": "Mixed precision in a dot product",
+  "order": 153,
+  "family": "floating",
+  "presentation": "dot",
+  "preview": "dot",
+  "description": "Which part of a neuron needs more precision? Drag to the last product. Compare low precision throughout, a wider sum and wider products plus sum. Switch to Tiny inputs.",
+  "tags": [
+    "floating point",
+    "precision",
+    "neural networks",
+    "dot product",
+    "matrix multiplication",
+    "accumulator",
+    "FP8",
+    "FP32",
+    "tensor cores"
+  ],
+  "defaults": {}
+}

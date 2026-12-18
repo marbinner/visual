@@ -1,0 +1,22 @@
+{
+  "id": "float-propagation",
+  "version": 1,
+  "title": "How errors propagate",
+  "order": 152,
+  "family": "floating",
+  "presentation": "propagation",
+  "preview": "propagation",
+  "description": "Does a fresh rounding error explain the error you see now? Compare Amplify and Damp. Drag to the final step. Read the inherited and local terms below the chart. Try a negative gain.",
+  "tags": [
+    "floating point",
+    "precision",
+    "error propagation",
+    "stability",
+    "roundoff",
+    "recurrence",
+    "conditioning",
+    "sensitivity",
+    "feedback"
+  ],
+  "defaults": {}
+}

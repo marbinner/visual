@@ -1,0 +1,41 @@
+{
+  "course": "floating-point",
+  "number": 16,
+  "chapter": "Neural network arithmetic",
+  "review": [
+    "float-rounding",
+    "float-sum",
+    "float-gradients"
+  ],
+  "explore": {
+    "goal": "Why can a nonzero gradient leave a weight unchanged?",
+    "action": "Compare Nearest, Random and FP32 copy. Drag through updates 1 to 5. Choose the 128-run mean and compare it with the ideal path.",
+    "label": "Average 128 paths",
+    "set": {
+      "dtype": "bf16",
+      "power": -10,
+      "step": 256,
+      "seed": 42,
+      "replicas": "mean",
+      "measure": "values"
+    },
+    "notice": "Every nearest update was lost. The stochastic average tracks the downward trend. Keeping an FP32 master reaches 1.25 exactly in this example."
+  },
+  "formula": "Update a master weight in wider precision, then cast a copy for training",
+  "theory": "Start at 1.5 and subtract a fixed update δ each step. Storing in a coarse format can discard each small change. A master weight keeps a high-precision running value. Stochastic rounding occasionally takes a full step, with probability chosen to match the desired move on average inside the finite range.",
+  "simulate": "Try BF16 with update 2⁻¹⁰. Resample and compare single trajectories. Now choose Smaller still. Watch the FP32 master itself freeze. Compare FP64.",
+  "steps": [
+    "BF16 has step 1/128 near 1.5. An update of 1/1024 is one eighth of a gap. Nearest goes back to 1.5.",
+    "Stochastic rounding chooses the lower neighbor with probability 1/8 and stays put otherwise. Its expected decrease on this step is (1/8)(1/128).",
+    "The master subtracts the update every time in FP32. Its BF16 copy first changes after five updates, as the fourth reaches a tie with an even upper neighbor."
+  ],
+  "question": "A proposed weight is one quarter of a gap below its old grid point. How often should an unbiased random choice move down one step?",
+  "hint": "Multiply the probability of a move by its size.",
+  "choices": [
+    "25%",
+    "50%",
+    "75%"
+  ],
+  "answer": 0,
+  "why": "A full gap times 1/4 gives the desired quarter-gap average decrease."
+}

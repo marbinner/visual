@@ -187,7 +187,7 @@ export const create = lesson(config, (ctx, bar) => {
         title: f.name + ' · ' + v.kind,
         formula: 'x = ' + final,
         evidence: conversion(f, v, x),
-        hint: 'Flip any bit · [ ] neighbors · , . formats · i input',
+        hint: 'Flip any bit · , . neighbors · [ ] formats · i input',
         disabled: f.bits === 8 ? [] : ['overflow'],
         rows: [
           ['Encoding', rep],

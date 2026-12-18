@@ -59,7 +59,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: tie ? 'Halfway case' : c.r ? 'Between values' : 'Exact fit',
         formula: 'error / Δ = ' + show(diff, 5),
-        hint: 'Drag the input · [ ] move · , . formats',
+        hint: 'Drag the input · , . move · [ ] formats',
         rows: [
           ['Band', p2(k)],
           ['Step Δ', p2(k - f.m)],

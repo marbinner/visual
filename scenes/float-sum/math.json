@@ -1,0 +1,17 @@
+[
+  [
+    "In order",
+    "s_i=R(s_{i-1}+x_i)",
+    "Start at zero. The next input is already stored in the selected format. Inspect the gold calculation under the curves."
+  ],
+  [
+    "Pairwise",
+    "s=R(s_L+s_R)",
+    "Merge adjacent equal-sized groups and combine remaining groups from the right. Every merge rounds."
+  ],
+  [
+    "Compensation",
+    "c=R(R(t-s)-y)",
+    "Use corrected addend y = R(x − c) and total t = R(s + y). The new c estimates the error of this addition."
+  ]
+]

@@ -1,0 +1,17 @@
+[
+  [
+    "Nearest",
+    "w_{t+1}=R(w_t-\\delta)",
+    "Every stored result becomes the input to the next update. A value that rounds back to itself can stay fixed."
+  ],
+  [
+    "Stochastic",
+    "P(H)=(x-L)/(H-L)",
+    "For a proposed x between adjacent levels L and H, this is the probability of choosing H. At a grid point keep it exactly. Values beyond the finite range clamp in the small formats."
+  ],
+  [
+    "Master",
+    "m_{t+1}=R_{32}(m_t-\\delta)",
+    "The training copy is R(m) in the selected weight format. Only the master feeds the next subtraction."
+  ]
+]

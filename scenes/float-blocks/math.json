@@ -1,0 +1,36 @@
+[
+  [
+    "Code",
+    "q_i=R(w_i/s)",
+    "The stored code is a small floating-point number. A shared nonzero scale s moves the useful range."
+  ],
+  [
+    "Rebuild",
+    "\\hat w_i=s q_i",
+    "Read the selected weight under the bars. The same finite set of codes can represent different numbers in adjacent blocks."
+  ],
+  [
+    "Power of two",
+    "s=2^{\\lceil\\log_2(M/F)\\rceil}",
+    [
+      "recipe",
+      "tensor",
+      "mx"
+    ],
+    "M is the peak magnitude and F the largest finite code. Bound the exponent to the E8M0 range."
+  ],
+  [
+    "Two scales",
+    "s=h\\,R_{E4M3}(M/(6h))",
+    [
+      "recipe",
+      "fine"
+    ],
+    "Here h is a global multiplier, M is this block’s peak, and 6 is the maximum FP4 value."
+  ],
+  [
+    "RMS",
+    "\\sqrt{\\tfrac1{64}\\sum_i (\\hat w_i-w_i)^2}",
+    "Squaring gives large errors more influence. A large outlier can dominate this measure."
+  ]
+]

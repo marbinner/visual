@@ -1,0 +1,38 @@
+{
+  "course": "floating-point",
+  "number": 12,
+  "chapter": "Error over time",
+  "review": [
+    "float-arithmetic",
+    "float-sum"
+  ],
+  "explore": {
+    "goal": "Does a fresh rounding error explain the error you see now?",
+    "action": "Compare Amplify and Damp. Drag to the final step. Read the inherited and local terms below the chart. Try a negative gain.",
+    "label": "Reverse the sign",
+    "set": {
+      "dtype": "fp16",
+      "step": 64,
+      "gain": -1.125,
+      "increment": "0.1"
+    },
+    "notice": "A negative gain reverses the inherited error at every step. The fresh error can either reinforce it or oppose it. Step back and compare the signs."
+  },
+  "formula": "eₙ₊₁ = a eₙ + rₙ₊₁",
+  "theory": "Two copies of the same computation start at zero. One uses exact fractions throughout. The other rounds each new state. In both, gain and increment are exact model constants. That isolates the effect of repeatedly storing a result.",
+  "simulate": "Set gain to 1 and increment to 0.25. Predict the first error before choosing FP8 E4M3. Change the gain to 0.5 and ask how much of an error survives five more iterations.",
+  "steps": [
+    "Apply x ↦ ax + b to the rounded state. The local error r is the rounded output minus this exact calculation.",
+    "Subtract the ideal update a x + b. The b terms cancel, leaving a times the previous error plus r.",
+    "After n steps, a local error from step j contributes aⁿ⁻ʲ rⱼ. A magnitude below one damps older errors. A magnitude above one amplifies them, but signed errors may still cancel."
+  ],
+  "question": "If the old error is +0.02, gain is −0.5 and the new local error is +0.004, what is the new error?",
+  "hint": "Multiply the old error by the gain before adding.",
+  "choices": [
+    "−0.006",
+    "+0.014",
+    "−0.014"
+  ],
+  "answer": 0,
+  "why": "The inherited contribution is −0.01. The local contribution cancels part of it."
+}

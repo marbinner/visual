@@ -108,7 +108,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: lines[stage] + ' · ' + f.name,
         formula: 'result ' + (result.kind === 'invalid' ? 'undefined' : short(result.x)),
-        hint: 'Select a stage · [ ] step · i edit · , . formats',
+        hint: 'Select a stage · , . step · i edit · [ ] formats',
         rows: [
           ['Exact target', short(exact)],
           ['Input effect', err(exact, before)],

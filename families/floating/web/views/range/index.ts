@@ -75,7 +75,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: f.name + ' · ' + state,
         formula: p2(k) + ' ≈ ' + show(pow(k), 5),
-        hint: 'Drag across the bands · [ ] halve or double · , . highlight',
+        hint: 'Drag across the bands · , . halve or double · [ ] highlight',
         rows: [
           ['Min positive', p2(minimum)],
           ['Min normal', p2(normal)],

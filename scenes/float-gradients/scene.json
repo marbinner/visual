@@ -1,0 +1,22 @@
+{
+  "id": "float-gradients",
+  "version": 1,
+  "title": "Saving tiny gradients",
+  "order": 155,
+  "family": "floating",
+  "presentation": "gradients",
+  "preview": "gradients",
+  "description": "How far can you shift a batch of gradients before the largest one overflows? Each point is a power of two. Raise Loss scale to shift them right. The upper row is original. The lower row shows what reaches storage.",
+  "tags": [
+    "floating point",
+    "precision",
+    "loss scaling",
+    "FP16",
+    "dynamic scaling",
+    "mixed precision",
+    "gradients",
+    "underflow",
+    "overflow"
+  ],
+  "defaults": {}
+}

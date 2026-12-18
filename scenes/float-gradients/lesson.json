@@ -1,0 +1,39 @@
+{
+  "course": "floating-point",
+  "number": 15,
+  "chapter": "Neural network arithmetic",
+  "review": [
+    "float-range",
+    "float-tiny",
+    "float-dot"
+  ],
+  "explore": {
+    "goal": "How far can you shift a batch of gradients before the largest one overflows?",
+    "action": "Each point is a power of two. Raise Loss scale to shift them right. The upper row is original. The lower row shows what reaches storage.",
+    "label": "Scale by 4096",
+    "set": {
+      "dtype": "fp16",
+      "boost": 12,
+      "probe": -28,
+      "flush": false
+    },
+    "notice": "The selected gradient 2⁻²⁸ becomes 2⁻¹⁶, a representable FP16 subnormal. Divide by 4096 afterward to recover it. Enable Flush subnormals and compare."
+  },
+  "formula": "Scaling before low-precision storage can protect small gradients",
+  "theory": "Multiplying a scalar loss by S multiplies its gradients by S. Before an optimizer uses the gradients, divide them back in wider arithmetic. This model isolates a single storage boundary. In a full training step, other operations may also overflow or underflow.",
+  "simulate": "With FP16 and gradual underflow, click Fit all. Raise the scale until the first overflow. Now enable flush or choose E4M3. Why is there no longer a single scale that fits every point?",
+  "steps": [
+    "The original exponents run from −32 to 1. Scaling by 2ᵏ adds k to every exponent.",
+    "FP16 holds exact powers from −24 to 15. Keeping the smallest requires k ≥ 8. Keeping the largest requires k ≤ 14.",
+    "Flushing subnormals changes the lower limit to −14. Now k ≥ 18 and k ≤ 14 cannot both hold. A wider exponent range or different groups may help."
+  ],
+  "question": "Does scaling by a power of two add more fraction bits to a normal FP16 value?",
+  "hint": "Which field changes when you double a normal value within range?",
+  "choices": [
+    "Yes, one per doubling",
+    "No, only the exponent shifts",
+    "Yes, up to 23"
+  ],
+  "answer": 1,
+  "why": "The shift helps with range. The same ten fraction bits remain available within each normal band."
+}

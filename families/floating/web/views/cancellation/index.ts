@@ -71,7 +71,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: 'Cancellation · ' + f.name,
         formula: 'A − B → ' + show(result.x, 9, true),
-        hint: 'Edit both operands · , . compare formats',
+        hint: 'Edit both operands · [ ] compare formats',
         rows: [
           ['Error in A', err(x, A)],
           ['Error in B', err(y, B)],

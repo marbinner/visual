@@ -1,0 +1,39 @@
+{
+  "course": "floating-point",
+  "number": 13,
+  "chapter": "Neural network arithmetic",
+  "review": [
+    "float-fma",
+    "float-sum"
+  ],
+  "explore": {
+    "goal": "Which part of a neuron needs more precision?",
+    "action": "Drag to the last product. Compare low precision throughout, a wider sum and wider products plus sum. Switch to Tiny inputs.",
+    "label": "Lose the inputs",
+    "set": {
+      "dtype": "e4m3",
+      "pattern": 0,
+      "step": 256,
+      "power": -10,
+      "measure": "values"
+    },
+    "notice": "The inputs are around the first FP8 grid step. Many become zero before multiplication. Even the wider paths miss most of the answer."
+  },
+  "formula": "A neuron combines many products of activations and weights",
+  "theory": "One output of a linear layer is a dot product. Storage, multiplication and accumulation have distinct precision choices. These curves isolate those choices with small reproducible binary fractions. They model arithmetic policies. Hardware can group products differently.",
+  "simulate": "Compare alternating and positive weights at unit scale. Then select FP16 or BF16. Compare the Wide both error with Input effect. Check the bottom row to see the original and stored factors.",
+  "steps": [
+    "The reference multiplies the original input and weight and sums in FP64. These binary fractions are small enough to make that exact.",
+    "All low rounds both the product and the running sum in the selected input format. Wide sum changes only the accumulator to FP32.",
+    "Wide both combines each product of stored inputs with the FP32 running sum before rounding to FP32. Input effect isolates the error due solely to storing the factors."
+  ],
+  "question": "What can an FP32 accumulator do when one factor already became zero?",
+  "hint": "Which values actually reach the multiplier?",
+  "choices": [
+    "Recover its missing bits",
+    "Store the zero contribution accurately",
+    "Always increase the product"
+  ],
+  "answer": 1,
+  "why": "Multiplication receives the stored zero. Improving the sum cannot restore a discarded input."
+}

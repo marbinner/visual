@@ -1,0 +1,22 @@
+{
+  "id": "float-updates",
+  "version": 1,
+  "title": "Why a weight stops learning",
+  "order": 156,
+  "family": "floating",
+  "presentation": "updates",
+  "preview": "updates",
+  "description": "Why can a nonzero gradient leave a weight unchanged? Compare Nearest, Random and FP32 copy. Drag through updates 1 to 5. Choose the 128-run mean and compare it with the ideal path.",
+  "tags": [
+    "floating point",
+    "precision",
+    "stochastic rounding",
+    "training",
+    "optimizer",
+    "gradient descent",
+    "master weights",
+    "BF16",
+    "FP32"
+  ],
+  "defaults": {}
+}

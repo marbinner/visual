@@ -1,0 +1,17 @@
+[
+  [
+    "Rescale",
+    "g_S=Sg",
+    "The upper row shows gradients before scaling. Slanted lines lead to their new positions on a log₂ axis."
+  ],
+  [
+    "Store and undo",
+    "\\hat g=R(Sg)/S",
+    "The model unscales in wide precision. Zero and overflow at the storage step are irreversible."
+  ],
+  [
+    "Feasible shifts",
+    "e_{\\mathrm{min}}+k\\geq L,\\quad e_{\\mathrm{max}}+k\\leq H",
+    "L and H are the smallest and largest powers available. Fit all selects the smallest allowed nonnegative shift if one exists."
+  ]
+]

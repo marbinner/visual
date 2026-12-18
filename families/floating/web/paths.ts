@@ -69,7 +69,7 @@ export function comparison(fma: boolean) {
             ' · ' +
             (diff === '0' ? 'same result' : diff === '—' ? 'range limit' : 'paths differ'),
           formula: 'Target ' + value(ideal),
-          hint: 'Edit the inputs · , . formats · i edit A',
+          hint: 'Edit the inputs · [ ] formats · i edit A',
           rows: [
             ['Target', value(ideal)],
             [labels[0], value(ends[0])],

@@ -64,7 +64,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: f.name + ' · ' + v.kind,
         formula: 'x̂ = ' + show(v.x, 17, true),
-        hint: 'Select a row · i input · , . formats',
+        hint: 'Select a row · i input · [ ] formats',
         extra: exactText(x, v),
         rows: [
           ['Significant bits', String(f.m + 1)],

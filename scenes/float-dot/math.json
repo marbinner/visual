@@ -1,0 +1,17 @@
+[
+  [
+    "One output",
+    "y=\\sum_i x_i w_i",
+    "Drag the gold line to choose how many terms are included."
+  ],
+  [
+    "Low product",
+    "p_i=R(R(x_i)R(w_i))",
+    "The red and blue paths store both factors and their product at the chosen precision."
+  ],
+  [
+    "Wide both",
+    "s_i=R_{32}(s_{i-1}+R(x_i)R(w_i))",
+    "This mint path keeps the full product until addition to the FP32 accumulator."
+  ]
+]

@@ -1,6 +1,8 @@
 //! Fast path for plots. The decimal and bit editors use a second, exact
 //! rational implementation so even binary64 rounding is visible.
 
+mod history;
+
 #[unsafe(no_mangle)]
 pub extern "C" fn abi_version() -> u32 {
     1

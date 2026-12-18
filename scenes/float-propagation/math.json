@@ -1,0 +1,17 @@
+[
+  [
+    "Ideal",
+    "x_{i+1}=ax_i+b",
+    "The reference begins at zero and keeps the typed decimal increment exact."
+  ],
+  [
+    "Rounded",
+    "y_{i+1}=R(ay_i+b)",
+    "There is one new rounding per update. The local error is the difference between this value and the exact expression in parentheses."
+  ],
+  [
+    "Total",
+    "e_{i+1}=a e_i+r_{i+1}",
+    "The total error y − x contains an inherited part in blue and a fresh contribution in mint."
+  ]
+]

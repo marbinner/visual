@@ -75,7 +75,7 @@ export function edit(label: string, apply: (value: string) => void, ok = decimal
   };
 }
 export const decimalField = (value: string) => ({ value, accept: decimalOK });
-export function pair(label: string, action: (n: number) => void, keys = ['[', ']']): Shortcut {
+export function pair(label: string, action: (n: number) => void, keys = [',', '.']): Shortcut {
   return {
     label: keys.join(' '),
     description: label,
@@ -137,7 +137,7 @@ export function lesson<const C extends Config>(
           'dtype',
           keys[(((keys.indexOf(key) + n) % keys.length) + keys.length) % keys.length],
         ),
-      [',', '.'],
+      ['[', ']'],
     );
     return {
       shortcuts: [cycle, ...(lab.shortcuts ?? [])],

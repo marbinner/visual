@@ -52,7 +52,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: f.name + ' · ' + a.kind,
         formula: 'x = ' + s.factor + ' × ' + p2(f.emin - n),
-        hint: 'Drag to halve repeatedly · [ ] step · , . formats',
+        hint: 'Drag to halve repeatedly · , . step · [ ] formats',
         rows: [
           ['First normal', p2(f.emin)],
           ['Fixed step', p2(f.emin - f.m)],

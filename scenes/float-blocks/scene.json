@@ -1,0 +1,26 @@
+{
+  "id": "float-blocks",
+  "version": 1,
+  "title": "FP4 and FP8 block scaling",
+  "order": 154,
+  "family": "floating",
+  "presentation": "blocks",
+  "preview": "blocks",
+  "description": "Can one large weight erase its neighbors? Select weight 11. Compare One scale, Blocks of 32 and FP4 blocks of 16. Vary the last weight with Outlier. Watch which zeros disappear.",
+  "tags": [
+    "floating point",
+    "precision",
+    "FP4",
+    "FP8",
+    "MXFP4",
+    "MXFP8",
+    "NVFP4",
+    "E2M1",
+    "E8M0",
+    "E4M3",
+    "quantization",
+    "outliers",
+    "microscaling"
+  ],
+  "defaults": {}
+}

@@ -95,7 +95,7 @@ export const create = lesson(config, (ctx, bar) => {
       return {
         title: f.name + ' · near ' + p2(k),
         formula: 'Δ = ' + p2(Math.max(k, normal) - f.m),
-        hint: 'Pick a dot · [ ] halve or double · , . formats',
+        hint: 'Pick a dot · , . halve or double · [ ] formats',
         rows: [
           ['Left gap', lo],
           ['Right gap', hi],

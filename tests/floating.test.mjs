@@ -197,3 +197,95 @@ test('a phone-sized arithmetic view follows the stored operands into cancellatio
   await page.locator('#viewport').press('e');
   assert.match(await summary(), /Separate ∞.*Fused 65024/);
 });
+
+import { weights, blocks } from '../families/floating/web/blocks.ts';
+import { propagate } from '../families/floating/web/recurrence.ts';
+import { history } from '../families/floating/web/timeline.ts';
+test('local plus propagated error recovers total signed error as a rational number even in binary64', () => {
+  for (const f of Object.values(all))
+    for (const g of [0.5, 1, 1.125, -1.125]) {
+      const p = propagate(f, g, '0.1');
+      for (let i = 1; i <= 64; i++) {
+        assert.equal(sub(add(p.local[i], p.inherited[i]), p.errors[i]).n, 0n);
+      }
+    }
+});
+test('bit cost and outlier isolation agree with the scale groups', () => {
+  const x = weights(5),
+    scaled = blocks(model, all.fp4, x, 'tensor');
+  assert.equal(scaled.lost, 63);
+  assert.equal(scaled.scales[11], 8);
+  for (const [type, n, cost] of [
+    ['mx', 32, '4.25'],
+    ['fine', 16, '4.5 + global'],
+  ]) {
+    const r = blocks(model, all.fp4, x, type);
+    assert.equal(r.width, n);
+    assert.equal(r.bits, cost.split(' ')[0]);
+    assert.equal(r.y[11], -0.125);
+    for (let i = 0; i < 64; i++) {
+      assert.ok([0, 0.5, 1, 1.5, 2, 3, 4, 6].includes(Math.abs(r.codes[i])));
+      assert.equal(r.y[i], r.codes[i] * r.scales[i]);
+    }
+  }
+  for (const f of Object.values(all)) {
+    const z = blocks(model, f, x, 'mx');
+    assert.ok(z.y.every(Number.isFinite));
+    assert.ok(z.codes.every(Number.isFinite));
+  }
+});
+test('scrubbing reuses the same path and seed changes only stochastic weights', () => {
+  const run = history(model);
+  const trace = run(0, 807, 0, 0, 0);
+  assert.equal(trace, run(0, 807, 0, 0, 0));
+  assert.equal(trace[1][4096], 256);
+  assert.equal(trace[2][4096], 4096);
+  const first = run(2, 807, 0, -10, 42),
+    second = run(2, 807, 0, -10, 43);
+  assert.notDeepEqual(first[2], second[2]);
+  assert.deepEqual(first[3], second[3]);
+  assert.equal(first[3][4], 1.5);
+  assert.equal(first[3][5], 1.5 - 1 / 128);
+  assert.deepEqual(first, run(2, 807, 0, -10, 42));
+  const dot = run(1, 403, 0, 0, 0);
+  assert.equal(dot[0][256], 99.6640625);
+  assert.equal(dot[1][256], 16);
+  assert.equal(dot[3][256], 99.1181640625);
+  assert.equal(trace[1][4096], 256);
+});
+test('Firefox walks every float lesson, restores examples and distinguishes timeline keys from formats', async (t) => {
+  const { page } = await openSite(t, 'Canvas', firefox, {}, 'floating-point');
+  const rows = JSON.parse(readFileSync('dist/catalog/course-floating-point.json')).rows;
+  const summary = async () => {
+    await nextFrame(page);
+    return page.locator('#summary').innerText();
+  };
+  const plot = page.locator('#viewport');
+  for (const [i, row] of rows.entries()) {
+    await page.waitForFunction(
+      (title) =>
+        !document.querySelector('#explorer').inert &&
+        document.querySelector('#scene-title').innerText === title,
+      row.title,
+    );
+    const before = await summary();
+    assert.ok((await page.locator('.identities button:not([hidden])').count()) >= 2, row.id);
+    await plot.press('e');
+    assert.notEqual(await summary(), before, row.id);
+    await plot.press('e');
+    assert.equal(await summary(), before, row.id);
+    if (row.id === 'float-sum') {
+      await plot.press('G');
+      assert.match(await summary(), /In-order error −3840/);
+      await plot.press(']');
+      assert.match(await summary(), /FP32.*After 4096/);
+      await plot.press(',');
+      assert.match(await summary(), /After 4095/);
+    }
+    if (row.id === 'float-gradients') {
+      await page.getByRole('button', { name: 'Fit all', exact: true }).click();
+      assert.match(await summary(), /34 of 34 fit/);
+    }
+    if (i + 1 < rows.length) await plot.press('}');
+  }
+});
